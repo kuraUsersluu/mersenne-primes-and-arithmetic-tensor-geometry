@@ -1,0 +1,95 @@
+\section{Exact probabilities on small sets of coordinates}\label{sec:design}
+
+We convert the relative error in \eqref{eq:sieve} into exact equality by a small change of weights. The following lemma works for any finite product. A specification $x_S$ means an assignment of one allowed value at each coordinate in $S$, and $\mu(x_S)$ denotes its marginal probability.
+
+\begin{lemma}\label{lem:design-inverse}
+Let $\Omega=\prod_{i=1}^n\Omega_i$ be a finite product with a full-support product law $\mu$. Suppose a nonnegative measure $\nu$ on $\Omega$ satisfies
+\[
+ |\nu(x_S)-\mu(x_S)|\le\epsilon\mu(x_S)\qquad(|S|\le2d)
+\]
+for each assignment $x_S$, including the empty assignment, which gives $|\nu(\Omega)-1|\le\epsilon$. Put $H_d=\sum_{s=0}^{\min(d,n)}2^s\binom ns$. If $\epsilon H_d<\frac12$, there is a positive weight $w$ with
+\[
+ \|w-1\|_\infty\le\frac{\epsilon H_d}{1-\epsilon H_d},\qquad
+ \sum_{x\in\Omega}\nu(x)w(x)f(x)=\E_\mu f
+\]
+for every sum of functions depending on at most $d$ coordinates each. For rational $\mu,\nu$ the weight can be chosen rational.
+\end{lemma}
+
+\begin{proof}
+Write $P_T f=\E_\mu(f\mid x_T)$. The operator
+\[
+       \mathcal P f=\sum_{|S|\le d}\ \sum_{T\subseteq S}
+                                 (-1)^{|S|-|T|}P_T f
+\]
+is self-adjoint in the $\mu$ inner product and fixes every test $f$ of the stated form. Indeed, products $\prod_i f_i(x_i)$ with at most $d$ factors different from one span the tests, by taking indicators of assignments. Expand each factor into its mean and its centered part. On a term with centered positions $J$, the operator $P_T$ is the identity when $J\subseteq T$ and zero otherwise. For each $S\supseteq J$ the inner sum contributes
+$\sum_{J\subseteq T\subseteq S}(-1)^{|S|-|T|}=\one_{S=J}$.
+Here $|J|\le d$.
+
+Put $r(x)=\frac{\nu(x)}{\mu(x)}-1$. If $g$ depends only on $x_U$ and $|T|,|U|\le d$, then
+\[
+ P_T(rg)(x_T)=
+ \frac1{\mu(x_T)}\sum_{x_{U\setminus T}}
+       \big(\nu(x_{T\cup U})-\mu(x_{T\cup U})\big)g(x_U).
+\]
+Consequently $\|P_T(rg)\|_\infty\le\epsilon\|g\|_\infty$. We use this bound separately on each of the $H_d$ summands of $\mathcal P$.
+
+Introduce one function $a_{S,T}(x_T)$ for each summand, and denote their signed sum by $A(x)=\sum_{S,T}(-1)^{|S|-|T|}a_{S,T}(x_T)$. To obtain $w=1+A$ with $\mathcal P((1+r)w)=1$, solve the square linear system
+\begin{equation}\label{eq:weight-system}
+       a_{S,T}+P_T(r A)=-P_T r .
+\end{equation}
+If $B=\max_{S,T}\|a_{S,T}\|_\infty$, the second term on the left is at most $\epsilon H_d B$ in supremum norm. A solution of the homogeneous system would satisfy $B\le\epsilon H_d B$, hence $B=0$. The system is invertible, over $\Q$ when the input masses are rational. Its solution satisfies
+\[
+   B\le\epsilon+\epsilon H_d B,\qquad
+   \|w-1\|_\infty\le H_d B\le\frac{\epsilon H_d}{1-\epsilon H_d}<1.
+\]
+This gives strict positivity. Summing \eqref{eq:weight-system} with the indicated signs gives $A=-\mathcal P(rw)$. Since $\mathcal P w=w$, the desired identity follows. Thus
+\[
+      \sum_x\nu(x)w(x)f(x)=\E_\mu\big((1+r)w\,\mathcal P f\big)
+                 =\E_\mu\big(\mathcal P((1+r)w)\, f\big)=\E_\mu f.
+\]
+In particular $\sum_x\nu(x)w(x)=1$.
+\end{proof}
+
+The constant can be reduced by collecting equal conditional expectations before solving the system. For $d<n$ and $|T|=t\le d$ the coefficient of $P_T$ is
+\[
+   \sum_{j=0}^{d-t}(-1)^j\binom{n-t}{j}
+      =(-1)^{d-t}\binom{n-t-1}{d-t},
+\]
+by Pascal's identity. Use one unknown per $T$ in \eqref{eq:weight-system} and these coefficients in $A$. The proof replaces $H_d$ throughout by the sum of their absolute values,
+$\sum_{t=0}^d\binom nt\binom{n-t-1}{d-t}$.
+For $d\ge n$, only $P_{\{1,\ldots,n\}}$ remains, with coefficient one. In that case one can take $w=\mu/\nu$ whenever $\epsilon<1$.
+
+\begin{theorem}\label{thm:sieve-design}
+Under the length assumption in Theorem~\ref{thm:sieve-uniform}, the uniform measure on the odd integers of $I$ avoiding all $B_q$ admits a positive rational reweighting by factors $1+O_\eta(e^{-c\frac XL})$ such that on every set of at most $\lfloor c'_\eta\frac X{L^2}\rfloor$ coordinates the classes $[v]_q$ are independent and uniform on $G_q\setminus\{0\}$. Here $c,c'_\eta>0$ may depend on $\eta$.
+\end{theorem}
+\begin{proof}
+Divide \eqref{eq:sieve} by its version with $S=\varnothing$. Choose $d=\lfloor c'_\eta\frac X{L^2}\rfloor$. Each cost per prime is $O(L)$, so the assignments with $|S|\le2d$ are covered. Moreover $\log H_d=O(dL)\le \frac{c_\eta X}{2L}$ for sufficiently small $c'_\eta$. Apply Lemma~\ref{lem:design-inverse}, giving equal factors to all integers with the same vector.
+\end{proof}
+
+For a unit $v$ at every prime write $x=([v]_q)_q$. For a prescribed vector $c$ with $c(q)\in G_q$, the centered number of matching coordinates is the response
+\[
+                U_c(x)=\sum_q\left(\one_{x_q=c(q)}-\frac1{m_q}\right).
+\]
+The next result selects a list of integers independently of the vector $c$.
+
+\begin{corollary}\label{cor:interpolation}
+In Theorem~\ref{thm:sieve-design} one can choose $1+\sum_q(m_q-2)$ integers in the interval whose responses determine every response on $\prod_q(G_q\setminus\{0\})$ by rational linear interpolation. The same integers and interpolation coefficients work for all target vectors $c$.
+\end{corollary}
+\begin{proof}
+Write $x_q=[v]_q$ and $\Omega_q=G_q\setminus\{0\}$. For an additive function on the product,
+\[
+           f(x)=a+\sum_q h_q(x_q),\qquad \sum_{u\in\Omega_q}h_q(u)=0,
+\]
+pairwise independence under the new weights gives
+\[
+        \E|f|^2=|a|^2+\sum_q\frac1{m_q-1}\sum_{u\in\Omega_q}|h_q(u)|^2 .
+\]
+Thus evaluation on the weighted list is injective on this space. Its dimension is $1+\sum_q(m_q-2)$, since there is one mean-zero constraint per coordinate. Use a rational basis and select that many independent rows. Every response $U_c$ belongs to this space after subtracting the coordinate means from its summands and adding their sum to the constant. Thus the same rows suffice for all $c$.
+\end{proof}
+
+The full weighted list also gives a direct formula for each coordinate. With $b_q=\one_{c(q)\ne0}$ and $w_q=\frac1{m_q-1}$, pairwise independence yields
+\begin{align*}
+ \E(U_c\mid x_q=u)-\E U_c&=\one_{c(q)=u}-b_q w_q,\\
+ \sum_{u\in\Omega_q}w_q\left|\E(U_c\mid x_q=u)-\E U_c\right|^2&=b_q w_q(1-w_q).
+\end{align*}
+These centered projections are orthogonal for different $q$. Hence for arbitrary errors in the responses, the sum of the squared norms of the errors in these projections is at most the weighted mean square error of the readings. The number of measurements needed when only the count of exponent groups is required is studied in \paperref{queries}{thm:queries}.

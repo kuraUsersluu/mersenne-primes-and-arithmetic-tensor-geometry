@@ -1,0 +1,123 @@
+\section{Coprime factorizations of Mersenne numbers}\label{sec:mersenne}
+We specialize to $q=2$. For integers $d\geq2$ put $M_d=2^d-1$. The common divisor in \paperref{products}{lem:batch} extracts the product of prime values on a short interval. Here we seek only the number of prime values, using power sums of factorization counts.
+
+Let $u_d$ count the unordered pairs of positive integers $a,b$ satisfying
+\[
+    ab=M_d,\qquad \gcd(a,b)=1 .
+\]
+Each full prime power in $M_d$ goes to one of the two factors. Interchanging the factors pairs off the ordered choices, so
+\[
+    u_d=2^{\omega(M_d)-1},
+\]
+where $\omega$ counts distinct prime divisors. In particular $u_d^k$ counts ordered $k$-tuples of such factorizations of the same integer, with repetitions allowed.
+
+\begin{lemma}\label{lem:one}
+For $d\geq3$ we have $u_d=1$ if and only if $M_d$ is prime.
+\end{lemma}
+
+\begin{proof}
+It suffices to exclude $M_d=x^e$ with $x>1$ and $e>1$. Since $M_d\equiv7\pmod8$, it is not a square. If $e$ is odd, then $x$ is odd and
+\[
+   \frac{x^e+1}{x+1}=x^{e-1}-x^{e-2}+\cdots-x+1
+\]
+is an odd divisor of $2^d$ greater than one, a contradiction.
+\end{proof}
+
+For $d=4,5,6,7$ the values $u_d$ are $2,1,2,1$. With $m=2$, the congruence reads $3z\equiv10+2\cdot6\equiv6\pmod8$. As $z\leq4$ we get $z=2$, in agreement with the binary expansion in \paperref{products}{sec:symbols}.
+
+\subsection{Seven sums for the interval of index four}
+Zhou's conjecture \cite[p.~122]{Zhou} concerns the counts
+\[
+    Z_j=\#\{d:2^{2^j}<d<2^{2^{j+1}},\ M_d\ \text{prime}\}.
+\]
+The proposed value is $2^{j+1}-1$. For $j=4$ it equals $31$. Every index giving a prime value is prime, since a proper divisor $1<a<d$ of $d$ would give $1<M_a<M_d$ and $M_a\mid M_d$.
+
+Let $D$ consist of the primes $2^{16}<p<2^{32}$. Use the preceding notation for the multiset of values $u_p$ with $p\in D$, so $C_k=\sum_{p\in D}u_p^k$ and $z=Z_4$ by Lemma~\ref{lem:one}.
+
+\begin{corollary}\label{cor:seven}
+With $a_k$ as in \eqref{eq:shifts} for $m=7$,
+\[
+    Z_4=31 \quad\Longleftrightarrow\quad
+    \sum_{k=1}^7 a_k C_k\equiv161\,422\,277\pmod{2^{28}}.
+\]
+For $C_1$ through $C_7$ the required precisions are $7,13,18,22,25,27,28$ bits, respectively.
+\end{corollary}
+
+\begin{proof}
+The sieve described below gives
+\begin{equation}\label{eq:primes}
+   |D|=\pi(2^{32})-\pi(2^{16})=203\,280\,221-6\,542=203\,273\,679<2^{28}.
+\end{equation}
+For $m=7$ the shifts in \eqref{eq:shifts} are
+\[
+   4\,194\,302,\quad131\,068,\quad8\,184,\quad1\,008,\quad224,\quad64,\quad0.
+\]
+Their product after adding one to each is $P_7(1)\equiv31\,184\,795\pmod{2^{28}}$. Multiplication by $31$ gives the stated residue. Theorem~\ref{thm:powers} gives the equivalence and \eqref{eq:precision} gives the seven precisions.
+
+For completeness, to compute $\pi(N)$ for either endpoint, keep $S(v)=v-1$ initially at the distinct positive values $v=\lfloor N/h\rfloor$ for $h=1,\ldots,N$. These include every integer $v\leq\sqrt N$, by taking $h=\lfloor N/v\rfloor$. For $p=2,\ldots,\lfloor\sqrt N\rfloor$, skip $p$ if $S(p)=S(p-1)$. Otherwise, in decreasing order of $v\geq p^2$, replace
+\[
+   S(v)\ \longleftarrow\ S(v)-S(\lfloor v/p\rfloor)+S(p-1).
+\]
+The required argument $\lfloor v/p\rfloor$ equals $\lfloor N/(hp)\rfloor$. Before this step $S(v)$ counts the integers in $[2,v]$ after removing composites whose smallest prime factor is less than $p$. Thus the step is taken exactly at primes $p$. It removes the products of $p$ with surviving integers from $p$ through $\lfloor v/p\rfloor$. Decreasing order ensures the counts on the right are read before their updates. At the end $S(N)=\pi(N)$.
+\end{proof}
+
+\subsection{An upper bound without enumerating the primes}
+Only the inequality $|D|<2^{28}$ is needed for the test in Corollary~\ref{cor:seven}. We give a short independent verification, reserving the exact size in \eqref{eq:primes} for the examples below.
+
+\begin{lemma}\label{lem:prime-bound}
+We have $\pi(2^{32})\leq267\,084\,496<2^{28}$.
+\end{lemma}
+\begin{proof}
+For a positive integer $k$, every prime $k<p\leq6k$ divides
+\[
+          \binom{6k}{3k}\binom{3k}{k}
+                =\frac{(6k)!}{(3k)!(2k)!k!}\leq432^k .
+\]
+Indeed the first contribution to the exponent of $p$ is $\lfloor\frac{6k}p\rfloor-\lfloor\frac{3k}p\rfloor-\lfloor\frac{2k}p\rfloor$. With $j=\lfloor\frac{6k}p\rfloor\in\{1,\ldots,5\}$ this is $j-\lfloor\frac j2\rfloor-\lfloor\frac j3\rfloor\geq1$. Higher powers contribute nonnegative terms. The upper bound follows from $\binom{6k}{3k}\leq2^{6k}$ and $2^{2k}\binom{3k}{k}\leq(1+2)^{3k}$.
+
+For $2^b\leq k$ and $k<n\leq6k$, multiply the primes in $(k,n]$ and use $432^5\leq2^{44}$ to obtain
+\[
+              5b\big(\pi(n)-\pi(k)\big)\leq44k.
+\]
+Take the following successive intervals. The last column gives $\lfloor\frac{44k}{5b}\rfloor$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $n$ & $b$ & Upper bound\\
+\midrule
+$552\,337$ & $3\,314\,018$ & 19 & $255\,819$\\
+$3\,314\,018$ & $19\,884\,108$ & 21 & $1\,388\,731$\\
+$19\,884\,108$ & $119\,304\,648$ & 24 & $7\,290\,839$\\
+$119\,304\,648$ & $715\,827\,883$ & 26 & $40\,380\,034$\\
+$715\,827\,883$ & $2^{32}$ & 29 & $217\,216\,736$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Adding $552\,337$ to the sum of the last column proves the bound.
+\end{proof}
+
+\subsection{Sharpness of the seven precisions}
+\begin{proposition}\label{prop:seven-sharp}
+Consider all multisets of $203\,273\,679$ powers of two. For each $1\leq k\leq7$ there are two such multisets with $31$ and $31+2^{27}$ ones, respectively, with identical sums $C_i$ for $1\leq i\leq7$, $i\ne k$, and with $C_k$ equal modulo $2^{b_k-1}$ for $b_k=T_7-T_{7-k}$.
+\end{proposition}
+
+\begin{proof}
+We adjust the coefficients in \eqref{eq:omit} to keep the two multisets short enough. With $m=7$, replace the multiplier $2^{k-1}$ by
+\[
+    2^{k-1}(1+X)+\left\lfloor\frac{2^{k-1}}2\right\rfloor X^2.
+\]
+Its constant term is unchanged, and its value at $2^k$ is still divisible by $2^{k-1}$ and not by $2^k$. The proof of Proposition~\ref{prop:omit} therefore gives the required moment differences. The sum of the positive coefficients equals the absolute sum of the negative ones. Direct multiplication gives the following common sizes before adding entries.
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad}rr@{}}
+\toprule
+$k$ & Size & $k$ & Size\\
+\midrule
+1&200\,278\,016&5&181\,391\,800\\
+2&175\,324\,011&6&181\,777\,776\\
+3&179\,081\,278&7&181\,973\,728\\
+4&180\,632\,220&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two multisets contain $2^{27}$ and zero ones. Add $31$ ones to both, then enough twos to reach the size in \eqref{eq:primes}, and interchange the two multisets.
+\end{proof}

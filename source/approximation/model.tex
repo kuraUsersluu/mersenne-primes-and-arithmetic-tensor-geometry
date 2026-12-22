@@ -1,0 +1,46 @@
+\section{Polynomial estimates from sums of matches}\label{sec:model}
+
+Let $\mathcal C$ be a finite set of coordinates. At $q\in\mathcal C$ there is an alphabet $G_q$ of size $m_q\ge3$ with a distinguished element $0$. An unknown vector $c$ belongs to a nonempty set $\mathcal V\subseteq\prod_qG_q$. We are allowed to choose any vector $t$ with $t_q\ne0$ for every $q$, and receive the single number
+\begin{equation}\label{eq:query}
+            U_c(t)=\sum_{q\in\mathcal C}
+                         \left(\one_{c(q)=t_q}-\frac1{m_q}\right).
+\end{equation}
+The subtraction is known. It centers the response at a uniform target and can be absorbed into the constant term of a polynomial.
+
+Fix a nonempty subset $\mathcal B\subseteq\mathcal C$ and put
+\[
+              b_q=\one_{c(q)\ne0}\quad(q\in\mathcal B).
+\]
+Thus $1-b_q$ indicates a hit at zero. Given a real function $f$ on $\{0,1\}^{\mathcal B}$, we estimate $f(b)$ by a real polynomial of total degree at most $d$ in any finite list of responses fixed before $c$ is supplied. We minimize the maximum absolute error over $\mathcal V$. There is a minimum, since all query vectors form a finite list and the space of values of degree-$d$ polynomials on $\mathcal V$ is a closed subspace of a finite-dimensional space. For comparison, write
+\[
+       E_r(f)=\min_{\deg P\le r}\max_{b\in\{0,1\}^{\mathcal B}}
+                               |P(b)-f(b)|
+\]
+for direct access to the bits.
+
+\subsection{The cost of a missing class}
+Suppose that at one coordinate the alphabet is $\{0,1,2\}$. Subtract two queries that agree elsewhere and test $1$ and $2$ here. The difference is $0,1,-1$ according as the target is $0,1,2$. Its square is the desired bit. If the target is known to avoid $2$, the difference itself suffices. A lower bound must also account for the other coordinates, since each response is a sum over all of them.
+
+The following condition allows us to average over these other coordinates. Let $\mathcal S\supseteq\mathcal B$, and fix nonempty alphabets $\mathcal A_q\subseteq G_q$ for $q\in\mathcal S$ containing all values of $c(q)$ on $\mathcal V$. We require a probability on $\mathcal V$ such that
+\begin{enumerate}[(i)]
+\item every assignment of classes in $\prod_{q\in\mathcal S}\mathcal A_q$ has positive probability,
+\item given any such assignment, the joint law on each set of at most $d$ coordinates outside $\mathcal S$ is independent of which assignment was made.
+\end{enumerate}
+Condition (ii) allows dependence among the outside coordinates. A Cartesian product $\mathcal V=\prod_q\mathcal A_q$ satisfies both conditions with the uniform law. In the arithmetic application we will have only a subset of the product.
+
+\begin{theorem}\label{thm:transfer}
+Let $d\ge0$. Under (i) and (ii) the minimum error in \eqref{eq:query} has the following values.
+\begin{enumerate}[(a)]
+\item Pair each $q\in\mathcal B$ with a distinct $q'\in\mathcal C\setminus\mathcal B$ such that $m_{q'}\le m_q$. Take $\mathcal S$ to consist of the pairs and $\mathcal A_q=G_q$ at both members. The minimum error is $E_{\lfloor d/2\rfloor}(f)$.
+\item Take $\mathcal S=\mathcal B$. Suppose every $\mathcal A_q$ there contains $0$ and at least one nonzero class, and excludes at least one nonzero class. The minimum error is $E_d(f)$.
+\end{enumerate}
+\end{theorem}
+
+The factor two persists for a sum of many indicators. Partition $\mathcal B$ into $N$ nonempty blocks of sizes $D_1,\ldots,D_N$ and let $H$ count the blocks with at least one hit. Write $D_{(1)}\ge\cdots\ge D_{(N)}$ for the decreasing rearrangement. Theorems~\ref{thm:blocks} and~\ref{thm:threshold} below show that the least Boolean degree giving error strictly below $\frac12$ is asymptotic to
+\[
+                         R=\sqrt{2\max_{1\le j\le N} D_{(j)}\log j}
+\]
+provided $\log N=o(R)$ and $D_{(1)}=o(R^2)$. The maximum accounts both for the number of unusually large blocks and for their sizes. Theorem~\ref{thm:transfer} converts the Boolean degree into the response degree.
+
+\subsection{Related approximation results}
+The single-block problem is approximation of the Boolean OR function. For $2^{-D}\le\epsilon\le1/3$ the required degree has order $\sqrt{D\log(1/\epsilon)}$ for $D$ inputs. See \cite[Section~3 and Theorem~17]{BCWZ} for the small-error search bounds and a one-sided polynomial inequality, and \cite[Theorem~1 and Section~2.2]{Wolf} for the symmetric-function formulation. Dual functions for symmetric Boolean approximation are treated in \cite[Corollary~7 and Section~4.6]{BT}. We give a direct proof of the finite optimal error, including the dual measures. We then compute its logarithmic leading constant using discrete orthogonal polynomials. The constant matters here since the errors of the different blocks add exactly.

@@ -1,0 +1,90 @@
+\section{Intersections at a fixed index}\label{sec:threshold}
+
+Suppose \eqref{eq:triple} holds. Fix $h$, put $J=\{1,\ldots,n\}\setminus
+\{h\}$ and $m=n-1$. Divide the three lists by $x_h,y_h,z_h$,
+respectively, and replace $f$ by
+$\lambda(v)=f(x_hy_hz_h v)$. Within this section we write $x_i,y_i,z_i$
+for the resulting columns. Then
+\[
+ x_h=y_h=z_h=1,\qquad \lambda(1)=1,\qquad
+ \lambda(x_i y_j z_k)=\one_{i=j=k}.
+\]
+The space $B=\ker\lambda$ is the orthogonal complement of $1$ for
+the form $\lambda(uv)$. Since $\lambda(1)=1$, the restriction to $B$
+is nondegenerate. In $B$ the three $m$-dimensional spaces
+\[
+ U=\langle x_i:i\in J\rangle,\qquad
+ V=\langle y_i:i\in J\rangle,\qquad
+ W=\langle z_i:i\in J\rangle
+\]
+are pairwise orthogonal, by taking one index equal to $h$. All
+orthogonal complements below are taken in $B$.
+
+\subsection{Coordinates on an intersection}
+For $e$ in a column span, write $[e]^x_i$ for its coefficient at $x_i$,
+and likewise for the other two bases. On the intersection of the two
+full normalized spans, any $e,e'$ satisfy
+\begin{equation}\label{eq:commute}
+       [e]^x_i [e']^y_i=\lambda(ee'z_i)=[e']^x_i [e]^y_i .
+\end{equation}
+Hence the two $i$-th coordinate functionals agree there if both are
+nonzero. Indeed, choose $e'$ with $[e']^y_i=1$. The displayed equation
+makes the first functional a scalar multiple of the second, and $1$
+is the only nonzero scalar in $K$. This also holds on every subspace
+of the intersection and for every pair of lists.
+
+In particular, on $E=U\cap V\cap W$ all nonzero restrictions at a
+given $i\in J$ agree. Use that functional as the $i$-th coordinate of
+a linear map $E\to K^J$, taking zero if all three restrictions vanish.
+For each $e\in E$ the support of its image is
+\begin{equation}\label{eq:support}
+             \{i\in J:[e]^x_i\ne0\ \text{or } [e]^y_i\ne0\
+                                \text{or }[e]^z_i\ne0\}.
+\end{equation}
+The map is injective since it detects all nonzero $x$-coordinates. This construction works in any
+degree.
+
+\begin{lemma}\label{lem:two}
+Suppose $n\ge7$ and $d=2n+1$. Each of $U\cap V,V\cap W,W\cap U$ has dimension at least $m-2$.
+At most one has dimension $m-2$.
+\end{lemma}
+
+\begin{proof}
+Since $\dim B=2m+2$ and $U+V\subseteq W^\perp$, we have
+$\dim(U+V)\le m+2$, with equality precisely when $U+V=W^\perp$.
+Apply this also to the other two pairs. If the minimum occurs twice,
+we can order the lists so that
+\begin{equation}\label{eq:tight}
+                 U=(V+W)^\perp,\qquad W=(U+V)^\perp.
+\end{equation}
+Then $V\cap W\subseteq(V+W)^\perp=U$, so $E=V\cap W$ has dimension
+$m-2$. The image of $E$ in $K^J$ has four cosets. Since $m\ge6$,
+two distinct unit vectors lie in the same coset. Their sum is the
+image of some $e\ne0$ with support $S$ in \eqref{eq:support} of
+size $s=2$.
+
+For $i\in J\setminus S$, orthogonality gives $\lambda(e x_i)=0$,
+and for every $k\in J$ we have
+\[
+ \lambda(e x_i y_k)=\one_{i=k}[e]^z_i=0,\qquad
+ \lambda(e x_i z_k)=\one_{i=k}[e]^y_i=0 .
+\]
+Thus $e x_i\in U$ by \eqref{eq:tight}. Interchanging the first and
+third lists gives $e z_k\in W$ for $k\in J\setminus S$.
+For such $k\ne i$ the $k$-th coordinate of $e x_i$ in $U$ is
+\[
+             \lambda((e x_i)y_k z_k)=\lambda(x_i y_k(e z_k))=0.
+\]
+Consequently
+\[
+ e x_i=b_i x_i+v_i,\qquad b_i\in K,\qquad
+ v_i\in\langle x_k:k\in S\rangle .
+\]
+
+When $b_i=0$, the products $e x_i$ are independent in the indicated
+$s$-space. This space also contains $e$, which lies outside $eU$
+because $1\notin U$. There are at most $s-1$ such indices.
+When $b_i=1$, the products $(e+1)x_i$ are independent in the same
+space, since $e\in B$ implies $e\ne1$. There are at most $s$ of these
+indices. This gives $m-s\le(s-1)+s$, contradicting $m\ge6$ and $s=2$.
+\end{proof}

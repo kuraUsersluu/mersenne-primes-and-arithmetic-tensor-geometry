@@ -1,0 +1,111 @@
+\section{A stronger upper limit from linear programming}\label{sec:lp}
+
+The code in Proposition~\ref{prop:code} admits a second application.
+For $0<\delta<\frac12$, write $R(\delta)$ for the upper limit, as
+$m\to\infty$, of $\frac1m\log_2 M(m,\lceil\delta m\rceil)$, where
+$M(m,r)$ is the largest size of a binary code of length $m$ and
+minimum distance at least $r$. The second linear programming bound
+of McEliece, Rodemich, Rumsey and Welch
+\cite[p.~157, (1.1) and (1.4)]{MRRW} gives
+\begin{equation}\label{eq:mrrw}
+\begin{aligned}
+ R(\delta)&\le 1+g(u^2)-g\bigl(u^2+2\delta(1+u)\bigr)
+                        &&(0\le u\le1-2\delta),\\
+ g(x)&=H_2\left(\frac{1-\sqrt{1-x}}{2}\right)
+                        &&(0\le x\le1).
+\end{aligned}
+\end{equation}
+The supremum over distance sequences in \cite[(1.1)]{MRRW}
+includes the choice $\lceil\delta m\rceil$.
+
+\begin{theorem}\label{thm:lp}
+The ordinary binary subrank satisfies
+\[
+              \limsup_{d\to\infty}\frac{Q_d}{d}
+                    \le\frac{5000000}{11864719}<0.42141749 .
+\]
+\end{theorem}
+
+\begin{proof}
+For $n\ge3$ the code constructed from the shortened diagonal has length $m=n-2$, rate at least
+$1-\frac{c+2}{m}$ and relative distance at least
+$\frac12-\frac{c+2}{m}+\frac{1}{2m}$. Thus a value of $\delta$
+with $R(\delta)<\frac12+\delta$ excludes
+$\frac{c+2}{m}\le\frac12-\delta$ at all sufficiently large lengths.
+
+Take $\delta=0.1270562$ and $u=0.158$ in \eqref{eq:mrrw}.
+Both lie in the specified ranges. The estimates in
+Section~\ref{sec:numbers} give
+\begin{equation}\label{eq:strict}
+ R(0.1270562)\le1+g(0.024964)-g(0.3192261592)
+                   <0.627056128<0.6270562 .
+\end{equation}
+Thus at every sufficiently large length $m$, any binary linear code
+of relative distance at least $0.1270562$ has dimension strictly less
+than $0.6270562m$.
+
+For our code, $c+2\le0.3729438m$ would give dimension at least
+$0.6270562m$, and every nonzero word would satisfy
+\[
+              \operatorname{wt}(v)\ge\frac{m+1}{2}-(c+2)
+                                    \ge0.1270562m+\frac12 .
+\]
+This contradicts \eqref{eq:strict} once $m$ is large enough. Hence
+for all sufficiently large $n$,
+\[
+       d-2n+3=c+2>0.3729438(n-2),\qquad
+       2.3729438n<d+3+2(0.3729438).
+\]
+For bounded $n$ the ratio $\frac nd$ tends to zero as $d$ grows.
+Taking $n=Q_d$ and using $\frac{1}{2.3729438}=\frac{5000000}{11864719}$
+proves the assertion.
+\end{proof}
+
+\section{Rational enclosures}\label{sec:numbers}
+
+We give the arithmetic behind both decimals. All endpoints below are
+rational. The accompanying \texttt{verify.py} performs the comparisons
+by integer and fraction arithmetic. For $\frac12\le x\le2$, set
+$z=\frac{x-1}{x+1}$. Integrating the geometric series for
+$\frac{2}{1-z^2}$ gives
+\begin{equation}\label{eq:logs}
+       \left|\ln x-2\sum_{j=0}^{19}\frac{z^{2j+1}}{2j+1}\right|
+       \le\frac{2\cdot3^{-41}}{41(1-\frac19)}<2\cdot10^{-21}.
+\end{equation}
+Here $|z|\le\frac13$. The upper bound sums the omitted absolute
+values after replacing each denominator by $41$.
+
+\subsection{The intersection of the two curves}
+Multiplying the difference of the two functions by $\ln2$ gives
+\[
+ \left(4t-\frac{(1-2t)^2}{2}\right)\ln2
+                   -t\ln(16t)-(1-t)\ln(1-t).
+\]
+By \eqref{eq:logs} the expression is less than $-1.45\cdot10^{-13}$
+at $t=0.0707122352817$ and greater than $2.31\cdot10^{-13}$ at
+$t=0.0707122352818$. Hence $\rho$ lies strictly between these two
+numbers. Substituting into $\frac{2}{4+(1-2t)^2}$, which increases
+on this interval, gives
+\[
+        0.42219460668316<\frac{1}{2+\alpha}<0.42219460668320 .
+\]
+
+\subsection{The two entropy values in the linear programming bound}
+Put $p=0.006280444$ and $q=0.087454899$. Direct multiplication gives
+\[
+            0.024964<4p(1-p),\qquad 4q(1-q)<0.3192261592 .
+\]
+The function $g$ increases and $g(4t(1-t))=H_2(t)$ for
+$0\le t\le\frac12$. To evaluate the two entropies use
+\[
+        H_2(t)=jt-\frac{t\ln(2^j t)+(1-t)\ln(1-t)}{\ln2}
+\]
+with $(t,j)=(p,7)$ and $(q,4)$. All logarithm arguments are in
+$[\frac12,2]$. Formula~\eqref{eq:logs} then gives
+\[
+\begin{aligned}
+    g(0.024964)&<H_2(p)<0.054973185,\\
+    g(0.3192261592)&>H_2(q)>0.427917057.
+\end{aligned}
+\]
+Subtracting yields \eqref{eq:strict}.

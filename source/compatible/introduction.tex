@@ -1,0 +1,90 @@
+\section{A common multiplier}\label{sec:setup}
+
+For each prime $p$ in $(X,2X]$, consider the possible prime divisors
+\[
+ \mathcal C(p)=
+ \{q=kp+1:\ q\ \text{prime},\ p^{1+a}<q\le p^{1+b},\
+                         q\equiv\pm1\pmod8\},
+ \qquad a=\frac1{16},\quad b=\frac18 .
+\]
+Here $k$ is a positive integer. Every prime divisor of $2^p-1$ in this size range belongs to $\mathcal C(p)$. Indeed, $2$ has order $p$ modulo such a divisor, so $2p\mid q-1$ and $2$ is a square modulo $q$. The sets $\mathcal C(p)$ are disjoint for large $X$ since $q-1<X^2$. Write
+\[
+ \mathcal C_X=\bigcup_p\mathcal C(p),\quad
+ n_X=|\mathcal C_X|,\quad P_X=\pi(2X)-\pi(X),\quad
+ \Pi=\prod_{q\in\mathcal C_X}q,\quad W=\log\Pi .
+\]
+Throughout, $L=\log X$, $M=X^b$ and $\log$ is natural. An unrestricted $p$ or $q$ ranges over the indicated prime exponents or candidates, respectively.
+
+An odd integer $v$ prime to $\Pi$ gives one test at every $q\in\mathcal C(p)$,
+\[
+                   Y_v(q)=\one_{q\mid (2v^2)^p-1}.
+\]
+We call $Y_v(q)=1$ a hit. Thus $v=1$ gives the tests for $2^p-1$. We shall prescribe hits and misses at many primes while keeping other information about $v$ fixed.
+
+\subsection{The classes seen by a test}
+Write the cyclic quotient
+\[
+ G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad |G_q|=m_q=\frac k2
+\]
+additively. Denote by $[t]_q$ the image of a rational whose numerator and denominator are prime to $q$. Choose $\alpha_q^2=2$ in $\F_q$ and put
+\[
+               c_*(q)=[\alpha_q^{-1}]_q,\qquad
+               c_v(q)=c_*(q)-[v]_q .
+\]
+The sign of $\alpha_q$ disappears because $[-1]_q=0$. For a rational label $t$ that is a unit at every candidate we have
+\begin{equation}\label{eq:test}
+ Y_{vt}(q)=\one_{(\alpha_q vt)^{2p}=1\bmod q}
+          =\one_{[t]_q=c_v(q)},\qquad Y_v(q)=\one_{c_v(q)=0}.
+\end{equation}
+The two zeros in this description have different meanings. A residue $v=0\bmod q$ is excluded from the sample. The class $0\in G_q$ contains $2p$ units.
+
+\subsection{Two records}
+Fix $0<\kappa<\frac12$ and put $z=\exp(L^\kappa)$. In both records require that
+\[
+        \chi(c_v(q))=\chi(c_*(q))
+          \qquad(q\in\mathcal C_X,\ \chi\in\widehat G_q,\ \ord\chi\le z).
+\]
+For the second record use a list of distinct positive odd integers $r_1,\ldots,r_N$ prime to $\Pi$ and form the table
+\[
+       t_{ijh}=\frac{r_i r_j}{r_h^2},\qquad
+       U_q=\{[t_{ijh}]_q:\ i,j,h\ \text{not all equal}\}.
+\]
+The second record requires in addition that $Y_{vt_{ijh}}(q)=Y_{t_{ijh}}(q)$ off the diagonal, separately at each $q$. We call $v$ compatible with a record if it is prime to $\Pi$ and satisfies all its requirements.
+
+For either record write $\mathcal A_q$ for the allowed set of $c_v(q)$. Put
+\[
+                 l_q=\lcm\{j:j\mid m_q,\ j\le z\}.
+\]
+In the first record $\mathcal A_q=c_*(q)+l_qG_q$. Indeed the kernel of a character of order $j$ is $jG_q$, and intersecting the kernels takes the least common multiple. In the second record
+\begin{equation}\label{eq:allowed}
+ \mathcal A_q=(c_*(q)+l_qG_q)\cap
+ \begin{cases}
+    \{c_*(q)\},&c_*(q)\in U_q,\\
+    G_q\setminus U_q,&c_*(q)\notin U_q .
+ \end{cases}
+\end{equation}
+One off-diagonal hit specifies the entire class. If every off-diagonal test misses, each tested class is excluded. Both records allow $c_*(q)$.
+
+\subsection{From local choices to one integer}
+Under the product probability $\mu$ choose a class independently and uniformly in each $\mathcal A_q$. Under $\nu$ choose a compatible integer uniformly among $R$ consecutive odd integers and take its class vector. We also use $\nu$ for the uniform law on the compatible integers themselves. The following theorem in particular guarantees their existence.
+
+\begin{theorem}\label{thm:comparison}
+Suppose $n_X\gg XM/L^2$. For the second record use the table of Proposition~\ref{prop:table}. Fix $0<\rho\le1-\kappa$ and $C>0$. For suitable $C_0,c>0$ take any interval of $R$ consecutive odd integers with
+\begin{equation}\label{eq:length}
+ \log R\ \ge\ \frac{(\log 2)W}{\rho\log L-\log\log L-C_0},
+ \qquad \epsilon_X=\exp(-cW/L^{\rho+1/2}).
+\end{equation}
+For either record the following assertions hold uniformly.
+\begin{enumerate}[(i)]
+\item Prescribe an allowed class at each of at most $C n_X/L^\rho$ positions. At any number of other positions require a miss. For the resulting event $E$,
+\[
+                     \nu(E)=\mu(E)(1+O(\epsilon_X)).
+\]
+\item The joint laws of the classes at any such set of positions and the hit indicators at \emph{all} candidates have total variation distance $O(\epsilon_X)$.
+\end{enumerate}
+The constants may depend on $\kappa,\rho,C$ and the lower bound for $n_X$.
+\end{theorem}
+
+In particular, each event in (i) of positive product probability occurs in the interval. For example, to prescribe the first hit in each $\mathcal C(p)$ one needs at most $P_X$ class specifications. Every earlier position must be a miss. A group with no hit requires only misses. Theorem~\ref{thm:lists} gives one change of measure by factors $1+O(\epsilon_X)$ that makes the probabilities of \emph{all} these lists exact, jointly with additional class observations.
+
+The prime count used in the theorem follows from \paperref{candidates}{thm:weights} under the estimate of Hughes stated in \paperref{candidates}{eq:hughes}. We isolate the lower bound because the construction of the table and the height estimate of Section~\ref{sec:selective} require neither it nor that estimate. Section~\ref{sec:blocks} specifies the extra input used for individual exponent groups.

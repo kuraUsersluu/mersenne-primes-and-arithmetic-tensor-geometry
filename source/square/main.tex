@@ -1,0 +1,29 @@
+\input{../common.tex}
+\input{companions.tex}
+\begin{document}
+
+\title[Products over the binary field]{The dimension of a product space over the binary field}
+\subjclass[2020]{Primary 15A69, 12E20. Secondary 11P70, 05C50}
+\keywords{Product of subspaces, finite field, reverse multiplication-friendly embedding, tensor subrank}
+
+\begin{abstract}
+Let $X$ have basis $x_1,\ldots,x_n$ over $\F_2$ in a field of characteristic two. Suppose the squares $x_i^2$ are linearly independent modulo the span of the products $x_i x_j$ with $i\ne j$. We prove that the span $X^2$ of all products has dimension at least $\lceil \frac{7n}3\rceil-2$ for $n\ge2$, and at least $2n+2$ for $n\ge7$. The first bound follows by excluding four consecutive terms of a geometric progression in $X$. For the second we use the relations among the products of three basis elements. The bounds apply in extensions of arbitrary degree, including transcendental extensions.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{growth}
+\input{plane}
+\input{cubic}
+\input{graphs}
+\input{scope}
+
+\begin{thebibliography}{99}
+\bibitem{CXY}
+R. Cramer, C. Xing and C. Yuan, \emph{On the complexity of arithmetic secret sharing}, in Theory of Cryptography---TCC 2020, Lecture Notes in Comput. Sci. \textbf{12552} (2020), \href{https://doi.org/10.1007/978-3-030-64381-2_16}{444--469}.
+\bibitem{P}
+A. R. Pullagurla, \emph{Exact minimal extension degrees of binary and ternary reverse multiplication-friendly embeddings for small $k$}, preprint, \href{https://doi.org/10.5281/zenodo.24612510}{Zenodo, version 2} (2026).
+
+\companionrefs
+\end{thebibliography}
+\end{document}

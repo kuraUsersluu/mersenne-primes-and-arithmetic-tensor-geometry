@@ -1,0 +1,211 @@
+\section{A fixed list followed by one query}\label{sec:list}
+
+The first queries will be sampled independently of one another. Within a single query we need less independence. We require that on any set of at most $d\asymp\frac X{L^2}$ coordinates, the symbols are independent and uniform on their respective nonzero classes. We first give an elementary construction of such a distribution on integer labels. A sharper height bound follows at the end of the section.
+
+\subsection{A distribution on short labels}
+\begin{lemma}\label{lem:short}
+There is a probability distribution on odd integers $1\le t\le 2\lceil e^{3X}\rceil$ whose class vectors avoid zero and have the stated independence for $d=\lfloor\frac X{L^2}\rfloor$. Each individual integer has mass $O(e^{-2X})$.
+\end{lemma}
+\begin{proof}
+Start with the uniform law on the first $R=\lceil e^{3X}\rceil$ positive odd integers. At a candidate $q=kp+1$ exclude the residue $0\bmod q$ and the $2p$ units in the zero class of $G_q$. Their combined density is $a_q=\frac{1+2p}q$. Since $a_q=\frac1{m_q}+O(\frac1q)$, \eqref{eq:sizes} and $q>X^{1+a}$ give $\sum_q a_q\sim F$ and $\max_q a_q=o(1)$.
+
+On a set $S$ of at most $2d$ coordinates prescribe nonzero classes. The density in complete periods is
+\[
+                D_S=\prod_{q\in S}\frac{2p}q\ge e^{-O(\frac XL)} .
+\]
+Off $S$ we must avoid all the exclusions. Write $k_0=\lfloor\frac XL\rfloor$. Use the two Bonferroni bounds of orders $k_0-1$ and $k_0$ on the exclusions off $S$. For an intersection of excluded sets at $T$ disjoint from $S$, together with the prescriptions, the probability under our initial law is
+\[
+ D_S\prod_{q\in T}a_q+
+            O\left(\frac1R\prod_{q\in S\cup T}q\right).
+\]
+Indeed the odd integers run through all residues modulo the odd product in each complete period. There are at most $(n+1)^{k_0+1}$ terms in either bound. Using $\log n\le(1+b+o(1))L$ and $\log q\le(1+b)L+O(1)$ gives total error at most
+\[
+ \exp\big((-3+2(1+b)+o(1))X\big)=O(e^{-\frac X2}).
+\]
+
+In the independent model the difference of the two bounds is at most
+\[
+ D_S\frac{(\sum_q a_q)^{k_0}}{k_0!}
+       \le D_S\left(e\log\frac{18}{17}+o(1)\right)^{k_0} .
+\]
+The desired density in that model is $D_S\prod_{q\notin S}(1-a_q)\ge D_S e^{-2F}$ for large $X$. Since $e\log\frac{18}{17}<0.16$ and $2F\sim2\log\frac{18}{17}\,\frac XL$, both errors are $O(e^{-\frac XL})$ relative to this density. Divide by the case $S=\varnothing$ to condition on avoiding all exclusions. The joint probability of the prescriptions then agrees to relative error $O(e^{-\frac XL})$ with
+\[
+                   \prod_{q\in S}\frac{2p}{q(1-a_q)}
+                         =\prod_{q\in S}\frac1{r_q}.
+\]
+
+The product law on nonzero classes has full support. To replace approximate independence by exact independence we use \paperref{shifts}{lem:design-inverse}. Its error multiplier satisfies
+\[
+ \log\left(\sum_{s=0}^d2^s\binom ns\right)
+        \le\log(d+1)+d\log\frac{2en}d
+        =(b+o(1))\frac XL .
+\]
+Thus the relative error times this sum is $o(1)$. That lemma gives multiplicative factors between $\frac12$ and $2$ which make the probabilities exact for $|S|\le d$. Apply the same factor to all integers representing a given vector. Before correction each admissible integer has conditional probability at most $\frac{e^{2F+o(1)}}R$, giving the required bound.
+\end{proof}
+
+\subsection{The possible targets after the initial queries}
+\begin{theorem}\label{thm:list}
+Fix an integer $h\ge1$ and $\epsilon>0$. Put
+\[
+ K=\left\lceil\left(2b\left(1+\frac1h\right)+\epsilon\right)n\right\rceil,
+ \qquad e_0=\left\lfloor\frac{(1-\frac3L)K}{2M_*}\right\rfloor .
+\]
+There is a fixed list of $K$ queries such that for every received string of $K$ responses, at most $2^{h-1}$ targets have true responses differing from it in at most $e_0$ places. One further query distinguishes these targets if its response is exact. Against at most $e_0$ errors in total, $2e_0+1$ further queries suffice. All labels along a path can be distinct integers from Lemma~\ref{lem:short}.
+\end{theorem}
+
+For a received string, write $\mathcal L$ for the set of possible targets within the stated error radius. For example, taking $h=2$ gives a list of at most two targets after $(3b+\epsilon)n+O(1)$ fixed queries. The final query can then depend on this pair. The proof has two parts. First we bound $|\mathcal L|$ using distances between targets and a rank condition. Then we choose the initial queries so that both conditions hold simultaneously for every received string.
+
+\begin{lemma}\label{lem:finite-rank}
+For $\ell+1$ vectors $c^0,\ldots,c^\ell$, form the columns
+\begin{equation}\label{eq:columns}
+ v_{q,u}=\big(\one_{\{c^j(q)=u\}}-\one_{\{c^0(q)=u\}}\big)_{1\le j\le\ell},
+                     \qquad u\in G_q\setminus\{0\} .
+\end{equation}
+Multiplicity counts pairs $(q,u)$, while Hamming distance counts coordinates $q$. Fix $h\ge1$ and $s>0$. Suppose that any two distinct vectors in $\mathcal L$ have distance greater than $2^{h+1}s$, and that for every $h+1$ distinct vectors in $\mathcal L$ the columns of multiplicity at least $s$ fail to span $\R^h$. Then $|\mathcal L|\le 2^{h-1}$. For sufficiently many coordinates with a nonzero class, equality can occur under these two hypotheses.
+\end{lemma}
+
+\begin{proof}
+For $\mathcal L\ne\varnothing$, choose the largest $0\le\ell<h$ for which some $\ell+1$ distinct vectors have a basis of columns of multiplicity at least $2^{h-\ell}s$. The empty basis is allowed. Fix the vectors and this basis for the rest of the proof.
+
+Append any $c\in\mathcal L$, allowing repetition. Each chosen basis column is nonzero, so its sign determines $\one_{\{c^0(q)=u\}}$. A positive entry forces this indicator to be zero, and a negative entry forces it to be one. Thus the column has at most two extensions by the new last entry. At least one extension has multiplicity at least $2^{h-\ell-1}s$.
+
+The extended columns above this new threshold span a space of dimension at least $\ell$ by projection onto the fixed basis. The dimension is at most $\ell$ by maximality if $\ell+1<h$ and by hypothesis if $\ell+1=h$. For a repeated vector the new entry is zero or a copy of an old entry, giving the same conclusion. Hence on all such columns the last entry is a linear function of the first $\ell$ entries,
+\[
+                \one_{\{c(q)=u\}}-\one_{\{c^0(q)=u\}}
+                       =\alpha(c)\cdot v_{q,u}.
+\]
+There are at most $2^\ell$ possibilities for $\alpha(c)$ since each of the fixed basis columns allows at most two values.
+
+Suppose two vectors give the same coefficients $\alpha$. For each of the $2^{\ell+1}$ original indicator patterns $(b_0,\ldots,b_\ell)$, choose one bit $b'$ that violates
+\[
+                         b'-b_0=\sum_{j=1}^\ell\alpha_j(b_j-b_0).
+\]
+At most one of the two bits can satisfy this relation. For each new vector the original pattern followed by the chosen violating bit occurs fewer than $2^{h-\ell-1}s$ times. At every pair $(q,u)$ where the new bits disagree, one of them is this bit. Thus disagreements occur on fewer than
+\[
+                         2\cdot2^{\ell+1}\cdot2^{h-\ell-1}s=2^{h+1}s
+\]
+pairs. Every coordinate of disagreement supplies at least one pair since at least one of the two symbols there is nonzero. The distance condition forces the two vectors to agree, proving $|\mathcal L|\le2^\ell\le2^{h-1}$.
+
+For equality take $h-1$ disjoint blocks, each of size greater than $2^{h+1}s$. At each position fix a nonzero symbol. On each block independently use either all zeros or the fixed symbols throughout. Put zero elsewhere. Distinct vectors disagree on at least one whole block. For any choice of $h+1$ vectors there are at most $h-1$ distinct nonzero columns, one per block. These $2^{h-1}$ vectors thus satisfy both hypotheses. For $h=1$ use a singleton.
+\end{proof}
+
+\subsection{Point probabilities for a vector of response differences}
+Take $s=\lceil\frac n{L^2}\rceil$ for the rest of this section. Fix $h+1$ targets for which the columns \eqref{eq:columns} of multiplicity at least $s$ span $\R^h$. For a random query $x$ as in Lemma~\ref{lem:short} let
+\[
+ Z=\big(Y_{c^j}(x)-Y_{c^0}(x)\big)_{1\le j\le h}=\sum_q v_{q,x_q}.
+\]
+Write $Z'$ for the same sum with fully independent uniform nonzero symbols. We first bound the characteristic function of $Z'$ near zero and then compare with $Z$ by matching moments.
+
+For $V=v_{q,x_q}$ the probability of the zero column is at least $1-\frac{h+1}{r_q}\ge\frac12$ for large $X$. With an independent copy $\widetilde V$ and $|\theta|\le c_h$ sufficiently small,
+\[
+ \begin{aligned}
+ 1-|\E e^{i\theta\cdot V}|^2
+   &=\E\big(1-\cos(\theta\cdot(V-\widetilde V))\big)\\
+   &\gg_h \frac1{r_q}\sum_{u\ne0}|\theta\cdot v_{q,u}|^2 .
+ \end{aligned}
+\]
+Retain $\widetilde V=0$ and use $1-\cos t\gg t^2$ for $|t|\le1$. A basis of columns has smallest singular value bounded below in terms of $h$ because its entries lie in a fixed finite set. Each basis column occurs on at least $s$ pairs, so summing the lower bounds gives $\gg_h\frac{s|\theta|^2}{M_*}$. Multiplication of the independent factors yields
+\[
+             |\E e^{i\theta\cdot Z'}|\le\exp\left(-c'_h\frac{s|\theta|^2}{M_*}\right).
+\]
+
+For a unit vector $u\in\R^h$ put $Y'=u\cdot(Z'-\E Z')$ and $Y=u\cdot(Z-\E Z)$. Their moments through order $d$ agree since each monomial involves at most $d$ positions. Here any independence order $d\asymp\frac X{L^2}$ suffices. The centered summands for $Y'$ are bounded by $2\sqrt h$, with variances $O_h(\frac1{r_q})$. Using $e^v\le1+v+C_h v^2$ for $|v|\le2\sqrt h$, multiplying expectations and applying \eqref{eq:sizes} gives
+\[
+                   \E e^{\lambda Y'}\le\exp\left(C'_h\lambda^2\frac XL\right)
+                                    \qquad(|\lambda|\le1).
+\]
+Take the largest even $r\le d$ and $\lambda=\sqrt{\frac{rL}X}$. From $|y|^r\le r!\lambda^{-r}(e^{\lambda y}+e^{-\lambda y})$ we obtain
+\[
+              \E |Y|^r=\E |Y'|^r\le 2r!\lambda^{-r}e^{C'_h r}
+                    \le\left(C''_h\sqrt{\frac{rX}L}\right)^r .
+\]
+Expand $e^{i|\theta|Y}$ and $e^{i|\theta|Y'}$ through degree $r-1$ along $u=\frac{\theta}{|\theta|}$. The centering phases agree. Bounding the two remainders and using $r!\ge(\frac re)^r$ gives
+\[
+ \left|\E e^{i\theta\cdot Z}-\E e^{i\theta\cdot Z'}\right|
+ \le\frac{2|\theta|^r\E|Y'|^r}{r!}\le2^{1-r}
+       \qquad\left(|\theta|\le c''_h\sqrt{\frac{rL}X}\right)
+\]
+for a sufficiently small $c''_h>0$.
+
+Set $T=c''_h\sqrt{\frac{rL}{hX}}\asymp_h L^{-\frac12}$ for the choice of $d$ in Lemma~\ref{lem:short}. The cube $[-T,T]^h$ lies within the range of both estimates. The integral
+\[
+ \frac1T\int_{-T}^T\left(1-\frac{|t|}T\right)e^{ity}\dd t
+       =\left(\frac{\sin(\frac{Ty}2)}{\frac{Ty}2}\right)^2
+\]
+is nonnegative and equals one at zero. Multiply these identities over the components of $Z-z$ and take expectations. The product is at least $\one_{\{Z=z\}}$ pointwise, since each factor is one at zero and nonnegative elsewhere. Integrating the Gaussian estimate gives
+\begin{equation}\label{eq:atom}
+ \begin{aligned}
+ \sup_z\Pr(Z=z)
+ &\le\frac1{T^h}\int_{[-T,T]^h}
+             \exp\left(-c'_h\frac{s|\theta|^2}{M_*}\right)\dd\theta+2^{1-r}\\
+ &\ll_h\left(\frac1T\sqrt{\frac{M_*}s}\right)^h+2^{1-r}
+       \le X^{-\frac h2+o(1)},
+ \end{aligned}
+\end{equation}
+since $\frac{s}{M_*}\gg\frac X{L^4}$. The bounds are uniform over the selected targets. For two targets at distance greater than $2^{h+1}s$, at least one of the scalar columns $+1,-1$ occurs $s$ times. The one-dimensional version therefore bounds the probability of equal responses by $X^{-\frac12+o(1)}$.
+
+\subsection{Pairs differing in few coordinates}
+For two targets at distance $j\ge1$ write $Z$ for their scalar response difference. The probability $\rho_q$ of a nonzero local difference is $\frac1{r_q}$ when exactly one target has a zero, and $\frac2{r_q}$ when the symbols differ and are both nonzero. Sum only over the $j$ coordinates of disagreement, so $\rho=\sum_q\rho_q\ge\frac j{M_*}$. For $\rho\le\frac1L$, retaining exactly one local difference and using pairwise independence gives
+\[
+ p_0=\Pr(Z\ne0)\ge\rho-\sum_{q\ne q'}\rho_q\rho_{q'}
+                    \ge\left(1-\frac1L\right)\frac j{M_*} .
+\]
+For larger $\rho$ we use
+\[
+ \E Z^2\asymp\rho+(\E Z)^2,\qquad
+ \E Z^4\ll\rho+\rho^2+(\E Z)^4 .
+\]
+Indeed the variances lie between $\rho_q(1-\rho_q)$ and $\rho_q$ and the centered fourth moments are $O(\rho_q)$. By four-wise independence only fourth powers and products of two squares survive in the centered fourth moment of the sum. Adding the mean back gives the stated bound. Cauchy--Schwarz on $\{Z\ne0\}$ now gives
+\[
+       p_0\ge\frac{(\E Z^2)^2}{\E Z^4}
+          \gg\frac{(\rho+(\E Z)^2)^2}{\rho+\rho^2+(\E Z)^4}
+          \gg\min(1,\rho).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:list}]
+Draw the $K$ queries independently with the law of Lemma~\ref{lem:short}. We first exclude simultaneous membership in $\mathcal L$ for every pair at distance $1\le j\le2^{h+1}s$. Only the $j$ differing positions and their two symbols affect the response difference. Thus there are at most $\binom nj(M_*+1)^{2j}=\exp(O(jL))$ possible difference functions. For a pair in $\mathcal L$ at most $2e_0$ rows separate the targets. For a fixed difference function the number of separating rows is binomial with mean $Kp_0$.
+
+If $\rho\le\frac1L$ then $2e_0\le(1-\frac1L)Kp_0$. The probability of at most $2e_0$ separating rows is at most
+\[
+                \exp\left(-\frac{Kp_0}{2L^2}\right)
+                   \le\exp\left(-\frac{cKj}{M_*L^2}\right).
+\]
+Here $\Pr(S\le(1-u)\E S)\le e^{-\frac{u^2\E S}2}$ for a binomial $S$ follows by applying Markov's inequality to $(1-u)^S$ and using $u+(1-u)\log(1-u)\ge\frac{u^2}2$ for $0<u<1$. For $\frac1L<\rho\le1$ the same bound applies since $p_0\gg\rho\ge\frac j{M_*}$ and $2e_0=o(Kp_0)$. The sum over $j$ and all difference functions is $o(1)$ since $\frac K{M_*L^2}\gg\frac X{L^4}\gg L$. For $\rho>1$ the probability is at most $e^{-cK}$ while the total number of functions under consideration is $\exp(O_h(\frac nL))$.
+
+Next, if $h+1$ targets belong to one $\mathcal L$, their true responses agree in at least $K-(h+1)e_0$ rows. For targets whose columns of multiplicity at least $s$ span $\R^h$, apply \eqref{eq:atom} at $z=0$. There are at most $e^{(h+1)S_X}$ ordered tuples and $2^K$ choices of the rows of agreement. Thus the probability of any such tuple is at most
+\[
+ \begin{aligned}
+ e^{(h+1)S_X}\,2^K\big(X^{-\frac h2+o(1)}\big)^{K-(h+1)e_0}
+       &\le\exp\left(\left(-\frac{h\epsilon}2+o(1)\right)nL\right).
+ \end{aligned}
+\]
+Indeed $e_0=o(K)$ and $(h+1)b-\frac h2(2b(1+\frac1h)+\epsilon)=-\frac{h\epsilon}2$.
+
+The two bad events have total probability $o(1)$. Fix a list avoiding both. Lemma~\ref{lem:finite-rank} gives $|\mathcal L|\le2^{h-1}$ simultaneously for all received strings. The scalar case of \eqref{eq:atom} and a union bound over the $O_h(1)$ remaining pairs give one extra query distinguishing every target in this particular $\mathcal L$.
+
+When errors are allowed, choose $2e_0+1$ queries each distinguishing the entire set $\mathcal L$. Interpret each response using its own query as a vote for the unique consistent target, with no vote if there is none. At least $e_0+1$ votes identify the true target. The integer labels can all be distinct along a path. The probability of a repeated integer in the initial sample is $O(K^2e^{-2X})$, and excluding polynomially many used integers when selecting any further query costs probability $o(1)$ by Lemma~\ref{lem:short}.
+\end{proof}
+
+For $h=1$ the initial list gives a unique target. For one further query take $h$ arbitrarily large and $\epsilon$ arbitrarily small in successive fixed stages as $X$ grows. This proves Theorem~\ref{thm:strict-list}.
+
+For any fixed $K$-row list some nonzero class at a coordinate with $r_q=M_*$ is queried at most $\lfloor\frac K{M_*}\rfloor$ times. Changing just that coordinate from zero to this class alters at most that many responses. Two strings at distance at most $2e$ have a common string within distance $e$ of each, by splitting the positions of disagreement into two sets. Hence unique correction of $e$ errors requires $2e<\lfloor\frac K{M_*}\rfloor$. This proves sharpness to first order of the error radius for the $h=1$ construction.
+
+\subsection{A smaller height for all labels}
+\begin{corollary}\label{cor:height}
+For every fixed $\eta>0$ the integers in Theorem~\ref{thm:list} may be chosen to satisfy
+\[
+                  \log t\le\left(\frac14-\frac72\log\frac{18}{17}+\eta\right)X .
+\]
+The leading constant for one further query in Theorem~\ref{thm:strict-list} can be attained with $\eta=o(1)$.
+\end{corollary}
+\begin{proof}
+Take the first $R$ positive odd integers with
+\[
+             R=\left\lceil\exp\left(
+                      \left(\frac14-\frac72\log\frac{18}{17}+\frac\eta2\right)X
+                                \right)\right\rceil .
+\]
+For the same candidate family, \paperref{shifts}{thm:sieve-uniform} gives the limit $\frac14-\frac72\log\frac{18}{17}$ of the required logarithmic length divided by $X$, before the fixed margin. Thus $\log R$ exceeds the required length by at least $\frac{\eta X}3$ for large $X$. With no prescribed coordinates that theorem gives the proportion $(1+o(1))\prod_q(1-a_q)=e^{-O(\frac XL)}$ of admissible integers, with $a_q$ as in Lemma~\ref{lem:short}. By \paperref{shifts}{thm:sieve-design} the uniform measure on them can be reweighted by factors $1+o(1)$ to give exact independence on any $d\asymp_\eta\frac X{L^2}$ coordinates for a suitable $d$. Each integer then has mass $e^{-\Omega_\eta(X)}$ or less.
+
+The proof of Theorem~\ref{thm:list} used only this independence order and an exponentially small upper bound on the mass of each label. For fixed $\eta$ the constants in \eqref{eq:atom} may now depend on $\eta$. Since $t<2R$, the asserted bound follows. Decrease $\eta$ in the same stages as $\epsilon$, increasing $h$ and taking $X$ large enough at each stage.
+\end{proof}

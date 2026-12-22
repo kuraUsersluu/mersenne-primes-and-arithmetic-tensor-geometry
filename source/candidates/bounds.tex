@@ -1,0 +1,98 @@
+\section{Sieve estimates and equal products}\label{sec:bounds}
+
+The estimates in this section are independent of \eqref{eq:hughes}. The first gives uniform bounds for the normalized quantities in \eqref{eq:perp} and \eqref{eq:perpn}.
+
+\begin{lemma}\label{lem:sieve}
+Let $B,C>0$ be fixed, $I\subset(X,2X]$ an interval of length at least $\frac X{L^B}$, $k\le 10X^b$ even, and $2\le y\le\exp(\frac{L}{(\log L)^C})$. Then
+\begin{equation}\label{eq:fixedk}
+ \sum_{p\in I}\left(\one_{kp+1\ {\rm prime}}
+          +\frac{\Lambda_y(kp+1)}{\log(kp+1)}\right)
+ \ll_{B,C}\frac{k}{\varphi(k)}\frac{|I|}{L^2}.
+\end{equation}
+In particular
+\[
+ n_X\ll\frac{X^{1+b}}{L^2},\qquad
+ F\ll\frac X L,\qquad
+ \sum_q(m_q-1)\ll \frac{X^{1+2b}}{L^2},\qquad
+ \sum_q\frac1q\ll\frac1L .
+\]
+For each $p\in(X,2X]$, we also have
+\[
+              |\mathcal C(p)|\ll_{a,b} X^b/L,\qquad
+                  \sum_{q\in\mathcal C(p)}1/m_q\ll_{a,b}1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Z=X^{\frac1{10}}$. In the integer variable $n\in I$ exclude $0$ modulo each $\ell\le Z$ and also the root of $kn+1$ for $\ell\nmid k$, $\ell\le y'$, with $y'=Z$ or $y$. In either case $y'\le Z$ for large $X$. Let $I_\ell(n)$ indicate that $n$ lies in one of the excluded classes modulo $\ell$. Write $\nu(\ell)$ for the number of excluded classes, $g(\ell)=\frac{\nu(\ell)}{\ell}$ and $h(\ell)=\frac{g(\ell)}{1-g(\ell)}$. Because $k$ is even, $g(\ell)<1$. Extend the three functions multiplicatively on squarefree integers, indicated by a prime on the sum. Put $G=\sum_{d\le Z}'h(d)$.
+
+The following square equals one on the sifted set and is everywhere nonnegative,
+\[
+ \left(\frac1G\sum_{d\le Z}'\prod_{\ell\mid d}
+               \frac{g(\ell)-I_\ell(n)}{1-g(\ell)}\right)^2
+             =\left(\sum_{d\le Z}'\lambda_d\prod_{\ell\mid d}I_\ell(n)\right)^2 ,
+ \qquad
+ \lambda_d=\frac{\mu(d)}G\prod_{\ell\mid d}(1+h(\ell))
+                   \sum_{\substack{u\le Z/d\\(u,d)=1}}'h(u).
+\]
+Indeed the numerator in $|\lambda_d|$ is a sum of distinct $h(tu)$ with $t\mid d$, $tu\le Z$, so $|\lambda_d|\le1$. In the independent model of means $g(\ell)$ the factors on the left have mean zero and second moment $h(\ell)$. The expected square is $\frac1G$. For the actual interval the term indexed by $d,e$ has count $|I|g(\lcm(d,e))+O(\nu(\lcm(d,e)))$ by the Chinese remainder theorem. Since $\nu(\lcm(d,e))\le de$, the sifted count is at most $\frac{|I|}G+O(Z^4)$.
+
+Select primes $\ell\le Z^{\frac1{10}}$ independently with probabilities $g(\ell)$. The expected logarithm of their product is at most $\frac15\log Z+O(1)$. Thus with probability bounded below the product is at most $Z$, and
+\[
+         G\gg \prod_{\ell\le Z^{1/10}}(1-g(\ell))^{-1}
+             \gg \frac{\varphi(k)}k\log Z\log y'.
+\]
+Here $1-\frac2\ell\le(1-\frac1\ell)^2$, and $\log\min(Z^{\frac1{10}},y')\ge\frac{\log y'}{10}$. For the second sum in \eqref{eq:fixedk} multiply the sifted count by $O(\frac{\log y}{L})$. The bound for the first sum follows with $y'=Z$. This proves \eqref{eq:fixedk}. Summation uses
+\[
+       \sum_{k\le t}\frac{k}{\varphi(k)}
+         \le t\sum_{d\ge1}\frac{\mu^2(d)}{d\varphi(d)}\ll t
+\]
+and partial summation. Also $\frac1q\le\frac1{2Xm_q}$.
+
+For the last two bounds, hold $p$ fixed and vary $n=k$ in a dyadic interval of length $K$ and exclude only the root of $pn+1$ modulo $\ell\le K^{\frac1{10}}$. Since $p>K^{\frac1{10}}$ there is one excluded class at every such prime. The same square gives a bound $O(\frac K{\log K})$. The dyadic counts sum geometrically, and the dyadic weights sum to $O_{a,b}(1)$ since there are $O(L)$ intervals with $\log K\gg_a L$.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+For complex numbers $a_m$ and real $D,H\ge1$,
+\[
+ \sum_{d\le D}\frac d{\varphi(d)}
+     \sum_{\chi\bmod d}^{*}\left|\sum_{m\le H}a_m\chi(m)\right|^2
+          \ll (D^2+H)\sum_{m\le H}|a_m|^2 ,
+\]
+where the star now restricts the sum to primitive Dirichlet characters. A primitive nonprincipal character modulo $d$ has sum $O(\sqrt d\log(2d))$ over any finite arithmetic progression of step coprime to $d$.
+\end{lemma}
+\begin{proof}
+Write $S(t)=\sum_{m\le H}a_m \exp(2\pi imt)$. For primitive $\chi$,
+\[
+         \sum_{u\bmod d}\overline{\chi(u)}\exp(2\pi imu/d)
+             =\chi(m)\tau(\overline\chi),\qquad
+                    |\tau(\overline\chi)|=\sqrt d .
+\]
+For a unit $m$ change variables. If $g=(m,d)>1$, choose a unit $v\equiv1\pmod{\frac dg}$ with $\chi(v)\ne1$. Otherwise $\chi$ factors modulo $\frac dg$. Multiplication by $v$ preserves the phase, so the sum vanishes. Squaring and summing over $m\bmod d$ gives $d\varphi(d)$ on the left and proves the assertion about the modulus. Orthogonality now bounds the sum over primitive characters by
+\[
+           \frac{\varphi(d)}d\sum_{\substack{u\bmod d\\(u,d)=1}}|S(u/d)|^2.
+\]
+The reduced fractions have separation at least $D^{-2}$ on the circle. For the arc $I_t$ of length $D^{-2}$ centered at each such point,
+\[
+               |S(t)|^2\le D^2\int_{I_t}|S|^2+2\int_{I_t}|SS'|.
+\]
+Use disjoint interiors, Cauchy's inequality and $\|S'\|_2\le2\pi H\|S\|_2$ with normalized Lebesgue measure. For the last assertion expand the progression by the same Gauss identity. Multiplication by the step permutes the unit frequencies. The geometric sums are bounded by $\frac d{\min(u,d-u)}$ for $0<u<d$, giving the asserted bound.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+Fix an integer $j\ge1$ and $H\ge1$. Let $\tau_j(m)$ count the ordered representations of $m$ as a product of $j$ positive integers. Let $E_j(H)$ count the solutions of $\prod_{i=1}^j a_i=\prod_{i=1}^j b_i$ with all entries in $[1,H]\cap\Z$. Then
+\[
+     \sum_{m\le H}\tau_j(m)^2\le H(1+\log H)^{j^2-1},\qquad
+     E_j(H)\ll_j H^j(1+\log H)^{(j-1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+For each prime form a nonnegative integer matrix with the prescribed valuations of $a_i$ as row sums and those of $b_i$ as column sums. In each step assign the smaller of the remaining row and column totals and advance past each exhausted index. Multiplication over the primes gives a matrix of integers with the $a_i,b_i$ as row and column products. Its entries recover both tuples. Hence $\tau_j(m)^2\le\tau_{j^2}(m)$ and harmonic summation over the first $j^2-1$ factors proves the first assertion.
+
+For the second assertion put the entries in intervals $[2^{e_{uv}},2^{e_{uv}+1})$. If $h=\lfloor\log_2 H\rfloor$, each row and column of exponents has sum at most $h$. The deficits of the rows and those of the columns both sum to $\Delta=jh-\sum_{u,v}e_{uv}$. There are at most $\binom{\Delta+j-1}{j-1}^2$ choices for these two vectors. Once they and the upper left $(j-1)$ by $(j-1)$ array of exponents are fixed, all other exponents are determined. The number of integer matrices with these exponents is at most $2^{jh-\Delta}$. Hence
+\[
+ E_j(H)\le 2^{jh}(h+1)^{(j-1)^2}
+     \sum_{\Delta\ge0}2^{-\Delta}\binom{\Delta+j-1}{j-1}^2.
+\]
+The series converges, and $2^{jh}\le H^j$.
+\end{proof}

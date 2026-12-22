@@ -1,0 +1,109 @@
+\section{Truncating the index of the order}\label{sec:fixed}
+
+\subsection{The estimate for a single class}
+Write $\pi_{m,n,r}(x)$ for the count up to $x$ of unramified primes with Frobenius $g_r$ in $E_m(\zeta_n)$. For a class failing \eqref{eq:allowed} the count is zero. We use the following form of the Chebotarev estimate of Thorner and Zaman.
+
+\begin{lemma}\label{lem:cheb}
+Write $d=\varphi(m)$ and
+\[
+       \mathcal Q=|D_{K_m}|d^d\max_\psi N_{K_m/\Q}\mathfrak f_\psi ,
+\]
+where $D_{K_m}$ is the field discriminant and the maximum is over the conductors of the characters of $\Gal(E_m(\zeta_n)/K_m)$. We have
+\begin{equation}\label{eq:size}
+           \log(3^d\mathcal Q)\ll m\log(2n H(u)).
+\end{equation}
+Suppose first that $E_m(\zeta_n)\ne\Q$. There are absolute positive constants $c_2,c_3$ such that for $x\ge\mathcal Q^{c_2}$ and an allowed $r$,
+\begin{align}
+ \frac{\pi_{m,n,r}(x)}{\Li(x)}
+   &=\frac{h_m(r)}{\varphi(n)}
+     \left(1-\chi(g_r)\frac{\Li(x^\beta)}{\Li(x)}
+       +O\left(e^{-c_3\frac{\log x}{\log(3^d\mathcal Q)}}+
+               e^{-c_3\sqrt{\frac{\log x}d}}\right)\right).
+                 \label{eq:cheb}
+\end{align}
+Here $\Li(x)=\int_2^x\frac{\dd t}{\log t}$. The second term is absent unless a real character $\chi$ has the exceptional zero $\beta$ of \cite[Theorem~1.4]{TZ}. For the trivial extension over $\Q$ we use only $\pi(x)=\Li(x)(1+O(\frac1{\log x}))$.
+\end{lemma}
+\begin{proof}
+The abelian subgroup fixing $K_m$ embeds by restriction into the product of $\Gal(E_m/K_m)$ with $\Gal(\Q(\zeta_n)/K_m)$. Each character extends to this product. Indeed one can adjoin one generator at a time, taking a $j$th root of the assigned value on its $j$th power when it has order $j$ modulo the current subgroup. The cyclotomic character likewise extends to $(\Z/n\Z)^\times$.
+
+For $E_m(\zeta_n)\ne\Q$, Theorem~1.4 and (1.11) of \cite{TZ} apply since $g_r$ lies in this abelian subgroup and its conjugacy class is a singleton. The relative error in that theorem gives the displayed additive error since $|\chi(g_r)|\le1$ and $\Li(x^\beta)\le\Li(x)$ for large $x$. We take $x$ sufficiently large throughout. To check the conductor bound, note first that $|D_{K_m}|\le m^d$. Indeed the discriminant divides the absolute norm of $\Phi_m'(\zeta_m)$, which divides $m^d$ by differentiating $Z^m-1=\prod_{j\mid m}\Phi_j(Z)$.
+
+Include all real places in the ray modulus. Only the finite part of the conductor enters $\mathcal Q$. The cyclotomic character pulls back by the norm to a character with finite conductor dividing $n\mathcal O_{K_m}$, since norms of elements congruent to one modulo $n\mathcal O_{K_m}$ are one modulo $n$ \cite[Chap.~V, Proposition~3.3 and Remark~3.8]{Milne}. For the radical extension we use \cite[Chap.~VII, Proposition~A.5]{Milne}. Only primes over $mab$ can ramify in $E_m/K_m$. At such a prime $\mathfrak p$ put $e=v_{\mathfrak p}(m)$. Every local unit $t$ congruent to one modulo $\mathfrak p^{2e+1}$ is an $m$th power. Starting at $v=1$, if $v_{\mathfrak p}(v^m-t)=h>2e$, replacing $v$ by $v+\frac{t-v^m}{mv^{m-1}}$ increases the valuation to at least $2(h-e)>h$. The corrections converge to zero and the limit is an $m$th root. Every character on the radical factor has order dividing $m$ and is trivial on these powers. Multiplying the local conductor bounds and using the common kernel of the two factors gives
+\[
+       \max_\psi N_{K_m/\Q}\mathfrak f_\psi
+                  \le m^{2d}(mab)^d n^d.
+\]
+This proves \eqref{eq:size}. In the trivial case use \cite[Theorem~6.9]{Dusart} and partial integration.
+\end{proof}
+
+\subsection{Divisors of the index}
+Fix $N\ge1$ and take $V,y,Z$ as in Theorem~\ref{thm:strong}. Put
+\[
+        T=V^{8N+16},\qquad
+        I(q)=\prod_{\ell\le y}\ell^{A_\ell(q)-B_\ell(q)},
+        \qquad I=\prod_{\ell\le y}\ell^{A_\ell-B_\ell}.
+\]
+Thus $I(q)$ is the part of the index supported on the primes under consideration up to $y$. Knowing $I(q)$ and $\mathbf v_Z(q-1)$ determines the two vectors in our theorem. The same is true in the model.
+
+For convenience let $\E_x,\Pr_x$ use the counting measure on primes $Z<q\le x$ with $q\nmid ab$, divided by $\Li(x)$. It has total mass $1+O_C(\frac1{\log x})$ by Lemma~\ref{lem:cheb}, since $Z=x^{o(1)}$ and $\log(ab)\ll_C\log x$. This change of normalization and the omitted small primes cost $O_{C,N}(V^{-N})$ on every test bounded by one. Implied constants in the proof may depend on $C,N$.
+
+\begin{lemma}\label{lem:index}
+For $m$ supported on the primes under consideration up to $y$,
+\begin{equation}\label{eq:index}
+ \Pr(m\mid I)=\frac1{[E_m:\Q]},\qquad
+ \Pr_x(m\mid I(q))\ll \frac1{m\varphi(m)}\quad (m\le y).
+\end{equation}
+Under either measure the mass with index part greater than $T$ is $O(T^{-\frac12}\log(2T))$.
+\end{lemma}
+\begin{proof}
+For each $\ell^j\parallel m$, sum the local probabilities in Section~\ref{sec:splitting} over $k\ge j$. The differences telescope to $\frac1{[E_{\ell^j}:\Q]}$. Independence and the degree formula give the first identity. For $m\le y$, use \eqref{eq:split} with $n=m$. By \eqref{eq:height},
+\[
+     m\log(2mH(u))\le y\log(2zH(u))\ll\frac{\log x}{V}.
+\]
+For $m>1$, \eqref{eq:cheb} bounds the number splitting in $E_m$ by $O(\frac{\Li(x)}{[E_m:\Q]})$. The bound for $m=1$ follows from the total mass.
+
+An integer greater than $T$ either has a prime divisor greater than $\sqrt T$ or has a divisor in $(\sqrt T,T]$. For the latter assertion multiply its prime factors with multiplicities until the product first exceeds $\sqrt T$. All prime factors here are at most $y$, and $T<y$ for large $x$. In either case a union bound using \eqref{eq:index} costs at most
+\[
+        \ll\sum_{m>\sqrt T}\frac1{m\varphi(m)}
+         \ll\sum_{m>\sqrt T}\frac{\log(2m)}{m^2}
+         \ll\frac{\log(2T)}{\sqrt T}.
+\]
+We used $\frac m{\varphi(m)}\le\prod_{\ell\le m}(1-\frac1\ell)^{-1}\ll\log(2m)$, here including two.
+\end{proof}
+
+\subsection{Reduction to one divisor at a time}
+For $\ell\le T$ put $J_\ell=1+\lceil\frac{\log T}{\log\ell}\rceil$ and set
+\begin{equation}\label{eq:R}
+        R=\prod_{\ell\le T}\ell^{J_\ell},\qquad
+        \mathcal J=\{\ell:T<\ell\le Z\}.
+\end{equation}
+Record $\min(A_\ell(q),J_\ell)$ for $\ell\le T$ and the set of $\ell\in\mathcal J$ with $A_\ell(q)>0$. Write $W(q)$ for these data and $W$ for their model version. The truncation changes the vector $\mathbf v_Z(q-1)$, interpreted with ones for the latter set, on mass
+\[
+        \ll\sum_{\ell\le T}\frac1{\varphi(\ell^{J_\ell+1})}
+               +\sum_{\ell>T}\frac1{\varphi(\ell^2)}
+        \ll\frac1T.
+\]
+Indeed $\ell^{J_\ell+1}\ge T\ell^2$. In the model use \eqref{eq:Alaw}, and for primes use \eqref{eq:cheb} with $m=1$ at the individual prime power moduli, whose logarithms are $O(\log Z)$. Also $m\mid R$ whenever $m\le T$ is supported on the allowed primes.
+
+\begin{lemma}\label{lem:inversion}
+Let $|F(v,e)|\le1$ for all data $v$ and positive integers $e$. Put
+\[
+              f_m(v)=\sum_{e\mid m}\mu(m/e) F(v,e).
+\]
+Then
+\begin{equation}\label{eq:inversion}
+       \E F(W,I)=\sum_{m\le T}\E[f_m(W)\one_{m\mid I}]+O(V^{-N}).
+\end{equation}
+The same assertion holds with $\E_x,W(q),I(q)$. Terms for unsupported $m$ vanish.
+\end{lemma}
+\begin{proof}
+For $I\le T$ this is the identity $\sum_{m\mid I}f_m(v)=F(v,I)$. For larger $I$, the absolute error is at most $1+\sum_{m\le T,\ m\mid I}\tau(m)$, where $\tau(m)$ counts positive divisors. Using Lemma~\ref{lem:index}, the mean error in either case is bounded by a constant times
+\[
+       \frac{\log(2T)}{\sqrt T}\left(1+\sum_{m\le T^{\frac14}}\tau(m)\right)
+            +\sum_{m>T^{\frac14}}\frac{\tau(m)\log(2m)}{m^2}
+        \ll \frac{\log^2(2T)}{T^{\frac14}}\ll V^{-N}.
+\]
+Here $\sum_{m\le t}\tau(m)=\sum_{j\le t}\lfloor\frac tj\rfloor\ll t\log(2t)$, and the second sum follows by splitting into dyadic intervals.
+\end{proof}
+
+For a test on the original two vectors use the recorded exponents in place of $A_\ell$ and subtract $v_\ell(e)$ up to $y$ to form the second vector. Assign value zero if any difference is negative. This defines $F$ on all arguments of Lemma~\ref{lem:inversion}. A negative difference for the actual $e=I$ requires a truncation error already counted above.

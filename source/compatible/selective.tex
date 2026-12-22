@@ -1,0 +1,76 @@
+\section{Prescribing the set of hits without character observations}\label{sec:selective}
+
+A specified class at $q$ has density $\frac{2p}q$ among all residues and $\frac1{m_q}$ among units. We first count before conditioning on units. For example $p=359$, $q=719$ satisfy the size and congruence requirements. The quotient has just one class. In $719$ consecutive odd integers it occurs $718$ times, since precisely one integer is a multiple of $719$.
+
+\begin{lemma}\label{lem:selective}
+Take any subset of the candidates, with all its primes at most $Q$, where $Q\to\infty$. Prescribe one class at each $q$ in a subset $\mathcal S$. At the remaining primes of the chosen family exclude the nonunit and $u_q$ distinct classes. Put
+\[
+    P=\prod_{q\in\mathcal S}q,\qquad d_P=\prod_{q\in\mathcal S}\frac{2p}q,
+    \qquad a_q=\frac{1+2pu_q}q,\qquad A=\sum_{q\notin\mathcal S}a_q ,
+\]
+where complements refer to the chosen family. Assume $a_q\le\frac12$. Let $w\to\infty$ and $j=\lceil12(A+w)\rceil$. For any fixed $\epsilon>0$ and
+\[
+                     R\ge P^{4/9+\epsilon}Q^{(1+\epsilon)j},
+\]
+the proportion satisfying all the conditions among any $R$ consecutive odd integers is
+\begin{equation}\label{eq:selective}
+                    d_P\prod_{q\notin\mathcal S}(1-a_q)
+                               (1+O_\epsilon(e^{-w})).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $Z=PQ^j$. First require the prescribed classes and the occurrence of at most $j$ specified forbidden events, leaving the other primes unrestricted. Expand each forbidden event into disjoint choices of the nonunit or a single forbidden class. In one resulting term let $c$ be the product of the moduli where we require a nonunit, and $D$ the product of all moduli with a class requirement, including those of $P$. Then
+\[
+             cD\le Z,\qquad c\le Q^j,\qquad
+             \frac Rc\ge D^{4/9}Z^\epsilon .
+\]
+For the last inequality use $D/P\le Q^j/c$ and $Q^j/c\ge1$. Writing $v=cu$ leaves $R/c+O(1)$ consecutive odd integers $u$, and the assigned classes are translated by $-[c]_q$.
+
+If $D\ge Z^{\epsilon/2}$, then
+\[
+       \frac{\max_{q\mid D}\log q}{\log D}
+                   \le\frac{2\log Q}{\epsilon\log Z}
+                   \le\frac2{\epsilon j}=o(1).
+\]
+Also $2p/q\ge q^{-1/9}$ by $q\le p^{9/8}$. Apply \paperref{shifts}{thm:short-crt} with exponent $\frac49+\frac\epsilon2$, absorbing the endpoint error. If $D<Z^{\epsilon/2}$, complete periods modulo $D$ give relative error $O(cD/R)=O(Z^{-\epsilon/2})$, including $D=1$. In both cases the proportion in the original interval is
+\[
+                \frac1c\prod_{q\mid D}\frac{2p}q
+                              \big(1+O_\epsilon(Z^{-c_\epsilon})\big)
+\]
+for some $c_\epsilon>0$. Summation over disjoint choices preserves the relative error.
+
+Use the two Bonferroni bounds of orders $j-1$ and $j$, taking terms beyond the family size as zero. After division by $d_P$ the corresponding independent truncations differ by at most $A^j/j!\le(eA/j)^j$. Replacing their intersection probabilities by the interval probabilities costs $O_\epsilon(Z^{-c_\epsilon}e^A)$, since the sum of the absolute terms is at most $\prod(1+a_q)$. Finally $\prod(1-a_q)\ge e^{-2A}$ and $\log Z\ge j\log Q$. Thus the relative error is
+\[
+        O_\epsilon\left(e^{2A}(eA/j)^j+Z^{-c_\epsilon}e^{3A}\right)
+                   =O_\epsilon(e^{-w}),
+\]
+as asserted.
+\end{proof}
+
+\begin{theorem}\label{thm:support}
+For the table of Proposition~\ref{prop:table} and every $S\subseteq\mathcal C_X\setminus\mathcal E$, there is a positive odd integer $v$ prime to $\Pi$ that preserves all individual off-diagonal tests and satisfies
+\[
+      Y_v(q)=
+      \begin{cases}
+       \one_{q\in S},&q\notin\mathcal E,\\
+       Y_1(q),&q\in\mathcal E ,
+      \end{cases}
+      \qquad
+      \log v\le\left(\frac49+o(1)\right)\sum_{q\in S}\log q
+                         +O(XM e^{-5\sqrt L}).
+\]
+The error terms are uniform in $S$.
+\end{theorem}
+
+\begin{proof}
+Require $[v]_q=0$ on $\mathcal E$ and $[v]_q=c_*(q)$ on $S$. At every other prime require a unit with $c_v(q)\notin U_q\cup\{0\}$. By \eqref{eq:good}, the initial tests off the diagonal vanish outside $\mathcal E$ and still vanish after the change, including on $S$. The remaining primes in Lemma~\ref{lem:selective} have
+\[
+ a_q=\frac1q+\left(1-\frac1q\right)\frac{|U_q|+1}{m_q}\le\frac12,
+ \qquad A\ll (M e^{-8\sqrt L}+2)\sum_q\frac1{m_q}
+                        \ll XM e^{-8\sqrt L}.
+\]
+Take $Q=(2X)^{1+b}$ and $w=L$. The contribution from $\mathcal E$ to $\log P$ and that from $j\log Q$ are together $O(XM e^{-5\sqrt L})$. The lemma gives a positive count in the first $\lceil P^{4/9+\epsilon}Q^{(1+\epsilon)j}\rceil$ positive odd integers. The bound for the extra terms is uniform for $0<\epsilon\le1$ once $X$ is large enough for each fixed $\epsilon$. Let $\epsilon$ decrease to zero in stages.
+\end{proof}
+
+The set $S$ describes the final hits outside $\mathcal E$. For example $S=\varnothing$ leaves at most $|\mathcal E|$ hits. To retain given initial hits outside $\mathcal E$, include them in $S$ before using the estimate.

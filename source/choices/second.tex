@@ -1,0 +1,124 @@
+\section{The range \texorpdfstring{$2\Delta\le t<3\Delta$}{2Δ ≤ t < 3Δ}}\label{sec:second}
+
+Take $2\Delta\le t<3\Delta$ and $M=348\,625$. In Lemma~\ref{lem:shape}(ii) the large coefficient can now occur as late as degree ten. At that degree the entire input is prescribed,
+\begin{equation}\label{eq:ten}
+                   F_{10}=t+348\,393X^{10}+232X^{12}.
+\end{equation}
+We will recognize its two replies before choosing the third order.
+
+\begin{proposition}\label{prop:second}
+For $2\Delta\le t<3\Delta$ and $N=t+348\,625$ the following procedure decides $z=t$. Begin with orders $5,7$.
+\begin{enumerate}[(i)]
+\item If at least one reply differs from that of $F_{10}$, ask for order six. Use order four if this would settle the decision, and order one otherwise.
+\item If both replies agree with $F_{10}$, ask for order four. Use order six if the reply differs from $F_{10}(16)$, and order one otherwise.
+\end{enumerate}
+\end{proposition}
+
+\subsection{A bound from consecutive negative coefficients}
+
+The two cases will use the same consequence of $A(1)=A(2)=0$. We state it separately because the coefficients in the first few degrees need not have a prescribed sign.
+
+\begin{lemma}\label{lem:partial}
+Let $A=\sum_{j=0}^m a_jX^j\in\Z[X]$ with $2\le m\le10$, $a_m=1$, $a_0\ge18$ and $A(1)=A(2)=0$. Suppose that
+\[
+          1\le j<m-1,\quad a_j<0 \quad\Longrightarrow\quad a_{j+1}<0 .
+\]
+Then $m=10$ and $(a_0,a_1,a_2)=(18,-11,-1)$.
+\end{lemma}
+
+\begin{proof}
+Put $S_k=\sum_{j=0}^k a_j$. For $1\le k<m$, if $a_k\ge0$ then every preceding coefficient is nonnegative and $S_k\ge18$. If $a_k<0$, then all coefficients from $k+1$ through $m-1$ are at most $-1$, so
+\[
+                     S_k=-1-\sum_{j=k+1}^{m-1}a_j\ge m-k-2.
+\]
+In either case $S_k\ge m-k-2$. Summation by parts now gives
+\begin{align*}
+   0=2^m A(1)-A(2)&=\sum_{k=0}^{m-1}2^k S_k\\
+       &\ge a_0+\sum_{k=1}^{m-1}2^k(m-k-2)=a_0-2(m-1).
+\end{align*}
+The sum telescopes since $2^k(m-k-2)=2^{k+1}(m-k-1)-2^k(m-k)$. Hence $m=10$, $a_0=18$ and equality holds at each $k$. In particular $S_1=7$ and $S_2=6$.
+\end{proof}
+
+\subsection{Recognizing the exceptional replies}
+
+\begin{proof}[Proof of Proposition~\ref{prop:second}]
+Suppose two inputs giving different decisions agree at the four largest orders. The one with $t$ ones is an $F$ as in Lemma~\ref{lem:shape}(ii). The two replies at $5,7$ give the value of
+\[
+   \frac{C_5-t}{32^{10}}-\frac{C_7-t}{4^{12}32^{10}}
+       =\sum_{j\ge1} f_j\,32^{j-10}(1-4^{j-12}).
+\]
+Each weight is at most $\frac1{32}$ for $j\le9$ and at most $24$ everywhere. Indeed the weights at $10,11$ are $\frac{15}{16}$ and $24$, and the later weights are nonpositive. Thus if $d\le9$ this quantity is at most
+\[
+        \frac{348\,625}{32}+2625\cdot24 <348\,393\cdot\frac{15}{16},
+\]
+where the right side is its value for $F_{10}$. In case (i) any such $F$ therefore has $d\le9$. In case (ii) it must equal $F_{10}$. This proves that the decision is determined whenever the procedure uses all four largest orders.
+
+\smallskip
+\noindent\emph{Case (i), last order one.}
+Choose $F$ as in Section~\ref{sec:common}. For any remaining pair $P,Q$ giving opposite decisions, Lemmas~\ref{lem:transfer} and~\ref{lem:A} give $2\le m\le d\le9$ and $p_j=f_j\le2625$ for $1\le j<m$. If $1\le j<m-1$, $a_j<0$ and $a_{j+1}\ge0$, then \eqref{eq:adjacent} gives
+\[
+    b_j+64b_{j+1}\ge655\,360-161\cdot460>65\cdot2625 .
+\]
+This contradicts $b_i\le p_i$ at the two indices. Lemma~\ref{lem:partial} now forces $m=10$, which is impossible.
+
+\smallskip
+\noindent\emph{Case (ii), last order one.}
+The first three replies agree with $F_{10}$ at orders $4,5,7$. We use the corresponding cubic
+\[
+ L=(16-X)(32-X)(128-X)=65\,536-6656X+176X^2-X^3.
+\]
+For any consistent $P$ with $P(0)=t$, write $P-F_{10}=LB$ with $B(0)=B(1)=0$. Since
+\[
+                  59\,055\|B\|_1\le2M<12\cdot59\,055 ,
+\]
+each part of $B$ has mass at most five. A negative coefficient at a degree other than ten would contribute at most $-65\,536+5(6656+176+1)<-232$ to $LB$ there, contradicting nonnegativity of $P$. If $\deg B>10$, its leading coefficient is therefore positive and the leading coefficient of $LB$ is negative beyond degree thirteen. Thus $\deg B\le10$ for $B\ne0$. Comparing degree twelve gives
+\[
+           232+176[X^{10}]B-[X^9]B\ge0 .
+\]
+Hence $B=0$ or $B=X^i-X^{10}$ for some $1\le i<10$. In the latter case $i=9$, since otherwise $p_{i+1}=-6656$. The complete list of coefficients of $P$ in positive degrees is given below, with omitted entries zero. We denote the first occupied positive degree by $m$.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$m$ & $p_9$ & $p_{10}$ & $p_{11}$ & $p_{12}$ & $p_{13}$\\
+\midrule
+$10$ & $0$ & $348\,393$ & $0$ & $232$ & $0$\\
+$9$  & $65\,536$ & $276\,201$ & $6832$ & $55$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If another candidate $Q$ with $Q(0)\ne t$ also agrees at order one, put $P-Q=LA$ and again write $a_j=[X^j]A$, $b_j=[X^j](P-Q)$. As in Lemma~\ref{lem:A}, $A(1)=A(2)=0$, $18\mid a_0$ and $0<a_0<1728$. We have
+\begin{align}
+ 59\,055 |a_j|&\le65\,536a_0+348\,625,\label{eq:altmass}\\
+ b_j&=65\,536a_j-6656a_{j-1}+176a_{j-2}-a_{j-3}\le p_j.\label{eq:alt}
+\end{align}
+The first bound gives $|a_j|\le2000$. The second then gives $a_j\le220$ for $j>0$. Eliminating $a_1$ from the bounds at one and two gives
+\[
+         65\,536a_2\le500a_0,\qquad a_2\le13,\qquad 2a_2<a_0 .
+\]
+
+For the later degrees we eliminate both $a_{j-1}$ and $a_{j-2}$. Multiplying $L$ by $16\,384+1664X+125X^2$ cancels its linear and quadratic terms, giving
+\begin{align*}
+ 2^{30}a_j={}&16\,384b_j+1664b_{j-1}+125b_{j-2}\\
+              &{}+555\,520a_{j-3}-20\,336a_{j-4}+125a_{j-5}.
+\end{align*}
+For $3\le j<m$ the three $b$ terms are nonpositive. The remaining terms sum to at most $555\,520\cdot1727+20\,461\cdot2000<2^{30}$. Hence $a_j\le0$. For $m=9$ the same calculation at nine allows one extra unit, since $16\,384p_9=2^{30}$. For $j\ge11$ the entire right side is at most
+\[
+   16\,384\cdot6832+1789\cdot348\,625+555\,520\cdot220+20\,461\cdot2000<2^{30}.
+\]
+Thus $a_j\le0$ above degree ten. A last negative coefficient there would give a positive coefficient of $LA$ beyond degree thirteen, so these coefficients vanish. We now have $176a_{10}-a_9=b_{12}\le p_{12}$. In the two rows of the table this gives $a_{10}\le1$ and $a_{10}\le0$, respectively.
+
+In \eqref{eq:weight} with $y=2$ the degree two contribution is strictly less than $a_0$. The only other possible positive contribution is at $m$, and one negative unit above $m$ would outweigh it. Hence $\deg A=m$, $a_m=1$ and $a_0\le1022+2\cdot13=1048$. Equation~\eqref{eq:altmass} improves the bound to $|a_j|\le1175$.
+
+Finally, if $1\le j<m-1$, $a_j<0$ and $a_{j+1}\ge0$, then
+\begin{align*}
+  11b_j+416b_{j+1}
+   &=27\,262\,976a_{j+1}-2\,048\,000a_j+1520a_{j-2}-11a_{j-3}\\
+   &\ge2\,048\,000-1531\cdot1175>0 .
+\end{align*}
+But $p_j=p_{j+1}=0$. Lemma~\ref{lem:partial} applies and gives $m=10$, $a_0=18$, $a_1=-11$, $a_2=-1$. By \eqref{eq:alt},
+\[
+              b_2=-65\,536+11\cdot6656+18\cdot176=10\,848>p_2=0 .
+\]
+This last contradiction proves the proposition.
+\end{proof}

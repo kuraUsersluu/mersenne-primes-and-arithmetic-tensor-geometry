@@ -1,0 +1,113 @@
+\section{Extremal tables and the two transitions}\label{sec:trade}
+
+We prove the lower bounds in Theorem~\ref{thm:transition} by prescribing frequencies of valuations at primes. In a reduced fraction, positive valuations contribute to the numerator and negative valuations to the denominator. We distribute the valuations so that these two contributions have equal total multiplicity in every factor.
+
+\subsection{Prescribed frequencies}
+
+For each index $a$ in a fixed nonempty finite list, choose $m$ finitely supported marginal distributions $(p_{a,1},\ldots,p_{a,m})$ on $\Z$. First take rational masses. Put
+\[
+ t_a=\sum_{j,i}|i|p_{a,j}(i),\qquad
+ w_a>0,\qquad \sum_a w_at_a<1.
+\]
+For each $a$ take a block of $n_a=w_a B+O(1)$ primes and divide it into $2m$ equal subblocks. The $n_a$ may be taken divisible by $2m$ times any fixed common denominator. The $D_0=\sum_a n_a$ primes can all be distinct and at most $D_0(\log D_0)^3$, as in the proof of Theorem~\ref{thm:full}.
+
+In the first $m$ subblocks prescribe all $m$ cyclic shifts of the list $(p_{a,1},\ldots,p_{a,m})$. In the next $m$ repeat the same shifts with each distribution reflected at zero. If a factor has law $p$ in a subblock of length $n$, use every valuation sequence having exactly $np(i)$ entries equal to $i$. Use every combination of these sequences over the subblocks to form the set $R_j$. The distinct prime valuations recover the sequence in each subblock, so this construction counts each rational once. Each factor uses every marginal once with each sign in block $a$. Its numerator therefore contains
+\[
+ \frac{n_a}{2m}\sum_{j=1}^m\sum_{i>0}i\big(p_{a,j}(i)+p_{a,j}(-i)\big)
+   =\frac{n_a t_a}{2m}
+\]
+primes from that block, counted with multiplicity. The denominator contains the same number. Thus each resulting rational has height at most $H$ for all sufficiently large $H$, since
+\[
+    \frac{\log(D_0(\log D_0)^3)}{2m}\sum_a n_a t_a
+       =\left(\sum_a w_at_a+o(1)\right)\log H.
+\]
+The number of valuation sequences with the prescribed frequencies is
+\[
+ \frac{n!}{\prod_i(np(i))!}=\exp\big(n\Ent(p)+O(\log n)\big)
+\]
+on a fixed alphabet. Its value is unchanged by reflection, so all the sets have equal size. Consequently
+\begin{equation}\label{eq:card}
+    \log\prod_j|R_j|=\sum_a n_a\sum_j\Ent(p_{a,j})+O(\log B).
+\end{equation}
+
+In a given subblock the frequencies of the $m$-tuples of valuations form a joint law $\pi$ with the prescribed marginals. The number of ordered tuples in this subblock with these frequencies has logarithm $n\Ent(\pi)+O(\log n)$. The number of products they give has logarithm at most $n\Ent(S_\pi)$, where $S_\pi$ denotes the sum under $\pi$. Indeed the frequencies of the sum are prescribed. Under independent sampling from the sum distribution, each sequence with the prescribed frequencies has probability $\exp(-n\Ent(S_\pi))$. As each count is an integer between zero and $n$ and all alphabets and the number of blocks are fixed, the number of possible joint frequency lists over all blocks is polynomial in $B$.
+
+\subsection{The lower bounds for few deletions and for intermediate densities}
+
+First suppose $\frac1B\log\frac1{1-\eta}\to\sigma$ with $0\leq\sigma<\infty$. Fix $\rho>\sigma$ and use one block with marginal laws $p_1,\ldots,p_m$ of total moment $t>0$ and $w=\frac{1-\delta}{t}$, where $\delta>0$ is small enough that $\rho(1-\delta)>\sigma$. Write $\pi_d$ for the joint frequencies in subblock $d$. Retain the tuples satisfying
+\[
+    \frac1{2m}\sum_{d=1}^{2m} I(\pi_d)\leq\rho t .
+\]
+Since $I(\pi_d)=\sum_j\Ent(p_j)-\Ent(\pi_d)$, the proportion with one fixed list of joint frequencies is
+\[
+ \exp\left(-\frac{wB}{2m}\sum_{d=1}^{2m}I(\pi_d)+O(\log B)\right).
+\]
+Summing over the polynomially many excluded lists, the deleted proportion is at most $\exp(-\rho t w B+O(\log B))\le 1-\eta$ for large $H$. Undo the cyclic permutations and the changes of sign in the $\pi_d$ and take their mean $\overline\pi$. It has the original marginals. Convexity of $I$ at fixed marginals gives $I(\overline\pi)\leq \rho t$, and the mean of the sum entropies is at most $\Ent(S_{\overline\pi})$. It follows that
+\[
+    \frac1B\log\frac{\prod_j|R_j|}{|\mathcal P(G)|}
+       \geq \frac{1-\delta}{t}
+              \min_{\substack{\pi\text{ with marginals }p_j\\ I(\pi)\leq \rho t}}
+                    \left(\sum_j\Ent(p_j)-\Ent(S_\pi)\right)-o(1).
+\]
+First let $H\to\infty$ with the marginal distributions fixed. Taking the supremum over rational marginals now gives the lower bound $(1-\delta)F_m(\rho)$ for the lower limit of $\frac{D_m(H,\eta)}B$. For fixed finite alphabets, approximate given marginals by rational laws and take a convergent subsequence of minimizing couplings. The limit is feasible for the original marginals, so the lower limit of the minima is at least the original minimum. Now let $\delta\downarrow0$ and $\rho\downarrow\sigma$ and use continuity of $F_m$. For $\sigma=+\infty$ use the full table of Theorem~\ref{thm:full}. This proves the lower bounds in (i) and (iii). In particular we obtain the asymptotic formula in Theorem~\ref{thm:dense}.
+
+\subsection{The lower bound at sparse density}
+
+Suppose $\frac1B\log\frac1\eta\to\lambda\in(0,\infty)$. By Proposition~\ref{prop:two-laws} choose at most two laws $\pi_a$ with positive weights, both constraints in \eqref{eq:G} attained, and $\sum_a w_a D(\pi_a)$ arbitrarily close to $G_m(\lambda)$. First reduce the weights slightly and then approximate the laws on their finite supports by rational laws. By continuity of entropy on a fixed alphabet this gives
+\[
+ \sum_a w_a t(\pi_a)<1,\qquad
+ \sum_a w_a I(\pi_a)<\lambda,\qquad
+ \sum_a w_a\big(I(\pi_a)+D(\pi_a)\big)
+       >\lambda+G_m(\lambda)-\epsilon
+\]
+for any prescribed $\epsilon>0$. Use the marginals of these laws in the construction above.
+
+Choose the subblock lengths divisible by the denominators of all joint masses. Retain the tuples with frequencies $\pi_a$ in every subblock of block $a$, after the indicated permutations and sign changes. The multinomial count and \eqref{eq:DI} give
+\begin{align*}
+    \log\frac{\prod_j|R_j|}{|G|} & = B\sum_a w_a I(\pi_a)+O(\log B),\\
+    \log\frac{\prod_j|R_j|}{|\mathcal P(G)|} & \geq
+       B\sum_a w_a\big(I(\pi_a)+D(\pi_a)\big)-O(\log B).
+\end{align*}
+The first expression is less than $\log\frac1\eta$ for large $H$. In the second we may approach $\lambda+G_m(\lambda)$ after dividing by $B$. This completes the proof of Theorem~\ref{thm:transition}.
+
+\subsection{Independent laws attaining the coefficient at fixed density}
+
+\begin{lemma}\label{lem:optimizers}
+For every fixed $m\ge2$,
+\[
+ \log m<C_m<\log(2m-1).
+\]
+Among independent integer variables with finite first absolute moments and $t>0$, the maximum of $\frac Dt$ is $C_m$. Every maximizing marginal has support $\Z$.
+\end{lemma}
+
+\begin{proof}
+Take independent variables with probabilities $(\frac u2,1-u,\frac u2)$ on $-1,0,1$ and let $u\downarrow0$. Then $t=mu$. Counting configurations with at most two nonzero entries gives, for $\epsilon\in\{-1,1\}$,
+\[
+ \Pr(S=\epsilon)=\frac{mu}2-\frac{m(m-1)u^2}2+O_m(u^3),
+ \qquad
+ \Pr(S=2\epsilon)=\frac{m(m-1)u^2}8+O_m(u^3).
+\]
+The mass outside $[-2,2]$ is $O_m(u^3)$. Substitution into the entropy formula gives
+\[
+    D=mu\log m+\frac{m(m-1)}2u^2\log\frac1u+O_m(u^2).
+\]
+Indeed the total coefficient of $u^2\log\frac1u$ in the sum entropy is $-m(m-1)+\frac{m(m-1)}2$. Thus $C_m>\log m$.
+
+Take a sequence of independent tuples of finite support with $\frac Dt\to C_m$. The inequality just proved and \eqref{eq:tiny} bound $t$ away from zero. The logarithmic bound \eqref{eq:moment} bounds it from above. Pass to a subsequence with $t$ converging to $t_0>0$ and all marginals converging in total variation. The limit is independent, and the entropies converge. For the limiting distribution $\pi$ we have
+\[
+ C_m t_0=D(\pi)\le C_m t(\pi)\le C_m t_0.
+\]
+For the first inequality, truncate each variable to zero outside $[-K,K]$ and let $K\to\infty$ as in the proof of \eqref{eq:independent}. This argument applies to any independent tuple with finite first absolute moments. Hence $t(\pi)=t_0$ and $\pi$ attains $C_m$. The strict case of \eqref{eq:cost} gives $C_m<\log(2m-1)$.
+
+In fact every maximizing marginal has support $\Z$. Write $A_j=\supp(X_j)$ and $B_j=\supp(S-X_j)=\sum_{i\ne j} A_i$. If $i\notin A_j$ and $(i+B_j)\cap(A_j+B_j)$ contains $w$, replace $X_j$ by $i$ with probability $\alpha$ independently. With $J$ the replacement indicator and $S'$ the new sum,
+\[
+    \Ent(S')=(1-\alpha)\Ent(S)+\alpha\Ent(S-X_j)+h(\alpha)-\Ent(J\mid S').
+\]
+The increase of the marginal entropy is $h(\alpha)-\alpha\Ent(X_j)$. The term at $S'=w$ alone gives
+\[
+    \Ent(J\mid S')\geq\alpha\Pr(i+S-X_j=w)\log\frac1\alpha+O(\alpha),
+\]
+since $\Pr(S'=w)$ is bounded below. The two copies of $h(\alpha)$ cancel in the change of $D=\sum_j\Ent(X_j)-\Ent(S)$. The increase in $D$ therefore exceeds every fixed multiple of $\alpha$ for small enough $\alpha$, while $t$ changes by $O(\alpha)$. This contradicts maximality. Hence $A_j+B_j-B_j\subset A_j$. Each $A_j$ is invariant under the subgroup generated by $A_i-A_i$ for any $i\ne j$. In particular the subgroup generated by $A_j-A_j$ contains that generated by each $A_i-A_i$. Interchanging $i,j$ gives equality of the subgroups, say with $d\Z$. They are nonzero since $D>0$. Each $A_j$ is contained in a coset of $d\Z$ and, by invariance, fills that coset. Subtracting a median chosen in each support minimizes the corresponding first absolute moment under translations. Indeed the change from centering at $k$ to centering at $k+1$ is $2\Pr(X_j\le k)-1$. Dividing the translated variables by $d$ preserves the numerator $D$ and reduces $t$ by at least the factor $d$. Thus $d=1$.
+\end{proof}
+
+

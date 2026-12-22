@@ -1,0 +1,108 @@
+\section{Divisibility tests with a common multiplier}\label{sec:application}
+
+We give an arithmetic instance in which the two errors of Theorem~\ref{thm:transfer} occur on the same interval with different observations fixed. We use the prime count in \paperref{candidates}{eq:hughes} through \paperref{compatible}{prop:blocks} and the lower bound for the number of candidates in \paperref{candidates}{thm:weights}. Throughout this section we assume that estimate.
+
+\subsection{The two sets of possible targets}
+Write $L=\log X$, $b=\frac18$, $M=X^b$, and $P_X=\pi(2X)-\pi(X)$. For each prime $p\in(X,2X]$ let
+\[
+ \mathcal C(p)=\{q=kp+1:\ q\text{ prime},\
+          p^{17/16}<q\le p^{9/8},\ q\equiv\pm1\pmod8\},
+              \qquad \mathcal C_X=\bigcup_p\mathcal C(p).
+\]
+The index $k$ is a positive integer, and a candidate $q$ determines $p$ because $q-1<X^2$. Put $n_X=|\mathcal C_X|$, $\Pi=\prod_{q\in\mathcal C_X}q$, $W=\log\Pi$. Use the cyclic quotient
+\[
+     G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad m_q=k/2,
+\]
+in additive notation. For $\alpha_q^2=2$ modulo $q$, the initial target is $c_*(q)=[\alpha_q^{-1}]_q$, independent of the choice of sign. A single odd integer $v$ prime to $\Pi$ supplies the entire vector $c_v(q)=c_*(q)-[v]_q$. In particular
+\[
+              1-b_q=\one_{c_v(q)=0}=\one_{q\mid(2v^2)^p-1}.
+\]
+
+Fix $0<\kappa<\frac12$, $z=\exp(L^\kappa)$, and take the table of \paperref{compatible}{prop:table} with target $c_*$. Its off-diagonal labels $r_i r_j/r_h^2$ give sets $U_q$ of classes. The exceptional set $\mathcal E$ contains precisely those $q$ where $U_q$ meets $\{0,c_*(q)\}$ or $(|U_q|+2)/m_q>1/3$. Fix the following set of indices for both problems,
+\[
+ \mathcal B=
+   \{q\in\mathcal C_X:\ M/3<k\le M/2,\ q\equiv7\pmod8,\
+               \ell\mid m_q\ \Longrightarrow\ \ell>z
+               \ \text{for every prime }\ell\}\setminus\mathcal E.
+\]
+In the first problem the table is used only to select the indices.
+
+In any interval of $R$ consecutive odd integers, use the two records of \paperref{compatible}{sec:setup}. In both cases require $\gcd(v,\Pi)=1$ and
+\[
+        \chi(c_v(q))=\chi(c_*(q))\qquad
+              (q\in\mathcal C_X,\ \ord\chi\le z).
+\]
+In the second case also require
+\[
+       \one_{c_v(q)=s}=\one_{c_*(q)=s}
+                       \qquad(q\in\mathcal C_X,\ s\in U_q).
+\]
+These records are fixed before any new query is made. Take $\mathcal V$ to be the resulting set of target vectors. Each new query is given by one positive odd rational label $t$ with numerator and denominator prime to $\Pi$, and supplies \eqref{eq:query} with $t_q=[t]_q\ne0$ at every $q$. Every such nonzero vector of classes is attainable by an odd integer label. Choose one unit representative per prime and apply the Chinese remainder theorem, adding the congruence $t=1\bmod2$.
+
+\begin{theorem}\label{thm:arithmetic}
+For sufficiently large $X$ and $C_0$ depending only on the fixed parameters, let
+\[
+                 \log R\ge
+            \frac{(\log2)W}{\kappa\log L-\log\log L-C_0}.
+\]
+For every real function $f$ of the bits on $\mathcal B$ the least worst-case error over the compatible integers in this interval is
+\[
+\begin{array}{ll}
+       E_{\lfloor d/2\rfloor}(f)&\text{with the character values fixed},\\[2pt]
+       E_d(f)&\text{with the individual off-diagonal tests also fixed}.
+\end{array}
+\]
+Here the estimate is a polynomial of total degree at most $d$ in the new responses. The same $C_0$ suffices for every $d$ and $f$.
+\end{theorem}
+
+\begin{proof}
+By \paperref{compatible}{prop:blocks}, $|\mathcal B|\asymp n_X/L^\kappa$. In the first problem this proposition supplies distinct partners with $M/12<k'\le M/3$, $m_{q'}<m_q$, and full alphabets on both members of every pair. In the second problem the allowed set at $q\in\mathcal B$ is $G_q\setminus U_q$, with zero and a nonzero choice allowed and at least one nonzero class excluded. All $m_q\ge3$ for large $X$.
+
+For $d\le2|\mathcal B|$ use \paperref{compatible}{cor:condition} with $\rho=\kappa$, $s=2|\mathcal B|$ and degree $2|\mathcal B|$. It gives a single positive probability on the compatible integers for each record. Pushing it forward to the class vectors gives (i) and (ii) of Section~\ref{sec:model}, including for every smaller $d$. Therefore Theorem~\ref{thm:transfer} applies. For larger degrees the upper constructions already recover every function exactly, since a function on $|\mathcal B|$ bits is a multilinear polynomial of degree at most $|\mathcal B|$. For example, sum its values against the products of $b_q$ and $1-b_q$ indicating the individual vertices.
+\end{proof}
+
+\begin{corollary}\label{cor:labels}
+Under the assumptions of Theorem~\ref{thm:arithmetic}, fix $\eta>0$. The two minimum errors are unchanged if all queries must come from a single list of $1+\sum_{q\in\mathcal C_X}(m_q-2)$ positive odd integers $t$ satisfying
+\[
+         \log t\le\left(\frac14-\frac72\log\frac{18}{17}+\eta\right)X .
+\]
+The list can be chosen before the interval for $v$, the record, $d$ and $f$.
+\end{corollary}
+\begin{proof}
+Take the first $\lceil\exp((\frac14-\frac72\log\frac{18}{17}+\frac{\eta}2)X)\rceil$ positive odd integers. Their largest member satisfies the stated bound for large $X$. By \paperref{shifts}{eq:constant} the length condition of \paperref{shifts}{thm:sieve-uniform} holds with margin $\frac{\eta}4 X$. Thus \paperref{shifts}{cor:interpolation} supplies the required list, with $[t]_q\ne0$ at every $q$. Each response in \eqref{eq:query} is a rational linear combination of the listed responses, with the same coefficients for all targets. Substitution in a polynomial preserves the upper bound on its degree. Conversely, every query on the list was allowed in Theorem~\ref{thm:arithmetic}.
+\end{proof}
+
+\subsection{Counting the exponents}
+Take $\mathcal B(p)=\mathcal B\cap\mathcal C(p)$, $D_p=|\mathcal B(p)|$ and
+\[
+ H_{\mathcal B}(v)=\#\{p:\text{some }q\in\mathcal B(p)
+                         \text{ divides }(2v^2)^p-1\}.
+\]
+Write $D_{(1)}\ge\cdots\ge D_{(N)}>0$ for the positive sizes only. The typical size from \paperref{compatible}{eq:sizes} is
+\[
+ D_X=\frac{M V(z)}{24(1+b)L}\asymp\frac{X^{1/8}}{L^{1+\kappa}},
+           \qquad V(z)=\prod_{\substack{2<\ell\le z\\\ell\ {\rm prime}}}
+                                \left(1-\frac1{\ell-1}\right).
+\]
+Specifically $N\sim P_X$, $\max_p D_p\ll D_X$ and
+$\sum_p|D_p-D_X|=o(P_XD_X)$.
+
+\begin{corollary}\label{cor:round}
+Under Theorem~\ref{thm:arithmetic} let $r_*$ be the least $r$ with $\sum_{p:D_p>0} e_r(D_p)<\frac12$. The minimum response degrees giving worst-case error strictly less than $\frac12$ for $H_{\mathcal B}$ are exactly $2r_*$ and $r_*$, in the order of the two records. Moreover
+\begin{equation}\label{eq:all}
+        r_*\sim\sqrt{2\max_{1\le j\le N}D_{(j)}\log j}
+             \asymp\frac{X^{1/16}}{L^{\kappa/2}}.
+\end{equation}
+The minimum degrees for exact polynomial output without rounding are $2D_{(1)}$ and $D_{(1)}$.
+\end{corollary}
+\begin{proof}
+The finite assertions follow from Theorems~\ref{thm:arithmetic} and~\ref{thm:blocks} since $e_r(D)>0$ for $r<D$. At least half the $P_X$ exponents have $D_p\ge D_X/2$ for large $X$, while $D_{(1)}\ll D_X$. Hence $\max_jD_{(j)}\log j\asymp D_X\log P_X$. As $\log P_X\sim L$ and $D_X$ exceeds every fixed power of $L$ eventually, both hypotheses in Theorem~\ref{thm:threshold} hold. This proves \eqref{eq:all}.
+\end{proof}
+
+If we count only the exponents in a set $\mathcal P^\circ$ of size $(1-o(1))P_X$ on which $D_p=(1+o(1))D_X$ uniformly, the error has a simpler form. Such a set exists by the average deviation bound, for example by taking the relative tolerance to be the square root of the average relative deviation plus $1/L$. Write $H^\circ_{\mathcal B}$ for the resulting count. For fixed $u>0$ and $r\sim u\sqrt{2D_X\log P_X}$, \eqref{eq:add} and \eqref{eq:rate} give
+\[
+         E_r(H^\circ_{\mathcal B})
+                =\sum_{p\in\mathcal P^\circ}P_X^{-u^2+o(1)}
+                =P_X^{1-u^2+o(1)}.
+\]
+For all exponents at once, Proposition~\ref{prop:profile} gives the uniform error in \eqref{eq:profile} with $D=D_X$.

@@ -1,0 +1,102 @@
+\section{Stability of interpolation on the short interval}\label{sec:stable}
+Corollary~\ref{cor:interpolation} selects as many rows as the dimension of the additive functions. We now allow extra rows and bound the effect of errors in the readings. Write
+\[
+      r_q=|\Omega_q|=m_q-1,\qquad \Omega=\prod_q\Omega_q,\qquad
+      D=1+\sum_q(r_q-1).
+\]
+Let $\mu$ be uniform on $\Omega$. The space of real additive functions $f(x)=a+\sum_q h_q(x_q)$ with each $h_q$ of mean zero has dimension $D$. We require a linear map from the readings to this space which recovers every additive function from its exact readings. Its norm is the largest possible uniform error of the output when all reading errors have absolute value at most one. For a nonempty family, exactness for all responses $U_c$ is equivalent. Indeed, changing only $c(q)$ from zero to $u\in\Omega_q$ in the zero target adds $\one_{x_q=u}$ to the response. These differences span the space.
+
+\begin{theorem}\label{thm:stable}
+Under the hypotheses of Theorem~\ref{thm:sieve-design}, for every integer $k>D$ one can select at most $k$ of the integers there and recover the additive functions by a rational linear map of norm at most
+\begin{equation}\label{eq:norm-upper}
+                   \frac{\sqrt D}{1-\sqrt{\frac Dk}} .
+\end{equation}
+In particular $4D$ readings suffice for a norm at most $2\sqrt D$.
+
+Assume also that $D\to\infty$ and $\max_q r_q=o(\sqrt D)$. With no bound on the number of readings from the same interval the least norm is
+\begin{equation}\label{eq:norm-sharp}
+                  \left(\sqrt{\frac2\pi}+o(1)\right)\sqrt D .
+\end{equation}
+The lower bound holds even for readings anywhere in $\Omega$. The additional size assumptions follow for the full family from the count in \paperref{candidates}{thm:weights}, since $r_q\ll X^{1/8}$ and $D\gg X^{9/8}/L^2$.
+\end{theorem}
+
+\subsection{Selection of rows}
+Take an orthonormal basis in $L^2(\mu)$ of the additive functions and let $u(x)$ be the column of its values. The reproducing kernel is
+\begin{equation}\label{eq:kernel}
+       u(x)^{\mathsf T}u(y)=K(x,y)
+          =1+\sum_q(r_q\one_{x_q=y_q}-1).
+\end{equation}
+In fact the right side belongs to the space as a function of $y$, and its integral against $f(y)$ is $a+\sum_q h_q(x_q)$. In particular $\|u(x)\|^2=D$. Let $\nu$ be the distribution of the class vectors under the positive weights in Theorem~\ref{thm:sieve-design}. Pairwise independence gives
+\[
+                      \E_\nu u u^{\mathsf T}=I_D
+\]
+since each entry is a sum of functions of at most two coordinates.
+
+\begin{proof}[Proof of \eqref{eq:norm-upper}]
+We give the selection argument using the lower barrier of Batson, Spielman and Srivastava \cite[Lemma~3.4]{BSS}. Put
+\[
+       \delta=1-\sqrt{\frac Dk},\qquad
+       \phi=\frac{1-\delta}{\delta}.
+\]
+Start with $A=0$ and $l=-D/\phi$. At each step add one $u u^{\mathsf T}$ to $A$, with $u$ from the support of $\nu$, and increase $l$ by $\delta$. We maintain
+\[
+       A-lI_D>0,\qquad \Phi_l(A)=\operatorname{tr}(A-lI_D)^{-1}\le\phi .
+\]
+Here $>0$ denotes positive definiteness. The initial potential is $\phi$. Each eigenvalue of $A-lI_D$ is at least $1/\phi>\delta$, so $M=A-(l+\delta)I_D$ is positive definite. For its eigenvalues $s_i$ put
+\[
+    \Delta=\operatorname{tr}M^{-1}-\Phi_l(A)
+         =\delta\sum_i\frac1{s_i(s_i+\delta)}.
+\]
+Cauchy's inequality with weights $\frac1{s_i+\delta}$ gives
+\begin{align*}
+ \operatorname{tr}M^{-2}
+   &=\frac{\Delta}{\delta}
+         +\delta\sum_i\frac1{s_i^2(s_i+\delta)}\\
+   &\ge\frac{\Delta}{\delta}+\frac{\Delta^2}{\delta\Phi_l(A)}
+    \ge\Delta(1+\operatorname{tr}M^{-1}).
+\end{align*}
+The last step uses $\delta\phi<1$ and $\frac1\delta=1+\phi$. Averaging over $u$ now supplies a row satisfying
+\[
+      u^{\mathsf T}M^{-2}u\ge\Delta(1+u^{\mathsf T}M^{-1}u).
+\]
+Indeed the averages of the quadratic forms are the two traces. Multiplying out the inverse
+\[
+ (M+uu^{\mathsf T})^{-1}
+        =M^{-1}-\frac{M^{-1}uu^{\mathsf T}M^{-1}}{1+u^{\mathsf T}M^{-1}u}
+\]
+shows that its trace falls by at least $\Delta$. This proves the induction.
+
+After $k$ choices, the matrix with rows $u^{\mathsf T}$ has Gram matrix $A$ with least eigenvalue greater than
+\[
+                  k\delta-\frac D\phi=(\sqrt k-\sqrt D)^2 .
+\]
+An error vector of Euclidean length at most $\sqrt k$ therefore changes the least squares coefficients by a vector of length at most $\frac{\sqrt k}{\sqrt k-\sqrt D}$. Taking its inner product with $u(x)$ proves \eqref{eq:norm-upper}. Repeated rows use a single reading with integer multiplicity. In a rational basis the same least squares solution is obtained from a nonsingular rational system, so all output evaluations use rational coefficients.
+\end{proof}
+
+\subsection{A lower bound for linear recovery}
+\begin{proof}[Proof of \eqref{eq:norm-sharp}]
+The minimum exists. We can use all available points, assigning zero coefficients to unused points. The exact maps form a nonempty closed affine set, whose intersection with a bounded closed norm ball is compact. For any permitted recovery map, precede it by evaluation of arbitrary functions on $\Omega$ at the selected points. The composition is a projection onto the additive functions, of norm no larger than the recovery norm. Number each $\Omega_q$ arbitrarily by the cyclic group of order $r_q$. Average the projection over conjugation by all translations of the product. This operation preserves its range and its identity action there, and cannot increase its norm. The averaged operator commutes with translations. Over $\C$ it is diagonal in the characters and fixes exactly the constant and the characters supported on one coordinate. All other characters must go to zero. Thus the average is the orthogonal projection with kernel \eqref{eq:kernel}. Its norm is
+\[
+                         \E_\mu |K(x,Y)| ,
+\]
+independent of $x$, by testing the real sign of $K(x,\cdot)$.
+
+On the interval itself the formula
+\[
+                 f(x)=\E_\nu K(x,Y)f(Y)
+\]
+is exact by pairwise independence and has rational weights. Its norm is at most $\max_x\E_\nu|K(x,Y)|$. We show that both absolute means are asymptotic to $\sqrt{2D/\pi}$, uniformly in $x$.
+
+Under $\mu$, the independent variables $Z_q=r_q\one_{Y_q=x_q}-1$ have mean zero and variance $r_q-1$. For each fixed positive integer $j$ the moments of $K(x,Y)/\sqrt D$ through order $j$ are eventually the same under $\nu$ as under $\mu$, since $c'_\eta X/L^2\to\infty$. We check that the common moments converge to those of a standard normal variable. Expand the $j$th power of $\sum_q Z_q$. A singleton index contributes zero. A partition of the positions into $h$ groups of equal indices, all of size at least two, contributes in absolute value at most
+\[
+                    (\max_q r_q)^{j-2h}(D-1)^h
+\]
+by $|\E Z_q^i|\le r_q^{i-2}(r_q-1)$ for $i\ge2$. After division by $D^{j/2}$ only pairings survive. For a fixed pairing the unrestricted sum is $(D-1)^h$, and repetitions among its $h$ indices cost at most $\binom h2\max_q(r_q-1)(D-1)^{h-1}$ when $h\ge2$. Each pairing thus contributes $1+o(1)$. Adding $1/\sqrt D$ does not change the limits.
+
+For clarity, convergence of the even moments here also gives the absolute mean directly. Put $W=K(x,Y)/\sqrt D$ and let $G$ be standard normal. For fixed $t$ approximate $\cos(tW)$ by its Taylor polynomial through degree $2j-1$. The upper limit of the mean absolute remainder is bounded by
+\[
+          \frac{|t|^{2j}}{(2j)!}\E G^{2j}
+                 =\frac{|t|^{2j}}{2^j j!}.
+\]
+The same bound holds for $G$. Therefore $\E\cos(tW)\to\E\cos(tG)$. The integral of $(1-\cos(tw))/t^2$ over $t>0$ is a fixed finite positive multiple of $|w|$ by substitution. For either law $\E W^2=1$, and the mean integrand is bounded by $\min(\frac12,\frac2{t^2})$. Integration gives $\E|W|\to\E|G|=\sqrt{2/\pi}$. All estimates hold for any sequence of $x$, giving uniformity and completing the proof.
+\end{proof}

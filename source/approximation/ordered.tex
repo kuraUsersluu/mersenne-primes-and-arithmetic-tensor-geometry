@@ -1,0 +1,72 @@
+\section{The degree for unequal block sizes}\label{sec:ordered}
+
+We first keep the list of block sizes arbitrary. For $0<\eta\le\frac12$ let $r_\eta$ be the least nonnegative integer $r$ with $E_r(H)<\eta$. At $\eta=\frac12$ rounding the approximant to the nearest integer recovers $H$ without ties.
+
+\begin{theorem}\label{thm:threshold}
+For a sequence of finite lists, let $D_{(1)}\ge\cdots\ge D_{(N)}>0$ and allow $\eta$ to vary with the list. Set
+\begin{equation}\label{eq:sorted}
+                     R_\eta^2=2\max_{1\le j\le N}D_{(j)}\log(j/\eta).
+\end{equation}
+If $\log(N/\eta)=o(R_\eta)$ and $D_{(1)}=o(R_\eta^2)$, then
+\[
+                               r_\eta\sim R_\eta .
+\]
+In particular for fixed $\eta$ the term $\log(j/\eta)$ may be replaced by $\log j$ in this asymptotic formula.
+\end{theorem}
+
+\begin{proof}
+The second assumption and $D_{(1)}\ge1$ give $R_\eta\to\infty$. Take a maximizing index $j$. Then
+\[
+      \log(j/\eta)\ge\frac{R_\eta^2}{2D_{(1)}}\longrightarrow\infty,
+        \qquad \frac{R_\eta}{D_{(j)}}=
+                 \frac{2\log(j/\eta)}{R_\eta}\longrightarrow0 .
+\]
+Fix $0<\epsilon<1$. With $r=\lfloor(1-\epsilon)R_\eta\rfloor$ the one-block estimate \eqref{eq:rate} applies at $D_{(j)}$, because $r/\sqrt{D_{(j)}}\to\infty$ and $r/D_{(j)}\to0$. The error $e_r(D)$ is nondecreasing in $D$ by inclusion of the approximation sets. Thus
+\[
+       \frac{E_r(H)}\eta\ge\frac j\eta e_r(D_{(j)})
+              =(j/\eta)^{1-(1-\epsilon)^2+o(1)}
+                                  \longrightarrow\infty .
+\]
+
+For $r=\lceil(1+\epsilon)R_\eta\rceil$ write $\alpha=(1+\epsilon)^2>1$. Now every index $j$ satisfies
+\[
+  \frac{e_r(D_{(j)})}\eta
+   \le\frac1\eta\exp\left(-\frac{r^2}{2D_{(j)}}\right)
+   \le\eta^{\alpha-1}j^{-\alpha}\le j^{-\alpha}.
+\]
+For fixed $j$ the left side tends to zero. Indeed for $\eta\ge\delta>0$ use the first bound and $D_{(1)}=o(R_\eta^2)$, while for $\eta<\delta$ use $\delta^{\alpha-1}j^{-\alpha}$ and then let $\delta\downarrow0$. Extend the list by zero errors beyond $N$. Dominated convergence for the sum gives $E_r(H)/\eta\to0$. This proves the result upon letting $\epsilon\downarrow0$. For fixed $\eta$, the change in the squared expression in \eqref{eq:sorted} is at most $2D_{(1)}\log(1/\eta)=o(R_\eta^2)$.
+\end{proof}
+
+\subsection{A uniform estimate near the rounding threshold}
+
+When most block sizes are known we can also estimate the error, including its growth below the threshold. Denote the harmonic sum by $h_N=\sum_{j=1}^N1/j$. For every $r$, \eqref{eq:add} gives
+\begin{equation}\label{eq:prefix}
+ \max_j j e_r(D_{(j)})\le E_r(H)\le h_N\max_j j e_r(D_{(j)}).
+\end{equation}
+For the lower bound retain the first $j$ terms. For the upper bound replace the $j$th term by the maximum divided by $j$.
+
+\begin{proposition}\label{prop:profile}
+Suppose $N\to\infty$, $(\log N)^3=o(D)$, $D_{(1)}\ll D$, and at least $cN$ blocks have size at least $cD$ for a fixed $c>0$. Uniformly for $r\asymp\sqrt{D\log N}$,
+\begin{equation}\label{eq:profile}
+        \log E_r(H)
+        =\max_{1\le j\le N}
+              \left(\log j-\frac{r^2}{2D_{(j)}}\right)+O(\log\log N).
+\end{equation}
+The implied constant may depend on $c$ and the comparability constants.
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:simple} and the right side of \eqref{eq:prefix} for the upper bound, since $\log h_N=O(\log\log N)$. At $j=\lfloor cN\rfloor$ the expression in parentheses is at least $-C\log N$ for a constant $C$. Thus at any maximizing $j$ we have $r^2/(2D_{(j)})\le(C+1)\log N$, so $D_{(j)}\asymp D$. Now $n=r+1\le D_{(j)}/2$ for large $N$ and
+\[
+          \frac{n^3}{D_{(j)}^2}
+             \ll\frac{(\log N)^{3/2}}{\sqrt D}=o(1).
+\]
+The remaining error in \eqref{eq:uniform} is $O(\log\log N)$. The left side of \eqref{eq:prefix} at this index proves the opposite inequality.
+\end{proof}
+
+\begin{example}\label{ex:large}
+Let $N$ and $D$ tend to infinity through integers with $(\log N)^3=o(D)$. Take $\lfloor N^{3/4}\rfloor$ blocks of size $2D$ and the others of size $D$. The larger blocks form a vanishing fraction of the list. At $r\sim\sqrt{2D\log N}$ their contribution alone is
+\[
+                   N^{3/4+o(1)}e_r(2D)=N^{1/4+o(1)}.
+\]
+The rounding degree is asymptotic to $\sqrt{3D\log N}$ by Theorem~\ref{thm:threshold}. With every block of size $D$ it would be $\sqrt{2D\log N}$. Thus even an average absolute deviation $o(D)$ of the block sizes from $D$ allows a change in the leading constant.
+\end{example}

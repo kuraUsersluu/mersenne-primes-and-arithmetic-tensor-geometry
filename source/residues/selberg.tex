@@ -1,0 +1,163 @@
+\section{Selberg weights and the average over multipliers}\label{sec:selberg}
+
+We return to the dyadic range $X<p\le2X$ with $Y=X^s$ as in \eqref{eq:rectangle}. For an even $k$ we start with the progression $q\equiv1\pmod k$ and sieve the integer $\frac{q-1}k$. A prime $\ell$ divides this integer precisely when $q\equiv1\pmod{k\ell}$. Among the reduced classes modulo $k\ell$ above $1\bmod k$ the fraction satisfying this extra congruence is
+\[
+ g_k(\ell)=\frac{\varphi(k)}{\varphi(k\ell)}
+   =\begin{cases}
+       \frac1\ell,&\ell\mid k,\\[2pt]
+       \frac1{\ell-1},&\ell\nmid k .
+     \end{cases}
+\]
+In particular $g_k(\ell)\le\frac12$, including at $2$. Put
+\[
+ h_k(\ell)=\frac{g_k(\ell)}{1-g_k(\ell)},\qquad
+ h_k(d)=\mu^2(d)\prod_{\ell\mid d}h_k(\ell),\qquad
+ G_k=\sum_{d\le z}h_k(d).
+\]
+Here $\mu$ is the M\"obius function. For $d\le z$ set
+\[
+ \lambda_{k,d}=\frac{\mu(d)}{G_k}
+   \prod_{\ell\mid d}(1+h_k(\ell))
+   \sum_{\substack{j\le z/d\\(j,d)=1}}h_k(j),\qquad
+ \mathcal W_k(t)=\left(\sum_{\substack{d\mid t\\d\le z}}\lambda_{k,d}\right)^2 .
+\]
+For squarefree $d$ the numerator of $|\lambda_{k,d}|$ sums $h_k(ij)$ over $i\mid d$ and the indicated $j$. The products $ij$ are distinct and at most $z$, so $|\lambda_{k,d}|\le1$. Since $\lambda_{k,1}=1$, every prime $p>z$ has $\mathcal W_k(p)=1$.
+
+Expanding the square at $t=\frac{q-1}k$ gives the modulus $k\lcm(d,e)$ for the pair $d,e$. In the character expansion of $q\equiv1$ modulo this modulus, each primitive Dirichlet character of conductor $r$ occurs once if $r\mid k\lcm(d,e)$ and otherwise does not occur. Extracting the common factor $\frac1{\varphi(k)}$ leaves the coefficient
+\begin{equation}\label{eq:coefficient}
+ A_r(k)=\sum_{d,e\le z}\lambda_{k,d}\lambda_{k,e}
+ \frac{\varphi(k)}{\varphi(k\lcm(d,e))}
+ \one_{r\mid k\lcm(d,e)} .
+\end{equation}
+Thus the coefficient after summing over the multipliers is
+\[
+                 \mathcal A_r=\sum_{\substack{Y<k\le cY\\D\mid k}}
+                              \frac{A_r(k)}{\varphi(k)} .
+\]
+We need a bound for its absolute value at large $r$ and a signed main term at small $r$.
+
+\begin{lemma}\label{lem:selberg-local}
+Put $v=\frac r{\gcd(r,k)}$. If $v$ is not squarefree then $A_r(k)=0$. Otherwise, writing $\omega(v)$ for the number of distinct prime factors,
+\begin{align}
+ |A_r(k)|&\le \frac1{G_k}\min\left(1,\frac{9^{\omega(v)}}v\right),\label{eq:absolute-local}\\
+ A_r(k)&=\frac{\mu(v)h_k(v)}{\mathfrak S_k\log z}
+                 +O((\log z)^{-2}),\qquad
+ \mathfrak S_k=\prod_{\ell\nmid k}\frac{(\ell-1)^2}{\ell(\ell-2)} .\label{eq:signed-local}
+\end{align}
+The bounds are uniform in $k$ and $r$ as $z\to\infty$.
+\end{lemma}
+\begin{proof}
+The divisibility condition is $v\mid\lcm(d,e)$, so the first assertion follows from squarefree support. Assume $v$ squarefree. Replace $\one_{\ell\mid t}$ in $\mathcal W_k(t)$ by independent Bernoulli variables $B_\ell$ of means $g_k(\ell)$ and denote the resulting random weight by $\mathcal W$. The centered variables
+\[
+ P_\ell=\frac{g_k(\ell)-B_\ell}{1-g_k(\ell)}
+ =\begin{cases}h_k(\ell),& B_\ell=0,\\ -1,& B_\ell=1\end{cases}
+\]
+satisfy
+\[
+ \E P_\ell=0,\qquad \E P_\ell^2=h_k(\ell),\qquad
+ \E P_\ell^3=h_k(\ell)(h_k(\ell)-1).
+\]
+Expanding $P_\ell=h_k(\ell)-(1+h_k(\ell))B_\ell$ recovers $\lambda_{k,d}$ as the coefficient of $\prod_{\ell\mid d}B_\ell$ inside the square in
+\[
+ \mathcal W=\left(\frac1{G_k}\sum_{d\le z}\mu^2(d)
+                      \prod_{\ell\mid d}P_\ell\right)^2 .
+\]
+Orthogonality gives $\E\mathcal W=\frac1{G_k}$. Since $B_\ell(-P_\ell)=B_\ell$, multiplication by $-P_\ell$ before taking expectation kills exactly the monomials omitting $B_\ell$. The mean of $\prod_{\ell\mid\lcm(d,e)}B_\ell$ is the totient ratio in \eqref{eq:coefficient}. Hence
+\[
+             A_r(k)=\E\left(\mathcal W\prod_{\ell\mid v}(-P_\ell)\right).
+\]
+The first bound $\frac1{G_k}$ follows from $|P_\ell|\le1$.
+
+For the second bound expand both factors in the centered variables. At $\ell\mid v$ the two factors must use $P_\ell$ at least once. Using it on one specified side contributes $-h_k(\ell)$. Using it on both contributes $h_k(\ell)(1-h_k(\ell))$. For $\ell\nmid v$, the two sides must agree. Denote by $i,j$ the parts supported on $v$ of the two indices. The remaining common part is at most $\frac z{\max(i,j)}$. Writing
+\[
+ G_k^{(v)}(T)=\sum_{\substack{d\le T\\(d,v)=1}}h_k(d)
+\]
+for the sum with these primes removed, we get
+\begin{equation}\label{eq:two-sides}
+ G_k^2 A_r(k)=\mu(v)h_k(v)
+ \sum_{\substack{i,j\mid v\\\lcm(i,j)=v}}
+ \prod_{\ell\mid\gcd(i,j)}(h_k(\ell)-1)
+ G_k^{(v)}\left(\frac z{\max(i,j)}\right).
+\end{equation}
+The three absolute contributions sum to $h_k(\ell)(3-h_k(\ell))\le\frac9\ell$. Using $G_k^{(v)}(T)\le G_k$ for $T\le z$ proves \eqref{eq:absolute-local}.
+
+We next replace the last sum over the common part by its leading term. Uniformly for $1\le t\le v$,
+\begin{equation}\label{eq:mass}
+ G_k^{(v)}(z/t)=
+ \frac{\mathfrak S_k\log z}{\prod_{\ell\mid v}(1+h_k(\ell))}
+ +O\bigl(\tau(v)^2(1+\log v)\bigr),
+\end{equation}
+where $\tau$ counts positive divisors. To see this, write $h_k(d)\one_{(d,v)=1}$ as the Dirichlet convolution of $d\mapsto\frac1d$ with the multiplicative function $b_{k,v}$ given by
+\[
+ b_{k,v}(\ell)=h_k(\ell)\one_{\ell\nmid v}-\frac1\ell,\qquad
+ b_{k,v}(\ell^2)=-\frac{h_k(\ell)}{\ell}\one_{\ell\nmid v},\qquad
+ b_{k,v}(\ell^j)=0\quad(j\ge3).
+\]
+At $\ell\nmid v$ both nontrivial terms are $O(\ell^{-2})$. Consequently
+\[
+ \sum_{d\ge1}|b_{k,v}(d)|(1+\log d)
+ \ll \prod_{\ell\mid v}(1+\ell^{-1})
+       \left(1+\sum_{\ell\mid v}\frac{\log\ell}\ell\right)\ll\tau(v)^2 .
+\]
+For $T\ge1$ summing $\sum_{d\le T} b_{k,v}(d)\sum_{j\le \frac Td}\frac1j$ gives
+\[
+ G_k^{(v)}(T)=(\log T)\sum_{d\ge1}b_{k,v}(d)+O(\tau(v)^2).
+\]
+The extension to $d>T$ costs at most $\sum_{d>T}|b_{k,v}(d)|\log d$. The Euler product for $\sum b_{k,v}(d)$ is $\prod_\ell(1-\ell^{-1})(1+h_k(\ell)\one_{\ell\nmid v})$, giving \eqref{eq:mass} since $1\le\mathfrak S_k\ll1$. For $t>z$ the sum vanishes and $\log z\le\log v$.
+
+In particular $G_k=\mathfrak S_k\log z+O(1)$. In \eqref{eq:two-sides} the three signed contributions at $\ell\mid v$ sum to $-h_k(\ell)(1+h_k(\ell))$. This cancels the denominator in \eqref{eq:mass}, leaving the factor $\mu(v)h_k(v)$. The total error before division by $G_k^2$ is
+\[
+          \ll\frac{9^{\omega(v)}\tau(v)^2(1+\log v)}v\ll1
+\]
+by the divisor bound. This proves \eqref{eq:signed-local}.
+\end{proof}
+
+\begin{lemma}\label{lem:Ar-average}
+For $D$ even, $D\le L^B$ with prime factors in a fixed finite set,
+\begin{align}
+ \sum_{\substack{Y<k\le cY\\D\mid k}}\frac{|A_r(k)|}{\varphi(k)}
+   &\ll\frac{\tau(r)^5}{\varphi(r)\log z},\label{eq:Ar-absolute}\\
+ \mathcal A_r&=\one_{r\mid D}\frac{\log c}{\varphi(D)\log z}
+              +O\left(\frac1{\varphi(D)\log^2z}\right)
+              \qquad (r\le X^{C_1}).\label{eq:Ar-average}
+\end{align}
+Here $C_1>0$ is fixed. If $r\mid D$, then $\mathcal A_r=\mathcal A_1>0$ for all sufficiently large $X$.
+\end{lemma}
+\begin{proof}
+Write $k=Dj$ and $r_D=\frac r{\gcd(r,D)}$. The missing factor in \eqref{eq:coefficient} is now $v=\frac{r_D}{\gcd(r_D,j)}$. From \eqref{eq:absolute-local}, $9^{\omega(v)}\le\tau(r_D)^4$ and $\gcd(r_D,j)=\sum_{e\mid\gcd(r_D,j)}\varphi(e)$ we obtain
+\begin{align*}
+ \sum_{\substack{Y<k\le cY\\D\mid k}}\frac{|A_r(k)|}{\varphi(k)}
+ &\ll \frac{\tau(r_D)^4}{Yr_D\log z}
+       \sum_{e\mid r_D}\varphi(e)\sum_{i\le cY/(De)}\frac{Dei}{\varphi(Dei)}\\
+ &\ll\frac{\tau(r_D)^5}{r_D\varphi(D)\log z}.
+\end{align*}
+Indeed $\sum_{i\le T}\frac i{\varphi(i)}\ll T$ by expanding $\frac i{\varphi(i)}=\sum_{d\mid i}\frac{\mu^2(d)}{\varphi(d)}$, and $\frac{Dei}{\varphi(Dei)}\le\frac D{\varphi(D)}\frac e{\varphi(e)}\frac i{\varphi(i)}$. As $\varphi(D)\gg D$ and $r_DD\ge r$, this proves \eqref{eq:Ar-absolute}.
+
+For the signed sum retain the factor $\mathfrak S_k$ in \eqref{eq:signed-local}. The local factors of $\frac{k}{\varphi(k)\mathfrak S_k}$ are $\frac\ell{\ell-1}$ at $\ell\mid k$ and $\frac{\ell(\ell-2)}{(\ell-1)^2}$ elsewhere. At $\ell^a\parallel r_D$, multiplication by $\mu(v)h_k(v)$ changes the factor to
+\[
+ \frac{\ell}{(\ell-1)^2}
+       \left(\ell\one_{\ell^a\mid j}-\one_{\ell^{a-1}\mid j}\right).
+\]
+Indeed a square in $v$ gives zero, a single factor $\ell$ gives $-\frac\ell{(\ell-1)^2}$ in either branch, and $\ell^a\mid j$ leaves $\frac\ell{\ell-1}$. The mean of the displayed difference is zero.
+
+To sum these differences together use the Ramanujan sum $c_r(j)=\sum_{e\mid\gcd(r,j)}e\mu(\frac re)$. At primes outside $Dr_D$ the ratio between the factors for $\ell\mid j$ and $\ell\nmid j$ is $1+\frac1{\ell-2}$. Thus for odd $d$ put $w(d)=\mu^2(d)\prod_{\ell\mid d}\frac1{\ell-2}$. Multiplication of the local identities gives
+\begin{align*}
+ \frac{k\mu(v)h_k(v)}{\varphi(k)\mathfrak S_k}
+ &=\prod_{\substack{\ell\mid D\\\ell\nmid r_D}}\frac\ell{\ell-1}
+   \prod_{\ell\nmid Dr_D}\frac{\ell(\ell-2)}{(\ell-1)^2}
+   \frac{r_D c_{r_D}(j)}{\varphi(r_D)^2}
+   \sum_{\substack{d\mid j\\(d,Dr_D)=1}} w(d).
+\end{align*}
+For any interval $I\subset(Y,cY]$ and such a $d$,
+\[
+ \sum_{\substack{Dj\in I\\d\mid j}}c_{r_D}(j)
+ =\sum_{e\mid r_D}e\mu(r_D/e)\left(\frac{|I|}{Dde}+O(1)\right)
+ =\one_{r_D=1}\frac{|I|}{Dd}+O\left(\sum_{e\mid r_D}e\right).
+\]
+When $r_D=1$ the Euler product of $\sum_{(d,D)=1}\frac{w(d)}d$ cancels the second product. Since $w(d)\ll_\epsilon d^{-1+\epsilon}$ and $r_D\sum_{e\mid r_D}e\le\varphi(r_D)^2\tau(r_D)^3$, summing the errors through $\frac{cY}D$ and extending the main term costs $X^{o(1)}$. Therefore
+\[
+ \sum_{\substack{k\in I\\D\mid k}}\frac{k\mu(v)h_k(v)}{\varphi(k)\mathfrak S_k}
+       =\one_{r\mid D}\frac{|I|}{\varphi(D)}+O(X^{o(1)}).
+\]
+Partial summation with $\frac1k$ gives a boundary error $O(\frac{X^{o(1)}}Y)$. The error of \eqref{eq:signed-local} sums against $\frac1{\varphi(k)}$ to $O(\frac1{\varphi(D)\log^2z})$ by the same mean bound used above. Finally $r\mid D$ implies $v=1$ for every $k$, so $A_r(k)=A_1(k)=\frac1{G_k}$.
+\end{proof}

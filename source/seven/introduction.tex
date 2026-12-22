@@ -1,0 +1,65 @@
+\section{Linear recovery of coordinate products}\label{sec:intro}
+
+Let $K=\F_2$ and let $L/K$ be a field extension of degree $d$.
+A diagonal of size $n$ consists of columns $x_1,\ldots,x_n$ and
+$y_1,\ldots,y_n$ in $L$ and a $K$-linear decoder $D\colon L\to K^n$
+such that
+\begin{equation}\label{eq:diag}
+                  D(x_i y_j)=\one_{i=j}e_i .
+\end{equation}
+Here $e_i$ is the $i$-th unit vector. Write $x(a)=\sum_i a_i x_i$ for
+$a\in K^n$, and use the same convention for other lists. By bilinearity,
+$D(x(a)y(b))=(a_i b_i)_{i=1}^n$. The largest possible $n$ is the
+ordinary subrank $Q(L)$ of multiplication over $K$. Requiring $x_i=y_i$
+for every $i$ gives the common input subrank $Q_{\rm com}(L)$.
+
+\begin{theorem}\label{thm:threshold}
+If multiplication in $L$ has a diagonal of size $n\ge7$, then
+\[
+                              d\ge 2n+2 .
+\]
+\end{theorem}
+
+For $n=7$ the bound is attained by the common input construction
+of Pullagurla~\cite[Theorem~2 and Table~2]{P}. The question of
+minimality in \cite[Section~7, item~1]{P} concerns common inputs.
+We allow the two lists in \eqref{eq:diag} to vary independently.
+The distinction matters for the proof. For a common list the decoder
+separates its squares from all the mixed products. For two different
+lists we compare the ratios $\frac{x_i}{y_i}$ at different indices.
+
+\subsection{The third list}
+Fix any nonzero linear functional $f\colon L\to K$. The form
+$(u,v)\mapsto f(uv)$ is nondegenerate, since $uL=L$ for $u\ne0$.
+Thus each coordinate of $D$ has the form $v\mapsto f(vz_k)$ for a
+unique $z_k\in L$. Equation~\eqref{eq:diag} becomes
+\begin{equation}\label{eq:triple}
+                      f(x_i y_j z_k)=\one_{i=j=k}.
+\end{equation}
+The three lists can now be permuted. Each is linearly independent,
+since $f(x(a)y_i z_i)=a_i$, and the other two expansions give the same
+identity. Write $X,Y,Z$ for their spans. Dimensions are over $K$, and
+a product of subspaces denotes the span of the products of their elements.
+
+If two lists are proportional, say $y_i=b x_i$ for every $i$, then
+$v\mapsto D(bv)$ is a common input decoder. Thus the classes of the
+$x_i^2$ are independent modulo the span of $x_i x_j$ for $i\ne j$.
+By \paperref{square}{thm:square}, this gives $\dim X^2\ge2n+2$ for
+$n\ge7$. The same argument applies to any proportional pair.
+
+\subsection{Reduction to one degree}
+By \paperref{even}{cor:minimum} and \paperref{even}{eq:N}, the least
+degree for $n$ products is at least $2n+1$ when $n>N_2=5$.
+It remains to prove the following proposition.
+
+\begin{proposition}\label{prop:ordinary}
+Let $n\ge7$ and $d=2n+1$. There are no three lists satisfying
+\eqref{eq:triple}.
+\end{proposition}
+
+We prove the proposition in two steps. At a fixed index, at least two
+pairs of suitably rescaled spans meet in codimension at most one.
+As the index varies, each such pair determines a single ratio. The
+three ratios together restrict the mixed products so strongly that
+a nonzero element and its multiple by a scalar different from one
+would have identical binary coordinates.

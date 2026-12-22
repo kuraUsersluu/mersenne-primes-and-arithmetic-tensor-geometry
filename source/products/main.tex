@@ -1,0 +1,33 @@
+\input{../common.tex}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\hits}{\mathcal H}
+\input{companions.tex}
+\begin{document}
+\title[Lucas--Lehmer products and Mersenne primes]{Lucas--Lehmer products and exact counts of Mersenne primes in intervals}
+\subjclass[2020]{Primary 11A41, 11B39. Secondary 11A07, 11Y11}
+\keywords{Mersenne primes, Lucas--Lehmer sequence, greatest common divisor, binary expansion, congruences}
+\begin{abstract}
+Let $M_d=2^d-1$ and let $s_j$ be the Lucas--Lehmer sequence starting at $s_0=4$. For a finite list of exponents $A\leq d<2A$, with $A\geq3$, the greatest common divisor of $\prod M_d$ and $\prod s_{d-2}$ equals the product of the prime values $M_d$, counted with multiplicity. Two other formulas apply to sets of exponents with no restriction on their range. We recover the exponents giving prime values from the low binary digits of the product. For a prescribed count, we give a test using binary lengths and a congruence modulo $135$. For the prime values with exponents $2^{16}<p<2^{32}$, three exponents suffice to force $m\mid945$ and $c\equiv2\pmod m$ in the relation $cM_p^2\equiv2^p\pmod m$ with $m$ odd. We also exhibit two shorter intervals with opposite count parities whose endpoint residues agree with those at $2^{32}$.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{batch}
+\input{intervals}
+\input{count}
+\input{finite}
+\input{moduli}
+\input{collisions}
+\input{limits}
+
+\begin{thebibliography}{99}
+\bibitem{GIMPS}
+Great Internet Mersenne Prime Search, \href{https://www.mersenne.org/primes/}{\emph{List of known Mersenne prime numbers}} and \href{https://www.mersenne.org/report_factors/}{\emph{PrimeNet Known Factors of Mersenne Numbers}}, data of 19 December 2026.
+\bibitem{Niwa}
+Y.~Niwa, \href{https://github.com/k8-glitch/mersenne-rigidity/blob/c3a473ca809a99f2562e134c04d0b7efa60737d1/paper/main.tex}{\emph{A $2$-adic rigidity theorem for complementary divisors of Mersenne numbers}}, manuscript, 26 August 2026.
+\bibitem{Zhou}
+H.~Zhou, \emph{The distribution of Mersenne primes} (Chinese), Acta Sci. Natur. Univ. Sunyatseni \textbf{31} (1992), no.~4, 121--122.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

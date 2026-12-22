@@ -1,0 +1,61 @@
+\section{The response and the set of available queries}\label{sec:model}
+
+Suppose a target vector $c$ has one coordinate in each of $n$ finite alphabets $G_q$, each with a distinguished symbol $0$. A query $x$ specifies a symbol $x_q\in G_q\setminus\{0\}$ at every coordinate and returns only the number of matches
+\begin{equation}\label{eq:response}
+                 Y_c(x)=\sum_q\one_{\{x_q=c(q)\}}.
+\end{equation}
+Our goal is to recover every coordinate of $c$, including the zeros. For instance, if the nonzero symbols at three coordinates are numbered from $1$ and $c=(0,2,1)$, the query $(1,2,1)$ returns $2$. It does not specify the two matching positions.
+
+For comparison, with a common alphabet of size $m\ge2$ and all symbols permitted in a query, this is black-peg Mastermind. Martinsson \cite[Theorem~1.1, p.~5]{Martinsson} gives deterministic adaptive complexity of order $\frac{n\log m}{\log n}+m$ for that problem. Here the alphabet sizes vary, queries avoid the zero symbol, and we will also control the total number of distinct queries available to the procedure.
+
+\subsection{Residue classes}
+Fix $a=\frac1{16}$, $b=\frac18$ and $L=\log X$. For each prime $X<p\le 2X$ take
+\[
+ \mathcal C(p)=\{q=kp+1\text{ prime}: k\in\N,\ p^{1+a}<q\le p^{1+b},
+                                       \ q\equiv\pm1\pmod 8\}.
+\]
+The coordinates are the primes in $\mathcal C_X=\bigcup_p\mathcal C(p)$, so $n=n_X=|\mathcal C_X|$. Each $q$ determines $p$ since $q-1<X^2$ for large $X$. Write the cyclic quotient
+\[
+ G_q=\F_q^\times/\{u:u^{2p}=1\},\qquad m_q=|G_q|=\frac k2
+\]
+additively. Here $2p\mid q-1$. For a unit modulo $q$ write $[t]_q$ for its class. Choose $\alpha_q^2=2$ in $\F_q$, possible since $q\equiv\pm1\pmod8$. The target $c_*(q)=[\alpha_q^{-1}]_q$ is independent of the choice of root since $[-1]_q=0$. In this case
+\[
+             [t]_q=c_*(q)\quad\Longleftrightarrow\quad
+               (2t^2)^p\equiv1\pmod q .
+\]
+At $t=1$ this says that $c_*(q)=0$ exactly when $q\mid 2^p-1$. Finding just the set of exponents with a zero is studied in \paperref{queries}{thm:queries}.
+
+An integer label for $x$ is a positive odd $t$ prime to $\Pi=\prod_q q$ with $[t]_q=x_q$ at every coordinate. Choose one representative unit at each $q$ and impose odd parity. The Chinese remainder theorem then gives $t<2\Pi$. Subtracting $F=\sum_q\frac1{m_q}$ from \eqref{eq:response} gives the centered response $U_c(t)$. All lower bounds apply to the vectors themselves, regardless of their labels.
+
+Write $r_q=m_q-1$ for the number of symbols allowed in a query at $q$, and $M_*=\max_q r_q$. We use
+\begin{equation}\label{eq:sizes}
+\begin{aligned}
+ n&\asymp\frac{X^{1+b}}{L^2},\qquad \min_q m_q\gg X^a,\qquad
+ M_*\asymp X^b,\\
+ \sum_q\log m_q&=(b+o(1))nL,\qquad
+ \sum_q\frac1{r_q}\sim F\sim\log\frac{18}{17}\,\frac X L .
+\end{aligned}
+\end{equation}
+For the arithmetic alphabets we assume the candidate estimates in \paperref{candidates}{thm:weights}. These follow from the shifted-prime estimate \paperref{candidates}{eq:hughes}. They give the count and the estimate of $F$. The window gives $\min_q m_q\gg X^a$ and $M_*\ll X^b$. For the reverse bound, every candidate has $k\le2(M_*+1)$. By \paperref{candidates}{lem:sieve},
+\[
+    n\ll\frac X{L^2}\sum_{k\le2(M_*+1)}\frac k{\varphi(k)}
+      \ll\frac{XM_*}{L^2},
+\]
+which gives $M_*\gg X^b$. The last inequality follows by summing $\frac k{\varphi(k)}=\sum_{d\mid k}\frac{\mu(d)^2}{\varphi(d)}$ and using the convergent product $\prod_\ell(1+\frac1{\ell(\ell-1)})$ over primes. Here $\mu$ is the M\"obius function and $\varphi$ is Euler's totient. For any fixed $\delta>0$ at most $X^{b-\delta}$ multipliers per prime satisfy $k<X^{b-\delta}$. These account for $o(n)$ coordinates, giving the logarithmic sum as $\delta\downarrow0$. Finally $\frac{m_q}{r_q}=1+O(X^{-a})$ uniformly.
+
+\subsection{Two ways to restrict the queries}
+A fixed list of queries is chosen before any responses are received. An adaptive query can use the previous responses. We count queries along a path, taking the maximum over targets, and require exact recovery for all $c\in\prod_qG_q$.
+
+\begin{theorem}\label{thm:strict-list}
+Assume \eqref{eq:sizes}. Every sequence of exact procedures using a fixed initial list and at most $o(n)$ further adaptive queries has worst-case depth at least $(2b-o(1))n$. There are procedures with one further query and worst-case depth $(2b+o(1))n$. With the entire list fixed, $(4b+o(1))n$ queries suffice and at least $(2b-o(1))n$ are necessary.
+\end{theorem}
+
+In the second formulation all queries can be adaptive. We limit the size of the set $\mathcal T$ of query vectors available across all branches, including those the current target never visits. We may choose $\mathcal T$ before recovery starts.
+
+\begin{theorem}\label{thm:catalog}
+Assume \eqref{eq:sizes} and fix $1\le\gamma\le1+b$. Every sequence of exact adaptive procedures with $\log|\mathcal T|\le X^{\gamma+o(1)}$ has worst-case depth at least $(\frac{2b}{\gamma}-o(1))n$. There is a sequence with the same restriction on $|\mathcal T|$ attaining $(\frac{2b}{\gamma}+o(1))n$. For the arithmetic alphabets at $\gamma=1$ the queries may have odd integer labels with $\log t=O(X)$. At $\gamma=1+b$ one may allow every query vector.
+\end{theorem}
+
+Section~\ref{sec:entropy} gives both lower bounds, including a bound on average depth. For each fixed integer $h\ge1$, the list in Section~\ref{sec:list} leaves at most $2^{h-1}$ targets. One query chosen after seeing the responses distinguishes them. To approach the leading constant, we let $h$ increase in stages. In Section~\ref{sec:catalog} we subdivide several blocks at once. In each row our construction requests at most one left-half count from each block.
+
+The assertions concerning numbers of queries apply to all alphabets satisfying \eqref{eq:sizes}, with one distinguished symbol at each position. The proof then uses fully independent uniform choices of nonzero symbols in place of Lemma~\ref{lem:short}. The bounds on integer labels refer to the arithmetic realization above.

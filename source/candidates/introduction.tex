@@ -1,0 +1,68 @@
+\section{Introduction}\label{sec:intro}
+
+If $p$ is an odd prime and $q$ is a prime divisor of $2^p-1$, then the order of $2$ modulo $q$ is $p$. In particular $q=kp+1$ with $k$ even. Since $p$ divides $\frac{q-1}2$, Euler's criterion gives $q\equiv\pm1\pmod8$. The primes satisfying these two conditions are natural candidates for divisors. A further necessary condition for every $d\mid k$ is
+\[
+                  2^{(q-1)/d}=(2^p)^{k/d}\equiv1\pmod q .
+\]
+Thus the set of exponents available for power residue tests depends on the small prime factors of $k$. We study their joint distribution while retaining both primality conditions.
+
+For $X<p\le2X$ and $k<X$, write $k=sv$ and $h=vp$. Then
+\[
+                    q=kp+1=sh+1 .
+\]
+The only prime divisor of $h$ exceeding $X$ is $p$. If the primes in $s$ are all greater than $z$, the same $h$ determines every valuation of $k$ at primes up to $z$. The second assertion of \cite[Theorem~12]{Hughes}, stated in \eqref{eq:hughes} below, estimates a sum over products $s$ of primes drawn from prescribed intervals. It takes the absolute value before summing over $h$. This order of summation permits a different test of the small prime factors for each $p$.
+
+Throughout this paper $p,q,\ell$ denote primes, $k$ a positive integer, and $\log$ the natural logarithm. Put $L=\log X$. Fix $0<a<b<1$ and suppose
+\begin{equation}\label{eq:range}
+   X<p\le 2X,\qquad \frac{X^a}4\le K\le4X^b,\qquad K<k\le2K .
+\end{equation}
+For $2\le z<X$ write
+\[
+                     \sm{k}=\prod_{\ell\le z}\ell^{v_\ell(k)} .
+\]
+Thus $\sm{k}$ is the largest divisor of $k$ supported on primes at most $z$. For example, $k=360$ gives $k_{\le3}=72$ and $k_{\le5}=360$. As $q-1=kp$ and $p>z$, we have $\sm{k}=\sm{(q-1)}$. Hence to model $\sm{k}$ for prime $q$ we can start with the reduced residue classes of $q$.
+
+Fix a positive integer $D$ and a reduced class $e\bmod D$. At each prime $\ell\le z$ choose a uniform unit $u_\ell$ in $\Z_\ell$ subject to $u_\ell\equiv e\pmod{\ell^{v_\ell(D)}}$, independently at different primes. This assigns equal mass to all allowed classes modulo $\ell^j$ for $j\ge\max(1,v_\ell(D))$. With $D,z$ fixed write
+\[
+ \mathbb P_e(d)=\Pr\left\{\prod_{\ell\le z}\ell^{v_\ell(u_\ell-1)}=d\right\},
+ \qquad \mathbb P_e(\mathcal D)=\sum_{d\in\mathcal D}\mathbb P_e(d)
+ \quad(\mathcal D\subset\N).
+\]
+The point $u_\ell=1$ has probability zero. For $\ell\nmid D$ and $j\ge1$, just one of the $\varphi(\ell^j)$ units is $1$ modulo $\ell^j$, so
+\begin{equation}\label{eq:tail}
+          \Pr\{v_\ell(u_\ell-1)\ge j\}=\frac1{\varphi(\ell^j)} .
+\end{equation}
+For $D=8$ the class $7$ forces $v_2(k)=1$, while the class $1$ forces $v_2(k)\ge3$. The probabilities at the odd primes are the same in both classes.
+
+Write $I=(u_0,u_1]\subset(K,2K]$ and let $|I|=u_1-u_0$. We allow the empty interval. We sum $\log q$ over the pairs for which the residue class of $q$ and the small prime factors of $k$ have been specified. Put
+\[
+ S_{p,e,d}(I)=\sum_{\substack{k\in I,\ \sm{k}=d\\
+                     q=kp+1\ {\rm prime}\\ q\equiv e\bmod D}}\log q .
+\]
+Our main term is the length of $I$ times the predicted fraction $\frac{\mathbb P_e(d)}{\varphi(D)}$. In the next theorem we first allow a relative error $L^{-\delta}$ in each such prediction. We sum the excess error after choosing $I$ separately for every $(p,e,d)$.
+
+\begin{theorem}\label{thm:rectangle}
+Assume \eqref{eq:hughes}. Fix $B,A>0$, $0<\eta<\frac12$ and $0<\delta<\frac12-\eta$. For $D\le L^B$ and $2\le z\le \exp(L^\eta)$, uniformly in \eqref{eq:range},
+\begin{equation}\label{eq:variation}
+ \sum_{X<p\le2X}\sum_{e\bmod D}^{*}\sum_{d\ge1}
+ \sup_{I\subset(K,2K]}
+ \left(
+   \left|S_{p,e,d}(I)-\frac{|I|\mathbb P_e(d)}{\varphi(D)}\right|
+       -\frac{|I|\mathbb P_e(d)}{\varphi(D)L^\delta}
+ \right)_+
+ \ll_{a,b,B,A,\eta,\delta} XK L^{-A}.
+\end{equation}
+Here $x_+=\max(x,0)$, and the star denotes the reduced residue classes.
+
+In particular, for intervals $P\subset(X,2X]$ and $I\subset(K,2K]$ of lengths at least $\frac X{L^B}$ and $\frac K{L^B}$, respectively,
+\begin{align}
+ \#\{(p,k)\in P\times I:\ kp+1\ {\rm prime},\ kp+1\equiv e\bmod D\}
+ &\sim\frac{|P|\,|I|}{\varphi(D)L\log(XK)},\label{eq:rect}\\
+ \#\{(p,k)\in P\times I:\ kp+1\ {\rm prime},\ kp+1\equiv\pm1\bmod8\}
+ &\sim\frac{|P|\,|I|}{2L\log(XK)}.\label{eq:rect8}
+\end{align}
+\end{theorem}
+
+For $D=8$ the event that no odd prime up to $z$ divides $k$ has probability of order $\frac1{\log z}$. For $\eta$ close to $\frac12$ this can be much smaller than $L^{-\delta}$. The relative term inside the positive part in \eqref{eq:variation} gives an asymptotic formula even in this case. The proof treats the integers $k$ with too few prime factors in the prescribed intervals by a second elementary sieve which keeps the full probability of the event.
+
+Section~\ref{sec:model} evaluates the model and bounds the contribution of the exceptional multipliers. Section~\ref{sec:comparison} contains the comparison with primes. Sections~\ref{sec:counts} and~\ref{sec:distribution} use \eqref{eq:hughes} to count candidates and to obtain the Dickman distribution for the product of their small factors. The sieve and moment bounds in Section~\ref{sec:bounds} and the obstruction to a product law in Section~\ref{sec:range} are independent of \eqref{eq:hughes}.

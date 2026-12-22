@@ -1,0 +1,105 @@
+\section{Equal products and the examples for Theorem~\ref{thm:full}}\label{sec:energy}
+
+After inverting the last $m$ factors, two equal products give $2m$ factors with product one. Their valuations sum to zero at each prime. We first count the representations of zero, allowing an arbitrary number $s$ of factors.
+
+\begin{lemma}\label{lem:energy}
+Let $s\geq2$ be an integer. For nonnegative functions $a_1,\ldots,a_s$ on $\Z$,
+\begin{equation}\label{eq:pairing}
+    \sum_{k_1+\cdots+k_s=0}\prod_{i=1}^s a_i(k_i)
+    \leq \prod_{i=1}^s\left(\sum_{k\in\Z}(s-1)^{|k|}a_i(k)^2\right)^{1/2}.
+\end{equation}
+When some $a_i$ vanishes identically, the whole right side is taken to be zero. If the right side is finite and a tuple making a positive contribution has at least two positive or at least two negative entries, the inequality is strict.
+\end{lemma}
+
+\begin{proof}
+First take finite supports. For each edge $ij$ of the complete graph on $s$ vertices with $i<j$, choose an integer $e_{ij}$. Set $e_{ji}=-e_{ij}$ and $k_i=\sum_{j\ne i}e_{ij}$. If the numbers $e_{ij}$ at $i$ are all nonnegative or all nonpositive, set
+\[
+    F_i\big((e_{ij})_{j\ne i}\big)=
+    a_i(k_i)\left(\frac{|k_i|!}{\prod_{j\ne i}|e_{ij}|!}\right)^{1/2}.
+\]
+In every other case set $F_i=0$. Apply Cauchy's inequality in each edge variable in turn. Each variable occurs at only two vertices, and their functions are replaced by the square roots of their sums of squares in that variable. By the multinomial theorem this gives
+\[
+    \sum_{(e_{ij})_{i<j}}\prod_i F_i \leq\prod_i\|F_i\|_2,
+    \qquad
+    \|F_i\|_2^2=\sum_k(s-1)^{|k|}a_i(k)^2 .
+\]
+
+Fix a tuple with $\sum k_i=0$. Give vertex $i$ exactly $|k_i|$ distinct objects of the sign of $k_i$. Write $w=\sum_{k_i>0}k_i$. There are $w!$ pairings of the positive objects with the negative ones. For fixed edge counts $|e_{ij}|$, the number of pairings is
+\[
+    \left(\prod_i\frac{|k_i|!}{\prod_{j\ne i}|e_{ij}|!}\right)
+        \prod_{i<j}|e_{ij}|!=\frac{\prod_i|k_i|!}{\prod_{i<j}|e_{ij}|!}.
+\]
+Each pairing determines the signed counts by directing each pair from the positive to the negative vertex. In the product $\prod_i F_i$ the coefficient for those counts is the displayed number of pairings divided by $\sqrt{\prod_i|k_i|!}$. Summing over the counts gives the coefficient
+\begin{equation}\label{eq:pairing-factor}
+ \frac{w!}{\sqrt{\prod_i |k_i|!}}
+   =\left(\frac{w!}{\prod_{k_i>0}k_i!}
+           \frac{w!}{\prod_{k_i<0}|k_i|!}\right)^{1/2}
+\end{equation}
+of $\prod_i a_i(k_i)$. Both multinomial coefficients are at least one, and one is strictly larger if either sign occurs more than once. Truncation and monotone convergence give the general case, retaining the excess at any one specified tuple.
+\end{proof}
+
+\begin{proposition}\label{prop:weighted}
+Let $s\ge2$ be an integer and $H$ large enough that the prime cutoff $P$ of Section~\ref{sec:products} exceeds one. For nonnegative functions $f_1,\ldots,f_s$ supported on $\mathcal F_H$ one has
+\begin{equation}\label{eq:weighted}
+    \sum_{r_1\cdots r_s=1}\prod_i f_i(r_i)
+       \leq K_H^{s/2}(s-1)^{s\log H/\log P}\prod_i\|f_i\|_2.
+\end{equation}
+Here $K_H$ bounds the number of valuation lists at primes $\ell\le P$ as in Section~\ref{sec:products}, and $\|\cdot\|_2$ uses counting measure.
+\end{proposition}
+
+\begin{proof}
+At each prime the constraint is $\sum_i v_\ell(r_i)=0$. Fixing the remaining valuations, apply \eqref{eq:pairing} and replace each function by the square root of its weighted sum of squares in this valuation. At the next step squaring removes the square root and introduces one further weight. The resulting inequality over all primes is
+\[
+ \sum_{r_1\cdots r_s=1}\prod_i f_i(r_i)
+       \le\prod_i\left(\sum_r (s-1)^{\Omega(r)} f_i(r)^2\right)^{1/2}.
+\]
+
+Now split each function into parts with fixed valuations at the primes up to $P$. Within a choice of parts, drop the small-prime constraints and apply the preceding argument to the remaining primes. Removing the common small-prime factors is injective on each part. By \eqref{eq:largeprimes}, the weight in each sum of squares is at most $(s-1)^{2\log H/\log P}$. The parts have disjoint supports. By Cauchy's inequality the sum of their norms is at most $\sqrt{K_H}$ times the norm of the original function. This proves \eqref{eq:weighted}.
+\end{proof}
+
+Take $s=2m$, with the first $m$ functions the indicators of the $R_j$ and the last $m$ the indicators of $R_j^{-1}=\{\frac1r:r\in R_j\}$. The left side counts ordered pairs of tuples with equal products. If $n_G(w)$ counts the occurrences of $w$ on $G$, this gives
+\[
+ \sum_w n_G(w)^2\le K_H^m (2m-1)^{2m\log H/\log P}\prod_j|R_j|.
+\]
+For a full table of equal sets this proves the upper bound in \eqref{eq:energy}. In general $|G|^2\le|\mathcal P(G)|\sum_w n_G(w)^2$, so
+\begin{equation}\label{eq:energy-dense}
+    |\mathcal P(G)|\geq\frac{|G|^2}{\prod_j|R_j|}
+                 \exp\big(-(\log(2m-1)+o(1))B\big).
+\end{equation}
+For sets of integers, both each integer and its reciprocal have the product of numerator and denominator at most $H$. Replacing $2\log H$ by $\log H$ in \eqref{eq:largeprimes} thus halves the leading upper bounds in \eqref{eq:full} and \eqref{eq:energy} for integer sets.
+
+\begin{proof}[Examples for Theorem~\ref{thm:full}]
+Put $s=2m$. Let $d$ range through large multiples of $s-1$, put $D=\lceil d\log d\rceil$ and choose $D$ different odd primes at most $d(\log d)^3$. The elementary inequality
+\[
+    \frac{4^u}{2u+1}\leq\binom{2u}u\leq(2u)^{\pi(2u)}
+\]
+suffices. Indeed each power $\ell^j\leq2u$ contributes at most one to the valuation of the binomial coefficient at $\ell$. Hence the prime counting function satisfies $\pi(x)\gg\frac{x}{\log x}$.
+
+Take $R$ to consist of the fractions with numerator and denominator each a product of $d$ of the chosen primes, all $2d$ primes distinct. With $(D)_a=D(D-1)\cdots(D-a+1)$,
+\[
+    |R|=\frac{(D)_{2d}}{(d!)^2},\qquad
+    R\subset\mathcal F_{H_d},\qquad H_d=\big(d(\log d)^3\big)^d.
+\]
+Before reduction every $m$-fold product has a numerator and a denominator made of $md$ primes with repetition allowed. Consequently
+\begin{align*}
+    \log\frac{|R|^m}{|R\cdots R|}
+    & \geq m\log\frac{(D)_{2d}}{(d!)^2}
+             -2\log\binom{D+md-1}{md}\\
+    & =2\log((md)!)-2m\log(d!)+O_m\left(\frac{d^2}D\right)
+      =(2m\log m+o(1))d .
+\end{align*}
+Here $\log(n!)=n\log n-n+O(\log(2n))$ follows by comparing the sum with its integral.
+
+For the energy, put $\frac d{s-1}$ primes on every directed edge $i\to j$ with $1\leq i,j\leq s$ and $i\ne j$. The $sd$ primes assigned to the edges are all distinct, which is possible since $D\ge sd$ for large $d$. Each prime goes into the numerator at its tail and the denominator at its head. The $s$ resulting fractions belong to $R$ and have product one. Invert the last $m$ entries. The ordered solution recovers the set of primes on every edge. Therefore
+\[
+    \frac{E_m(R)}{|R|^m}\geq
+       \frac{(D)_{sd}}{(D)_{2d}^m}
+       \frac{(d!)^s}{\big((\frac{d}{s-1})!\big)^{s(s-1)}}.
+\]
+The logarithms of the two factors are $O_m\left(\frac{d^2}D\right)$ and $sd\log(s-1)+O_m(\log d)$. For each sufficiently large $H$, choose the largest multiple $d$ of $s-1$ with $H_d\le H$. Then
+\[
+ \log H_d=d(\log d+3\log\log d)\sim\log H_{d+s-1},
+ \qquad d\sim\frac{\log H}{\log\log H}.
+\]
+This proves both lower bounds.
+\end{proof}

@@ -1,0 +1,81 @@
+\section{Intersections of two multiples}\label{sec:growth}
+
+\begin{lemma}\label{lem:shift}
+For distinct nonzero $a,b\in L$ one has
+\begin{equation}\label{eq:intersection}
+                     3\dim(aX\cap bX)\le2n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $z=\frac ba$. We first show that $X$ contains no four consecutive terms
+\[
+                  v,\quad zv,\quad z^2v,\quad z^3v
+\]
+with $v\ne0$. For any fixed $i$, let $r,s,t,u$ be the $i$-th coordinates of these four elements. Apply $D_i$ to $v(z^2v)=(zv)^2$ and $(zv)(z^3v)=(z^2v)^2$. We obtain
+\[
+                 rt=s^2,\qquad su=t^2 .
+\]
+Each of $s,t$ can be one only when the other is one. Hence $zv=z^2v$, contrary to $z\ne0,1$.
+
+The possible first terms of progressions of lengths two and three form the spaces
+\[
+        S=\{v\in X:zv\in X\},\qquad T=\{v\in S:zv\in S\}.
+\]
+We have $S+zS\subseteq X$ and $S\cap zS=zT$. Also $T+zT\subseteq S$ and $T\cap zT=0$, by the exclusion of length four. Therefore
+\[
+               2\dim S-n\le\dim T,\qquad
+               2\dim T\le\dim S .
+\]
+Since $aX\cap bX=bS$, the two inequalities give \eqref{eq:intersection}.
+\end{proof}
+
+\begin{proposition}\label{prop:growth}
+For $V\subseteq X$ with $\dim V\ge2$ one has
+\[
+              \dim VX\ge \dim V-2+\left\lceil\frac{4n}3\right\rceil .
+\]
+\end{proposition}
+
+\begin{proof}
+If $a,b$ are a basis of $V$, then $\dim VX=2n-\dim(aX\cap bX)$. This gives the assertion by Lemma~\ref{lem:shift}. In higher dimension choose a coordinate $i$ nonzero on $V$, and set $V'=\{v\in V:v_i=0\}$. The space $V'X$ is killed by $D_i$, whereas $D_i(vx_i)=1$ for some $v\in V$. Thus
+\[
+                  \dim VX\ge1+\dim V'X ,
+\]
+and we conclude by induction.
+\end{proof}
+
+Taking $V=X$ proves \eqref{eq:asym}. For the rest of the proof suppose that $n\ge7$ and $\dim X^2\le2n+1$. Then $7\le n\le9$ and
+\begin{equation}\label{eq:sizes}
+      \dim X^2=2n+1,\qquad \dim U=n+1,\qquad
+      \left\lfloor\frac{2n}3\right\rfloor=n-3 .
+\end{equation}
+
+For each $i$, the products $x_i x_r$ with $r\ne i$ form a row of the symmetric array of mixed products. Their span is
+\[
+           A_i=x_i X_i,\qquad X_i=\{v\in X:v_i=0\}.
+\]
+Since each row spans $n-1$ dimensions, \eqref{eq:intersection} gives, for $i\ne j$,
+\[
+ n+1=2(n-1)-(n-3)\le\dim(A_i+A_j)\le\dim U=n+1.
+\]
+In particular
+\begin{equation}\label{eq:two}
+                 A_i+A_j=U\qquad(i\ne j).
+\end{equation}
+
+\begin{lemma}\label{lem:rows}
+Fix $j$ and write $W=U/A_j$. On the $n-1$ indices other than $j$ set
+\[
+             p_{rs}=x_r x_s+A_j\in W\qquad(r\ne s).
+\]
+The space $W$ has dimension two. Each row spans $W$. Two different rows $r,s$ differ at some column $t$ distinct from $r,s$.
+\end{lemma}
+
+\begin{proof}
+The dimension follows from \eqref{eq:sizes}. The image of $A_r$ is all of $W$ by \eqref{eq:two}, and its omitted entry $x_rx_j$ belongs to $A_j$. If rows $r,s$ agreed in every common column, then
+\[
+             (x_r+x_s)x_t\in A_j\qquad(t\ne r,s),
+\]
+including $t=j$. These $n-2$ independent elements belong to $(x_r+x_s)X\cap x_jX$. Independence of the original columns gives $x_r+x_s\ne0,x_j$, contradicting \eqref{eq:intersection}.
+\end{proof}

@@ -1,0 +1,92 @@
+\section{Trace forms and rational restrictions}\label{sec:trace}
+
+We regard a trilinear form as a tensor on the three dual spaces. Applying three linear maps to this tensor amounts to three independent linear substitutions in the form. For a product $A=\prod_{j=1}^s L_j$ of finite field extensions of $K$, define
+\[
+       T_A(x,y,z)=\Tr_{A/K}(xyz)=
+                    \sum_{j=1}^s\Tr_{L_j/K}(x_jy_jz_j).
+\]
+
+For finite separable extensions the trace pairing identifies the output of multiplication with an element of $A^*$. Under this identification the multiplication tensor is $T_A$. The subrank bound for multiplication over arbitrary fields in \paperref{multiplication}{thm:upper} gives the upper bound below. We give the input and trace-dual columns explicitly, since they describe rational substitutions at each frequency.
+
+\begin{theorem}\label{thm:trace}
+Let $K$ have characteristic zero and $A=\prod_{j=1}^sL_j$ with $\ell_j=[L_j:K]<\infty$. Then
+\[
+                  \subrank_K T_A=\sum_{j=1}^s\left\lceil\frac{\ell_j}2\right\rceil .
+\]
+\end{theorem}
+
+\begin{proof}
+For one field $L$ of degree $\ell$, choose $\alpha$ with $L=K(\alpha)$ by the primitive element theorem for finite separable extensions. Set $b=\lceil \frac\ell2\rceil$. Choose distinct $\xi_1,\ldots,\xi_b\in K$ and the Lagrange basis polynomials $P_i$ of degree less than $b$ with $P_i(\xi_j)=\one_{i=j}$. Take $x_i=y_i=P_i(\alpha)$. Choose $z_h$ so that
+\[
+                \Tr_{L/K}(P(\alpha)z_h)=P(\xi_h)\qquad(\deg P<\ell).
+\]
+Indeed $1,\alpha,\ldots,\alpha^{\ell-1}$ form a basis, and the trace pairing is nondegenerate. For $u\ne0$ we have $\Tr_{L/K}(u\cdot u^{-1})=\ell\ne0$ in characteristic zero. If $\beta_0,\ldots,\beta_{\ell-1}$ are dual to this power basis for the trace pairing, take
+\[
+                    z_h=\sum_{r=0}^{\ell-1}\xi_h^r\beta_r .
+\]
+Since $\deg(P_iP_j)\le2b-2<\ell$, we get
+\[
+       \Tr_{L/K}(x_i y_j z_h)=P_i(\xi_h)P_j(\xi_h)=\one_{i=j=h}.
+\]
+Extend each list by zero on the other components. Putting the lists together gives the lower bound, since every term involving two different components vanishes.
+
+Conversely a diagonal of size $t$ with columns $x_i,y_j,z_h$ has output coordinates $D_h(w)=\Tr_{A/K}(w z_h)$. These give $D_h(x_i y_j)=\one_{i=j=h}$ for multiplication, so \paperref{multiplication}{thm:upper} gives the required upper bound.
+\end{proof}
+
+\subsection{Descent at each frequency}
+
+Let $E=\Q(\zeta_{\exp G})$, where $\exp G$ denotes the least common multiple of the element orders and $\zeta_n$ is a primitive $n$th root of unity. Write $\Gamma=\Gal(E/\Q)$. Its element $\zeta_{\exp G}\mapsto\zeta_{\exp G}^g$ acts by simultaneous multiplication by $g$ on characters and tuples. For a frequency $u$ let
+\[
+       H_u=\{g\in\Gamma:gu=u\},\qquad K_u=E^{H_u}=\Q(\zeta_{\ord u}).
+\]
+Here $\ord 0=1$. The action of $H_u$ preserves $S_{d,u}$. For each orbit $O$ choose a representative $\boldsymbol\chi_O$ and put $L_O=E^{\operatorname{Stab}_\Gamma(\boldsymbol\chi_O)}$. The stabilizer is contained in $H_u$ since the sum of the tuple is $u$. Thus $[L_O:K_u]=|O|$.
+
+\begin{theorem}\label{thm:rational}
+Let $d\ge1$ and use the family of Section~\ref{sec:family}. A rational tensor-valued function $Z$ on $G$ is obtainable by a fixed rational restriction of $B(c)^{\otimes d}$ if and only if, for one representative $u$ of each $\Gamma$-orbit of frequencies, $\widehat Z(u)$ is a $K_u$-restriction of
+\[
+                    T_{\prod_{O\in S_{d,u}/H_u}L_O}
+                     \qquad\text{over } K_u .
+\]
+In particular, if each $\widehat Z(u)$ is equivalent over $K_u$ on its supports to $D_{r_u}$, the criterion is
+\begin{equation}\label{eq:cap}
+ r_u\le b_d(u),\qquad
+ b_d(u)=\sum_{O\in S_{d,u}/H_u}\left\lceil\frac{|O|}2\right\rceil
+                    \quad (u\in\widehat G).
+\end{equation}
+Here the supports in the three factors are the column spaces of the three matrix flattenings. The trace form of an empty product is the zero tensor.
+\end{theorem}
+
+\begin{proof}
+The basis vectors in \eqref{eq:frequency-input} are permuted under $\Gamma$ according to their indices. A linear map in the original bases is rational exactly when its values on these vectors are equivariant under $\Gamma$. In fact the matrix is the product of the matrix of prescribed columns and the inverse of the basis matrix, so the two column permutations cancel. The scalar in \eqref{eq:frequency-input} is rational and constant on each orbit, and can be absorbed on the first factor.
+
+For fixed $u$, equivariance under $H_u$ allows the output coordinates at $\boldsymbol\chi_O$ to be chosen freely in $L_O$. Their values at the other points of $O$ must be the images under the distinct $K_u$-embeddings of $L_O$ in $E$. For three coordinates $x,y,z$ at the representative, the corresponding tensor entry is therefore
+\[
+        \sum_{\sigma:L_O\hookrightarrow E,\ \sigma|_{K_u}=\mathrm{id}}
+             \sigma(x)\sigma(y)\sigma(z)
+        =\Tr_{L_O/K_u}(xyz).
+\] Conversely any three substitutions into the product of trace forms specify the output coordinates in precisely this way. Since $Z(c)$ is rational, $\widehat Z(gu)=g(\widehat Z(u))$. Extend the choices to the other frequencies by conjugation. Independence of the choice of conjugating element follows from $H_u$-equivariance. The disjoint bases then give three rational maps. Apply Theorem~\ref{thm:trace} for the final assertion.
+\end{proof}
+
+\subsection{The square for cyclic coordinates}
+
+For use with the arithmetic groups, assume now that each $G_q$ is cyclic of order $m_q\ge3$. At frequency zero, $S_{2,0}$ consists of all $(\chi,-\chi)$. The orbits belonging to one coordinate have lengths $\varphi(e)$ for $e\mid m_q$, $e>1$, one orbit for each order. The length is odd only for $e=2$, so
+\begin{equation}\label{eq:pair-principal}
+                  b_2(0)=\sum_q\lfloor \frac{m_q}2\rfloor .
+\end{equation}
+For $\supp u=\{q\}$ use local additive indices modulo $m_q$. The pairs are $(a,u-a)$ with $a\notin\{0,u\}$. Under $H_u$ the local multipliers are all units $g\bmod m_q$ with $gu=u$. This follows from surjectivity of reduction on unit groups for divisors of $\exp G$.
+
+\begin{corollary}\label{cor:q-pairs}
+For cyclic $G_q$ of orders $m_q\ge3$, a fixed rational restriction of the square gives \eqref{eq:local} exactly when
+\[
+ t_q\le\min_{\supp u=\{q\}} b_2(u)\quad\text{for each }q,\qquad
+                    \sum_q t_q\le\sum_q\lfloor \frac{m_q}2\rfloor .
+\]
+For \eqref{eq:group} replace $t_q$ in the first inequality by $n_p$ for $q\in\mathcal C(p)$, and $\sum_qt_q$ in the second by $\sum_p n_p$. The sizes $t_q=\lfloor\frac{m_q-1}2\rfloor$ are simultaneously possible and are individually optimal when there is only one group.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:cap} to the coefficients used in Corollary~\ref{cor:complex}. At zero the $p$ block of \eqref{eq:group} has the positive multiplier $\sum_{q\in\mathcal C(p)}\frac1{m_q}$ when nonempty. At a frequency supported on $q$ the sum of the ceilings is at least
+$\lceil\frac{m_q-2}2\rceil=\lfloor\frac{m_q-1}2\rfloor$. The asserted simultaneous sizes satisfy \eqref{eq:pair-principal}. For a single odd order $m$ the zero frequency gives equality. For an even order $m$ use the frequency of order two. Its stabilizer contains inversion, which has no fixed point among the pairs because $a=0,\frac m2$ are excluded. Every orbit is even and the sum is $\frac{m-2}2$.
+\end{proof}
+
+Together with Corollary~\ref{cor:complex} this proves Theorem~\ref{thm:recovery}(iii). Two cyclic coordinates of orders $5$ and $6$ illustrate the use of the shared constant coefficient. Each on its own allows two diagonal entries. Together they allow $(t_1,t_2)=(3,2)$ since each nonzero frequency on the first group has trivial local stabilizer and $b_2(0)=2+3$. When all $m_q\ge5$ and the list is nonempty, attaining every complex maximum at once is excluded by $\lfloor \frac{m_q}2\rfloor<m_q-2$ in \eqref{eq:pair-principal}.

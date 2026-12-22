@@ -1,0 +1,88 @@
+\section{The first shift}\label{sec:short}
+
+For an interval shorter than the modulus $D$, completing a sum to length $D$ introduces frequencies up to about $\frac DR$. We average over these frequencies and over the shifts in the same estimate.
+
+\begin{lemma}\label{lem:pair}
+Let $D\mid\Pi$, $(A,D)=1$ and $H\ge1$ be an integer. Assume the prime-size and density conditions of Theorem~\ref{thm:short-crt}. Let $R\ge1$ and $J=\max(1,\frac DR)$. For arbitrary intervals $I_h$ of length $O(R)$,
+\begin{align}
+ &\frac1H\sum_{h\le H}\left|\sum_{x\in I_h}g_D(x)g_D(x+2Ah)\right|\notag\\
+ &\qquad\le\Pi^{o(1)}
+ \left[\frac R{\sqrt D}+\sqrt D\,d_D
+    \left(1+\frac{D^{1/9}}{(HJ)^{2/9}}\right)\right].\label{eq:pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+For local units $\lambda_q$ put $B_D(m,h)=\prod_{q\mid D}|b_q(\lambda_q m,2Ah)|$. Factor $D=CE$ with both $C,E$ of size $D^{\frac{1}{2}}\Pi^{o(1)}$, using the divisor choice in Section~\ref{sec:notation}. Since $B_D=d_D\sqrt{K_C K_E}$ with unit multipliers $\lambda_q,2A$, Cauchy's inequality and \eqref{eq:area} give, for any $J_0\ge1$,
+\begin{align*}
+ \frac1{HJ_0}\sum_{h\le H,\,1\le m\le J_0}B_D(m,h)
+ &\le d_D\sqrt{\mathcal M(C;J_0,H)\mathcal M(E;J_0,H)}\\
+ &\le \Pi^{o(1)}d_D\left(1+\frac{D^{1/9}}{(HJ_0)^{2/9}}\right).
+\end{align*}
+Complete the inner sum of \eqref{eq:pair} modulo $D$, numbering frequencies according to the step two. In the variable $j$ with $x=x_0+2j$, the normalized complete coefficient at $m$ is
+\[
+ \frac1D\sum_{j\bmod D}g_D(x_0+2j)g_D(x_0+2j+2Ah)e_D(mj).
+\]
+Here $e_D(y)=\exp(\frac{2\pi i y}D)$. At $q\mid D$ the substitution $j=\frac{x-x_0}2$ modulo $q$ gives a phase of modulus one and the unit $\lambda_q$ inverse to $2(\frac Dq)$ modulo $q$. By the Chinese remainder theorem the absolute value of the coefficient is $D^{-\frac{1}{2}}B_D(m,h)$. At zero frequency, \eqref{eq:local} gives $B_D(0,h)\le\Pi^{o(1)}\sqrt{\gcd(h,D)}$. Its mean is $\Pi^{o(1)}$ since
+\[
+       \frac1H\sum_{h\le H}\sqrt{\gcd(h,D)}
+             \le\sum_{\ell\mid D}\frac1{\sqrt\ell}\le2^{\omega(D)}.
+\]
+For $0<|m|\le\frac D2$ the interval sum is $O(\min(R,\frac D{|m|}))$. Use first $1\le|m|\le J$ and then $2^{i-1}J<|m|\le2^iJ$. In each range the right endpoint times the weight bound is $O(D)$. Apply the rectangle estimate up to that endpoint, reversing the sign of the local units for negative frequencies. The $O(\log(2D))$ ranges are absorbed in $\Pi^{o(1)}$, proving \eqref{eq:pair}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short-crt}]
+\emph{Interval length and factorization.}
+Write $W=\log\Pi$ and put
+\[
+     \tau=\frac{\log(1/d_\Pi)}W,\qquad
+     \xi=\min\left(\frac\epsilon4,\frac1{400}\right),\qquad
+     r=\frac13+\tau+2\xi .
+\]
+We have $\tau\le\frac19$. By partition into almost equal intervals it suffices to take $R\asymp\Pi^r$. Choose
+\[
+ \Pi=AB,\qquad A=\Pi^{1/3+o(1)},\qquad
+ H=\left\lfloor\frac{R\Pi^{-\xi}}A\right\rfloor=\Pi^{h+o(1)},
+ \qquad h=\tau+\xi .
+\]
+The shift $2A\ell$ fixes all conditions at primes dividing $A$. To use positive sums without a boundary estimate for each centered term, first compare intervals for the full product $f_\Pi$. Write $I=\{n_0+2j:1\le j\le R\}$. For every $1\le\ell\le H$, translation by $2A\ell$ sends the index range $1\le j\le R-AH$ inside $I$ and the range $1-AH\le j\le R$ onto a set containing $I$. Denote either unshifted auxiliary interval by $I'$ and its length by $R'$. Averaging over the shifts and expanding $\prod_{q\mid B}(d_q+g_q)$ gives
+\begin{equation}\label{eq:split}
+ \sum_{D\mid B}d_{B/D}\sum_{x\in I'} f_A(x)\frac1H\sum_{\ell\le H}g_D(x+2\ell A).
+\end{equation}
+These two expressions bound the original sum from below and above.
+
+\emph{Small divisors.}
+For $D\le\Pi^{\frac{3}{10}}$ complete $f_A(x)g_D(x+2\ell A)$ modulo $AD$. The zero frequency gives $\one_{D=1}R'd_A$. At exact denominator $S\mid AD$, $S>1$, the normalized coefficient is $O(\Pi^{o(1)}S^{-\frac{1}{2}})$ by the local Gauss bound at primes dividing $S$. The absolute interval sums at this denominator total $O(S\log(2S))$. Thus the error is at most $\Pi^{o(1)}\sqrt{AD}$. Dividing by $Rd_A d_D$ gives
+\[
+   \Pi^{(1/3+3/10)/2-r+\tau+o(1)}
+              =\Pi^{-1/60-2\xi+o(1)} .
+\]
+In particular $\sum_{I'}f_A\ll R d_A$. The same completion using \eqref{eq:square} gives for every $D\mid B$
+\[
+    \sum_{x\in I'}g_D(x+2\ell A)^2\le R'd_D+\Pi^{o(1)}\sqrt D .
+\]
+
+\emph{Large divisors.}
+For $D>\Pi^{\frac{3}{10}}$ apply Cauchy's inequality in $x$ in \eqref{eq:split}, using $f_A^2=f_A$. After dividing the $D$th term by $R d_\Pi$, its squared modulus is
+\[
+ \ll\frac1{R d_A d_D^2}\sum_{x\in I'}
+       \left|\frac1H\sum_{\ell\le H}g_D(x+2\ell A)\right|^2 .
+\]
+In the sum over $x$, before multiplication by the prefactor, the equal shifts contribute at most
+\[
+                       \frac1H(R'd_D+\Pi^{o(1)}\sqrt D)
+\]
+after summation over $x$. Group unequal shifts by positive difference. Each difference occurs at most $2H$ times, and the starting point of the translated interval can be chosen to maximize the absolute sum. Apply Lemma~\ref{lem:pair}. After division of the term in \eqref{eq:split} by $Rd_\Pi$ its square is bounded by
+\begin{equation}\label{eq:shiftbound}
+ \Pi^{o(1)}\left[
+ \frac1{Hd_A d_D}+\frac{\sqrt D}{HRd_A d_D^2}
+ +\frac1{\sqrt D\,d_A d_D^2}
+ +\frac{\sqrt D}{Rd_A d_D}
+       \left(1+\frac{D^{1/9}}{(HJ)^{2/9}}\right)\right].
+\end{equation}
+To compare the four terms, put $\gamma=\frac{\log D}W$, so $\frac3{10}<\gamma\le\frac23+o(1)$. The exponent of $\Pi$ in the first term is at most $\tau-h+o(1)=-\xi+o(1)$. The second term is absorbed by the last since $Hd_D\ge H d_\Pi$. For the third term use $d_D^{-1}\le D^{\frac{1}{9}}$. Its exponent is at most $\tau-\frac{7\gamma}{18}+o(1)\le-\frac1{180}+o(1)$. In the last term $\log J=(\gamma-r)_+W+O(1)$, so its exponent is at most
+\[
+ \frac\gamma2+\tau-r+
+ \max\left(0,\frac{\gamma-2h-2(\gamma-r)_+}{9}\right)+o(1).
+\]
+Both branches increase with $\gamma$, and at $\frac23$ give $-2\xi$ and $-2\xi+\frac{2\xi}9$. Taking square roots and summing over the divisors still saves a fixed power. Since $\frac{R'}R=1+O(\Pi^{-\xi})$ on both sides, this proves \eqref{eq:short}, for instance with $c_\epsilon=\frac\xi4$.
+\end{proof}

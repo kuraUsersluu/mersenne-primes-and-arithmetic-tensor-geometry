@@ -1,0 +1,24 @@
+\section{Sharpness, extensions and formal scope}\label{sec:scope}
+
+The hypotheses in Theorem~\ref{thm:square} concern a single subspace and a single family of coordinate functionals. They do not assert that the ambient field is finite, that the basis elements generate the field, or that the decoder is unique. The proof uses only multiplication in a field of characteristic two and linear algebra over $\F_2$. Consequently the theorem applies verbatim to algebraic, transcendental, finite and infinite extensions of $\F_2$. For a finite extension $L$ it gives the common-input estimate in Corollary~\ref{cor:rate}; for an arbitrary extension it gives the same inequality with $\dim X^2$ in place of the ambient degree.
+
+\subsection{The first general bound and its equality cases}
+
+The geometric-progression argument in Lemma~\ref{lem:shift} is the source of the coefficient $7/3$. It uses four consecutive terms and therefore cannot by itself distinguish the three values
+\[
+             \dim X^2=2n+1,\qquad n=7,8,9.
+\]
+The graph argument in Section~\ref{sec:graphs} is tailored to precisely this remaining range. It uses the fact that every pair of mixed-product rows spans the whole $(n+1)$-dimensional mixed space. If the product dimension is increased, the quotient in Lemma~\ref{lem:rows} can have dimension greater than two and the plane lemma no longer applies in this form.
+
+The numerical lower bound is not claimed to be optimal for every $n$. The theorem records two uniform statements that are stable under arbitrary field extension. Determining the exact minimum of $\dim X^2$ for each $n$ is a separate problem. In particular, the proof supplies no construction attaining either bound, and it gives no classification of equality.
+
+\subsection{Relation with multiplication subrank}
+
+Condition~\eqref{eq:squares} is equivalent to the existence of a common input diagonal on the span of the $x_i$. If $L/K$ is finite, the quotient maps $D_i$ extend to $L$ and yield $n$ recovered products. Conversely, any common input diagonal gives such a family after choosing its input columns. Thus Theorem~\ref{thm:square} is an obstruction for common-input reverse multiplication-friendly embeddings. It does not by itself obstruct ordinary diagonals with two independent input lists. The independent-input degree bound is proved separately in \paperref{even}{thm:field} and its binary refinement in \paperref{seven}{thm:threshold}.
+
+\subsection{Formal verification}
+
+The Lean development contains the diagonal equivalence, specialization to a finite extension, the four-term growth estimate, the binary-plane argument, the cubic-row reduction, the graph construction, and the two bounds of Theorem~\ref{thm:square}. The declarations use only the standard quotient, choice and propositional-extensionality axioms recorded by Lean. The source files are listed in the companion proof guide. The present article does not rely on a computation over a finite list of field elements.
+
+The specialization step preserves the product rank and the coordinate equations, but it is a proof of existence of a finite model rather than a canonical embedding of the original field. This distinction matters when one tries to transfer additional structure, such as a prescribed generator or a curve representation. No such additional structure is used here.
+

@@ -1,0 +1,93 @@
+\section{Complete local sums}\label{sec:local}
+
+Use $e_q(x)=\exp(\frac{2\pi i x}q)$ and extend every multiplicative character, including the principal one, by zero at the origin. Averages $\E_x$ at this prime are uniform over $\F_q$. With $\chi$ running over the characters trivial on the given subgroup, orthogonality on the units gives
+\begin{equation}\label{eq:expansion}
+ \begin{aligned}
+       P_q(x)&=\frac1{m_q}\sum_{\chi\ne1}\overline{\chi(z_q)}\chi(x),\\
+       g_q(x)&=P_q(x)+\left(\frac1{m_q}-\epsilon_q\right)
+                          \left(\frac1q-\one_{x=0}\right).
+ \end{aligned}
+\end{equation}
+Here $\chi(z_q)$ is the common value on the coset. The second line also holds at $x=0$, where $P_q(0)=0$ and $g_q(0)=\epsilon_q-d_q$.
+
+\subsection{The complete sums used below}
+For a multiplicative character $\chi$ of order $r>1$, let $P$ be a monic polynomial splitting over $\F_q$ with $\ell$ distinct roots. Suppose at least one multiplicity is not divisible by $r$. We use
+\begin{align}
+ \left|\sum_{x\bmod q}\chi(P(x))\right|&\le(\ell-1)\sqrt q,\label{eq:pure}\\
+ \left|\sum_{x\bmod q}\chi(P(x))e_q(mx)\right|&\le(\ell+1)\sqrt q
+                    \qquad(m\ne0\bmod q).\label{eq:mixed}
+\end{align}
+These are the forms of the Weil bounds in \cite[Theorem~3.3, p.~20]{Chu} and \cite[Lemma~2.2, pp.~3--4]{NathBasnet}. The multiplicity assumption excludes a constant times an $r$th power. The simple pole of $mx$ at infinity excludes an expression $h^q-h+\beta$. The pole divisor of $mx$ has degree one, $P$ has at most $\ell+1$ distinct zeros and poles including infinity, and there is one pole of $mx$ and no finite pole of $P$. The bound in the mixed case is therefore $(1+(\ell+1)+1-2)\sqrt q$.
+
+To handle several factors at translated arguments, write their characters as powers of a single character of order $q-1$, using exponents from $1$ to $q-1$. A principal factor then has exponent $q-1$ and still vanishes at its root. The product has the form $\chi(P(x))$ even at a collision of roots, where the multiplicities add. If every root multiplicity is divisible by the order, a nonzero-frequency sum is a complete additive sum with the roots removed, of absolute value at most $\ell$.
+
+\subsection{One shift}
+For $m,s\in\F_q$ take the normalized Fourier sum at frequency $m$ and shift $s$, then its squared modulus divided by $d_q^2$,
+\[
+ b_q(m,s)=\frac1{\sqrt q}\sum_{x\bmod q} g_q(x)g_q(x+s)e_q(mx),
+       \qquad K_q(m,s)=\frac{|b_q(m,s)|^2}{d_q^2}.
+\]
+We have
+\begin{equation}\label{eq:local}
+ K_q(0,0)=q(1-d_q)^2,\qquad |b_q(m,s)|\ll1\quad((m,s)\ne(0,0)).
+\end{equation}
+For $s\ne0$ expand \eqref{eq:expansion} and use \eqref{eq:pure} or \eqref{eq:mixed} at the two distinct roots. The character coefficients in $P_q$ have absolute sum at most one. The correction in \eqref{eq:expansion} has absolute sum at most two over $x$. For $s=0$ use
+\begin{equation}\label{eq:square}
+ g_q^2=(1-2d_q)g_q+d_q(1-d_q)
+       =(1-2d_q)f_q+d_q^2 .
+\end{equation}
+At $m=0$ this gives $b_q(0,0)=\sqrt q\,d_q(1-d_q)$. For $m\ne0$ the unnormalized transform of $g_q$ is $O(\sqrt q)$ by \eqref{eq:expansion} and the Gauss sum bound in \paperref{candidates}{lem:large}.
+
+\subsection{Exchange of the two variables}
+Replace $g_q$ by any real function $F$ and $d_q$ by a positive number $d$ in the definition of $K_q$. Denote the resulting function by $K$. Its Fourier transform in both variables satisfies
+\begin{equation}\label{eq:duality}
+  \frac1{q^2}\sum_{m,s}K(m,s)e_q(um+vs)=\frac1qK(v,u).
+\end{equation}
+Indeed the sum over $m$ in the expanded square forces the second argument to be $x+u$. For $y=x+s$ the remaining expression becomes
+\[
+ \begin{aligned}
+ \frac1{q^2d^2}\sum_{x,s}F(x)F(x+u)F(x+s)F(x+s+u)e_q(vs)
+ &=\frac1{q^2d^2}\left|\sum_y F(y)F(y+u)e_q(vy)\right|^2 .
+ \end{aligned}
+\]
+This is precisely the right side of \eqref{eq:duality}.
+
+We also need the restrictions to the two axes away from the origin. On $\F_q^\times$ each of $K_q(t,0)$ and $K_q(0,t)$ has a multiplicative character expansion with absolute coefficient sum $O(d_q^{-2})$. For $b_q(t,0)$ use \eqref{eq:square} and substitute $\frac xt$ for $x$ in the Gauss sums. For the other axis write $P_q=\sum_{\chi\ne1}a_\chi\chi$ as in \eqref{eq:expansion}. Substitution of $ty$ for $x$ in the product of the two character sums gives
+\begin{align*}
+ b_q(0,t)
+ &=\sum_{\chi,\psi\ne1}a_\chi a_\psi(\chi\psi)(t)
+             \frac1{\sqrt q}\sum_y\chi(y)\psi(y+1)\\
+ &\quad-\left(\frac1{m_q}-\epsilon_q\right)
+             \frac{P_q(t)+P_q(-t)}{\sqrt q}
+        -\left(\frac1{m_q}-\epsilon_q\right)^2q^{-3/2}.
+\end{align*}
+Both expansions for $b_q$ have absolute coefficient sum $O(1)$ by the complete bounds. Squaring the absolute values and dividing by $d_q^2$ gives the claim.
+
+\subsection{Two shifts}
+Keep a first shift $t$ fixed and apply the same transform to $g_{q,t}(x)=g_q(x)g_q(x+t)$. With second shift $u$ write
+\[
+ b_{q,t}(m,u)=\frac1{\sqrt q}\sum_x g_{q,t}(x)g_{q,t}(x+u)e_q(mx),
+ \qquad K_{q,t}(m,u)=\frac{|b_{q,t}(m,u)|^2}{d_q^4}.
+\]
+Thus \eqref{eq:duality} applies with $F=g_{q,t}$ and $d=d_q^2$. When $t\ne0\bmod q$ and $d_q\ge q^{-\frac{1}{9}}$ we have
+\begin{align}
+ &\E_x g_{q,t}^2\ll d_q^2,\quad K_{q,t}(0,0)\ll q,\quad
+ K_{q,t}(m,u)\ll d_q^{-4}\quad((m,u)\ne(0,0)),\label{eq:twopoint}\\
+ &\frac1q\sum_i K_{q,t}(0,i)\ll d_q^{-2},\qquad
+  \frac1q\sum_i K_{q,t}(i,0)\ll d_q^{-2}.\label{eq:axes}
+\end{align}
+In fact \eqref{eq:square} gives
+\[
+   \E_x g_{q,t}^2=d_q^2(1-d_q)^2+
+              (1-2d_q)^2\frac{b_q(0,t)}{\sqrt q}.
+\]
+For nonzero frequency expand the four factors at $0,t,u,t+u$ and use \eqref{eq:mixed}. For zero frequency and $u\ne0$, even when $u=\pm t$ at least two arguments occur just once. Thus \eqref{eq:pure} applies to the product of the four character terms. Each term containing a correction from \eqref{eq:expansion} is $O(1)$ after summation before normalization. This proves \eqref{eq:twopoint}.
+
+For the first average in \eqref{eq:axes} apply Parseval to the correlation of $g_{q,t}$,
+\[
+  \frac1q\sum_i K_{q,t}(0,i)
+       =\frac1{qd_q^4}\sum_m|b_q(m,t)|^4
+       \ll\frac1{qd_q^4}\sum_m|b_q(m,t)|^2
+       =\frac{\E_x g_{q,t}^2}{d_q^4}.
+\]
+Here $t\ne0$ permits \eqref{eq:local} at every $m$. The second average is $\frac{\E_x g_{q,t}^4}{d_q^4}$ by Parseval, and $|g_{q,t}|\le1$.

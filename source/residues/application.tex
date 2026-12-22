@@ -1,0 +1,46 @@
+\section{The splitting bound}\label{sec:application}
+
+We now prove Theorem~\ref{thm:main}. For the derivation allow both $D\mid k$ and $q\equiv e\bmod M$ in \eqref{eq:rectangle}, with $M$ fixed. Denote the $\log q$ sum for complete splitting and both congruences by $U$. Taking $M=1$ gives $U(D)$, and taking $D=2$ gives $U_e(M)$.
+
+Let $\psi$ range over the characters of $\Gal(E/K)$. On ideals prime to the ramified primes the sum $\sum_\psi\psi(\mathfrak a)$ equals $[E:K]$ if the Artin symbol is trivial and vanishes otherwise. A completely split $q$ gives exactly $m$ ideals of norm $q$, all with trivial symbol. On the pairs in \eqref{eq:rectangle}, $\frac qx\in[1,2c+\epsilon]$ for large $X$, and $\mathcal W_k(p)=1$. We therefore have
+\begin{align*}
+ [E:\Q]U\le\sum_{\mathfrak a}'&
+ \Lambda_K(\mathfrak a) f(N\mathfrak a/x)
+ \one_{N\mathfrak a\equiv e\bmod M}
+        \sum_\psi\psi(\mathfrak a)\\[-2pt]
+ &{}\times\sum_{\substack{Y<k\le cY,\ D\mid k\\N\mathfrak a\equiv1\bmod k}}
+              \mathcal W_k\left(\frac{N\mathfrak a-1}k\right).
+\end{align*}
+The prime on the sum omits ideals above the fixed bad primes. All additional prime powers and ideals of higher residue degree have nonnegative weight.
+
+Expanding the square gives the moduli $k\lcm(d,e')$ with $d,e'\le z$. Expand both congruences by orthogonality, group each primitive Dirichlet character by its conductor as in \eqref{eq:coefficient}, and take primitive parts of the products. With $\lambda$ ranging over all characters modulo $M$, this gives
+\begin{align}
+ U&\le \frac1{[E:\Q]\varphi(M)}
+ \Re\sum_\psi\sum_{\lambda\bmod M}\overline{\lambda(e)}
+       \sum_{r\le cYz^2}\mathcal A_r\sum_{\rho\bmod r}^*
+       \Psi\big((\psi((\lambda\rho)\circ N))^{\mathrm{prim}}\big)
+ \notag\\
+ &\hspace{12mm}{}+O_{f,E,M}\left(\frac{Yz^2 L^2}D\right).\label{eq:bounded}
+\end{align}
+The change to primitive characters affects only prime ideal powers supported over the removed primes or the divisors of $Mk\lcm(d,e')$. Each character thus costs $O(L^2)$ in the sum. For each $k,d,e'$ the number of characters cancels the denominators in orthogonality. The bound $|\lambda_{k,d}|\le1$ gives the displayed error, which is $o(\frac{x}{\varphi(D)L})$ since $2\xi<1$ with fixed margin.
+
+Take $\delta_1>0$ with $m\theta+\delta_1<2$. The finitely many characters $\eta=(\psi(\lambda\circ N))^{\mathrm{prim}}$ have conductor norm at most $x^{\delta_1}$ for large $X$. Take $B_1>B+3$ and then $A>B$ as in Lemma~\ref{lem:large-conductor}. Since $cYz^2\le x^\theta$, \eqref{eq:Ar-absolute} and \eqref{eq:large-conductor} bound the part with $r>L^A$ by $O(\frac{xL^{-B_1}}{\log z})$.
+
+For $r\le L^A$ each primitive Hecke character in \eqref{eq:bounded} has at most $\varphi(M)[E:\Q]$ representations. Indeed for fixed $\lambda$ we can divide it out and use Lemma~\ref{lem:principal}. The errors in \eqref{eq:small} therefore contribute at most
+\[
+ O_{E,M}\left(\max_{r\le L^A}|\mathcal A_r|\right)o(x)
+                  =o\left(\frac{x}{\varphi(D)\log z}\right).
+\]
+Only the principal character and a possible exceptional real character remain. Each has bounded multiplicity, so for these two characters alone we can replace $\mathcal A_r$ by $\one_{r\mid D}\frac{\log c}{\varphi(D)\log z}$ using \eqref{eq:Ar-average}.
+
+\smallskip
+\noindent\emph{Multipliers divisible by $D$.}
+With $M=1$, Lemma~\ref{lem:principal} gives exactly $[E\cap\Q(\zeta_D):\Q]$ principal pairs of conductor dividing $D$. Each contributes $xI_f$ before multiplication by its coefficient. For the real zero each surviving term has sign
+\[
+            -\mathcal A_1 x^\beta\widehat f(\beta)\le0
+\]
+by positivity of $f$ and $\mathcal A_1$. Dropping it proves \eqref{eq:split}.
+
+\smallskip
+\noindent\emph{A specified class modulo $M$.}
+With $D=2$, only the trivial primitive $\rho$ has conductor dividing $D$. The remaining characters come from the fixed extension $E(\zeta_M)/K$. Their real zeros stay a fixed positive distance from one, so the exceptional term is $o(x)$ before multiplication by the coefficient, regardless of the phase $\overline{\lambda(e)}$. A split prime can occur in this class only when $\zeta_M\mapsto\zeta_M^e$ fixes $E\cap\Q(\zeta_M)$, by restricting Frobenius to the intersection. For such $e$ the principal pairs in Lemma~\ref{lem:principal}, now with $\lambda$ modulo $M$, all have $\lambda(e)=1$. There are $[E\cap\Q(\zeta_M):\Q]$ of them. Substituting in \eqref{eq:bounded} and retaining the factor $\frac1{\varphi(M)}$ gives \eqref{eq:class-split} and completes the proof.

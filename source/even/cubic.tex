@@ -1,0 +1,129 @@
+\section{A plane cubic from associativity}\label{sec:cubic}
+
+We now prove the key implication in Proposition~\ref{prop:alternatives}\textup{(ii)}. Projection to $L$ can create linear dependencies. We select a basis after projection, before dividing by any element that might vanish on another factor.
+
+\begin{proposition}\label{prop:projected}
+Suppose \eqref{eq:remainder} holds as in Proposition~\ref{prop:alternatives}\textup{(ii)}. Then $L/K$ is simple if $K$ is infinite. For $K=\F_q$ we have $n\le N_q$.
+\end{proposition}
+
+Denote the projections of the elements in \eqref{eq:remainder} by the same letters. In this section $T$ and the $u_i$ are elements of $L$. The span of the complete projected list has dimension at least $\max\{n,5\}$. For a proper factor this follows from Lemma~\ref{lem:projection} and $n\ge4$. For a single field it follows from independence and $n=r\ge5$. This span is contained in
+\[
+                      K1+K T+\sum_{i\in I}K u_i.
+\]
+By Lemma~\ref{lem:generate} the elements of this last space generate $L$.
+
+\subsection{A scalar remainder}
+
+Suppose $T=c\in K$. Select a basis $1,u_1,\ldots,u_s$ from the projected list, with $s\ge n-1$. An extra column proportional to $T$ is scalar and can be omitted. The products of distinct selected columns satisfy \eqref{eq:remainder} with $T=c$. If $c=0$, dividing this relation by $u_i u_j$ as in Lemma~\ref{lem:line} gives a generator and $s+1$ distinct projective directions.
+
+For $c\ne0$, compare constant coefficients in $(u_i u_j)u_k=u_i(u_j u_k)$ on three distinct indices. They give
+\[
+                   c(A_{ij}+A_{ji})=c(A_{jk}+A_{kj}).
+\]
+Thus all pair sums equal a scalar $b$. Fix $i$. For every $j\ne i$ we have
+\[
+               u_j=\frac{(b-A_{ji})u_i+c}{u_i-A_{ji}} .
+\]
+The denominator is nonzero by independence of $1,u_i$. This gives $L=K(u_i)$. The $s-1$ scalars $A_{ji}$ are distinct, since equal scalars would give equal columns. Hence over $\F_q$ we have $n\le s+1\le q+2$. Both scalar cases imply the proposition by \eqref{eq:minpoints}.
+
+\subsection{The equation for a nonscalar remainder}
+
+Suppose $T\notin K$. Extend $1,T$ to a basis of $K1+K T+\sum_{i\in I}K u_i$ by selected columns $u_1,\ldots,u_s$. Now $s\ge\max\{n-2,3\}$. The product identities persist on the selected indices. In particular $T,u_1,\ldots,u_s$ are independent.
+
+Compare $(u_i u_j)u_k$ with $u_i(u_j u_k)$ for distinct $i,j,k$. The coefficient $A_{ji}A_{jk}$ of $u_j$ is the same on the two sides. Modulo $K u_i+K u_k$ we obtain
+\[
+            T(u_k-u_i)\equiv
+                 (A_{jk}+A_{kj}-A_{ij}-A_{ji})T .
+\]
+Apply \eqref{eq:differences} to $b_i=T u_i$. For some $R\in L$ and scalars $\alpha_i,\beta_i$,
+\begin{equation}\label{eq:Tu}
+                    T u_i=R+\alpha_i u_i+\beta_i T.
+\end{equation}
+Comparing the coefficient of $T$ in the difference shows
+\[
+                  A_{jk}+A_{kj}-\beta_k=A_{ij}+A_{ji}-\beta_i.
+\]
+Subtracting $\beta_j$ leaves an expression independent of both endpoints by symmetry. Hence for one scalar $\gamma$,
+\begin{equation}\label{eq:sym}
+                    A_{ij}+A_{ji}=\gamma+\beta_i+\beta_j .
+\end{equation}
+
+We next compute $R u_j$ for $i\ne j$. The term in $u_i$ cancels in the second line,
+\begin{align*}
+ R u_j
+   &=T(u_i u_j)-\alpha_i u_i u_j-\beta_i T u_j\\
+   &=A_{ij} T u_i+A_{ji} T u_j+T^2
+            -\alpha_i(A_{ij}u_i+A_{ji}u_j+T)-\beta_i T u_j\\
+   &=T^2+(\gamma+\beta_j)R+\eta_j u_j+\mu_j T ,
+\end{align*}
+where
+\[
+ \eta_j=(\alpha_j-\alpha_i)A_{ji}-\beta_i\alpha_j,\qquad
+ \mu_j=A_{ij}\beta_i+A_{ji}\beta_j-\alpha_i-\beta_i\beta_j .
+\]
+These coefficients are independent of the choice of $i$, since $u_j,T$ are independent. Subtracting the two formulas with $i,j$ interchanged and using \eqref{eq:sym} gives
+\begin{align*}
+        \eta_j-\eta_i
+          &=(\alpha_j-\alpha_i)(A_{ij}+A_{ji})
+                          -\beta_i\alpha_j+\beta_j\alpha_i\\
+          &=\alpha_j(\gamma+\beta_j)-\alpha_i(\gamma+\beta_i),\\
+         \mu_j-\mu_i&=\alpha_j-\alpha_i .
+\end{align*}
+Consequently $\eta_i=\alpha_i(\gamma+\beta_i)+\epsilon$ and $\mu_i=\alpha_i+\delta$ for scalars $\epsilon,\delta$.
+
+Multiply the identity for $R u_i$ by $T-\alpha_i$ and use $(T-\alpha_i)u_i=R+\beta_i T$ from \eqref{eq:Tu}. This yields
+\begin{align*}
+ R(R+\beta_i T)
+   &=T^3+\delta T^2-\alpha_i(\alpha_i+\delta)T\\
+   &\quad+(\gamma+\beta_i)(T-\alpha_i)R
+              +\bigl(\alpha_i(\gamma+\beta_i)+\epsilon\bigr)(R+\beta_i T).
+\end{align*}
+Collect the coefficients of $R$ and $T$ to obtain
+\begin{equation}\label{eq:equation}
+ \begin{aligned}
+ R^2-(\gamma T+\epsilon)R&=T^3+\delta T^2+\zeta T,\\
+ \zeta&=\beta_i\bigl(\alpha_i(\gamma+\beta_i)+\epsilon\bigr)
+                                -\alpha_i(\alpha_i+\delta).
+ \end{aligned}
+\end{equation}
+The scalar $\zeta$ is independent of $i$ because $T\ne0$. We have therefore obtained the plane cubic
+\begin{equation}\label{eq:cubic}
+                Y^2-(\gamma X+\epsilon)Y=X^3+\delta X^2+\zeta X .
+\end{equation}
+It contains $(T,R)$ and each of the rational points
+\[
+                         (\alpha_i,-\alpha_i\beta_i).
+\]
+For the latter assertion, multiply the second equality in \eqref{eq:equation} by $\alpha_i$ and move the last term to the other side.
+
+\subsection{Field generation and rational points}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:projected}]
+From \eqref{eq:Tu} we have
+\begin{equation}\label{eq:generate}
+                   u_i=\frac{R+\beta_i T}{T-\alpha_i},
+                  \qquad L=K(T,R).
+\end{equation}
+Indeed $T$ is nonscalar and the chosen basis generates $L$.
+
+Over infinite $K$ use Lemma~\ref{lem:separable} if either partial derivative of \eqref{eq:cubic} is nonzero at $(T,R)$. If both vanish and $\operatorname{char}K\ne2$, then $2R=\gamma T+\epsilon$ and $L=K(T)$. In characteristic two the vanishing $Y$-derivative gives $\gamma T+\epsilon=0$. Since $T$ is nonscalar, $\gamma=\epsilon=0$. The other derivative gives $T^2=\zeta$, and then \eqref{eq:equation} gives $R^2=\delta\zeta$. This would imply $[L:K]\le4$, contrary to $n\ge4$.
+
+Let $K=\F_q$. If two pairs $(\alpha_i,\beta_i)$ agreed, \eqref{eq:generate} would give equal $u_i$. Also at most one $\alpha_i$ is zero, since two such columns would differ by a scalar. Thus the $s$ displayed rational points are distinct. The projective closure has the additional point $O=[0:1:0]$.
+
+The cubic is geometrically irreducible. A factorization over an algebraic closure would give a polynomial root in $Y$ over $\overline K[X]$, since the equation is monic quadratic in $Y$. A root of degree at most one leaves $X^3$ uncancelled. For a root of degree $b\ge2$ its square has degree $2b>\max\{3,b+1\}$. The homogenization has no line at infinity as a component.
+
+At $O$ the derivative of the homogeneous equation with respect to the homogenizing variable equals $1$. Suppose the cubic has a singular point $(x,y)$ over $\overline K$. For every affine point $(X,Y)$, subtract the equation at $(x,y)$. The linear terms vanish by singularity, leaving
+\begin{equation}\label{eq:singular}
+ (Y-y)^2-\gamma(X-x)(Y-y)=(X-x)^2(X+2x+\delta).
+\end{equation}
+If $(X,Y)$ were also singular, interchanging the two points and subtracting would give $(X-x)^3=0$, hence $X=x$ and $Y=y$. Frobenius fixes the unique singular point, so $x,y\in K$.
+
+Every other affine rational point has $X\ne x$ by \eqref{eq:singular}. Its slope $m=\frac{Y-y}{X-x}$ determines both coordinates,
+\[
+               X=m^2-\gamma m-2x-\delta,\qquad
+               Y=y+m(X-x).
+\]
+There are at most $q$ such points. Including $(x,y)$ and $O$ gives $s+1\le q+2$, so $n\le s+2\le q+3\le N_q$.
+
+If the cubic is smooth, it is an elliptic curve with origin $O$. We count one more rational point. If all $\alpha_i$ are nonzero, add $(0,0)$. If $\alpha_i=0$ for one $i$, then $\zeta=\beta_i\epsilon$ by \eqref{eq:equation}. Were $\epsilon=0$, both partial derivatives at $(0,0)$ would vanish. Thus $\epsilon\ne0$ and we may add $(0,\epsilon)$. The curve has at least $s+2\ge n$ rational points. This proves $n\le N_q$.
+\end{proof}

@@ -1,0 +1,82 @@
+\section{The distribution of diagonal tensors}\label{sec:spectrum}
+
+Take the second record. For each $p$ set
+\[
+ A_{\mathcal B,p}(v)=\sum_{q\in\mathcal B(p)}Y_v(q),\qquad
+ H_{\mathcal B}(v)=\#\{p:A_{\mathcal B,p}(v)>0\}.
+\]
+The individual off-diagonal tests vanish throughout $\mathcal B$. With $D_N^{\rm diag}=\sum_{i=1}^N e_i^{\otimes3}$ and $\mathbf u=\sum_i e_i$, the centered table on a block is therefore
+\begin{equation}\label{eq:tensor}
+ \left(\sum_{q\in\mathcal B(p)}
+   \left(Y_{vt_{ijh}}(q)-\frac1{m_q}\right)\right)_{ijh}
+  =A_{\mathcal B,p}(v)D_N^{\rm diag}
+    -\left(\sum_{q\in\mathcal B(p)}\frac1{m_q}\right)\mathbf u^{\otimes3}.
+\end{equation}
+Keep $e_i$ for $i<N$ on each of the three factors, send $e_N$ to $-\sum_{i<N}e_i$ on the first and to zero on the other two. This annihilates the second term. Taking the direct sum of the resulting tensors gives
+\begin{equation}\label{eq:restriction}
+                 Z(v)=\bigoplus_p A_{\mathcal B,p}(v)D_{N-1}^{\rm diag}.
+\end{equation}
+In the unit equilateral normalization of \paperref{diagonal}{sec:diag-atg}, the spectral value is
+\[
+ P_{\rm ATG}(Z(v))=\frac32\log_2\big((N-1)H_{\mathcal B}(v)\big),
+                               \qquad\log_2 0=-\infty .
+\]
+Indeed every functional used there is additive on direct sums, equals one on nonzero simple tensors, and is invariant under an invertible scaling on one factor. Thus each functional takes the same value $(N-1)H_{\mathcal B}(v)$ before applying $\frac32\log_2$.
+
+\begin{theorem}\label{thm:tails}
+Assume the input of Section~\ref{sec:blocks}, use $\rho=1-\kappa$ in \eqref{eq:length}, and sample a compatible integer from $\nu$. Write
+\[
+ \pi_p=1-\prod_{q\in\mathcal B(p)}
+            \left(1-\frac1{m_q-|U_q|}\right),\qquad \Lambda=\sum_p\pi_p .
+\]
+Then $\Lambda\sim P_X\lambda_X\to\infty$ and $H_{\mathcal B}(v)/\Lambda$ tends to one in probability. For fixed $u$ in the indicated ranges,
+\begin{align*}
+ \log\nu(Z=0)&=-(1+o(1))\Lambda,\\
+ \log\nu(H_{\mathcal B}\le u\Lambda)
+       &=-(1-u+u\log u+o(1))\Lambda &&(0<u<1),\\
+ \log\nu(H_{\mathcal B}\ge u\Lambda)
+       &=-(1-u+u\log u+o(1))\Lambda &&(u>1).
+\end{align*}
+For every fixed integer $j\ge1$ we also have, in probability,
+\[
+ \frac{\#\{p:A_{\mathcal B,p}(v)=j\}}{P_X\lambda_X^j/j!}
+                          \ \longrightarrow\ 1 .
+\]
+\end{theorem}
+
+\begin{proof}
+All events depending on the counts truncated at $j+1$ have the relative estimate of Theorem~\ref{thm:lists}, since $(j+1)P_X=o(n_X/L^{1-\kappa})$. Take limit zero on the unused candidates. This permits us to work under $\mu$ throughout the proof, even for probabilities exponentially small in $\Lambda$.
+
+Under $\mu$ the events of at least one hit in the different blocks are independent Bernoulli events with parameters $\pi_p$. The first two Bonferroni bounds give
+\[
+                  0\le\lambda_p-\pi_p\le\lambda_p^2/2 .
+\]
+Lemma~\ref{lem:means} now gives $\max_p\pi_p=o(1)$ and $\Lambda\sim P_X\lambda_X$. The variance of $H_{\mathcal B}$ is at most $\Lambda$, which proves concentration. Further,
+$\sum_p\log(1-\pi_p)=-\Lambda+O(\Lambda\max_p\pi_p)$, proving the formula for $Z=0$.
+
+For a fixed real $s$ and $H=H_{\mathcal B}$,
+\[
+ K(s)=\log\E_\mu e^{sH}=\sum_p\log(1+\pi_p(e^s-1))
+                   =(e^s-1)\Lambda+o(\Lambda).
+\]
+Using Markov's inequality at $s=\log u$ gives the upper bound on either tail. For the lower bound take $0<w<u$ for the lower tail or $w>u$ for the upper tail, and set $s=\log w$. The probability with density $e^{sH-K(s)}$ has independent parameters
+$w\pi_p/(1+(w-1)\pi_p)$. Hence $H$ has mean $w\Lambda+o(\Lambda)$ and variance $O_w(\Lambda)$ under this law. For $0<\eta<|w-u|$ the event $|H-w\Lambda|\le\eta\Lambda$ lies in the desired tail and has probability $1-o(1)$ in the new law. Changing back gives a lower bound
+\[
+                 (1-o(1))\exp(K(s)-sw\Lambda-|s|\eta\Lambda).
+\]
+Let $\eta\downarrow0$ and then $w\to u$.
+
+Finally a Bernoulli variable of mean $x$ and a Poisson variable of mean $x$ have total variation distance $x(1-e^{-x})\le x^2$, by comparing their masses at one and elsewhere. Coupling the independent variables within a block therefore gives
+\[
+     \mu(A_{\mathcal B,p}=j)
+       = e^{-\lambda_p}\frac{\lambda_p^j}{j!}
+                   +O(\lambda_p/M).
+\]
+Here each probability is $O(1/M)$, and sums of independent Poisson variables are Poisson with the sum of the means. By Lemma~\ref{lem:means},
+\[
+ \frac1{P_X}\sum_p|\lambda_p^j-\lambda_X^j|
+    \ll_j \frac{\lambda_X^{j-1}}{P_X}\sum_p|\lambda_p-\lambda_X|
+       =o(\lambda_X^j).
+\]
+Since $\lambda_X\asymp L^{-1-\kappa}$, the total expected number of blocks with exactly $j$ hits is asymptotic to $P_X\lambda_X^j/j!\to\infty$. Its variance is at most its mean by independence across blocks. Chebyshev's inequality completes the proof.
+\end{proof}

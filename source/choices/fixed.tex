@@ -1,0 +1,71 @@
+\section{Fixed orders and a first adaptive choice}\label{sec:fixed}
+
+We now take $\Delta\le t<3\Delta$ and write $N=t+M$. In the rest of the proof an input with $t$ ones will be compared with a second input having the same initial residue. When a comparison uses the four largest orders and $M<\Delta$, the second input must have fewer ones if the multiplicities differ. This follows from the divisibility in \eqref{eq:two-gaps}.
+
+\begin{proposition}\label{prop:fixed}
+For $\Delta\le t<3\Delta$, fixed orders decide $z=t$ for all inputs of size $N$ precisely when $N<t+346\,232$.
+\end{proposition}
+
+\begin{proof}
+For $0\le M<346\,232$ use the four largest orders. A pair giving different decisions would have a difference of multiplicities less than $3\Delta$. Lemma~\ref{lem:four-gap} would then force $M=346\,232$.
+
+For the converse take $M=346\,232$ and fix the residue $t\bmod36$. Let $I$ be the four chosen orders. We seek a difference $H$ that uses at most $M$ entries other than one on its positive side. For $I=J=\{4,5,6,7\}$ take \eqref{eq:optimal}. For every other $I$ put
+\[
+       H=(9-3X-2X^2-X^3-2X^4-X^5)\prod_{i\in I}(2^i-X).
+\]
+In either case $H(1)=0$ and $H(0)=9\cdot2^{\sum_{i\in I}i}$ is a positive multiple of $36$ at most $\Delta$. Put
+\[
+                 E=\sum_{j\ge1}\max\{[X^j]H,0\}.
+\]
+For $I=J$ we have $E=M$. Otherwise the four roots in increasing order belong to
+\[
+               [2,8]\times[4,32]\times[8,64]\times[16,128].
+\]
+Each coefficient is affine in each root separately, so $E$ is convex in each root separately. Moving one coordinate at a time to an endpoint where $E$ is at least as large bounds $E$ by its largest value at a corner. The rows specify the first two roots and the columns the last two.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $(8,16)$ & $(8,128)$ & $(64,16)$ & $(64,128)$\\
+\midrule
+$(2,4)$  & $4\,481$  & $30\,465$  & $25\,603$ & $170\,419$\\
+$(2,32)$ & $17\,063$ & $102\,295$ & $68\,191$ & $315\,663$\\
+$(8,4)$  & $4\,361$  & $20\,132$  & $10\,996$ & $83\,796$\\
+$(8,32)$ & $8\,700$  & $62\,684$  & $52\,716$ & $345\,036$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To obtain each entry, start with $(9,-3,-2,-1,-2,-1)$ and replace the coefficients $v_j$ simultaneously by $u v_j-v_{j-1}$ at each root $u$. The calculation includes corners with repeated or unsorted roots.
+
+Write $H=H^+-H^-$ for its positive and negative parts. Add
+\[
+                       (t-H(0))+(M-E)X
+\]
+to both $H^+$ and $H^-$. The two inputs have size $N$, constant terms $t$ and $t-H(0)$, and equal answers at all the chosen orders.
+\end{proof}
+
+\subsection{One comparison suffices at the first failing size}
+The equality case of Lemma~\ref{lem:four-gap} already yields a short adaptive rule. It illustrates the gain before we determine its exact extent.
+
+\begin{proposition}\label{prop:switch}
+Let $\Delta\le t<3\Delta$ and $N=t+346\,232$. Ask for orders $7,5,6$. Use order three if $C_7<2^{43}$ and order four otherwise. These answers determine whether $z=t$.
+\end{proposition}
+
+\begin{proof}
+Suppose $F,G$ give the same replies with $F(0)=t$ and $G(0)\ne t$. For either choice of the last order, the difference $t-G(0)$ is a nonzero multiple of $\frac{\Delta}{2}$. Thus $G(0)<t$.
+
+If order four is used, Lemma~\ref{lem:four-gap} gives
+\[
+          C_7=t+346\,000\cdot128^3+232\cdot128^5
+                 <256\cdot128^5=2^{43},
+\]
+contrary to the choice. If order three is used, $C_7<2^{43}<128^7$ gives $\deg F,\deg G\le6$ and $[X^5]F\le255$. Consequently
+\[
+             H=F-G=(8-X)T(X)(9a+bX+cX^2).
+\]
+Here $a,b,c$ are integers, $b=-9a-c$ and $1\le a\le5$ since $H(0)=\frac{a\Delta}{2}\le t<3\Delta$. Comparing two coefficients gives
+\begin{align*}
+        [X^5]H&=-9a-233c\le255,\\
+        [X^2]H&=3\,536\,640a+2\,473\,984c .
+\end{align*}
+The first bound gives $c\ge-1$, so the second coefficient is at least $1\,062\,656$. Yet $F$ has only $346\,232$ entries other than one.
+\end{proof}

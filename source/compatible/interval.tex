@@ -1,0 +1,79 @@
+\section{Counting compatible integers}\label{sec:interval}
+
+We prove Theorem~\ref{thm:comparison}. In this section assume $n_X\gg XM/L^2$. The upper bound of \paperref{candidates}{lem:sieve} and the range of $q$ give
+\[
+                 n_X\asymp XM/L^2,\qquad W\asymp n_X L .
+\]
+The main estimate we need from \paperref{shifts}{thm:many}, part (ii), is the following. Assign a multiplicative coset of any subgroup at every $q$, of density $d_q$ among all residues. Given $B>0$, for sufficiently large $C_0$ in \eqref{eq:length} the proportion of integers in the interval meeting all requirements is
+\begin{equation}\label{eq:cosets}
+                    \prod_q d_q+O(\exp(-BW/L^\rho)).
+\end{equation}
+Indeed $\log q\asymp L$, $W\ge L^4$ for large $X$ and $0<\rho<1$. To obtain a relative estimate we must first bound the sum of the logarithms of the coset indices.
+
+\subsection{Small prime factors}
+For $m\ge1$ put $m_{\le z}=\prod_{\ell\le z}\ell^{v_\ell(m)}$, with $\ell$ prime. We have $l_q\mid(m_q)_{\le z}$, since $l_q$ retains only those prime powers that are individually at most $z$. Set $\theta=1/\log z$. We claim
+\begin{equation}\label{eq:smooth}
+        \sum_{m\le M}\frac m{\varphi(m)}m_{\le z}^{\theta}\ll M .
+\end{equation}
+For the multiplicative summand $f$ write $f(m)=\sum_{d\mid m}h(d)$, so
+$h(\ell^j)=f(\ell^j)-f(\ell^{j-1})\ge0$. The sum in \eqref{eq:smooth} is at most
+$M\prod_\ell(1+\sum_{j\ge1} h(\ell^j)/\ell^j)$. For $\ell>z$ the inner sum is $1/(\ell(\ell-1))$. At $\ell\le z$, writing $u=\ell^\theta$ gives
+\[
+ \sum_{j\ge1}\frac{h(\ell^j)}{\ell^j}
+   =\frac1{\ell(\ell-1)}
+      +\frac{\ell}{\ell-1}\frac{u-1}{\ell}\frac1{1-u/\ell}
+   \ll \ell^{-2}+\frac{\theta\log\ell}{\ell}.
+\]
+Here $\theta\le\frac12$ for large $X$, $u\le e$ and $u-1\ll\theta\log\ell$. Mertens' estimate $\sum_{\ell\le z}(\log\ell)/\ell\ll\log z$ proves \eqref{eq:smooth}.
+
+At $k=2m$ the number of candidates is $O((m/\varphi(m))X/L^2)$ by \paperref{candidates}{lem:sieve}, and $m_q\le M$. Thus
+\begin{align}
+  \sum_q (m_q)_{\le z}^{\theta}&\ll n_X,\notag\\
+  \sum_q\log l_q
+   &\le(\log z)\sum_q(m_q)_{\le z}^{\theta}
+       \ll n_X L^\kappa\ll W/L^\rho .\label{eq:indices}
+\end{align}
+The last step is where $\rho\le1-\kappa$ enters.
+
+Enlarge $\mathcal E$ temporarily to $\mathcal E'$ by adjoining all $q$ with
+$(m_q)_{\le z}>e^{\sqrt L}$ or $k\le M e^{-\sqrt L}$. Markov's inequality in the first line of \eqref{eq:indices}, and the fixed-$k$ estimate summed with $\sum_{m\le t}m/\varphi(m)\ll t$ in the second case, give
+\[
+ |\mathcal E'|\ll XM e^{-6\sqrt L}
+       +n_X e^{-L^{1/2-\kappa}}+n_X e^{-\sqrt L}
+                    =o(n_X/L^\rho).
+\]
+
+\subsection{From cosets to the allowed sets}
+Fix one event in part (i), with classes prescribed on $\mathcal S$. For the moment choose allowed classes on $\mathcal E'\setminus\mathcal S$ as well, respecting any required misses there. Outside $\mathcal S\cup\mathcal E'$ start with the character conditions alone. These impose $[v]_q\in l_qG_q$, a subgroup condition of index $l_q$. At a position with a specified class the index is $m_q$. In both cases the density among residues is $1-1/q$ divided by the index.
+
+The extra exclusions outside $\mathcal S\cup\mathcal E'$ are $U_q$ for the second record and the empty set for the first record. Adjoin $0$ to the exclusions where a miss is required. In the independent model, given the initial cosets, the local exclusion probabilities satisfy
+\begin{equation}\label{eq:tiny}
+ a_q\le\frac{(|U_q|+1)l_q}{m_q}\ll e^{-6\sqrt L},
+                 \qquad A=\sum a_q\ll n_X e^{-6\sqrt L}.
+\end{equation}
+Indeed $|U_q|\le M e^{-8\sqrt L}$, $l_q\le e^{\sqrt L}$ and $m_q>\frac12 M e^{-\sqrt L}$. Outside $\mathcal E'$ the initial target is absent from $U_q$, so these exclusions give exactly \eqref{eq:allowed} and the required misses.
+
+Take $h=\lceil n_X/L^\rho\rceil$. For an intersection of at most $h$ exclusion events, expand the excluded part of each coset into disjoint full classes. In each choice, writing $d$ for the product density, we have
+\[
+  -\log d\ll\sum_q\frac1q+\sum_q\log l_q+
+                  (|\mathcal S|+|\mathcal E'|+h)L
+       \le B_1 W/L^\rho
+\]
+for a fixed $B_1$, by \eqref{eq:indices}. The sum over $1/q$ is $O(1/L)$ by \paperref{candidates}{lem:sieve}. Use \eqref{eq:cosets} with $B=B_1+2$. Each such choice, and hence each nonempty intersection with the initial coset requirements, has relative error $O(\exp(-2W/L^\rho))$.
+
+Apply Bonferroni at $h-1,h$ as in Lemma~\ref{lem:selective}. Relative to the probability of all the requirements the error is
+\[
+ \ll \exp(3A-2W/L^\rho)
+       +e^{2A}\left(\frac{eA}h\right)^h
+      \ll\exp(-cW/L^{\rho+1/2}).
+\]
+For the second term use $\log(h/(eA))\ge5\sqrt L$ when $A>0$, and
+$h\sqrt L\asymp W/L^{\rho+1/2}$. Sum over the disjoint choices on $\mathcal E'\setminus\mathcal S$. The denominator for conditioning on compatibility is the same estimate with no extra requirements. It is positive since $c_*$ is allowed everywhere. Under independent uniform residues, each allowed class has $2p$ representatives, so the conditional law is exactly $\mu$. Taking the quotient proves (i), with impossible events having probability zero in both models.
+
+\subsection{All the hit indicators}
+Under $\mu$, outside $\mathcal E'\cup\mathcal S$ a hit has probability at most $l_q/(m_q(1-a_q))\ll e^{-6\sqrt L}$, using \eqref{eq:tiny} with no required misses. If $T$ counts hits on these coordinates, independence gives
+\[
+  \mu(T\ge h)\le\E_\mu\binom Th
+       \le\frac{(O(n_X e^{-6\sqrt L}))^h}{h!}\ll\epsilon_X
+\]
+after decreasing $c$ if necessary. For $T<h$, specify the classes on $\mathcal E'\cup\mathcal S$, the $T$ additional zero classes, and misses at all remaining positions. These disjoint events are covered by (i) with $C$ increased by a fixed constant, which is allowed in choosing $C_0$. Relative errors sum to $O(\epsilon_X)$ in absolute value. Taking the complement bounds the omitted $\nu$-probability by $O(\epsilon_X)$ as well. Forgetting the extra classes cannot increase the supremum of the probability differences over events. This proves (ii) and completes the proof of Theorem~\ref{thm:comparison}.

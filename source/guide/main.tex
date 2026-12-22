@@ -1,0 +1,164 @@
+\input{../common.tex}
+\begin{document}
+\title[Guide to the collection]{Mersenne primes, residue tests\\and arithmetic tensor geometry}
+\pagenumbering{roman}
+\pagestyle{plain}
+\maketitle
+
+\section*{Two counts of exponents}
+Write $M_p=2^p-1$. Zhou's conjecture concerns the number
+\[
+ Z_j=\#\{p:2^{2^j}<p<2^{2^{j+1}},\ M_p\text{ prime}\}.
+\]
+The prediction is $Z_j=2^{j+1}-1$ for every integer $j\ge0$. The first four counts are $1,3,7,15$. The first two papers give exact tests for the next equality $Z_4=31$. The products and sums in those tests have yet to be evaluated.
+
+A different count arises from looking for divisors. For each prime $X<p\le2X$ consider primes $q=kp+1$ in the window
+\[
+            p^{\frac{17}{16}}<q\le p^{\frac98},\qquad
+            q\equiv\pm1\pmod8.
+\]
+Call this set $\mathcal C(p)$. Write $A_p$ for the number of $q\in\mathcal C(p)$ dividing $M_p$. One exponent with two such divisors contributes two to $\sum_p A_p$ and one to $H=\#\{p:A_p>0\}$. A positive $A_p$ certifies compositeness for large $p$. When $A_p=0$, factors outside the window are still possible.
+
+\subsection*{One coordinate in a table of tests}
+At a candidate $q$ the condition $q\mid M_p$ is the case $t=1$ of
+\[
+                      (2t^2)^p\equiv1\pmod q .
+\]
+For a unit $t$, the test depends only on its class in the cyclic group
+$G_q=\F_q^\times/\{u:u^{2p}=1\}$. Write this group additively and choose $\alpha_q^2=2\bmod q$. Then the test holds exactly when
+\[
+                 [t]_q=[\alpha_q^{-1}]_q=:c_*(q).
+\]
+In particular $q\mid M_p$ if and only if $c_*(q)=0$.
+
+For example, take $p=1\,679\,653$ and $q=10\,077\,919=6p+1$. These are primes in the stated range, as one can check by trial division and taking integer powers. Repeated squaring gives $2^p\equiv1$ and $3^{2p}\equiv806\,360\bmod q$. Thus $c_*(q)=0$ and $[3]_q\ne0$. Since $|G_q|=3$, its classes are $0,[3]_q,[9]_q$.
+
+Suppose a query $x$ returns just the number $Y_c(x)$ of coordinates where its chosen classes equal a target $c$. Take queries $x,x'$ agreeing away from $q$, with $x_q=[3]_q$ and $x'_q=[9]_q$. Then
+\[
+ Y_c(x)-Y_c(x')=\one_{c(q)=[3]_q}-\one_{c(q)=[9]_q},\qquad
+ \big(Y_c(x)-Y_c(x')\big)^2=\one_{c(q)\ne0}.
+\]
+The two queries detect the zero class without using it at $q$. Papers 11--12 and 18--20 study ways to extract information of this kind from many coordinates at once.
+
+\medskip
+\noindent The following pages link to the twenty-three papers. Each has its own numbering. The file \texttt{Proofs.md} links the statements to their Lean proofs and gives the scope of the separate calculations.
+
+\clearpage
+\newcommand{\entry}[3]{\par\medskip\noindent\href{#2.pdf}{\textbf{#1.\enspace #3.}}\enspace\ignorespaces}
+\section*{I. Exact counts and power sums}
+
+\entry{1}{products}{Lucas--Lehmer products}
+For a list in $[A,2A)$ with $A\ge3$, one greatest common divisor gives the product of the prime values $2^d-1$ with multiplicity. The test for $Z_4=31$ uses sixteen binary lengths and a congruence modulo $135$.
+
+\entry{2}{powers}{Power sums on a geometric progression}
+For prime $p>2$ the number of unordered coprime factorizations of $M_p$ is a power of two, equal to one exactly when $M_p$ is prime. Given $Z_4\bmod36$ from Paper 1, five power sums test $Z_4=31$. A bound from proper divisors reduces the required precision from $105$ to $96$ bits. Both tests sum over all prime exponents in the interval. Both costs are optimal in the respective multiset models for orders one through seven, even adaptively.
+
+\entry{3}{choices}{Four exact power sums}
+With the same residue, four exact sums of orders at most seven decide whether $N$ powers of two include exactly $31$ ones if and only if $N<38\,094\,999$. The exclusions in Paper 2 leave $148\,565\,704$ exponents. A further $110\,470\,706$ exclusions would meet this threshold.
+
+\section*{II. Multiplicative orders and prime pairs}
+
+\entry{4}{orders}{Small prime divisors of multiplicative orders}
+For an odd prime $q$, the order of $2$ modulo $q$ equals a prime $p$ precisely when $q\mid M_p$. A joint law for the small prime factors of the order and of $q-1$ gives an unconditional upper bound $O(\frac{x}{\log x\log\log x})$ for the number of such $q\le x$.
+
+\entry{5}{candidates}{Small prime factors of the multiplier}
+For prime pairs $p,kp+1$, a distribution theorem for $k$ under a stated estimate of Hughes yields bounds in mean over $p$ for $\#\mathcal C(p)$ and $\sum_{q\in\mathcal C(p)}\frac2k$.
+
+\entry{6}{residues}{Power residues and weighted bounds}
+For $Y<p<Y^2$ the weight $\frac2{q-1}$ of divisors in the window sums to $O(\frac1{\log\log Y})$ unconditionally. Under the estimates of Paper 5, nine power tests exclude more than $26.616\%$ of the weight $\frac2k$ on $X<p\le2X$ for all large $X$.
+
+\entry{7}{shifts}{Cosets on short intervals}
+Character estimates give interval lengths sufficient to realize prescribed classes. A finite correction gives exact probabilities on small sets of coordinates and supplies weights for Paper 17.
+
+\clearpage
+\section*{III. Tensor restrictions and valuations}
+
+Given an algebra $A$ over $K$, write $Q_K(A)$ for the largest number of scalar products obtainable by one multiplication in $A$ and three linear maps. For lists of inputs $x_i,y_j$, the output map must satisfy
+\[
+                  D(x_i y_j)=\one_{i=j}e_i .
+\]
+For one field $L$ of degree $d$, the products $x_1y_j$ with $j\ne1$ are independent and lie in $\ker D$. Thus $2r-1\le d$ for $r$ scalar products. Papers 8--10 can be read independently of the prime counts.
+
+\entry{8}{multiplication}{Subrank of multiplication in products of fields}
+For a finite product of field extensions the upper bound is $\sum_j\lceil\frac{[L_j:K]}2\rceil$. An equality in just one projected rank splits a product attaining this bound. In degree $2n+1$ the bound $n+1$ is attained exactly for simple extensions with at least $n$ elements in $K$. The description of all possible input lists uses interpolation at $n$ finite points and at infinity.
+
+\entry{9}{even}{Subrank in even degree and rational points on plane cubics}
+Over $\F_q$, let $N_q$ be the largest number of rational points on an elliptic curve. Then
+\[
+                    Q_{\F_q}(\F_{q^{2n}})=n
+                           \quad\Longleftrightarrow\quad n\le N_q .
+\]
+Different lists are allowed, and one common list suffices at equality. In particular $N_2=5$. Over infinite fields, equality for $n\ge3$ is equivalent to simplicity. A product attains its bound precisely when each factor does.
+
+\entry{10}{series}{Small products of two spaces of rational functions}
+Let $\dim VW=s+t-1+\gamma$ for systems of dimensions $s,t$. When $\gamma\le\min(s,t)-3$, the joint image is a curve of arithmetic genus at most $\gamma$. For nonproportional systems one more value of $\gamma$ is allowed. Seven binary labels force a product dimension of at least sixteen.
+
+\entry{11}{tensors}{Fixed rational restrictions of group tensors}
+The same three linear maps must work for every target. At each frequency rationality collects the characters into Galois orbits. Each orbit gives a field extension, so the multiplication formula of Paper 8 computes the subrank at that frequency. The arithmetic table avoids the label $1$ but may use the zero class at some coordinates.
+
+\entry{12}{grids}{Grids of nonzero classes}
+For orders at least five, two fixed rational matrices turn a grid of responses into a diagonal matrix. Its zero diagonal entries locate the hits even though every query avoids zero.
+
+\entry{13}{matching}{Entropy of collinear tensors}
+Each prime power in an integer contributes a share of its logarithm. This paper determines the asymptotic support cost of distinguishing a single share from a split. The resulting inequalities admit every candidate count.
+
+\subsection*{Two uses of a diagonal}
+In Paper 11 the diagonal is a tensor obtained after a Fourier transform. Paper 12 constructs a diagonal matrix directly from allowed queries. Paper 13 uses a different feature of a tensor, the distribution of mass on its support. Its arithmetic application returns to the count in Paper 1.
+
+\clearpage
+\section*{IV. Labels and compatible targets}
+
+\entry{14}{heights}{Products of rationals of bounded height}
+The size of a product set controls the number of distinct labels a table needs. The extremal loss changes when some tuples are deleted. Conditional entropy gives the constant for a fixed retained proportion and describes the transition for exponentially small deletions.
+
+\entry{15}{diagonal}{Diagonal perturbations}
+A common multiplier can change the diagonal tests at any chosen subset of a large family of candidates while preserving all the off-diagonal tests. A divisibility argument then gives an integral comparison modulo two. Papers 5 and 6 supply the estimates for the size of the family.
+
+\entry{16}{collisions}{Collisions in residue tables}
+Suppose no off-diagonal entry repeats the diagonal test at $X^{\frac98-o(1)}$ primes. Then the exponent of the side length is strictly below $\frac18$ if one list consists of integers at most $X^C$ with $C<\frac14$, or rationals of height at most $X^C$ with $C<\frac1{10}$.
+
+\entry{17}{compatible}{Simultaneous tests on short intervals}
+Multiplying every label by $v$ replaces $c_*(q)$ by $c_*(q)-[v]_q$. Keep the low-order character values fixed and, optionally, all off-diagonal tests. Under a lower bound on the number of candidates, every locally possible list of first hits occurs for an odd $v$ in the stated interval. Positive rational weights give exact joint probabilities on small sets of coordinates.
+
+\section*{V. Approximation and recovery}
+
+\entry{18}{approximation}{Polynomial approximation}
+Under the stated marginal conditions, one auxiliary coordinate per distinguished coordinate can double the degree needed to estimate a function of the zero indicators. If one nonzero class is excluded at every distinguished coordinate, the degree equals the Boolean degree. Paper 17 realizes the required laws in the arithmetic application.
+
+\entry{19}{queries}{Detecting exponents with a hit}
+Write $P_X$ for the number of prime exponents in $(X,2X]$. Under the candidate estimates, counting the exponents with a hit requires at least $(\frac14-o(1))P_X$ fixed queries. Locating all of them takes at most $(\frac12+o(1))P_X$. Restrictions on the targets or the decoder yield sharp results in separate models.
+
+\entry{20}{recovery}{Recovering the entire target}
+Here $n$ counts candidate divisors. Under the stated alphabet estimates the sharp number of queries is $(\frac14+o(1))n$ for a fixed list followed by one adaptive query, and $(\frac29+o(1))n$ with unrestricted adaptation. A bound on the total number of distinct queries gives the intermediate constants.
+
+\clearpage
+\section*{VI. Binary product spaces}
+
+\entry{21}{square}{The dimension of a product space over the binary field}
+For a binary subspace whose squares are independent modulo mixed products, the product dimension is at least $\lceil7n/3\rceil-2$, and at least $2n+2$ for $n\ge7$. The proof uses geometric-progression exclusion, a binary plane lemma, cubic products and a graph annihilator.
+
+\entry{22}{seven}{The binary threshold for seven products}
+For $n\ge7$ products, two independently chosen input lists require
+degree at least $2n+2$. Seven products first occur in degree sixteen.
+In degree eighteen the subrank is seven or eight. The displayed seven
+pairs cannot be extended by an eighth pair, even with a new decoder.
+
+\entry{23}{asymptotic}{A coding bound for ordinary binary subrank}
+A diagonal yields a binary code in which field multiplication forces
+a lower bound on every nonzero weight. Counting words on a sphere
+gives a finite estimate with a logarithmic error. The second linear
+programming bound of McEliece, Rodemich, Rumsey and Welch then gives
+$\limsup_{d\to\infty}\frac{Q_d}{d}<0.42141749$.
+
+\section*{Reading the binary papers}
+Paper 21 treats one common input space. Paper 22 compares the column
+ratios of different inputs. Its Lemma~3.1 applies in every extension
+degree and supplies the comparison used in Paper 23. The last two
+papers concern exact linear recovery. Their bounds concern the
+dimension of a diagonal in field multiplication. A count of Mersenne
+primes would require additional information on the arithmetic tests.
+
+\section*{Reading the arithmetic conclusions}
+Papers 4 and 6 bound actual divisors, and Paper 5 estimates the supply of possible divisors. Papers 11--12 and 18--20 describe the information carried by test responses when those responses are available. Paper 17 varies a common multiplier. To infer a count for $M_p$ from that distribution one would need control at the particular multiplier $v=1$. The last section of each paper specifies the information its argument retains and the further estimates needed in its applications.
+\end{document}
+

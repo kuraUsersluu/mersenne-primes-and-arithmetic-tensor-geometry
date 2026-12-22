@@ -1,0 +1,88 @@
+\section{Off-diagonal entries of class zero}\label{sec:intro}
+
+Let $X$ be large, $L=\log X$, $b=\frac18$ and $M=X^b$. We consider the set $\mathcal C_X$ of primes $q$ for which a prime $X<p\le2X$ and an integer $k$ satisfy
+\[
+       q=kp+1,\qquad p^{17/16}<q\le p^{9/8},\qquad q\equiv\pm1\pmod8.
+\]
+The exponent $p$ is unique since $q-1<X^2$. The condition on $q$ modulo eight ensures that $2$ is a square modulo $q$. Write
+\[
+  G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad m_q=|G_q|=\frac k2<M .
+\]
+For a positive rational unit $r$ at $q$, let $[r]_q$ be its class in $G_q$. The group is written additively. Throughout the paper the two lists $r_1,\ldots,r_N$ and $s_1,\ldots,s_N$ consist of positive rationals whose reduced numerators and denominators are prime to every candidate.
+
+For each $q$ count the entries of class zero, including the $N$ diagonal entries,
+\begin{equation}\label{eq:D}
+ D_q=\#\left\{(i,j,h):1\le i,j,h\le N,\
+          \left[\frac{r_i s_j}{r_hs_h}\right]_q=0\right\}.
+\end{equation}
+A triple is off the diagonal if its three indices are not all equal. For a target $c(q)\in G_q$ the test at an entry of class $x$ is $\one_{x=c(q)}$. The original divisibility test corresponds to $c_*(q)=[\alpha_q^{-1}]_q$ with $\alpha_q^2=2$ in $\F_q$. Indeed for every rational unit $t$ at $q$,
+\[
+ [t]_q=c_*(q)\quad\Longleftrightarrow\quad
+ (\alpha_q t)^{2p}=1\quad\Longleftrightarrow\quad (2t^2)^p=1
+ \quad\text{in }\F_q .
+\]
+Both roots give the same class since $[-1]_q=0$. Every class-zero entry gives exactly $\one_{c(q)=0}$ for any target $c(q)$. Thus $D_q-N$ counts the off-diagonal copies of the diagonal test. If this count is positive, changing the diagonal at $q$ must also change each of those copies. Under the prime pair estimate in \paperref{candidates}{eq:hughes}, the construction in \paperref{diagonal}{thm:diag-Q-realization} attains $D_q=N$ on $\gg \frac{X^{9/8}}{L^2}$ primes. We study the cost in the size of the labels, without restricting the number of distinct rational quotients.
+
+\begin{theorem}\label{thm:integer}
+Suppose the $r_i$ are positive integers at most $X^C$ with $0<C<\frac14$. Put $d=\lceil(1-4C)^{-1}\rceil$.
+\begin{enumerate}[(i)]
+\item If $D_q=N$ at $X^{9/8-o(1)}$ primes in $\mathcal C_X$, then
+\begin{equation}\label{eq:poly-penalty}
+                       N\le X^{1/8-1/(48d)+o(1)}.
+\end{equation}
+\item If the $r_i$ are distinct and $N=X^{1/8+o(1)}$, then for every $0<\epsilon<\frac9{304d}$,
+\begin{equation}\label{eq:robust}
+              D_q-N\ge N X^\epsilon
+\end{equation}
+except at $O_{C,\epsilon}(X^{9/8-\epsilon})$ candidate primes. Repetitions in the second list are allowed.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:rational}
+Let each $r_i$ have height at most $X^C$ with $0<C<\frac1{10}$, where the height of a reduced fraction is the larger of its numerator and denominator. Under the hypothesis on $D_q$ in Theorem~\ref{thm:integer}(i), one has $N\le X^{1/8-\delta_C+o(1)}$ for some $\delta_C>0$. Under the distinctness and size hypotheses in (ii), \eqref{eq:robust} holds with the same exceptional set bound for all sufficiently small $\epsilon>0$ depending on $C$. Explicit choices are given in \eqref{eq:fraction-optim}.
+\end{theorem}
+
+Both theorems hold with the lists exchanged. Neither uses a lower bound on the number of candidates. In Section~\ref{sec:random} we allow larger labels, of height $\exp(O(L\log L))$, by fixing their exponent vectors before sampling the primes that occur in their factorizations.
+
+\subsection{One large character sum}
+The same counting argument gives both the bound on $N$ and the lower bound for $D_q-N$. For each character $\chi$ of $G_q$, write
+\[
+ R_q(\chi)=\sum_i\chi([r_i]_q),\qquad
+ S_q(\chi)=\sum_j\chi([s_j]_q),\qquad
+ V_q(\chi)=\sum_h\chi([r_hs_h]_q).
+\]
+The maximum that will be estimated over primes is
+\[
+              B_q=\frac1N\max_{\chi\ne1}|R_q(\chi)|.
+\]
+\begin{lemma}\label{lem:count}
+For every candidate $q$,
+\begin{equation}\label{eq:absD}
+            \left|D_q-\frac{N^3}{m_q}\right|\le NB_q D_q .
+\end{equation}
+If $D_q=N$, each list of classes $[r_i]_q$, $[s_i]_q$, $[r_i s_i]_q$ has distinct entries. If in addition $N^2\ge2M$, then $B_q\ge\frac N{2M}$.
+\end{lemma}
+\begin{proof}
+By orthogonality,
+\[
+ D_q=\frac1{m_q}\left(N^3+
+        \sum_{\chi\ne1}R_q(\chi)S_q(\chi)\overline{V_q(\chi)}\right).
+\]
+The number of pairs $j,h$ with $[s_j]_q=[s_h]_q$ is at most $D_q$, by setting $i=h$ in \eqref{eq:D}. The number of pairs $i,h$ with $[r_is_i]_q=[r_hs_h]_q$ is also at most $D_q$, by setting $j=i$. Thus
+\[
+         \sum_\chi|S_q(\chi)|^2\le m_qD_q,\qquad
+         \sum_\chi|V_q(\chi)|^2\le m_qD_q.
+\]
+Cauchy's inequality proves \eqref{eq:absD}. If $D_q=N$, both pair counts must equal $N$. Taking $j=h$ proves distinctness for the first list as well. Now
+$B_q\ge\frac N{m_q}-\frac1N\ge\frac N{2M}$.
+\end{proof}
+
+For later use, suppose $N=X^{b+o(1)}$ and $B_q\le X^{-\epsilon'}$ with $0<\epsilon'<b$. Then
+\begin{equation}\label{eq:largeD}
+              D_q\ge \frac{N^3}{m_q(1+NX^{-\epsilon'})}
+                   \ge NX^{\epsilon'+o(1)}.
+\end{equation}
+This implies \eqref{eq:robust} for every $\epsilon<\epsilon'$. If the lists $([s_i]_q)_i$ and $([r_is_i]_q)_i$ have maximum multiplicity $X^{o(1)}$, the two pair counts in the proof are at most $NX^{o(1)}$. In that case the same calculation gives
+\[
+           D_q=\frac{N^3}{m_q}\big(1+O(X^{-\epsilon'+o(1)})\big).
+\]

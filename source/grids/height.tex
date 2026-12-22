@@ -1,0 +1,98 @@
+\section{Integer labels from products of intervals}\label{sec:height}
+
+The Chinese remainder theorem realizes any prescribed vector of classes. To apply \eqref{eq:additive} it suffices to find a basis of evaluations among the points with small labels. We show that these points already give the correct second moment of every additive function up to a small relative error.
+
+Let $W=\log\Pi$, and let $L\to\infty$ with $c_1L\le\log q\le c_2L$ for all $q\mid\Pi$, where $c_1,c_2>0$ are fixed. Thus $W\asymp nL$. In the arithmetic application $L=\log X$. For a fixed constant $C$ write
+\begin{equation}\label{eq:height}
+             \lambda_C=\frac{(\log 2)W}{\log L-\log\log L-C}.
+\end{equation}
+
+\begin{theorem}\label{thm:height}
+Assume $c_1L\le\log q\le c_2L$ for every $q\mid\Pi$, and $W\ge L^2$. Fix $B,c_3>0$. At each prime prescribe a cyclic interval $I_q$ of length $\ell_q$ with
+\[
+                   \sum_q\log\frac{m_q}{\ell_q}\le c_3 n.
+\]
+For sufficiently large fixed $C$ depending only on $B,c_1,c_2,c_3$, every interval $\mathcal I$ of $R$ consecutive odd integers with $\log R\ge \lambda_C$ satisfies
+\begin{equation}\label{eq:boxes}
+ \frac{\#\{v\in\mathcal I:(v,\Pi)=1,\ [v]_q\in I_q\ \text{for all }q\}}R
+  =\prod_q\left(\left(1-\frac1q\right)\frac{\ell_q}{m_q}\right)
+                 (1+O(e^{-Bn})).
+\end{equation}
+
+In particular, with $C$ depending only on $c_1,c_2$, the matrix of Theorem~\ref{thm:strict} and the three-factor grid of \eqref{eq:three} with balanced interval lengths can be constructed with the evaluation bases of \eqref{eq:additive} and distinct positive odd integer labels satisfying
+\[
+                  \log\max_i\{r_i,s_i\}\le \lambda_C+O(1).
+\]
+The same holds for Theorem~\ref{thm:indicator} when every $m_q\ge9$. For $W<L^2$ the Chinese remainder theorem gives $\log\max_i\{r_i,s_i\}=O(W)$.
+\end{theorem}
+
+\subsection{Local weights and interval counts}
+Fix $B_*>0$. Since $W\ge L^2$ and $\frac WL\ge c_1 n$, we may use \paperref{shifts}{eq:many-character} with $\kappa=1$ and $B_0=\frac{B_*}{c_1}$. For $C$ sufficiently large and $\log R\ge \lambda_C$, every character $\chi$ modulo $\Pi$, extended by zero on nonunits, satisfies
+\begin{equation}\label{eq:characters}
+ \left|\frac1R\sum_{v\in\mathcal I}\chi(v)
+     -\one_{\chi=\chi_0}\frac{\varphi(\Pi)}{\Pi}\right|\le e^{-B_*n},
+\end{equation}
+where $\chi_0$ is the principal character. We need a bound for a product of interval indicators. The expansion of a single indicator can have a large sum of absolute coefficients. We first use functions for which this sum is bounded, then write each indicator as a sum of such functions with decreasing means.
+
+For a function $w$ on a cyclic group of order $m$ put
+\[
+ \widehat w(j)=\frac1m\sum_x w(x)\exp(-2\pi\mathrm i \frac{jx}m),\qquad
+ \|\widehat w\|_1=\sum_j|\widehat w(j)|.
+\]
+Extend $w_q([v]_q)$ by zero at $q\mid v$. If $\|\widehat w_q\|_1\le2$ for every $q$, expansion into the lifted characters and \eqref{eq:characters} give
+\begin{equation}\label{eq:product}
+ \left|\frac1R\sum_{v\in\mathcal I}\prod_q w_q([v]_q)
+      -\prod_q\left(\left(1-\frac1q\right)\widehat w_q(0)\right)\right|
+                 \le2^n e^{-B_*n}.
+\end{equation}
+The product on the right inside the absolute value is the expectation for independent uniform residues modulo each $q$, including zero.
+
+Translate an interval of length $\ell$ to $0,\ldots,\ell-1$. Let $T$ be the largest power of two at most $\frac{\ell+1}2$. With convolution using counting measure on the group put
+\[
+ h_t=\frac1t\one_{\{0,\ldots,t-1\}}*\one_{\{0,\ldots,\ell-t\}},
+          \qquad 1\le t\le T .
+\]
+There is no wrap around. On the interval $h_t(x)=\min(1,\frac{x+1}t,\frac{\ell-x}t)$, and outside it $h_t=0$. Parseval and Cauchy's inequality yield
+\[
+ \|\widehat h_T\|_1\le\frac mT
+        \sqrt{\frac Tm\frac{\ell-T+1}m}
+        =\sqrt{\frac{\ell-T+1}T}\le\sqrt3,\qquad
+ \widehat h_T(0)=\frac{\ell-T+1}m\ge\frac\ell{2m}.
+\]
+
+Write $T=2^J$, $w_0=h_T$, and $w_j=h_t-h_{2t}$ for $t=\frac T{2^j}$, $1\le j\le J$. The terms are nonnegative and sum to the indicator $h_1$. For $j\ge1$ the difference consists of the convolution square of $\one_{\{0,\ldots,t-1\}}$ divided by $2t$ and its reflection about the midpoint of the interval. Their supports are disjoint since $4t\le\ell+1$. Each has Fourier coefficient sum in absolute value at most $\frac12$ by Parseval and mean $\frac t{2m}$. Consequently in all cases
+\[
+                    \|\widehat w_j\|_1\le2,\qquad
+                    0\le\widehat w_j(0)\le2^{-j}.
+\]
+
+Expand the product of the interval indicators in a fixed order. Complete all terms with $\sum_q j_q\le Kn$, for a fixed large integer $K$. As soon as the sum in a prefix exceeds $Kn$, bound each unexpanded factor by the indicator of a unit. Nonnegativity permits this upper bound. The completed terms and stopped prefixes together number at most
+\[
+ \binom{(K+1)n}{n}\bigl(1+n(1+\max_q J_q)\bigr)
+           \le \exp((1+\log(K+1)+o(1))n).
+\]
+Indeed pad the indices before a stop by zeros, then record the stopping position and its index. Here $\max_qJ_q=O(L)$ and $L\le c_2n$ by $L^2\le W\le c_2 nL$. Each stopped prefix has independent expectation at most $2^{-Kn}$. Applying \eqref{eq:product} to the completed terms and the upper estimates for the stopped prefixes bounds the absolute difference of probabilities by
+\[
+ O\left(e^{(1+\log(K+1)+o(1))n}
+                    (2^{-Kn}+2^n e^{-B_* n})\right).
+\]
+The product in \eqref{eq:boxes} is at least $2^{-n}e^{-c_3 n}$. Choose first $K$, then $B_*$ and finally $C$ large enough to give the required relative error.
+
+\subsection{Selecting independent rows}
+Fix a list of intervals with lengths at least $\frac{m_q}7$. Replacing up to two intervals by singletons increases $\sum_q\log\frac{m_q}{\ell_q}$ by at most $2c_2 L\le2c_2^2 n$. Hence we may use \eqref{eq:boxes} throughout with $c_3=\log 7+2c_2^2$ and $B=1$.
+
+Let $\mu$ be the product of the uniform measures on the original intervals. Choose $v$ uniformly from the odd integers in $\mathcal I$ and let $\nu$ be the conditional distribution of its class vector given the event in \eqref{eq:boxes}. Apply that estimate with one or two fixed coordinates and divide by the original probability. Every one- or two-coordinate atom then has probability under $\nu$ within relative error $\epsilon=O(e^{-n})$ of its probability under $\mu$. Center each summand in \eqref{eq:additive} at its $\mu_q$-mean, shifting $\alpha$ accordingly. Independence gives
+\[
+        \E_\mu|f|^2=|\alpha|^2+\sum_q\|f_q\|_{2,\mu_q}^2.
+\]
+Expanding the square, each term involves at most two coordinates. On an atom the error is at most $\epsilon$ times its probability under $\mu$. Applying Cauchy's inequality to the resulting absolute moments gives
+\[
+   |\E_\nu|f|^2-\E_\mu|f|^2|
+   \le\epsilon\left(|\alpha|+\sum_q\|f_q\|_{2,\mu_q}\right)^2
+   \le(n+1)\epsilon\,\E_\mu|f|^2 .
+\]
+Thus a function vanishing at all admissible points vanishes identically for large $L$. The evaluation rows span the dual, and we can choose a basis over $\Q$ by using the constant and the local point indicators except at each base value.
+
+For the matrix take $r_h=3$, $s_h=5$, which are units for large $L$, and translate the two lists of intervals by $[3]_q,[5]_q$. Use two disjoint intervals of $\lceil e^{\lambda_C}\rceil$ odd integers above five. For a three-factor grid take independent bases on the first two sides. For each new index $h$ on the last side, choose an odd unit $r_h$ in a fresh interval, using the principal estimate. Then require $[s_h]_q\in-[r_h]_q-K_q$, with $K_q$ the prescribed third interval. Translation and reflection preserve the space of functions \eqref{eq:additive}. Thus the available rows for $-[r_hs_h]_q$ span the dual and one can increase the rank by one in a fresh interval. All intervals of local values used here have lengths at least $\frac{m_q}7$.
+
+There are $O(1+\sum_qm_q)=\exp(O(L))$ intervals to allocate, since all $q$ are distinct and at most $e^{c_2L}$. Their total length costs $\lambda_C+O(L)$ in the logarithm. As $\lambda_{C+1}-\lambda_C\gg \frac W{(\log L)^2}\gg L$, increasing $C$ by one yields the asserted height. With $W<L^2$, lifting each point modulo $2\Pi$ and adding distinct multiples of $2\Pi$ costs $O(W+L)=O(W)$ in the logarithm, since $\mathcal C$ is nonempty. This completes the proof of Theorem~\ref{thm:height}.

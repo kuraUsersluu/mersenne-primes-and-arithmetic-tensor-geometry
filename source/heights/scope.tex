@@ -1,0 +1,35 @@
+\section{The bounds at the two ends of the density range}\label{sec:scope}
+
+\subsection{The number of representations}
+For the full table, Proposition~\ref{prop:maximum} counts each sum of valuations once. Lemma~\ref{lem:energy} counts pairs of representations. The corresponding weights at a single prime are $m^{-|i|}$ and $(2m-1)^{|i|}$. The same examples attain the two leading terms in Theorem~\ref{thm:full}. Thus even on sets attaining the energy bound, using only the second moment in \eqref{eq:energy-dense} can lose
+\[
+             \big(\log(2m-1)-\log m+o(1)\big)B
+\]
+in the logarithm of the size of the full product set. For a fixed retained proportion in $(0,1)$ the difference between the two universal bounds is $\big(\log(2m-1)-C_m+o(1)\big)B$.
+
+\subsection{Few deletions and few retained entries}
+The distinction between $\eta$ and $1-\eta$ matters on the exponential scale. Both $\eta=e^{-\sqrt B}$ and $1-\eta=e^{-\sqrt B}$ give the coefficient $C_m$. For fixed $\sigma>0$ the two exponential cases give
+\[
+ \lim_{H\to\infty}\frac{D_m(H,\eta)}B=
+ \begin{cases}
+    F_m(\sigma)<C_m,&1-\eta=e^{-\sigma B},\\
+    \sigma+G_m(\sigma)>C_m+2\sigma,&\eta=e^{-\sigma B}.
+ \end{cases}
+\]
+The strict inequalities follow from Theorem~\ref{thm:profiles}.
+
+In the first case the exact threshold for the full-table coefficient is $\sigma_m$ in \eqref{eq:least-information}. The strict bound $\sigma_m<\log m$ uses compactness for marginals of bounded moment away from zero. At vanishing moment, the minimum total correlation needed for \eqref{eq:couple-cost} is $o(t)$ by the comparison on tuples with one nonzero entry. Neither argument gives a numerical upper bound separated explicitly from $\log m$. One way to obtain a numerical estimate is to bound the difference in Proposition~\ref{prop:maximum} from below for the functions attached to laws that nearly maximize \eqref{eq:least-information}. Example~\ref{ex:threshold} bounds $\sigma_2$ from below using just one pair of three-point distributions.
+
+In the second case Theorem~\ref{thm:profiles} determines the exponential rate of the difference from the energy bound as $\sigma\to\infty$, after taking the height limit. The proof gives the coefficient of $\log\frac1\delta$ in the lower bound for $\frac It$ in Lemma~\ref{lem:gap} up to a bounded additive error. That error becomes a multiplicative factor in \eqref{eq:tail}. A sharp leading factor would require control of the bounded term and a matching example. Proposition~\ref{prop:two-laws} reduces the comparison to individual laws and mixtures of two laws. The construction of Section~\ref{sec:trade} fixes the laws before sending $H$ to infinity. Its estimates for rounding frequencies and counting possible lists depend on the supports and denominators, so applying the rate directly with $\sigma$ growing with $H$ would require uniform bounds on those costs.
+
+\subsection{Truncating the marginal distributions}
+Every maximizing marginal for $C_m$ has full support. By Theorem~\ref{thm:tail}, the least integer $K$ with $C_m-C_{m,K}\le\epsilon$ satisfies
+\[
+ K\sim\frac{\log m}{C_m}
+          \frac{\log\frac1\epsilon}{\log\log\frac1\epsilon}
+                  \qquad(\epsilon\downarrow0).
+\]
+Substitute $1\pm\delta$ times the right side in \eqref{eq:trunc} and use monotonicity. For a given $K$, an upper bound on $C_{m,K}$ must cover the entire product of probability simplices. The variational equations give stationarity on the support of a law. To deduce a global upper bound one would still have to compare with laws outside that support and with asymmetric laws. Proposition~\ref{prop:finite} uses a symmetric example only for the lower bound.
+
+\subsection{Reduction modulo a prime}
+The cardinality estimates identify products that are equal over $\Q$. After reduction to a quotient group of size $m_q$, at most $m_q$ images remain, even when Theorem~\ref{thm:graph} gives many more rational products. For the quotients $\frac{r_i s_j}{r_h s_h}$ in \papercite{diagonal}, the condition of interest is that only the diagonal triples have image zero. Even a large image can have many preimages of zero. For short labels the character sums in \paperref{collisions}{thm:integer} and \paperref{collisions}{thm:rational} give lower bounds for this particular count. The constructions in \paperref{diagonal}{thm:diag-Q-realization} use larger labels, chosen jointly to keep that count at its minimum.

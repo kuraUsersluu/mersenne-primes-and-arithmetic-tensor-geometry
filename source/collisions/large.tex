@@ -1,0 +1,81 @@
+\section{A large sieve for one character per prime}\label{sec:large}
+
+For each $q$ choose a character attaining $B_q$. Its lift is a nonprincipal Dirichlet character modulo the prime $q$. The estimate below permits this choice to depend on the lists.
+
+\begin{theorem}\label{thm:one}
+Let $\mathcal P$ be any set of primes in $(P,2P]$ and choose one nonprincipal character $\chi_q$ modulo each $q\in\mathcal P$. For $1\le U\le P^2$, write $B=\frac{P^2}U$ for the length after Fourier expansion. For each fixed integer $d\ge2$ and any complex coefficients $a_n$,
+\begin{equation}\label{eq:one-large}
+ \sum_{q\in\mathcal P}\left|\sum_{n\le U}a_n\chi_q(n)\right|^2
+ \ll_d\left(U+P^{2-1/(2d)+o(1)}
+                \left(1+\frac{P^2}{B^d}\right)^{1/(2d)}\right)\sum_{n\le U}|a_n|^2 .
+\end{equation}
+Here and below a sum over $n\le U$ starts at $1$.
+\end{theorem}
+
+For $U\le P^{2-2/d}$ the factor in parentheses raised to $\frac1{2d}$ is bounded. The saving comes from estimating the absolute row sums of the dual matrix. We give the moment estimate separately since the proof for fractions will use composite moduli.
+
+\subsection{A moment with variable smooth weight}
+Fix a smooth nonnegative compactly supported function $w$ on $\R$ with $w\ge1$ on $[0,1]$. Write
+\[
+     \widehat w(t)=\int_{\R}w(x)\exp(-2\pi i tx)\dd x .
+\]
+
+\begin{lemma}\label{lem:short}
+Fix $A>1$ and an integer $d\ge2$. Choose one primitive character $\xi_g$ for each of a set of distinct moduli $g\le AP$. Suppose $1\le B\le P^2$ and $|c_n|\le1$. Then for either sign,
+\begin{equation}\label{eq:one-mo}
+ \left(\sum_g\sup_{1/A\le t\le1}
+  \left|\sum_{n\ge1}c_n\xi_g(n)\widehat w(\pm tn/B)\right|^{2d}\right)^{1/(2d)}
+ \ll_{d,A,w} B\left(1+\frac{P^2}{B^d}\right)^{1/(2d)}
+                      (1+\log B)^{(d-1)^2/(2d)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider a sum supported on $n\le H$ with coefficients bounded by $K$ in modulus. Its $d$th power is supported on products at most $H^d$. The sum of squared absolute coefficients of this power is at most $K^{2d}E_d(H)$, where $E_d(H)$ counts pairs of ordered $d$-tuples in $[1,H]$ with equal product. By \paperref{candidates}{lem:energy} and the large sieve \paperref{candidates}{lem:large}, the $2d$th moment over $g$ is
+\[
+                \ll_{d,A} (P^2+H^d)K^{2d}H^d(1+\log(2H))^{(d-1)^2}.
+\]
+Apply this first on $n\le B$ and then on $2^{i-1}B<n\le2^iB$ for $i\ge1$. For fixed $t$, rapid decay gives $K\ll_{w,A}2^{-3i}$ on the latter intervals, also after differentiation with respect to $t$ since the extra factor is at most $2^i$. Taking $2d$th roots and summing bounds the norm in \eqref{eq:one-mo} for fixed $t$ and also for the derivative. Indeed the contribution from interval $i$ is bounded by the right side times $O_{d,A,w}(2^{-2i}(1+i)^{(d-1)^2/(2d)})$.
+
+Write $S_g(t)$ for the inner series. The inequality
+\[
+  \sup_{1/A\le t\le1}|S_g(t)|
+     \le |S_g(1)|+\int_{1/A}^1|S'_g(t)|\dd t
+\]
+and the triangle inequality in $\ell^{2d}$ prove the result. In particular the choice of $t$ can depend on $g$.
+\end{proof}
+
+\subsection{The dual matrix}
+For later use let $\xi_f,\xi_g$ be primitive characters of coprime moduli $f,g>1$. The product $\xi_f\overline{\xi_g}$ is primitive modulo $fg$ by the Chinese remainder theorem. For $U>0$ use the weighted inner product
+\[
+ \langle \xi_f,\xi_g\rangle_U=\sum_{n\in\Z} w(n/U)\xi_f(n)\overline{\xi_g(n)} .
+\]
+Expansion on each progression $n\equiv r\bmod fg$ gives
+\[
+   \sum_{n\equiv r\bmod fg}w(n/U)
+      =\frac U{fg}\sum_{h\in\Z}\widehat w\left(\frac{hU}{fg}\right)
+                        \exp\left(\frac{2\pi i hr}{fg}\right).
+\]
+These are the Fourier coefficients of the periodization, obtained by integrating over one period. The series converges absolutely. Multiplying by the product character and summing over $r$, the zero frequency vanishes. The primitive Gauss sum has absolute value $\sqrt{fg}$, as in \paperref{candidates}{lem:large}. Thus
+\begin{equation}\label{eq:one-dual}
+ |\langle \xi_f,\xi_g\rangle_U|
+   =\frac U{\sqrt{fg}}\left|\sum_{h\ne0}
+       \overline{\xi_f(h)}\xi_g(h)\widehat w\left(\frac{hU}{fg}\right)\right|.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+By duality it suffices to bound
+\[
+    \sum_{n\in\Z}w(n/U)\left|\sum_{q\in\mathcal P}b_q\chi_q(n)\right|^2
+\]
+by the stated factor times $\sum_{q\in\mathcal P}|b_q|^2$. This dominates the unweighted sum over $1\le n\le U$. The diagonal matrix entries are $O(U)$. For $q'\ne q$ use \eqref{eq:one-dual} with $f=q$ and $g=q'$. Separate the signs of $h$. The negative part has an extra character factor at $-1$ of modulus one. With $q$ fixed the coefficients $\overline{\chi_q(h)}$ are common to the row, and
+\[
+                 \frac{hU}{qq'}=\frac hB\frac{P^2}{qq'},
+                   \qquad \frac14\le\frac{P^2}{qq'}\le1 .
+\]
+By H\"older's inequality and \eqref{eq:one-mo}, the absolute sum away from the diagonal in each row is at most a constant times
+\[
+ \frac UP|\mathcal P|^{1-1/(2d)}
+      B\left(1+\frac{P^2}{B^d}\right)^{1/(2d)}(1+\log B)^{(d-1)^2/(2d)} .
+\]
+Now $\frac{UB}P=P$ and $|\mathcal P|\ll P$. The maximum absolute row sum bounds the quadratic form divided by $\sum_q|b_q|^2$, by Hermitian symmetry and $2|b_qb_{q'}|\le|b_q|^2+|b_{q'}|^2$. This proves \eqref{eq:one-large}.
+\end{proof}

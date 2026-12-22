@@ -1,0 +1,22 @@
+\section{Height thresholds and the information in each entry}\label{sec:scope}
+
+\subsection{The powers of the height}
+Distinctness alone gives $N\le X^C$ for integers and $N\le X^{2C}$ for fractions. This already bounds the exponent of $N$ below $\frac18$ for $C<\frac18$ and $C<\frac1{16}$ respectively. The character estimates extend the two ranges to $C<\frac14$ and $C<\frac1{10}$ by using the same labels across many primes.
+
+In the integer case the ordinary large sieve alone gives $E_{\nu,d}\le\max(\frac94,\nu C)$. At $\nu=10$ the condition $\max(\frac94,10C)<\frac{19}8$ gives a saving for $C<\frac{19}{80}$. The estimate for one character per modulus permits $\nu=9$. At $C=\frac14$ the length $X^{9C}$ itself reaches $X^{9/4}$, so the dual length $\frac{P^2}{X^{9C}}$ need no longer grow on a fixed power scale. More generally, for $\nu\ge9$ the term $\nu C$ is already at least $\frac{\nu+9}8$ at this endpoint. For $\nu\le8$ the ordinary bound is at least $\frac{\nu+9}8$, and at $C=\frac14$ the term $\frac98+\frac9{16d}+\frac{\nu C}2$ exceeds $\frac{\nu+9}8$ for every $d$. A gain at this endpoint would therefore require more than a change in the two moment orders.
+
+For fractions the estimates require both $\nu>15t$ and $2\nu C<\frac{\nu+9t}8$. At $C=\frac1{10}$ the latter requires $\nu<15t$. The first restriction comes from the squared row sum, the second from the $U^2$ term in \eqref{eq:fraction-sieve}. Any improvement in the power $\frac83$ in \eqref{eq:fraction-row} that retained the term $V^2$ would lower the first threshold and open an interval for $\frac\nu t$ at this endpoint. If multiplying the whole first list by a common rational turns it into integers at most $X^C$, then all quotients in \eqref{eq:D} stay unchanged and the integer theorem applies directly.
+
+As a numerical comparison, for integer labels at most $X^{9/56+o(1)}$, taking $\nu=14$ in the ordinary bound gives $N\le X^{37/336+o(1)}$. Under the prime pair estimate in \paperref{candidates}{eq:hughes}, the prime labels in \paperref{diagonal}{prop:prime-labels} give $N\gg X^{1/24}$ and avoid both zero and the original target off the diagonal on $\gg \frac{X^{9/8}}{L^2}$ candidates. The exponents differ by $\frac{23}{336}$.
+
+\subsection{A fixed prime and a fixed table}
+At every prime satisfying \eqref{eq:robust} one can identify the $D_q-N$ off-diagonal entries of class zero directly from the labels. Their true values all equal the diagonal indicator. Majority vote therefore tolerates up to $\frac13 NX^\epsilon$ incorrect off-diagonal reports at that prime. This argument uses the indicators before summation over $q$. Changes of opposite signs at different primes can cancel in the sums.
+
+The height theorem in \paperref{diagonal}{thm:height} uses the number of distinct quotients over $\Q$. Theorem~\ref{thm:random} uses the distribution of actual images of difference vectors. When all exponents are divisible by twelve, each quotient is a twelfth power $w^{12}$. On $\mathcal Q_0$ the original indicator vanishes because $(2w^{24})^p=1$ in $\F_q$ would imply
+\[
+              1=(2w^{24})^{pk/24}=2^{(q-1)/24}w^{q-1}
+                                  =2^{(q-1)/24}.
+\]
+This contradicts the defining power test for $\mathcal Q_0$. Changing the target to zero now changes exactly the $D_q$ entries of class zero. Thus $D_q=N$ characterizes the possibility of changing the diagonal alone at $q$.
+
+The proof of \eqref{eq:random-limit} fixes the sets $\mathcal D_h$ before sampling, allowing the second moment to be summed over fixed pairs of vectors. If the vectors are chosen after the primes, the set of pairs may depend on the same samples as the character sums. That case would require a simultaneous estimate over choices of the sets, or a different argument exploiting the rule used to choose them. The probability estimate also leaves room for specially selected prime labels.

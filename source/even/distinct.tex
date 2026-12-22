@@ -1,0 +1,79 @@
+\section{Three distinct spans}\label{sec:distinct}
+
+Suppose $U,V,W$ are pairwise distinct. By Lemma~\ref{lem:spans}, $E$ is a hyperplane and the radical in each of the three spaces. We begin with a case in which one column belongs to all three lists up to scaling.
+
+\begin{lemma}\label{lem:shared}
+If $x_i,y_i,z_i$ are proportional for some $i\in J$, then $x_i x_j\in K x_i+K x_j$ for every $j\in J\setminus\{i\}$.
+\end{lemma}
+
+\begin{proof}
+Rescale so that $x_i=y_i=z_i$. For $j\ne i$, the product $x_i x_j$ lies in $B$ and is orthogonal to both $V$ and $W$ by \eqref{eq:normalized}. Hence $x_i x_j\in(V+W)^\perp=U$. Cycling the lists gives $x_i y_k\in V$ for $k\ne i$. For $k$ different from $i,j$ we have $x_j z_k\in V^\perp=U+W$. Thus
+\[
+         \lambda((x_i x_j)y_k z_k)=\lambda((x_i y_k)(x_j z_k))=0 .
+\]
+The left side is $w_k$ times the coefficient of $x_k$ in $x_i x_j$, which proves the lemma.
+\end{proof}
+
+We may assume henceforth that there is no such triple. In a fixed list at most one coordinate functional vanishes identically on $E$.
+
+\subsection{A coordinate functional vanishing on the intersection}
+
+After permuting the lists suppose $e_s^X=0$ for all $e\in E$. Then $x_i$ for $i\ne s$ form a basis of $E$. For $i\ne s$, the $Y$-coordinates of $x_i$ outside $\{i,s\}$ vanish. Indeed for $j\ne i,s$, use $e=x_i$, $f=x_j$ at index $j$ in \eqref{eq:coordinates}. The same holds for the $Z$-coordinates.
+
+For distinct $i,j\ne s$, the product $x_i x_j$ lies in $B$ since $E$ is totally isotropic. It is orthogonal to $V$ and $W$, by writing $x_j$ in the $Z$-basis or the $Y$-basis and using its zero coordinate at $i$. Thus $x_i x_j\in U$. For $k\notin\{i,j,s\}$ we have $x_i y_k\in W^\perp=U+V$. Moreover
+\[
+                 \lambda(x_s x_i y_k)=0
+\]
+by writing $x_i$ in the $Z$-basis and using $s\ne k$. Since $x_s\notin E$ and the induced form on $U/E$ is nondegenerate of dimension one, $\lambda(x_s^2)\ne0$. As $x_s$ is orthogonal to $V$, it follows that $x_i y_k\in V$. Likewise $x_j z_k\in W$. Hence $\lambda((x_i x_j)y_k z_k)=0$. Only the coefficients at $i,j,s$ remain. Pairing with $x_s$ determines the last one and gives
+\begin{equation}\label{eq:missing}
+    x_i x_j\in Kx_i+Kx_j+
+            \frac{w_s}{\lambda(x_s^2)}(x_i)_s^Y(x_j)_s^Z x_s ,
+\end{equation}
+where $(x_i)_s^Y$ is the coordinate of $x_i\in E$ on $y_s$.
+
+If the $s$th coordinate of $Y$ vanishes on $E$, each $x_i$ with $i\ne s$ is proportional to $y_i$ by the support calculation above. Equation~\eqref{eq:missing} gives Proposition~\ref{prop:alternatives}\textup{(i)} on these $r-2$ columns. The same holds for $Z$. Otherwise the two $s$th coordinates are nonzero functionals on $E$ and proportional by \eqref{eq:coordinates} applied to $Y,Z$. Write $a_i=(x_i)_s^Y$. None of the $a_i$ for $i\ne s$ vanishes, since $a_i=0$ would make $x_i,y_i,z_i$ proportional. Rescale $x_i$ by $a_i^{-1}$ for all $i\ne s$. Equation~\eqref{eq:missing} now gives a common nonzero multiple of $x_s$ as the last term, proving \textup{(ii)}.
+
+\subsection{All coordinate restrictions are nonzero}
+
+Write $E$ in $U$ as the hyperplane
+\[
+          E=\left\{\sum_{i\in J}d_i x_i:\sum_{i\in J}a_i d_i=0\right\}.
+\]
+If $a_i=0$ then $x_i\in E$. Since all restrictions of the matching coordinate functionals are nonzero, \eqref{eq:coordinates} forces $x_i,y_i,z_i$ to be proportional. Thus each $a_i$ is nonzero and we may rescale so that all are one. The classes of the $x_i$ in $U/E$ now coincide and are nonzero. In particular
+\begin{equation}\label{eq:constant-pair}
+                  \lambda(x_i x_j)=h\ne0\qquad(i,j\in J)
+\end{equation}
+with the same scalar $h$.
+
+For $i\ne j$ the product $x_i y_j$ lies in $W^\perp=U+V$. Modulo $V$ there is one coefficient to determine since $\dim (U+V)/V=1$. Pairing with any $x_k$ reads that coefficient times $h$. For $i,k\ne j$ we have
+\[
+                   \lambda(x_k x_i y_j)=\lambda(x_i x_k y_j).
+\]
+Thus the coefficient depends only on $j$. Hence there is a scalar $A_j$ such that
+\begin{equation}\label{eq:quotient}
+           x_i y_j-A_j x_i\in V\qquad(i\ne j).
+\end{equation}
+
+Take $k$ distinct from $i,j$. By \eqref{eq:normalized}, $w_k$ times the coefficient of $y_k$ in this difference is
+\[
+\begin{aligned}
+ \lambda\bigl((x_i y_j-A_j x_i)x_k z_k\bigr)
+   &=\lambda\bigl((x_k y_j-A_j x_k)x_i z_k\bigr)=0 .
+\end{aligned}
+\]
+Indeed $x_k y_j-A_j x_k\in V$ and $i\ne k$. Consequently
+\begin{equation}\label{eq:cross}
+                     x_i y_j=A_j x_i+B_{ij}y_i+D_{ij}y_j
+                              \qquad(i\ne j).
+\end{equation}
+
+Rescale each $y_i$ so its coordinate functional on $E$ equals $e_i^X$, using \eqref{eq:coordinates}. The identities \eqref{eq:quotient} and \eqref{eq:cross} hold with the rescaled coefficients. Since $x_i-x_j\in E$, we get
+\[
+             x_i-x_j=y_i-y_j,\qquad d=y_i-x_i
+                      \quad\text{independent of }i .
+\]
+Substitute $x_i=y_i-d$ into \eqref{eq:cross} to obtain
+\[
+               y_i y_j=(A_j+B_{ij})y_i+D_{ij}y_j+d(y_j-A_j).
+\]
+Interchanging $i,j$ shows that $d(y_j-A_j)-d(y_i-A_i)\in K y_i+K y_j$. The observation following Lemma~\ref{lem:line}, with the last summand omitted, gives $d(y_i-A_i)=T+b_i y_i$ for one common $T$. Substitution gives \eqref{eq:remainder} on the full list. Together with Lemma~\ref{lem:shared} and the preceding subsection this proves Proposition~\ref{prop:alternatives} in all cases.

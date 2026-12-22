@@ -1,0 +1,19 @@
+\section{Scope of the equality criteria}\label{sec:scope}
+
+\subsection{The role of a single dimension}
+
+Let $r$ be the size of a diagonal whose inputs are units. In dimension $2r-1$ the kernel of the output map has dimension $r-1$. After normalization the $r-1$ remaining columns of either list fill this kernel. This is the step that forces the two lists to be proportional column by column and leads to the projective line in \eqref{eq:parameter}. In dimension $2r$ each list can miss a dimension of the kernel. The expansion used to prove \eqref{eq:two} can then have a term outside the span of the columns.
+
+For an attaining product, Theorem~\ref{thm:split} reduces the problem to products with all proper nonempty projection ranks strict. In these products all columns are units. The dimension is $2r-1$ in the presence of an odd degree and $2r$ otherwise. In the second case one can retain the additional term in the products and compare the expansions dictated by associativity. The resulting criterion in \paperref{even}{thm:product} involves rational points of plane cubics over a finite ground field. In particular the limit $q+1$ in Proposition~\ref{prop:small} is specific to its range. The next even degree after $2q+3$ already allows $q+2$.
+
+\subsection{A loss in the diagonal size}
+
+At size $c(M)-h$, eliminating a basis on $S$ leaves
+\[
+                 c(M\setminus S)-h+c(S)-p_X(S)
+\]
+entries. At $h=0$ the equality $p_X(S)=c(S)$ passes the full bound to the complement. For $h>0$ the same equality passes on the entire loss $h$. Furthermore, \eqref{eq:lower} permits projected ranks below $c(S)$, and a column can meet several odd-degree fields. Both changes affect the argument in Lemma~\ref{lem:maximal}. To compute subrank below the bound, it would be useful to control which subsets can simultaneously have a rank below $c(S)$ in different lists. Separate estimates on the three ranks do not specify the intersections of their kernels. The count in \eqref{eq:indices} uses precisely such information.
+
+\subsection{Multiplication and the trace}
+
+The trace can replace the chosen functionals when every extension is separable. The two zero traces in \eqref{eq:nine} show that the trace form alone can lose even the distinction between different subranks in the same dimension. The hypotheses in Theorem~\ref{thm:units} also matter for algebras with zero divisors. If a distinguished input is a nonunit, multiplication by it can have a kernel, and the normalization preceding Lemma~\ref{lem:kernel} need not be invertible. A direct extension to such inputs would have to account for the dimensions of the annihilators of the columns. For products of fields those annihilators are products of complementary factors, exactly the sets removed in Lemma~\ref{lem:eliminate}.

@@ -1,0 +1,48 @@
+\section{Prescribed exclusions at individual coordinates}\label{sec:exclusions}
+
+Suppose each $c(q)$ lies in a given nonempty set $\mathcal A_q\subseteq G_q$, and require a formula valid on their whole product. Remove from the list of variables those coordinates for which the zero or nonzero status is fixed. Partition the rest into $I$, where the whole group is allowed, and $J$, where zero and at least one but not all nonzero classes are allowed. Write $\mathbf b=(b_i)_{i\in I\cup J}$ with $b_i=\one_{c(i)\ne0}$.
+
+\begin{proposition}\label{prop:exclusions}
+The functions of $\mathbf b$ obtainable by polynomials of degree at most $d$ from a fixed list of queries satisfying \eqref{eq:avoid} belong to
+\[
+ \operatorname{span}_{\Q}\left\{
+       \left(\sum_{i\in I}\frac{b_i}{m_i-1}\right)^a b_S b_T:
+       S\subseteq I,\ T\subseteq J,\ a+2|S|+|T|\le d\right\}.
+\]
+The grid using the evaluation bases of Theorem~\ref{thm:strict} attains this entire space.
+\end{proposition}
+
+\begin{proof}
+On $I$ average over nonzero targets as in Theorem~\ref{thm:degree}. On $J$ use one fixed allowed nonzero class when $b_i=1$. Each centered coordinate from $I$ must occur twice, while a coordinate in $J$ may occur just once. This proves necessity. For $i\in J$, choose a forbidden nonzero class $r$. Equation~\eqref{eq:difference} gives
+\[
+                      b_i=\sum_{t=1}^{m_i-1}D_i(t,r)
+\]
+since the indicator at $r$ vanishes. Average the interpolated queries using forbidden classes on $J$ and uniform nonzero classes on $I$ and on the known nonzero coordinates. At known zeros take any nonzero query. The result is the displayed linear sum plus a known constant. Using \eqref{eq:difference} for $I$ proves attainment.
+\end{proof}
+
+\begin{proposition}\label{prop:three-exclusions}
+Suppose three distinct nonzero classes are excluded at each coordinate to be read. A fixed rational restriction of one three-factor grid satisfying \eqref{eq:avoid} gives the diagonal of the corresponding nonzero indicators. With real maps and $W\ge L^2$ under the size assumptions on the primes in Theorem~\ref{thm:height}, the labels can also satisfy its height bound.
+\end{proposition}
+
+\begin{proof}
+At one coordinate of order $m$ choose excluded representatives $r_1,r_2,r_3\in[1,m-1]$. Set
+\[
+ P(z)=\sum_{t=1}^{m-1}z^t+\sum_{i=1}^3\alpha_i z^{r_i},\qquad
+       \sum_{i=1}^3\alpha_i r_i^j=-\sum_{t=1}^{m-1}t^j\quad(j=0,1,2).
+\]
+The Vandermonde system has a unique rational solution. Thus $P(1)=P'(1)=P''(1)=0$. Its constant term is zero, so the three factors
+\[
+               1-z,\qquad 1-z,\qquad \frac{P(z)}{(1-z)^2}
+\]
+have zero coefficient sums and can use the intervals $[0,1],[0,1],[1,m-3]$. Their convolution equals $\one_{t\ne0}$ at every allowed $t$, and all possible queries avoid zero. Apply \eqref{eq:additive} on each side.
+
+For the real version, note that $P\ne0$ because $m\ge5$ and only three coefficients were changed. Split off $z(1-z)^3$ and factor the remaining polynomial over $\R$ into factors of degree one or two. Start each of three groups with $1-z$ and assign each successive factor to a group of least current degree. Absorb the scalar in any one of the groups. To reach a total degree bound of $m-2$ before multiplying by $z$, extend the shortest list by trailing zeros one at a time. The three degree bounds differ by at most two. Multiply the last group by $z$. The allowed intervals start at $0,0,1$, their largest sum is $m-1$, and each has length at least $\frac{m-3}3$. For $m=5$ the original three lists have length two. Thus the lengths are at least $\frac m7$ in all cases. The proof of Theorem~\ref{thm:height} supplies the labels. At coordinates not used for an output, choose the three balanced intervals of Section~\ref{sec:size} and omit the corresponding rows of the maps.
+\end{proof}
+
+If $f_p$ hits are already certain in block $p$ and $I_p$ contains its undecided coordinates, choose a distinct known nonzero coordinate $q_p$ for each required output. With three exclusions at all the $q_p$ and all undecided coordinates, the preceding proposition yields the one-copy coefficient
+\[
+   (f_p+|I_p|)\one_{c(q_p)\ne0}-\sum_{q\in I_p}\one_{c(q)\ne0}=A_p(c)
+\]
+by the merging of Theorem~\ref{thm:counts}.
+
+One source of exclusions is a separate record of the local indicators at labels $\frac{r_i r_j}{r_h^2}$ for $i,j,h$ not all equal. This is the model of \paperref{diagonal}{sec:diag-model} with $s_i=r_i$. If the zero status at $q$ is undecided, all recorded local indicators at $q$ vanish. Otherwise the matching class would specify $c(q)$. Also no recorded label can have zero class there, since its indicator would decide the status. Hence the $[r_i]_q$ are distinct, by taking $j=h$. For fixed $h$ the differences $[r_i]_q-[r_h]_q$, $i\ne h$, provide three distinct excluded nonzero classes as soon as there are at least four indices. In the arithmetic setting of Corollary~\ref{cor:dense}, impose in addition the exclusions $c(q)\notin12G_q$ on $\mathcal E$. As $|12G_q|=\frac{m_q}{12}\to\infty$ there, these coordinates have at least three forbidden nonzero classes for large $X$. There are enough of them to supply distinct $q_p$ for every block. Thus with at least four indices in the original lists, a single new grid gives the counts for all targets compatible with the records and these exclusions.

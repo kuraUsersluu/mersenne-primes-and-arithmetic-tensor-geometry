@@ -1,0 +1,72 @@
+\section{The centered tensor and its spectral value}\label{sec:diag-atg}
+
+We now add the individual indicators. For a set $\mathcal A\subseteq\mathcal C_X$ and a target vector $c\in\prod_qG_q$ the centered array is
+\begin{equation}\label{eq:table}
+ T_{\mathcal A}(c)_{ijh}=\frac L{JX}\sum_{q\in\mathcal A}
+       \left(\one_{[t_{ijh}]_q=c(q)}-\frac1{m_q}\right),
+ \qquad J=\log\frac{1+b}{1+a}.
+\end{equation}
+The subtracted term is the mean under a uniform target in $G_q$. Under the estimate of Hughes, \paperref{candidates}{thm:weights} gives $\frac L{JX}\sum_{q\in\mathcal C_X}\frac1{m_q}\to1$. We use
+\[
+     F_{\mathcal A}=\sum_{q\in\mathcal A}\frac1{m_q},
+     \qquad \mathbf u=\sum_{i=1}^N e_i,\qquad
+     D_N=\sum_{i=1}^N e_i^{\otimes3},
+\]
+where the $e_i$ form the standard basis of $\C^N$. For the multiplier chosen in Theorem~\ref{thm:diag-Q-realization}, summing \eqref{eq:main-D} gives
+\begin{align}
+ \frac{JX}L T_{\mathcal G}(c_*)&=-F_{\mathcal G}\mathbf u^{\otimes3},\notag\\
+ \frac{JX}L T_{\mathcal G}(c_v)&=|S|D_N-F_{\mathcal G}\mathbf u^{\otimes3},
+                  \label{eq:diag-tensor}\\
+ \frac{JX}L\big(T_{\mathcal C_X}(c_v)-T_{\mathcal C_X}(c_*)\big)
+                 &=|S|D_N .\label{eq:total-difference}
+\end{align}
+The first two identities use the vanishing of every initial indicator on $\mathcal G$. In the last identity the contributions from outside $\mathcal G$ cancel.
+
+\subsection{Restrictions and spectral values}
+Place the three factors at the vertices of a unit equilateral triangle. We use compatible systems of ordinary complex spectral functionals on the whole plane, normalized so that a binary shared index on a segment has value equal to its length. On the triangle each such functional is $\frac32\log_2\phi$ by \cite[Theorem~1.1]{ATG}. Write
+\[
+             \ATG(B)=\sup_\phi\frac32\log_2\phi(B),
+                    \qquad \log_2 0=-\infty.
+\]
+As in \paperref{tensors}{sec:spectrum}, each $\phi$ is additive on direct sums, multiplicative on tensor products, and nonincreasing under restriction, that is, the application of a linear map in each factor. It takes value one on a nonzero simple tensor, so $\phi(D_N)=N$. Multiplication by a nonzero scalar changes no value since it is an invertible map on one factor. Also $\phi(B+C)\le\phi(B)+\phi(C)$ by restricting $B\oplus C$.
+
+\begin{proposition}\label{thm:perturb}
+For the table of Theorem~\ref{thm:diag-Q-realization}, the initial centered tensor on $\mathcal G$ has rank one and spectral value zero. For $S\ne\varnothing$ and every $\phi$ as above,
+\begin{equation}\label{eq:atg-bound}
+              N-1\le\phi(T_{\mathcal G}(c_v))\le N+1.
+\end{equation}
+On $\mathcal C_X$ there are $|\mathcal G|+1$ centered tensors in \eqref{eq:total-difference}, indexed by $|S|$. The difference of any two distinct ones has spectral value $\frac32\log_2 N$. At most one of the tensors has spectral value less than $\frac32\log_2\frac N2$.
+\end{proposition}
+\begin{proof}
+The upper bound follows from the $N+1$ simple terms in \eqref{eq:diag-tensor}. For the lower bound keep $e_i$ for $i<N$ in all three factors. Send $e_N$ to $-\sum_{i<N}e_i$ in the first factor and to zero in the other two. This kills $\mathbf u$ in the first factor and takes $D_N$ to $D_{N-1}$. The resulting tensor is a nonzero multiple of $D_{N-1}$.
+
+On all candidates, two distinct sums $B,C$ differ by a nonzero multiple of $D_N$. Thus $N=\phi(B-C)\le\phi(B)+\phi(C)$, so they cannot both have spectral value below the stated threshold.
+\end{proof}
+
+\subsection{Errors in a representation of the difference}
+Dividing the difference in \eqref{eq:total-difference} by $\frac{L|S|}{JX}$ for $S\ne\varnothing$ leaves exactly $D_N$. We record a bound for a representation of this normalized difference. A shared index of size $d$ between two vertices means the tensor $\sum_{i=1}^d e_i\otimes e_i$ there, with a one-dimensional third factor. Its cost is $\log_2 d$. The cost of a product of shared indices is the sum of their costs.
+
+\begin{corollary}\label{cor:wire}
+Suppose $D_N=Z+G+E$, with $Z$ entrywise in $2^{-b_0}\Z$ and $G$ entrywise in $2^\ell\Z$ for integers $b_0\ge0$, $\ell\ge1$. Put
+\[
+       \alpha=\log_2\left(1+\frac{3\|E\|_F}{\sqrt N}\right),
+       \qquad \beta=\frac{b_0}{b_0+\ell},
+\]
+where $\|E\|_F$ is the square root of the sum of squared absolute entries. Let $\alpha+\beta<1$. If $Z$ is a sum of $r\ge1$ restrictions of products of shared indices, each product of cost at most $w$, then
+\begin{equation}\label{eq:wire-price}
+ w+\frac32\log_2 r
+ \ge\frac32\log_2N-
+ \frac{(\alpha+\beta)(\sqrt3-\frac32)\log_2N+\frac32\log_2 3}{1-\alpha-\beta}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For each $\phi$ the shared index of size $d$ has value $d^{\frac23}$ by \paperref{tensors}{eq:spectral}. Consequently $\phi(Z)\le r2^{\frac{2w}3}$ and $\ATG(Z)\le w+\frac32\log_2 r$. The comparison in \paperref{tensors}{lem:dyadic}, with denominator exponent $b_0$ and modulus $2^\ell$, gives
+\[
+ (1-\alpha-\beta)\left(\frac32\log_2N-\ATG(Z)\right)
+ \le(\alpha+\beta)\left(\sqrt3-\frac32\right)\log_2N
+                +\frac32\log_2 3 .
+\]
+Here the entropy of the three weights $1-\alpha-\beta,\alpha,\beta$ is at most $\log_2 3$. Combining the two bounds proves \eqref{eq:wire-price}.
+\end{proof}
+
+In particular, if $r=N^{o(1)}$, $\|E\|_F=o(\sqrt N)$ and $b_0=o(\ell)$, then $w\ge(\frac32-o(1))\log_2N$. For separate representations of two centered tensors the numbers of terms add upon subtraction. The entrywise hypotheses on $Z$ and $G$ must hold after division by the signed diagonal coefficient $\frac{L}{JX}(|S_1|-|S_2|)$ for $|S_1|\ne|S_2|$.

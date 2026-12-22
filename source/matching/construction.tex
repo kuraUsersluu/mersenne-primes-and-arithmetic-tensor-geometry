@@ -1,0 +1,255 @@
+\section{A construction for simultaneous tests}\label{sec:construction}
+
+Take a finite pair $P,Q$ from Theorem~\ref{thm:scalar}, with common support $0=w_0<w_1<\cdots<w_h$ and masses $P_i>0$, $Q_i\geq qP_i$. We use the approximations by rounding down, so the supports coincide. In this section the $w_i$ denote these support points. Fix
+\[
+ \kappa>\exp(\frac{-\cJ(P,Q)}{A}),\qquad
+ \theta_i=\frac{P_i\ee^{-w_i}}{X_P} .
+\]
+For $n=|\cP|=o(\ee^{LR})$ we construct a tensor with $(2\kappa+o(1))\ee^{LR}$ records. The support points determine a small number of additional positions in the two stars. We shall then reserve a shorter interval next to the centre to enforce the exact unit gap after rounding the prices.
+
+\subsection{The maximum discount on a bridge}
+Use centre $\frac12$ and endpoints $0,1$. At each endpoint place $m$ leaves and the label zero. Each leaf gives one ordinary edge to zero on the opposite side. Partition the leaves of either star into sets of sizes $m_a\geq1$, indexed by $a\in\mathcal A$, in the same way on both sides. Thus $\sum_a m_a=m$. An ordinary edge has a high side, where the endpoint identifies its leaf and interior labels are constant, and a low side, where the endpoint is zero and the interior positions reveal successive prefixes of $a$. For each $a$ add one bridge with both endpoints zero and the same prefixes of $a$ on both sides. The centre identifies every edge separately.
+
+Let $r_1>\cdots>r_s>r_{s+1}=0$ be the interior distances from the centre with $r_1<\frac12$. Let $F_i(a)$ denote the prefix at distance $r_i$, and $F_{i*}\omega$ its law under $\omega$. Interior sums vanish when there are no such positions. We shall always assign prices invariant under reflection, so averaging with the reflected law preserves or improves the objective. Write $\alpha_a$ for the mass in group $a$ of one star, $\gamma_a$ for the mass of bridge $a$, and
+\[
+ x=\sum_a\alpha_a,\qquad \gamma=\sum_a\gamma_a=1-2x,\qquad
+ \omega_a=\frac{\alpha_a+\gamma_a}{1-x}.
+\]
+At fixed masses the entropy is largest when the high leaves of each group are uniform. Conditioning on the two endpoint types gives
+\begin{equation}\label{eq:stars-S}
+ \begin{aligned}
+ S(\alpha,\gamma_\cdot)
+ ={}&h_2(x)+x\Ent\big((\frac{\alpha_a}{x})_a\big)+\sum_a\alpha_a\log m_a\\
+ &+2(1-x)\sum_{i=1}^s(r_i-r_{i+1})\Ent(F_{i*}\omega).
+ \end{aligned}
+\end{equation}
+Terms multiplied by a zero mass are taken as zero.
+
+Initially use only ordinary edges. Let $\rho$ maximize $S(\frac{\rho}{2},0)$ and call the maximum $H_0$. Strict concavity of the high leaf entropy gives uniqueness, and each $\rho_a>0$ by mixing in a missing group as in Lemma~\ref{lem:linearity}. Define
+\[
+ B_a=\sum_i(r_i-r_{i+1})\log\frac1{(F_{i*}\rho)(F_i(a))}.
+\]
+All prefixes of the bridges occur on ordinary edges. The two values of the linear functional $Q_\pi$ in \eqref{eq:expansion}, at this ordinary optimum, are
+\[
+ \begin{aligned}
+ Q_{\rm ordinary}(a)&=\log2+\tfrac12\log(\frac{m_a}{\rho_a})+B_a=H_0,\\
+ Q_{\rm bridge}(a)&=\log2+2B_a=H_0-J_a .
+ \end{aligned}
+\]
+The equality on ordinary edges follows by first variation and averaging. Since $B_a\leq\frac12\log(\frac{1}{\rho_a})$,
+\[
+ \tfrac12\log m_a\leq J_a
+ =\tfrac12\log(\frac{m_a}{\rho_a})-B_a\leq H_0-\log2\leq\log m.
+\]
+For the last bound use $\Ent(F_{i*}\rho)\leq\log m$ in \eqref{eq:stars-S}. Thus \eqref{eq:expansion} gives
+\begin{equation}\label{eq:discount}
+ S(\alpha,\gamma_\cdot)-H_0\leq-\sum_a J_a\gamma_a.
+\end{equation}
+In particular the geometric maximum stays $H_0$ after adding the bridges. Lowering the price of each bridge by $J_a$ relative to the common ordinary price leaves the optimum unchanged.
+
+\subsection{Placing the additional labels}
+Give group zero just one label, denoted by $0$, and each group $i>0$ exactly $K_R=\lfloor\ee^{LR-\sqrt R}\rfloor$ labels. Thus $\log K_R=LR+o(R)$. Give the leaves of each star the multiplicities
+\[
+ m_0=4n\left\lceil\frac{\kappa\ee^{LR}\theta_0}{4n}\right\rceil,\qquad
+ m_a=\left\lceil\frac{\kappa\ee^{LR}\theta_i}{K_R}\right\rceil
+ \quad(a\text{ in group }i>0).
+\]
+Write $m_i^{\rm group}$ for the total in group $i$. The rounding error is at most $4n+hK_R=o(\ee^{LR})$. Hence $m=(\kappa+o(1))\ee^{LR}$ and $\frac{m_i^{\rm group}}{m}\to\theta_i$. Only $m_0$ has to be divisible by $4n$.
+
+At distance $\frac{w_i}{2LR}$, $i>0$, reveal the complete label $a$ of group $i$ and put a common dummy label on the other groups. Thus at $y=2LRd>0$ the observed prefix distinguishes the labels with $w_i\geq y$ and merges the remaining groups. After the last observation the sole group-zero label is also determined. The law $\rho$ is uniform within each group by symmetry and uniqueness. Write $\rho_R$ for its law on the groups. Applying \eqref{eq:stars-S}, with $\xi$ a law on the support points, gives
+\[
+ \begin{aligned}
+ 2(H_0-\log2)=\max_\xi\bigg\{&
+ \Ent(\xi)+\sum_i\xi_i\log m_i^{\rm group}\\
+ &+\frac1{LR}\int_0^\infty\left[
+ \Ent(\xi^{[y]})+\sum_{w_i\geq y}\xi_i\log K_R\right]\dd y\bigg\}.
+ \end{aligned}
+\]
+The number of groups is fixed. Uniformly in $\xi$ the objective equals
+\[
+ \log m-\KL(\xi\Vert\theta)+\sum_i\xi_iw_i+o(1)
+ =\log m-\log X_P-\KL(\xi\Vert P)+o(1).
+\]
+Consequently $\rho_R\to P$. For a label $a$ of group $i>0$ its conditional prefix probability is $\frac{\rho_{R,i}}{K_R}$ on $0<y\leq w_i$ and at least $\rho_{R,i}$ on $w_i<y\leq w_h$. This last bound also covers group zero. We conclude
+\begin{equation}\label{eq:star-limit}
+ \begin{aligned}
+ H_0&=\log2+\tfrac12(LR+\log\kappa-\log X_P)+o(1),\\
+ 2B_a&=\frac{w_i\log K_R}{LR}+O(\frac{1}{R})=w_i+o(1),\\
+ J_a&=H_0-\log2-w_i+o(1).
+ \end{aligned}
+\end{equation}
+
+Give each star mass $x=\frac{b_-}{2}$ with conditional law $\rho$ on its labels. Give the bridges of group $i$ total mass $\frac{b_+}2(Q_i-qP_i)$, shared equally. This is nonnegative and sums to $T_0=1-2x$. On a low side the conditional group law is $Q_R=q\rho_R+Q-qP$. Retain the relative entropies in \eqref{eq:discount} to get
+\begin{equation}\label{eq:trial}
+ \begin{aligned}
+ S(\alpha,\gamma_\cdot)-H_0+\sum_a J_a\gamma_a
+ =h_2(x)-\log2
+ -\frac{b_+}{2LR}\int_0^\infty
+            \KL(Q_R^{[y]}\Vert\rho_R^{[y]})\dd y .
+ \end{aligned}
+\end{equation}
+Indeed, every prefix distinguishes the high and low sides. The binary divergence has total weight one. The high leaf law is unchanged, and on the low side the visible labels are uniform within each observed group. The two low contributions have total weight $\frac{1-x}{LR}\dd y$. The integral converges to the one in \eqref{eq:primal} because all groups have positive limiting $P$-mass.
+
+Increasing the discount to $(1+\frac{1}{R})J_a$ adds
+\[
+ \begin{aligned}
+ \frac1R\sum_a J_a\gamma_a
+ ={}&\frac{LT_0}2+\frac{T_0}{2R}(\log\kappa-\log X_P)\\
+ &-\frac{b_+}{2R}\int_0^\infty(\overline Q(y)-q\overline P(y))\dd y
+       +o(\frac{1}{R})
+ \end{aligned}
+\]
+by \eqref{eq:star-limit}. Now $h_2(x)-\log2+\frac{LT_0}{2}=1$. Addition to \eqref{eq:trial} gives
+\begin{equation}\label{eq:margin}
+ S(\alpha,\gamma_\cdot)-H_0+(1+\frac{1}{R})\sum_a J_a\gamma_a
+ =1+\frac{b_+}{2LR}\big(\cJ(P,Q)+A\log\kappa\big)+o(\frac{1}{R}).
+\end{equation}
+By the choice of $\kappa$ the coefficient of $\frac{1}{R}$ is strictly positive.
+
+\subsection{Exact prices for all indices}
+Only bridge $0$ will be split into further records. To vary the gain independently for each test, we need this bridge to have positive mass when the gain is one. We first give the argument on a fixed finite simplex.
+
+Let $r_{\rm last}$ be the smallest positive interior distance, or $\frac12$ if there is none. Choose $0<d_0<r_{\rm last}$, to be made small below, and set
+\[
+ b=\frac{d_0}{2},\qquad D=d_0\log n+b\log2.
+\]
+For $j\in\cP$ reserve a distance $d_j'\in[0,b]$. Number the high leaves of label $0$ in each star by
+\[
+ (j,u,v,k),\qquad j\in\cP,\quad u,v\in\{0,1\},\quad
+ 1\leq k\leq\frac{m_0}{4n}.
+\]
+On the low side of such an edge, reveal $j$ at distance $d_0$ and the bits $u,v$ at $d_j',b-d_j'$ respectively. Replace bridge $0$ by $4n$ bridges $(0,j,u,v)$ with these same observations on both sides. All new labels elsewhere are constant. Merge labels at equal positions and omit observations at distance zero.
+
+At the new positions the old prefix already determines $a$. For fixed old masses the largest possible entropy is
+\[
+ S(\alpha,\gamma_\cdot)+2D(\alpha_0+\gamma_0),
+\]
+where $S$ is the expression in \eqref{eq:stars-S}. Indeed the extra class entropy conditional on label $0$ is at most $\log n$, and in each class the bit entropies are at most $\log2$ with distances summing to $b$. All these bounds and the high leaf entropy bound hold with equality for conditionally uniform leaves and bridges.
+
+Write $B_a(\omega)$ for $B_a$ with $\rho$ replaced by $\omega$. Among ordinary edges only, let $\rho^+$ be the maximizing law on $\mathcal A$ in
+\begin{equation}\label{eq:added}
+ \begin{aligned}
+ H&=\max_\xi\big(S(\tfrac{\xi}{2},0)+D\xi_0\big),\\
+ J_a^+&=H-\log2-2B_a(\rho^+)-2D\one_{\{a=0\}} .
+ \end{aligned}
+\end{equation}
+As before $\rho^+$ is unique and positive. For this fixed finite tensor $\rho^+\to\rho$ as $d_0\downarrow0$ by compactness and uniqueness, and $J_a^+\to J_a$. By \eqref{eq:star-limit}, for large $R$ we have $J_a>0$ for all $a$ and $J_0>J_a$ for $a\ne0$. Choose $d_0$ small enough to preserve both strict inequalities for $J^+$. Under the ordinary optimum with uniform leaves, $Q_\pi$ equals $H$ on ordinary edges by first variation. On a bridge of label $a$ it equals $H-J_a^+$, since a low side with label $0$ adds exactly $D$ to the information. By \eqref{eq:expansion}, $H$ is still the geometric maximum with all bridges present.
+
+Give every bridge with label $a$ a discount $t_a$ from a common ordinary price. The maximum gain relative to paying the ordinary price at the geometric optimum is
+\begin{equation}\label{eq:gain}
+ U(t)=\max_{\alpha,\gamma_\cdot}
+ \left(S(\alpha,\gamma_\cdot)+2D(\alpha_0+\gamma_0)-H+\sum_a t_a\gamma_a\right).
+\end{equation}
+This does not depend on the $d_j'$. We have $U(J^+)=0$ by \eqref{eq:expansion}. At $d_0=0$ the trial in \eqref{eq:margin} gives $U((1+\frac1R)J)>1$. By continuity we can choose $d_0>0$ sufficiently small that $U((1+\frac1R)J^+)>1$ as well. Fix such a $d_0$ and take
+\[
+ t=\tau J^+,\qquad 1<\tau<1+\frac1R,\qquad U(t)=1.
+\]
+
+\begin{lemma}\label{lem:active}
+For the prefixes just constructed, assume $J_a^+>0$ for all $a$ and $J_0^+>J_a^+$ for $a\ne0$. If $t=\tau J^+$ with $\tau>1$ and $U(t)>0$, then every maximizer in \eqref{eq:gain} has $\gamma_0>0$.
+\end{lemma}
+\begin{proof}
+Some bridge has positive mass, since the gain is positive. Every $\alpha_a$ is also positive. Otherwise multiply the old masses by $1-2\epsilon$ and place mass $\epsilon$ on each of a missing high leaf and its reflection. At every prefix a new high leaf contributes $\epsilon\log(\frac1\epsilon)$, while the remaining terms and the discounts can decrease by only $O(\epsilon)$ in total. Write
+\[
+ D_a=B_a(\omega)-B_a(\rho^+),\qquad
+ z_a=\frac{\omega_a}{\rho_a^+}.
+\]
+At fixed $x$ and bridge masses, variation of the $\alpha_a$ in \eqref{eq:gain} makes
+\[
+ \log\frac{m_a}{\alpha_a}+2B_a(\omega)+2D\one_{\{a=0\}}
+\]
+constant in $a$. At the ordinary optimum we have the same relation with $\alpha_a=\frac{\rho_a^+}{2}$ and $\omega=\rho^+$. Subtracting gives $\frac{\alpha_a}{\rho_a^+}=c_0\exp(2D_a)$ for a common $c_0>0$.
+
+Suppose $\gamma_0=0$. Then
+\[
+ z_a=\frac{c_0\exp(2D_a)}{1-x}+\frac{\gamma_a}{(1-x)\rho_a^+},
+ \qquad z_0=\frac{c_0\exp(2D_0)}{1-x}.
+\]
+At each old interior layer the prefix class containing $a$ either contains $0$ or is the singleton $\{a\}$. The ratio of the $\omega$-mass to the $\rho^+$-mass of a class is a weighted average of its $z_a$. Hence if $z_a$ is minimal, $D_a\geq D_0$, since $D_a$ sums the negative logarithms of these ratios with positive weights. Thus $z_0$ is minimal. The ratios cannot all agree, for then $\omega=\rho^+$, $\alpha=x\rho^+$ and $\gamma_0=(1-2x)\rho_0^+>0$.
+
+Now choose $a$ with maximal $z_a$. Then $z_a>z_0$ and the same prefix comparison gives $D_a\leq D_0$. Thus $\gamma_a>0$. Transferring bridge mass from $a$ to $0$ has derivative
+\[
+ \begin{aligned}
+ 2B_0(\omega)+2D-2B_a(\omega)+t_0-t_a
+ &=2(D_0-D_a)+(\tau-1)(J_0^+-J_a^+)>0
+ \end{aligned}
+\]
+by \eqref{eq:added}, a contradiction.
+\end{proof}
+
+For a designated index $p$ withhold the discount on the bridges $(0,p,1,v)$ only. Write $U_p(d,t)$ for the maximum gain, where $d=d_p'$.
+
+\begin{lemma}\label{lem:tuning}
+The maximum $U_p(d,t)$ is independent of the $d_j'$ for $j\ne p$ and continuous in $(d,t)$. For nonnegative discounts $U_p(0,t)=U(t)$. For the vector $t=\tau J^+$ chosen above, $U_p(b,t)<1$.
+\end{lemma}
+\begin{proof}
+Fix the old masses, the masses of each class of label $0$ and the $u$ probabilities in class $p$, separately for ordinary leaves and bridges. In the other classes make the bits independent and uniform. In class $p$ make $v$ independently uniform. Make $k$ conditionally uniform on the ordinary leaves. This preserves prices and maximizes all free conditional entropies. In class $j\ne p$ the bits now contribute $b\log2$ per unit of low mass. In class $p$ the contribution is $(b-d)\log2+d h_2(y)$, where $y$ is the probability of $u=1$ under the combined low mass of this class. This holds in either order of the observations. With zero-mass terms read by continuity, the objective is continuous on a fixed compact simplex and involves no other distance parameter.
+
+At $d=0$ take a maximizer of \eqref{eq:gain} and use conditionally uniform leaves and bridges, except that $u=0$ on bridges of class $p$. This bit has zero weight, so all entropies are unchanged and every bridge gets its discount. Withholding a nonnegative discount cannot raise the gain.
+
+At $d=b$, equality with $U(t)=1$ would require a maximizer of \eqref{eq:gain} attaining all conditional entropy bounds and losing no discount. By Lemma~\ref{lem:active} we have $\gamma_0>0$. On a low side the combined mass with label $0$, class $p$ and $u=1$ must be $\frac{\alpha_0+\gamma_0}{2n}$ by maximality of the class and first bit entropies. The ordinary contribution is $\frac{\alpha_0}{2n}$ by maximality of the high leaf entropy. Thus mass $\frac{\gamma_0}{2n}>0$ loses the positive discount $t_0$. This contradiction proves strictness.
+\end{proof}
+
+Take $\lambda>0$ small and round each discount upwards to
+\[
+ k_{pa}=\left\lceil\frac{t_a}{\lambda L_p}\right\rceil,\qquad
+ t_{pa}=\lambda L_pk_{pa},\qquad k_p=1+\max_a k_{pa}.
+\]
+The total discounted bridge mass is at most one. Thus changing all discounts by at most $\epsilon$ changes any maximum gain by at most $\epsilon$. Choose the common scale so that
+\[
+  \lambda\max_p L_p<
+      \min\left\{\left(1+\frac1R-\tau\right)\min_a J_a^+,
+                        \ \min_p(1-U_p(b,t))\right\}.
+\]
+Both minima are strictly positive for each fixed tensor by Lemma~\ref{lem:tuning}. Rounding changes each discount by at most $\lambda L_p$. By monotonicity, with $t_p=(t_{pa})_a$,
+\begin{equation}\label{eq:round}
+ t_a\leq t_{pa}\leq(1+\frac{1}{R})J_a^+,\qquad
+ U_p(b,t_p)<1\leq U_p(0,t_p).
+\end{equation}
+Choose $d_p'$ for each $p$ by continuity so that $U_p(d_p',t_p)=1$. The choices do not interfere.
+
+Give every ordinary record and each bridge $(0,p,1,v)$ exponent $b_{pe}=k_p$. Give every other bridge with label $a$ exponent $b_{pe}=k_p-k_{pa}$. For $0\leq\xi\leq a_p$ the discount on such a bridge is bounded by
+\[
+ \xi t_{pa}\leq
+ \frac{R_p}{R_p+1}\left(1+\frac1R\right)J_a^+\leq J_a^+ .
+\]
+Thus \eqref{eq:added} and \eqref{eq:expansion} keep the ordinary optimum throughout this range. The full share has gain exactly one, so
+\begin{equation}\label{eq:achieve}
+ f_p(\xi)=\xi\lambda L_pk_p\quad(0\leq\xi\leq a_p),\qquad
+ f_p(1)=\lambda L_pk_p-1.
+\end{equation}
+This proves \eqref{eq:identity} for the specified Mersenne numbers.
+
+\subsection{The number of tests}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+There are $2m$ ordinary edges and $4n+hK_R$ bridges. For the fixed finite approximation and fixed $\kappa$,
+\[
+ N=2m+4n+hK_R=(2\kappa+o(1))\ee^{LR}.
+\]
+Take the upper limit for $N_{\min}\ee^{-LR}$, decrease $\kappa$ to $\exp(\frac{-\cJ(P,Q)}{A})$ and then let the finite approximation tend to the optimizer of Theorem~\ref{thm:scalar}. This gives the upper bound in \eqref{eq:main}. Theorem~\ref{thm:lower} at an index attaining $R$ gives the reverse bound for any number of indices.
+
+For arbitrary $n$ take only label $0$ and put
+\[
+ m=m_0=4n\left(1+\left\lfloor\frac{\ee^{LR}}{4n}\right\rfloor\right).
+\]
+Before adding the classes and bits there is one bridge with $J_0=\frac12\log m$. At discount $(1+\frac1R)J_0$, formula~\eqref{eq:stars} gives a gain $\log\cosh(\frac{J_0}{R})>1$. Thus the same choice of small $d_0$, tuning and rounding apply, with $\gamma_0>0$ automatic at positive gain. The number of records is $2m+4n\leq2\ee^{LR}+12n$.
+
+Finally fix $n,N$. For a successful test, the common law of Lemma~\ref{lem:linearity} at any one index must omit some record. Otherwise all prices for this index equal the slope, making the gap zero. Since every occurring prefix has positive mass, the final partition on each side has at most $N-1$ classes. Starting with the trivial partition, there are thus at most $N-2$ strict refinements on each side. We may discard all other layers, since
+\[
+ S_d(\pi)=\sum_i d_i\big(\Ent(\pi_i)-\Ent(\pi_{i-1})\big),
+\]
+where the initial entropy on each side is zero. Hence there are at most $2N-4$ distance parameters $d$.
+
+Fix the two chains of partitions, the integer exponents and the integer slope factors $k_p$ supplied by Lemma~\ref{lem:linearity}. Set
+\[
+ g_p(d,u)=\max_\pi\left(S_d(\pi)+u\left(k_p-\sum_e b_{pe}\pi_e\right)\right)-\max_\pi S_d(\pi).
+\]
+The gap condition gives $g_p(d,\lambda L_p)=1$. For fixed $d$ the function of $u$ is convex and vanishes at zero, so a positive root of $g_p(d,u)=1$ is unique. Moreover, if $g_p(d,u)=g_p(d',u')=1$ with $0<u\leq u'$, then
+\[
+ \frac{u'-u}{u}\leq g_p(d,u')-g_p(d',u')
+ \leq 2\log N\sum_i|d_i-d_i'| .
+\]
+The first inequality follows from $g_p(d,u')\geq\frac{u'}u g_p(d,u)$. The second uses the fact that each entropy increment lies in $[0,\log N]$.
+
+Restrict the positive roots $u_p(d)$ and $\lambda$ to $[\frac1M,M]$ for an integer $M\geq1$. The map from $(d,\lambda)$ to $(\frac{u_p(d)}{\lambda})_p$ is then Lipschitz on its domain, a bounded subset of $\R^{2N-3}$ after padding with zeros. If $n>2N-3$, covering the domain by $O_{M,N}(\epsilon^{-(2N-3)})$ cubes of side $\epsilon$ covers the image by sets of total volume $O_{M,N,n}(\epsilon^{n-(2N-3)})$ in dimension $n$. Thus the image is null. There are only countably many choices of $M$, the discrete data and $N$. The argument did not use the specific thresholds $\delta_p$, so it proves \eqref{eq:dimension} simultaneously for all of them.
+\end{proof}

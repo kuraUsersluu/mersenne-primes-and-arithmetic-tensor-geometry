@@ -1,0 +1,48 @@
+\subsection{Five sums when the count is known modulo 36}
+The product in \paperref{products}{cor:four} and its binary length determine $Z_4$ modulo $36$. With this information, we can omit the first two power sums. Indeed the five remaining orders have sum $3+4+5+6+7=25$, and
+\[
+    \lcm(36,2^{25})=9\cdot2^{25}=301\,989\,888>203\,273\,679 .
+\]
+
+\begin{corollary}\label{cor:five}
+Let $C_i$ be the power sums of a multiset of nonnegative integral powers of two, and let $z$ be the multiplicity of one. If $C_0<9\cdot2^{25}$, then $z=31$ if and only if $z\equiv31\pmod{36}$ and
+\begin{equation}\label{eq:five}
+    C_7+280C_5+1024C_3\equiv9765+30C_6+960C_4\pmod{2^{25}} .
+\end{equation}
+For $C_3$ through $C_7$ it suffices to know $15,19,22,24,25$ bits, respectively.
+
+For multisets of size $203\,273\,679$ with $z\bmod36$ given, these five precisions are individually sharp. For orders $3$ through $7$, reducing any one of the five precisions by one bit can change the answer even when the other four sums are given exactly.
+\end{corollary}
+
+\begin{proof}
+To use only orders $3$ through $7$, start with $X^3$ and insert four roots. This gives
+\[
+    X^3\prod_{j=1}^4(X-2^j)
+    =X^7-30X^6+280X^5-960X^4+1024X^3 .
+\]
+At $X=2^r$ with $1\leq r\leq4$ the product vanishes. For $r\geq5$ it is divisible by $2^{3r+1+2+3+4}$, hence by $2^{25}$. Its value at one is $315$. Summing over the multiset gives
+\[
+    C_7-30C_6+280C_5-960C_4+1024C_3
+      \equiv315z\pmod{2^{25}} .
+\]
+Since $315$ is odd and $315\cdot31=9765$, condition \eqref{eq:five} is equivalent to $z\equiv31\pmod{2^{25}}$. Together with $z\equiv31\pmod{36}$ this forces $z=31$ by the size bound. The powers of two dividing the five coefficients in increasing order of degree have exponents $10,6,3,1,0$, which gives the stated precisions.
+
+For sharpness, fix $3\leq k\leq7$, put $b_k=25-T_{7-k}$ and take
+\[
+    H(X)=9\cdot2^{k-1}(1-X)
+          \prod_{\substack{3\leq j\leq7\\ j\ne k}}(2^j-X).
+\]
+Now $H(0)=9\cdot2^{24}$ is divisible by $36$. The other four sums agree exactly, and the exponent of two dividing $H(2^k)$ is
+\[
+    k-1+\sum_{\substack{3\leq j\leq7\\j\ne k}}\min(j,k)
+      =24-T_{7-k}=b_k-1 .
+\]
+Since $\frac{2^{k-1}}{2^k+1}$ increases with $k$, the common size is largest at $k=7$. Thus
+\[
+    \frac{H(-1)}2\leq9\cdot2^6\cdot9\cdot17\cdot33\cdot65
+       =189\,034\,560 .
+\]
+Split the coefficients of $H$ by sign, add $31$ ones to each multiset and fill the remaining places with twos.
+\end{proof}
+
+For the prime exponents in \eqref{eq:primes}, take $z=Z_4$ and $C_i=\sum_{p\in D}u_p^i$. By \paperref{products}{eq:countmod} the condition $z\equiv31\pmod{36}$ amounts to $38G^2\equiv2^{\operatorname{len}(G)}\pmod{135}$, where $G$ is the product of the prime values $M_p$ for $p\in D$ and the binary length is taken as zero at $G=1$.

@@ -1,0 +1,99 @@
+\section{Divisibility and the diagonal of a table}\label{sec:diag-model}
+
+For primes $p,q$, the condition $q\mid 2^p-1$ is the case $t=1$ of
+\[
+                    (2t^2)^p\equiv1\pmod q .
+\]
+Given two lists of integers $r_i,s_i$, arrange the tests in a cube by taking
+\[
+               t_{ijh}=\frac{r_i s_j}{r_hs_h},\qquad 1\le i,j,h\le N.
+\]
+All diagonal entries $t_{iii}$ are $1$. We construct lists for which the tests off the diagonal can be kept fixed while the tests on the diagonal change at many primes. The same multiplier $v$ must replace $t$ by $vt$ at every entry and every prime.
+
+\subsection{The individual tests}
+Throughout, $p$ ranges over primes in $(X,2X]$, with $X$ large. All logarithms are natural unless a base is indicated. Write
+\[
+ L=\log X,\qquad a=\frac1{16},\qquad b=\frac18,\qquad M=X^b.
+\]
+Our candidates for $p$ are
+\[
+ \mathcal C(p)=\{q\text{ prime}: q=kp+1,\ k\in\N,\
+     p^{1+a}<q\le p^{1+b},\ q\equiv\pm1\pmod8\}.
+\]
+Every prime divisor $q$ in this size range belongs to $\mathcal C(p)$. Indeed $\ord_q(2)=p$ gives $2p\mid q-1$, so $2$ is a square modulo $q$. The sets $\mathcal C(p)$ are disjoint since $q-1<X^2$. Put
+\[
+             \mathcal C_X=\bigcup_{X<p\le2X}\mathcal C(p),
+             \qquad \Pi=\prod_{q\in\mathcal C_X}q .
+\]
+Our labels are positive rationals with odd reduced numerator and denominator, both prime to $\Pi$. We reduce a label modulo $q$ by inverting its denominator. For each $q\in\mathcal C(p)$ take $\alpha_q^2=2$ in $\F_q$. Write the cyclic group
+\[
+ G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad m_q=|G_q|=\frac k2
+\]
+additively, and denote the image of $t$ by $[t]_q$. The target $c_*(q)=[\alpha_q^{-1}]_q$ is independent of the choice of root since $[-1]_q=0$. The indicator of a successful test is
+\begin{equation}\label{eq:diag-identities}
+ Y_{vt}(q)=\one_{(2v^2t^2)^p=1\bmod q}
+          =\one_{(\alpha_q vt)^{2p}=1\bmod q}
+          =\one_{[t]_q=c_*(q)-[v]_q}.
+\end{equation}
+Thus multiplying the labels by $v$ replaces $c_*$ by the target vector $c_v$, where $c_v(q)=c_*(q)-[v]_q$. We call a triple off the diagonal if its three indices are not all equal. In particular $(i,i,h)$ with $h\ne i$ is included.
+
+For an illustration in the abstract group $\Z/7\Z$, take two equal lists of length two and assign $0,1$ to their entries. The diagonal gives $0$, and the six other entries give the classes $\pm1,\pm2$, some more than once. Replacing the target $3$ by $0$ changes exactly the two diagonal indicators.
+
+\subsection{One table for every subset}
+The asymptotic counts of candidates in this paper use the second estimate in \cite[Theorem~12]{Hughes}, in the form stated in \paperref{candidates}{eq:hughes}. We refer to it as the estimate of Hughes. The construction itself only needs sufficiently many primes in the sets specified below. Section~\ref{sec:diag-examples} gives finite instances with direct certificates.
+
+We first choose a set on which the target $c_*(q)$ is outside the subgroup $12G_q$. The same interval for $k$ will be used with a different congruence in Section~\ref{sec:diag-rough}.
+\begin{equation}\label{eq:diag-Q}
+ \mathcal Q_0=\left\{q\in\mathcal C_X:
+ \frac{M}3<k\le\frac{1.001 M}3,\quad 24\mid k,\quad
+ 2^{\frac{q-1}{24}}\not\equiv1\pmod q\right\}.
+\end{equation}
+\begin{proposition}\label{thm:diag-Q}
+Assume the estimate of Hughes. Then
+\[
+        |\mathcal Q_0|\asymp\frac{XM}{L^2},\qquad
+        \frac M6<m_q\le\frac{1.001M}6\quad(q\in\mathcal Q_0).
+\]
+For every $q\in\mathcal Q_0$ and every label $w$ we have $Y_{w^{12}}(q)=0$.
+\end{proposition}
+\begin{proof}
+The entire interval for $k$ lies in the candidate range for large $X$. Before imposing the power test, apply \paperref{candidates}{thm:rectangle} at $K=\frac M3$ and $q\equiv1\bmod 24$, equivalently $24\mid k$. Summing over all values of the small part of $k$ gives total probability one. The main term in the sum of $\log q$ for each $p$ is $\frac{0.001 M}{3\varphi(24)}$ with total error $o(\frac{XM}L)$. Since $\log q=(1+b)L+O(1)$, the prime number theorem \cite[(1.2), p.~6]{Xylouris} gives a count asymptotic to
+\[
+             \frac{0.001 XM}{3\varphi(24)(1+b)L^2}.
+\]
+By \paperref{residues}{thm:anchors} with endpoints $\frac13$ and $\frac{1.001}3$, the upper limit of the fraction satisfying $2^{\frac{q-1}{24}}\equiv1\bmod q$ is at most $\frac8{21}$. The complementary fraction gives the asserted order of magnitude. Finally, $Y_{w^{12}}(q)=1$ would imply
+\[
+       1=(2w^{24})^{\frac{pk}{24}}=2^{\frac{q-1}{24}}w^{q-1}
+        =2^{\frac{q-1}{24}}\pmod q .
+\]
+\end{proof}
+
+It follows that any table consisting of twelfth powers has no initial successes on $\mathcal Q_0$. The next theorem arranges that translating the target to zero creates successes only on the diagonal.
+
+\begin{theorem}\label{thm:diag-Q-realization}
+Assume the estimate of Hughes. For every function $\omega(L)\to\infty$ there exist $N=X^{\frac18-o(1)}$ distinct positive odd integers $r_i=s_i$ prime to $\Pi$, with
+\[
+              \log\max_i r_i\ll\omega(L)L\log L,
+\]
+and a set $\mathcal G\subseteq\mathcal Q_0$ of size $(1-o(1))|\mathcal Q_0|$ with the following property. For every $S\subseteq\mathcal G$ there is an odd integer $1\le v\le 2\Pi$ prime to $\Pi$ such that
+\begin{equation}\label{eq:main-D}
+ Y_{v t_{ijh}}(q)-Y_{t_{ijh}}(q)=\one_{q\in S}\one_{i=j=h}
+ \qquad(q\in\mathcal C_X,\ 1\le i,j,h\le N).
+\end{equation}
+For $q\in\mathcal G$ all the original indicators $Y_{t_{ijh}}(q)$ vanish.
+\end{theorem}
+
+The set $S$ can be chosen after the labels and $\mathcal G$ have been fixed. At each $q\in\mathcal G$ it suffices to arrange
+\begin{equation}\label{eq:criterion}
+ \begin{aligned}
+     {}[t_{ijh}]_q&\ne c_*(q) &&\text{for every triple},\\
+     {}[t_{ijh}]_q&\ne0       &&\text{off the diagonal}.
+ \end{aligned}
+\end{equation}
+Indeed, for $q\in S$ take $v\equiv\alpha_q^{-1}\bmod q$. Then $c_v(q)=0$, and exactly the diagonal entries have class zero. At every remaining prime of $\mathcal C_X$ take $v\equiv1\bmod q$. The Chinese remainder theorem with $v\equiv1\bmod2$ gives the asserted bound. Twelfth powers enforce the first line of \eqref{eq:criterion}. The next section proves the second line.
+
+The same change of indicators is possible with a shorter multiplier. More generally, under the estimate of Hughes every prescribed vector of classes $[v]_q$, $q\in\mathcal C_X$, has a positive odd representative satisfying
+\begin{equation}\label{eq:diag-short}
+                     \log v\le\left(\frac49+o(1)\right)\log\Pi .
+\end{equation}
+Indeed $\max_q\log q=o(\log\Pi)$ by \paperref{candidates}{thm:weights}. Each class contains $2p$ units among the $q$ residues, so its density is $\frac{2p}q\ge q^{-\frac19}$ by $q\le p^{\frac98}$. Apply \paperref{shifts}{thm:short-crt} to the first $\lceil\Pi^{\frac49+\epsilon}\rceil$ odd positive integers and let $\epsilon$ decrease to zero in stages. This prescribes the classes of the residues above. Specifying the residues themselves gives the earlier bound $2\Pi$.

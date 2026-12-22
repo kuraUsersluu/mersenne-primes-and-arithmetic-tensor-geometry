@@ -1,0 +1,28 @@
+\input{../common.tex}
+\DeclareMathOperator{\diag}{diag}
+\input{companions.tex}
+\begin{document}
+\title[Grids of nonzero residue classes]{Counting zeros from grids of nonzero residue classes}
+\subjclass[2020]{Primary 11A41, 15A69. Secondary 11N37, 11L40}
+\keywords{Residue classes, finite abelian group, character sum, tensor restriction, Mersenne number}
+\begin{abstract}
+A query compares a vector of nonzero classes with an unknown target in a product of cyclic groups. It reports only the total number of matches, up to a known constant. We construct a rectangular grid of queries and two fixed rational matrices that transform the responses into a diagonal matrix. Its zero diagonal entries identify the zero target coordinates. Two ranks then count the blocks containing at least a prescribed number of zeros. For $n\ge2$ coordinates every such diagonalization needs at least $n+1$ points on each side. For orders between five and $n^{\frac19+o(1)}$, we obtain $n+O(n^{0.992})$ points on each side. A separate character estimate gives smaller integer labels. For orders at least nine, a fixed restriction of the square of a three-factor grid gives the exact indicators of nonzero target coordinates. We also determine the least polynomial degree needed to compute functions of a block count and the number of blocks meeting a given threshold, allowing repeated orders.
+\end{abstract}
+\maketitle
+\input{strict}
+\input{size}
+\input{small}
+\input{square}
+\input{height}
+\input{arithmetic}
+\input{degree}
+\input{exclusions}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint, December 2026,
+\href{https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Theorem 1.1, pp.~2--3}.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

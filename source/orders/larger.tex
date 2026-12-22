@@ -1,0 +1,55 @@
+\section{Decreasing conditions and the full cutoff}\label{sec:larger}
+
+\begin{proof}[Proof of Theorems~\ref{thm:distribution} and~\ref{thm:rational}]
+Use Theorem~\ref{thm:strong} with $N=4$, and denote by $\mathcal C$ the set of vectors up to $y$ which belong to $\mathcal D$ when extended by zeros on $(y,z]$. Put
+\[
+                    \delta=\sum_{y<\ell\le z}\frac1{\ell-1}
+                       \ll\frac{\log V}V
+\]
+by \cite[Theorem~6.10]{Dusart}, since $\log y=V-2\log V$. On an order vector in $\mathcal D$ the restriction up to $y$ must belong to $\mathcal C$. Conversely, if this restriction belongs to $\mathcal C$ and $\ell\nmid q-1$ for $y<\ell\le z$, then the order vector belongs to $\mathcal D$.
+
+The same implications hold in the model since $B_\ell\le A_\ell$. Independence gives
+\begin{equation}\label{eq:sandwich}
+        (1-\delta)\Pr(\mathbf B_y\in\mathcal C)
+             \le\Pr(\mathbf B_z\in\mathcal D)
+             \le\Pr(\mathbf B_y\in\mathcal C).
+\end{equation}
+Let $E$ be any event on both vectors, allowing the vector of $q-1$ up to $Z$. Write $E_0$ for the event obtained by testing $E$ after setting the order exponents on $(y,z]$ to zero. Write $G$ for the event that the first vector vanishes on $(y,z]$. For the actual exponents and in the model we have
+\begin{align*}
+ \{\mathbf B_y\in\mathcal C\}\cap G\cap E_0
+   &\subseteq \{\mathbf B_z\in\mathcal D\}\cap E\\
+   &\subseteq\{\mathbf B_y\in\mathcal C\}\cap(G^c\cup E_0).
+\end{align*}
+Here $\mathbf B$ stands for the order exponents in the respective law. Both outer events use only the data of Theorem~\ref{thm:strong}. Their probabilities differ between the two laws by at most $\epsilon=O_C(V^{-4})$. In the model the difference between the outer probabilities is
+\[
+  \Pr(\mathbf B_y\in\mathcal C,\,G^c)
+     =\Pr(\mathbf B_y\in\mathcal C)\Pr(G^c)
+     \le\delta\Pr(\mathbf B_y\in\mathcal C).
+\]
+Hence the two probabilities of the middle event differ by at most $\epsilon+\delta\Pr(\mathbf B_y\in\mathcal C)$.
+
+Divide by the model probability $\Pr(\mathbf B_z\in\mathcal D)$. It is at least $\Pr(\mathbf B_z=0)\gg V^{-1}$, since every nonempty decreasing set contains zero. By \eqref{eq:sandwich} the quotient is $O(\delta+V^{-3})$. Taking $E$ to be the entire space gives the relative estimate, with the normalization $\pi(x)$ by Section~\ref{sec:fixed}. For conditional probabilities, let the two middle probabilities be $a,b$ and those of the conditioning event be $s,t$, with $t$ the model probability. Then $s>0$ for large $x$ and
+\[
+ \left|\frac as-\frac bt\right|
+      \le\frac{|a-b|+\frac as|s-t|}{t}
+      \le\frac{2\big(\epsilon+\delta\Pr(\mathbf B_y\in\mathcal C)\big)}t .
+\]
+Taking the supremum over $E$ proves the conditional assertion. Taking $u=2$ and $z=\log x$ proves Theorem~\ref{thm:distribution}.
+\end{proof}
+
+\begin{corollary}\label{thm:larger}
+Fix $A>1$ and put
+\[
+       \mathcal J_A=\{\ell:z<\ell\le z^A\},\qquad
+       T(q)=\{\ell\in\mathcal J_A:\ell\mid q-1\}.
+\]
+In either distribution theorem, even after conditioning on $\mathcal D$, the joint law of the two vectors and $T(q)$ differs in total variation by $O_C(\frac{\log V}V)$ from the conditional model law with an independent random subset of $\mathcal J_A$ in which each $\ell$ occurs independently with probability $\frac1{\ell-1}$. In particular $|T(q)|$ tends in distribution to a Poisson variable of mean $\log A$.
+\end{corollary}
+\begin{proof}
+For large $x$ we have $z^A\le Z$. The test just used can therefore include the indicators of the extra primes in $q-1$. In the model these are independent of the condition and the first two vectors. Their sum has probability generating function
+\[
+       \prod_{z<\ell\le z^A}\left(1+\frac{t-1}{\ell-1}\right)
+                      \longrightarrow \exp((t-1)\log A)
+\]
+uniformly on $|t|\le1$, since the reciprocal sum tends to $\log A$ and the sum of the squares tends to zero. Taking coefficients on the circle $|t|=\frac12$ gives the asserted probabilities.
+\end{proof}

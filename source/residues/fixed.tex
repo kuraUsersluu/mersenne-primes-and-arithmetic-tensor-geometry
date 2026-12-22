@@ -1,0 +1,103 @@
+\section{Nine power tests for the base two}\label{sec:fixed}
+
+Let $8\mid M$, let $e$ be a reduced class modulo $M$ with $e\equiv\pm1\bmod8$, and suppose $n\mid\gcd(e-1,M)$. For $q\equiv e\bmod M$ in \eqref{eq:rectangle} with $D=2$ we then have $n\mid k$, since $p>X>n$. Every divisor $q$ of $2^p-1$ among these primes splits completely in $E=\Q(\zeta_n,2^{\frac1n})$.
+
+\subsection{The proportion for one power}
+For $n\ge2$ define the base degree and the limiting exponent of the Dirichlet conductor by
+\[
+ m_n=\begin{cases}
+     \varphi(n/2),&8\mid n,\\
+     \varphi(n),&8\nmid n,
+     \end{cases}
+ \qquad \theta_n=\min\left(\frac12,\frac2{m_n}\right).
+\]
+If $8\mid n$, Proposition~\ref{prop:descent} gives $[E:\Q]=nm_n$ and $E\cap\Q(\zeta_M)=\Q(\zeta_n)$. Thus the degree ratio in \eqref{eq:class-split} is $\frac2n$. If $8\nmid n$, then $\sqrt2\notin\Q(\zeta_n)$ since its quadratic character has conductor eight. Lemma~\ref{lem:kummer-degree} gives $[E:\Q]=nm_n$. By the principal twist calculation of Section~\ref{sec:field}, there are $m_n$ principal pairs for odd $n$ and $2m_n$ for even $n$ because $8\mid M$. In both cases the degree ratio is $\frac{\gcd(2,n)}n$.
+
+For the comparisons of proportions in this section we assume the prime estimate in \paperref{candidates}{eq:hughes}. By \paperref{candidates}{thm:rectangle} the $\log q$ weight of \emph{all} pairs in this class is
+\[
+             (1+o(1))\frac{(c-1)x}{\varphi(M)L}.
+\]
+Indeed, multiplying the prime pair count by $\log q=(1+s)L+O(1)$ cancels its second logarithm. Dividing \eqref{eq:class-split} by this weight bounds the fraction passing the $n$th power test, hence also the fraction with $q\mid2^p-1$, by
+\begin{equation}\label{eq:cost}
+               \frac{I_f\log c}{c-1}\frac{\gcd(2,n)}{n\xi}+o(1).
+\end{equation}
+The restriction $cYz^2\le x^\theta$ permits $\xi$ arbitrarily close from below to $\frac12((1+s)\theta_n-s)$ when this is positive. To keep a uniform margin subtract a fixed $\epsilon_0>0$ and choose $\theta<\theta_n$ sufficiently close to $\theta_n$. We may take $I_f\le2c-1+5\epsilon$ by smoothing a slightly enlarged interval. Let $X$ tend to infinity first, then $c$ decrease to one and $\epsilon,\epsilon_0$ to zero. The resulting upper bound is
+\begin{equation}\label{eq:line}
+           \frac2{T_n(s)},\qquad
+           T_n(s)=\frac n{\gcd(2,n)}
+                    \big((1+s)\theta_n-s\big).
+\end{equation}
+Thus the largest available value of $T_n(s)$ gives the smallest upper bound. A value at most two gives no gain over the bound one.
+
+For example $q\equiv1\bmod12$ and $q\equiv\pm1\bmod8$ together force $q\equiv1\bmod24$. On the same primes, $T_{12}(s)=3(1-s)$ and $T_{24}(s)=6(1-s)$. In passing from $12$ to $24$ the base degree remains four by Proposition~\ref{prop:descent}.
+
+\begin{theorem}\label{thm:anchors}
+Assume the estimate of \textup{\paperref{candidates}{thm:rectangle}}. Fix $0<\lambda_1<\lambda_2<1$. Among the primes $q\in\mathcal C_X$ with
+\[
+            \lambda_1 X^b<k\le\lambda_2 X^b,\qquad 24\mid k ,
+\]
+the upper limit of the fraction satisfying $2^{\frac{q-1}{24}}\equiv1\bmod q$ is at most $\frac{1}{3(1-b)}=\frac8{21}$. Equivalently, this bounds the fraction with $c_*(q)\in12G_q$, where $G_q=\F_q^\times/\{t:t^{2p}=1\}$ is written additively and $c_*(q)$ is the class of the inverse of either square root of $2$. In particular $\gg \frac{X^{1+b}}{L^2}$ distinct primes in this range fail the power test and hence do not divide $2^p-1$.
+\end{theorem}
+\begin{proof}
+Choose a generator of $\F_q^\times$ and write a square root of $2$ as its $j$th power. The class $c_*(q)$ has coordinate $-j\bmod\frac k2$, independent of the sign of the root. As $12\mid\frac k2$, it belongs to $12G_q$ if and only if $12\mid j$. This is equivalent to $24\mid 2j$, exactly the stated power test.
+
+The indicated multiplier interval lies inside the candidate range for every $X<p\le2X$ once $X$ is large. There $24\mid k$ is equivalent to $q\equiv1\bmod24$. The candidate count is asymptotic to $\frac{(\lambda_2-\lambda_1)X^{1+b}}{\varphi(24)(1+b)L^2}$. Divide the interval into $j$ equal multiplicative intervals with ratio $c=(\frac{\lambda_2}{\lambda_1})^{\frac1j}<1.1$. For fixed $j$, all their values of $s$ tend to $b$. The weight $\log q$ is uniformly $(1+b)L+O(1)$, so the count satisfies the same relative bound \eqref{eq:cost} up to $o(1)$. Apply the test $n=24$ on each interval, take $X\to\infty$ and then $j\to\infty$ with both smoothing margins tending to zero. Formula \eqref{eq:line} gives $\frac2{T_{24}(b)}=\frac8{21}$.
+\end{proof}
+
+Taking $\lambda_1=\frac12$ and $\lambda_2=\frac34$ supplies primes with $c_*(q)\notin12G_q$ and $\frac k2\gg X^b$ in \paperref{grids}{cor:dense}. A narrower interval is used in \paperref{diagonal}{thm:diag-Q}.
+
+\subsection{Integration over the multiplier}
+For the calculation in Theorem~\ref{thm:exclusion} take
+\[
+ \mathcal N=\{5,7,9,15,16,21,24,40,56\},\qquad M=5040.
+\]
+All nine integers divide $M$. The set $\mathcal R$ of reduced classes modulo $M$ congruent to $\pm1\bmod8$ has $\frac{\varphi(M)}2=576$ members. At each $e\in\mathcal R$ write
+\[
+ T(e,s)=\max\big(\{2\}\cup\{T_n(s):n\in\mathcal N,\ n\mid e-1\}\big).
+\]
+The entry $2$ allows the bound one. The constant in Theorem~\ref{thm:exclusion} is
+\begin{equation}\label{eq:fixed-B}
+ \mathcal B=\frac1{576J}\sum_{e\in\mathcal R}
+       \int_a^b\left(1-\frac2{T(e,s)}\right)\frac{\dd s}{1+s}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exclusion}]
+Use consecutive intervals $Y<k\le cY$ between $X^a$ and $X^b$. The change in $s$ from one interval to the next is $\frac{\log c}L$. For each fixed $c$ the incomplete end interval and the moves from $X^a,X^b$ to $p^a-\frac1p,p^b-\frac1p$ affect only a bounded number of dyadic intervals near the ends. By \paperref{candidates}{lem:sieve} and $\sum_{k\le T}\frac{k}{\varphi(k)}\ll T$ their total $\frac2k$ weight is $O_c(\frac X{L^2})$.
+
+In each complete interval partial summation in the candidate estimate gives the weight for one class,
+\[
+ (1+o(1))\frac{X}{\varphi(M)L}
+       \int_Y^{cY}\frac{2\dd t}{t\log(Xt)}
+     =(1+o(1))\frac{2X\log c}{\varphi(M)(1+s)L^2}.
+\]
+Here replacing $X$ by $p$ in the logarithm changes it by $O(1)$. The estimate is uniform by the interval error in \paperref{candidates}{eq:variation}. Changing $\log q$ to $\frac2k$ in the proportion \eqref{eq:cost} costs a factor at most $c(1+o(1))$ by the ratio of the extreme weights. Each of our nine choices has $(1+s)\theta_n-s>0$ on $[a,b]$. We can therefore use the same positive margin $\epsilon_0$ for all of them. Choose a maximal line separately for each interval and class and count that class only once.
+
+By \paperref{candidates}{thm:weights} the total weight is asymptotic to $\frac{JX}L$. After division by this quantity the preceding sums are Riemann sums. Taking the limits in the order used in \eqref{eq:line} gives the lower bound \eqref{eq:fixed-B}.
+
+For the numerical enclosure, intersect the lines $2,T_n(s)$ in $[a,b]$ and compare the eligible lines at the rational midpoint of each consecutive pair of intersections, including the endpoints $a,b$ in the partition. Merging adjacent rows with identical counts gives the following numbers of classes. The column headed $2$ counts classes where only the bound one is used.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$s$ & $2$ & $5$ & $7$ & $9$ & $15$ & $16$ & $21$ & $24$ & $40$ & $56$\\
+\midrule
+$(\frac{1}{16},\frac{1}{14})$ &195&36&18&36&36&54&12&144&36&9\\
+$(\frac{1}{14},\frac{3}{35})$ &213&36&0&36&36&54&12&144&36&9\\
+$(\frac{3}{35},\frac{1}{11})$ &225&36&0&36&36&54&0&144&36&9\\
+$(\frac{1}{11},\frac{4}{35})$ &225&36&0&36&36&72&0&144&18&9\\
+$(\frac{4}{35},\frac{1}{8})$ &234&36&0&36&36&72&0&144&18&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+On a piece with $T(e,s)=A-Bs$ the integral from $v$ to $w$ is
+\[
+ \left(1-\frac2{A+B}\right)\log\frac{1+w}{1+v}
+      +\frac2{A+B}\log\frac{A-Bw}{A-Bv}.
+\]
+Use the ratios as written before approximating any logarithms. For $t>0$ set $u=\frac{t-1}{t+1}$. Integration of the geometric series gives
+\[
+ \left|\log t-2\sum_{j=0}^{11}\frac{u^{2j+1}}{2j+1}\right|
+       \le\frac{2|u|^{25}}{25(1-u^2)}.
+\]
+Summing the rational lower and upper endpoints with the tabulated multiplicities and dividing by the opposite endpoints for $576\log\frac{18}{17}$ gives the stated decimal enclosure.
+\end{proof}

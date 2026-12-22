@@ -1,0 +1,23 @@
+\input{../common.tex}
+\newcommand{\Ent}{\mathsf H}
+\input{companions.tex}
+\begin{document}
+\title[Recovery from sums of matches]{Adaptive recovery from match counts with restricted queries}
+\subjclass[2020]{Primary 94A17, 05D40. Secondary 11A07, 11N37, 68Q25}
+\keywords{Additive queries, integer entropy, Walsh characters, multiplicative residues, black-peg Mastermind}
+\begin{abstract}
+A query specifies a nonzero class at each coordinate and returns the number of matches with a target vector. The target may also contain zeros. We treat unequal alphabets with specified size and reciprocal sum estimates. Under a shifted-prime estimate these conditions hold for cyclic quotients associated with primes $q=kp+1\equiv\pm1\pmod8$ in the window $p^{\frac{17}{16}}<q\le p^{\frac98}$ for prime $X<p\le2X$. For $n$ coordinates, a fixed list followed by one adaptive query gives a sharp total of $(\frac14+o(1))n$ queries for exact recovery. We also bound the number of possible targets when some responses have errors. If the logarithm of the number of query vectors available over all branches is at most $X^{\gamma+o(1)}$, the sharp adaptive count is $(\frac1{4\gamma}+o(1))n$ for $1\le\gamma\le\frac98$. The lower bound follows from changes in the conditional distribution at each coordinate. For the upper bound, Walsh characters allow a single table of queries to subdivide many blocks at once.
+\end{abstract}
+\maketitle
+\input{model}
+\input{entropy}
+\input{list}
+\input{catalog}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{Martinsson}
+A.~Martinsson, \emph{Optimal schemes for combinatorial query problems with integer feedback}, \href{https://arxiv.org/abs/2203.09496v4}{arXiv:2203.09496v4} (2023).
+
+\companionrefs
+\end{thebibliography}
+\end{document}

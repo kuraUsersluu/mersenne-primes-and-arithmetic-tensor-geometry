@@ -1,0 +1,148 @@
+\section{Entropy of a single sum}\label{sec:entropy}
+
+At one prime the valuations of a random tuple form an integer vector $X=(X_1,\ldots,X_m)$ and the product has valuation $S=\sum_j X_j$. We allow any joint distribution with finite first absolute moments. We use three quantities determined by that law.
+\begin{align*}
+    t(X) & = \sum_j\E |X_j|,\\
+    I(X) & = \sum_j\Ent(X_j)-\Ent(X),\\
+    D(X) & = \Ent(X\mid S)=\Ent(X)-\Ent(S).
+\end{align*}
+Here $t(X)$ measures the contribution of this prime to the total number of prime factors counted with multiplicity. The total correlation $I(X)$ measures the dependence of the entries, and $D(X)$ is the entropy lost in replacing the tuple by its sum. Thus
+\begin{equation}\label{eq:DI}
+    D(X)+I(X)=\sum_j\Ent(X_j)-\Ent(S).
+\end{equation}
+We write $t,I,D$ when the vector is fixed, or $t(\pi),I(\pi),D(\pi)$ when the joint distribution $\pi$ varies.
+
+For two mass functions $p,q$ the relative entropy is
+\[
+ \KL(p\Vert q)=\sum_{x:\,p(x)>0} p(x)\log\frac{p(x)}{q(x)},
+ \qquad I(X)=\KL\left(\pi\ \Big\Vert\ \prod_j p_j\right),
+\]
+where $p_j$ is the marginal law of $X_j$. A positive mass over zero gives $+\infty$. The inequality $\log x\le x-1$ gives $\KL(p\Vert q)\ge0$, with equality only at $p=q$. Hence $I(X)=0$ exactly at independence. Factoring a joint mass into conditional masses gives the chain rule $\Ent(X,Y)=\Ent(X)+\Ent(Y\mid X)$. The same factorization on each cell of a partition writes relative entropy as that of the cell probabilities plus an average of conditional relative entropies. Thus grouping atoms can only decrease relative entropy. Conditioning on additional variables can only decrease conditional entropy, since the decrease is a mean of relative entropies.
+
+In particular, for the total variation distance $d_{\rm TV}(p,q)=\sup_A|p(A)-q(A)|$,
+\begin{equation}\label{eq:tv}
+             \KL(p\Vert q)\ge 2d_{\rm TV}(p,q)^2 .
+\end{equation}
+Group by an event and its complement. Binary relative entropy as a function of its first probability $x$ has second derivative $\frac1{x(1-x)}\ge4$ and vanishes with its first derivative at equality. This proves the bound for each event, including the endpoints by limits.
+
+An integer variable $Z$ of finite first absolute moment $u$ satisfies
+\begin{equation}\label{eq:moment}
+    \Ent(Z)\leq 1+\log 2+\log(1+u).
+\end{equation}
+For $u>0$, compare $|Z|$ by relative entropy with the geometric law having mass $\frac1{1+u}(\frac{u}{1+u})^k$ at $k\ge0$. The common mean gives
+\[
+ \Ent(|Z|)\le(1+u)\log(1+u)-u\log u\le1+\log(1+u).
+\]
+The sign costs at most $\log 2$. For $u=0$ the variable is constant.
+
+In particular entropy is uniformly continuous in total variation on distributions with first absolute moment at most $M$. Indeed, collapsing the tail $|Z|>K$ of probability $q\leq\frac MK$ to one additional point loses at most
+\[
+    q\left(1+\log 2+\log\left(1+\frac Mq\right)\right)=o(1)
+\]
+uniformly as $K\to\infty$. On the resulting finite alphabet entropy is uniformly continuous. For tuples, the conditional entropy lost is at most the sum of these bounds for the individual coordinates. We take every term with zero prefactor to be zero.
+
+\subsection{The entropy lost at one prime}
+
+\begin{lemma}\label{lem:cost}
+For every such $X$,
+\begin{equation}\label{eq:cost}
+    D-I\leq t\log(2m-1),
+\end{equation}
+with strict inequality when $t>0$. Uniformly as $t\to0$ with $I=O(t)$,
+\begin{equation}\label{eq:tiny}
+    D-I\leq (\log m+o(1))t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\pi_x=\Pr(X=x)$ and $r_k=\Pr(S=k)$. On pairs $x,y$ with $\sum x_j=\sum y_j=k$, consider the weights
+\begin{equation}\label{eq:two-weights}
+    A(x,y)=\frac{\pi_x\pi_y}{r_k}, \qquad
+    W(x,y)=(2m-1)^{-\frac12\sum_j(|x_j|+|y_j|)}
+                     \prod_j\sqrt{p_j(x_j)p_j(y_j)} .
+\end{equation}
+Set $A=0$ at $r_k=0$. The first weight is a probability, with each marginal vector having law $\pi$. In Lemma~\ref{lem:energy} take the first $m$ functions to be $(2m-1)^{-|i|/2}\sqrt{p_j(i)}$ and reflect these functions at zero for the last $m$. Each weighted sum of squares is one, so $\sum W\le1$. If two of the $p_j$ charge nonzero values, take $x=y$ with those values and arbitrary entries of positive marginal mass elsewhere. Then $(x,-y)$ has at least two entries of each sign. The strict case of the lemma gives $\sum W<1$. In this case concavity of the logarithm gives
+\begin{align*}
+    D-I-t\log(2m-1)
+      & =2\Ent(X)-\Ent(S)-\sum_j\Ent(X_j)-t\log(2m-1)\\
+      & =\sum_{A>0}A\log\frac WA\leq\log\sum W<0.
+\end{align*}
+If at most one variable can be nonzero, then $D=0$, which proves the remaining cases of \eqref{eq:cost}.
+
+Let $q$ be the probability that at least two entries are nonzero. For the product of the marginal laws this event has probability at most $t^2$. Grouping according to this event and using $(1-q)\log(1-q)\ge-q$ gives
+\[
+ I\ge q\log\frac q{t^2}-q.
+\]
+If $I=O(t)$, this forces $q=o(t)$ as $t\to0$, since $\frac qt$ bounded below would force $\frac It\to\infty$. When at most one entry is nonzero, its value is determined by $S$ and its index costs at most $\log m$ if $S\ne0$. Write $h(u)=-u\log u-(1-u)\log(1-u)$ for the entropy of a Bernoulli variable of mean $u$. First specifying whether at least two entries are nonzero costs at most $h(q)$. On that event each conditional first absolute moment is at most $\frac tq$, so \eqref{eq:moment} gives
+\[
+    D\leq h(q)+t\log m+mq\left(1+\log2+\log\left(1+\frac tq\right)\right).
+\]
+Since $h(q)-I\leq2q\log\frac tq+2q=o(t)$ and $q\log(1+\frac tq)=o(t)$, we obtain \eqref{eq:tiny}.
+\end{proof}
+
+\subsection{Couplings with large sum entropy}
+
+A coupling of $p_1,\ldots,p_m$ is a joint distribution on $\Z^m$ with these marginals. Varying the coupling keeps $t$ and the individual entropies fixed. We first bound the entropy of the sum in terms of $t$, for use when very few entries may be deleted. A second bound in terms of the largest marginal mass will apply to sets of prescribed cardinality.
+
+\begin{lemma}\label{lem:coupling}
+For any prescribed finitely supported integer marginal laws $p_1,\ldots,p_m$, there exists a coupling such that
+\begin{equation}\label{eq:couple-cost}
+    \Ent(S)\geq\sum_j\Ent(p_j)-t\log m .
+\end{equation}
+If all atoms of the $p_j$ have mass at most $\epsilon\leq\frac1m$, there is a coupling satisfying
+\begin{equation}\label{eq:couple-growth}
+    \Ent(S)\geq\frac1m\sum_j\Ent(p_j)+\log m-h(\epsilon).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\tau>0$ maximize $\Ent(S)+\tau\Ent(X)$ over couplings on the product of the marginal supports. A maximizer exists by compactness and is positive everywhere on this product. Otherwise mixing in a proportion $\alpha$ of the independent law increases the second entropy by at least $c\alpha\log\frac1\alpha-O(\alpha)$ with $c>0$, whereas by concavity the first entropy loses at most $O(\alpha)$.
+
+At the maximizer write $\pi_x$ for a joint mass and $r_k$ for a sum probability. Differentiating in directions with zero marginals gives functions $f_j$ on the respective supports such that
+\begin{equation}\label{eq:variation}
+    \log r_{\sum x_j}+\tau\log\pi_x=\sum_j f_j(x_j).
+\end{equation}
+Indeed the left side is orthogonal to the kernel of the map taking all marginals, hence belongs to the image of its transpose. Put $u_j=e^{f_j}$ on the support of $p_j$ and zero elsewhere. Since $\pi_x^\tau\leq1$, we have
+\[
+    \sum_k\max_{\sum x_j=k}\prod_j u_j(x_j)\leq \sum_k r_k=1.
+\]
+By Proposition~\ref{prop:maximum} the product of the weighted sums $Z_j=\sum_i m^{-|i|}u_j(i)$ is at most one. Set $v_j(i)=\frac{m^{-|i|}u_j(i)}{Z_j}$. Taking minus the expectation in \eqref{eq:variation} gives the identity
+\begin{equation}\label{eq:duality-gap}
+    \Ent(S)+\tau\Ent(X)-\sum_j\Ent(p_j)+t\log m
+        =\sum_j\KL(p_j\Vert v_j)-\sum_j\log Z_j .
+\end{equation}
+Both terms on the right are nonnegative, counting the minus sign in the second. Letting $\tau\downarrow0$ and passing to a convergent subsequence proves \eqref{eq:couple-cost}.
+
+For \eqref{eq:couple-growth} we need a second bound on the same sum of maxima. First take arbitrary finitely supported nonnegative $u_j$ normalized by $\sum_i u_j(i)^m=1$. With $\alpha_j=\max_i u_j(i)^m$ we claim
+\begin{equation}\label{eq:continuous}
+    \sum_k\max_{\sum x_j=k}\prod_j u_j(x_j)
+       \geq m-(m-1)\left(\prod_j\alpha_j\right)^{1/m}.
+\end{equation}
+Rearranging each sequence in decreasing order on the nonnegative integers can only decrease the left side. In fact, for $y>0$ its level set above $y$ is the union, over $\prod c_j>y$ with $c_j>0$, of the sumsets of $\{i:u_j(i)\geq c_j\}$. A sumset of nonempty finite sets of integers has size at least the sum of their sizes minus $m-1$, as one sees by moving one coordinate at a time from its least to its greatest element. After rearrangement each such sumset is an initial interval of this minimum size. The union then has the size of the largest of these intervals. Integrating in $y$ gives the assertion.
+
+Extend the rearranged $u_j$ to $[0,\infty)$ by making it constant on $[i,i+1)$. Write $x_j(v)$ for the quantile defined by $\int_0^{x_j(v)}u_j(y)^m\dd y=v$ for $0<v<1$. Its derivative is $u_j(x_j(v))^{-m}$ except at the finitely many breakpoints. Changing variables by $x=\sum_j x_j(v)$ and using the arithmetic and geometric mean inequality gives
+\[
+    \int_0^\infty\sup_{\substack{y_j\geq0\\\sum y_j=x}}\prod_j u_j(y_j)\dd x
+    \geq\int_0^1\prod_j u_j(x_j(v))\sum_j u_j(x_j(v))^{-m}\dd v\geq m .
+\]
+For $x\in[k,k+1)$, the integer parts of $y_j$ sum to at least $\max(0,k-m+1)$. Reducing them until equality can only increase the product. Thus the integral is at most the discrete sum plus $(m-1)\prod_j u_j(0)$, which proves \eqref{eq:continuous}.
+
+Return to \eqref{eq:variation} and now write $e^{f_j}=a_j u_j$ with $\sum_i u_j(i)^m=1$. Put $\gamma=(\prod_j\alpha_j)^{1/m}$. By \eqref{eq:continuous}, $\prod_j a_j\leq\frac1{m-(m-1)\gamma}$. Hence
+\[
+    \Ent(S)+\tau\Ent(X)
+       \geq\log(m-(m-1)\gamma)+
+       \frac1m\sum_j\big(\Ent(p_j)+\KL(p_j\Vert u_j^m)\big).
+\]
+At a point maximizing $u_j^m$, let $p_j$ have mass $b_j\le\epsilon\le\frac12$. Grouping this point and its complement gives
+\[
+ \KL(p_j\Vert u_j^m)
+ \ge-h(b_j)-b_j\log\alpha_j-(1-b_j)\log(1-\alpha_j)
+ \ge-h(\epsilon)-(1-\epsilon)\log(1-\alpha_j).
+\]
+The geometric mean of the $1-\alpha_j$ is at most $1-\gamma$, by the arithmetic and geometric mean inequality. Thus
+\[
+    \left(\prod_j(1-\alpha_j)\right)^{(1-\epsilon)/m}
+       \leq (1-\gamma)^{1-1/m}\leq 1-\left(1-\frac1m\right)\gamma.
+\]
+The last factor is $\frac{m-(m-1)\gamma}{m}$. Taking negative logarithms therefore cancels the term $\log(m-(m-1)\gamma)$ and leaves $\log m$. Passing to a limit as $\tau\downarrow0$ proves \eqref{eq:couple-growth}.
+\end{proof}

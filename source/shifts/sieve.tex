@@ -1,0 +1,77 @@
+\section{Avoiding the identity at all candidates}\label{sec:sieve}
+Let $\mathcal C_X$ be the full set of candidates in Section~\ref{sec:notation}. For the uniformly chosen odd integer $v\in I$ put
+\[
+ B_q(v)=\one_{\{q\mid v\text{ or }(q\nmid v,\ [v]_q=0)\}},\quad
+ a_q=\frac{2p+1}{q},\quad F_0=\sum_q a_q,\quad
+ \mathcal M_*=\max_\Lambda\sum_{q\in\mathcal C_X}a_q\Lambda(\{q\}),
+\]
+where the maximum runs over \eqref{eq:costs}. By \paperref{candidates}{lem:sieve}, $F_0\ll \frac XL$ and $\mathcal M_*=O(X)$, since each summand of any cost is $O(L)$.
+
+\begin{theorem}\label{thm:sieve-uniform}
+Fix $\eta>0$ and take $\log R\ge 2\mathcal M_*+\eta X$. For $S\subseteq\mathcal C_X$ satisfying $\mathcal L(S)\le\frac{\eta X}2$, prescribe $x_q\in G_q\setminus\{0\}$ at $q\in S$. Uniformly in those choices,
+\begin{align}
+ &\Pr_I(B_q=0\text{ for all }q,\ [v]_q=x_q\text{ for }q\in S)\notag\\
+ &\qquad=\prod_q(1-a_q)\prod_{q\in S}\frac1{m_q-1}
+             \big(1+O_\eta(e^{-c_\eta X/L})\big)\label{eq:sieve}
+\end{align}
+for some $c_\eta>0$. Under \textup{\paperref{candidates}{thm:weights}},
+\begin{equation}\label{eq:constant}
+ \lim_{X\to\infty}\frac{2\mathcal M_*}X
+   =\frac14-\frac72\log\frac{18}{17}=0.04994555156017\ldots .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First work off $S$ in a model where the $B_q$ are independent Bernoulli variables of means $a_q$. Write
+\[
+ \pi=\prod_{q\notin S}(1-a_q),\qquad Z=\sum_{q\notin S} B_q,\qquad
+ \zeta_q=\frac{a_q-B_q}{1-a_q},\qquad
+ P=\prod_{q\notin S}(1+\zeta_q)=\frac{\one_{\{Z=0\}}}{\pi}.
+\]
+Keep the terms $\zeta_E=\prod_{q\in E}\zeta_q$ in the expansion of $P$ for which each of the four costs $\Lambda(E)$ is at most its full mean $\sum_q a_q\Lambda(\{q\})$ plus $\frac{\eta X}8$. Call the sum $T$ and let $\tau$ be the probability that the random set $\{q\notin S:B_q=1\}$ fails one or more constraints.
+
+Since $\E\zeta_q=0$ and $\E\zeta_q^2=\frac{a_q}{1-a_q}=\zeta_q(0)$, the products are orthogonal. Their squared norms multiplied by $\pi$ give exactly the respective set probabilities. Thus
+\[
+ T(0)=\E T^2=(1-\tau)/\pi,\qquad \E(P-T)^2=\tau/\pi.
+\]
+For any cost with summands $\lambda_q$ and small fixed $u>0$,
+\begin{align*}
+ \log\E\exp\left(\frac uL\sum_{q\notin S}\lambda_q(B_q-a_q)\right)
+ &\le\sum_{q\notin S}a_q(e^{u\lambda_q/L}-1-u\lambda_q/L)
+ \ll u^2X/L.
+\end{align*}
+Choose $u$ so that the right side is at most $\frac{u\eta X}{16L}$. Markov's inequality and a union bound give $\tau\ll e^{-c_\eta \frac XL}$. The pointwise inequalities
+\[
+ (1-Z)T^2/T(0)^2\le\one_{\{Z=0\}}\le T^2/T(0)^2
+\]
+hold with equality at $Z=0$. The upper mean equals $\frac{\pi}{1-\tau}$. Since $T^2=(P-T)^2$ on $Z>0$, the gap between the two means is at most $|\mathcal C_X|\frac{\pi\tau}{(1-\tau)^2}$.
+
+Multiply the two polynomials by the indicator of the prescriptions on $S$. Each intersection now involves $S$, two retained sets and at most one extra prime. Every one of the four costs of that union is at most
+\[
+ 2\mathcal M_*+3\eta X/4+O(L)\le\log R-\eta X/8 .
+\]
+It is also $O_\eta(X)$. Hence Theorem~\ref{thm:two} gives relative error $O_\eta(e^{-cX})$ term by term. We check the cost of adding absolute errors. Reduce $B_q^2=B_q$ and give $\alpha+\beta B_q$ the weighted coefficient norm $|\alpha|+a_q|\beta|$. Then
+\[
+ \|1\|=1,\qquad \|\zeta_q\|=\frac{2a_q}{1-a_q},\qquad
+ \|\zeta_q^2\|=\frac{a_q^2+(1-2a_q)a_q}{(1-a_q)^2}=\frac{a_q}{1-a_q}.
+\]
+Here $a_q\le\frac{1}{2}$ for large $X$. The sum of the four costs from placing $q$ on neither, either, or both sides of the square is $\frac{1+4a_q}{1-a_q}$. When multiplied by $B_q$ each of the four costs is $a_q$ because $\zeta_q(1)=-1$. Summing over all pairs of subsets bounds either unnormalized polynomial by
+\[
+ (1+4F_0)\prod_{q\notin S}\frac{1+4a_q}{1-a_q}
+       \le (1+4F_0)e^{4F_0}/\pi .
+\]
+The prescription contributes the common factor $d_S=\prod_{q\in S}\frac{2p}q$. Dividing by $T(0)^2$ and then by $d_S\pi$, the total transfer error is $O_\eta(e^{-cX}\frac{(1+4F_0)e^{4F_0}}{(1-\tau)^2})$. It is smaller than the preceding truncation error since $F_0\ll \frac XL$. Finally $\frac{2p}{q(1-a_q)}=\frac1{m_q-1}$ proves \eqref{eq:sieve}.
+
+For the constant use the limiting profile of \paperref{candidates}{thm:weights}. With $y=\frac{\log k}L$ the weights $\frac{16a_q\log q}X$ converge to the uniform probability measure on $[\frac{1}{16},\frac{1}{8}]$ and $\sigma_q=\frac y{1+y}+O(\frac1L)$. Indeed $a_q=\frac1{m_q}+O(\frac1q)$ and $\sum_q\frac1q\ll\frac1L$. Fixed cuts are allowed by continuous approximation since the limiting measure has no atoms. Put $J=\log(\frac{18}{17})$, $\tau_0=1-16J$, $r_0=\frac{1+7\tau_0}4$. The four means multiplied by $\frac{16}X$ have the following limits. For $\Lambda_0$ the limit is $r_0$. For $\Lambda_+$ it is $32(\frac{1}{8}-\frac{3}{25})=0.16$. The part $y\le\frac{1}{11}$ has mass $w=\frac{5}{11}$ and integral of $\frac y{1+y}$ equal to $d_-=w-16\log(1+\frac{w}{17})$. For $\Lambda_z$ subtracting $r_0$ gives
+\[
+ \frac{d_-+z((1-\tau_0)/2-w)-(1-9\tau_0)/7}{4/7-2z}<0.
+\]
+The numerator is between $-0.000465$ and $-0.000464$ for $z=\frac{1}{18}$ and between $-0.000314$ and $-0.000313$ for $z=\frac{1}{9}$. The alternating series for $\log(1+x)$ through twelve and thirteen terms verifies these enclosures. Thus $\frac{2\mathcal M_*}X\to \frac{r_0}8$, giving \eqref{eq:constant}.
+\end{proof}
+
+For comparison, Theorem~\ref{thm:short-crt} alone permits the single cost
+$\frac13 W_T+\Sigma_T$, since $\log(\frac1{d_T})\le\Sigma_T$. If $W_T$ is small use complete periods as in Theorem~\ref{thm:two}. Otherwise the margin $\delta X$ gives the fixed power saving in \eqref{eq:short}. The same proof with this one cost gives the sufficient coefficient
+\[
+ 2\int_{1/16}^{1/8}\frac{1+4y}{3(1+y)}\,\dd y
+ =2(1/12-J)=0.05234983898\ldots .
+\]

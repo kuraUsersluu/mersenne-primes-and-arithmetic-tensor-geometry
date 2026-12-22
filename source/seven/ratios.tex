@@ -1,0 +1,159 @@
+\section{Column ratios and the decoder}\label{sec:ratios}
+
+Return to the original columns. To compare two indices we measure
+the intersection of the full spans after division by the columns at $h$.
+Put
+\begin{equation}\label{eq:delta}
+ \delta_{xy}(h)=n-\dim\bigl(x_h^{-1}X\cap y_h^{-1}Y\bigr)
+               =n-\dim\left(X\cap \frac{x_h}{y_h}Y\right).
+\end{equation}
+Each normalized span is the direct sum of $K\cdot1$ and its subspace
+in $B$. Thus $\delta_{xy}(h)=m-\dim(U\cap V)$ in the notation of
+Section~\ref{sec:threshold}. Define $\delta_{yz},\delta_{zx}$ by cyclic
+permutation.
+
+\begin{lemma}\label{lem:ratios}
+In any degree, the subspace
+\[
+            \{a\in K^n:x(a)=\frac{x_h}{y_h}y(a)\}
+\]
+has dimension at least $n-3\delta_{xy}(h)$. In particular, if
+$\frac{x_h}{y_h}\ne \frac{x_{h'}}{y_{h'}}$, then
+\begin{equation}\label{eq:ratio-pair}
+             3\bigl(\delta_{xy}(h)+\delta_{xy}(h')\bigr)\ge n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\delta=\delta_{xy}(h)$. In each of the two normalized bases
+at most $\delta$ coordinates vanish identically on the intersection,
+since it has dimension $n-\delta$. At every position where both
+functionals are nonzero, they agree by \eqref{eq:commute}.
+Thus at most $2\delta$ equations on the intersection suffice to make
+the two coordinate vectors equal. Taking their common vector $a$ gives
+$\frac{x(a)}{x_h}=\frac{y(a)}{y_h}$ and preserves dimension. For two different ratios,
+a vector in both resulting subspaces satisfies
+$(\frac{x_h}{y_h}-\frac{x_{h'}}{y_{h'}})y(a)=0$, so it is zero by independence.
+The sum of their dimensions is therefore at most $n$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ordinary}]
+Suppose $d=2n+1$ and \eqref{eq:triple} holds. No two lists are
+proportional, by the square estimate in Section~\ref{sec:intro}.
+In particular $\delta_{xy}(h)$ cannot be zero, since
+Lemma~\ref{lem:ratios} would then give $x_i=\frac{x_h}{y_h}y_i$ for all $i$.
+By Lemma~\ref{lem:two} all three codimensions are therefore $1$ or $2$,
+with at most one $2$ at each index.
+
+\smallskip
+\noindent\emph{The exceptional indices.}
+At all indices where $\delta_{xy}=1$, the ratio $\frac{x_i}{y_i}$ has the
+same value, since $6<n$ in \eqref{eq:ratio-pair}. Conversely, the ratio
+determines the codimension by \eqref{eq:delta}. Each pair attains
+codimension one somewhere. Otherwise the two other pairs have
+codimension one everywhere and hence constant ratios, giving
+proportional lists.
+
+Let $\alpha,\beta,\gamma$ be the respective ratios at codimension one
+for the pairs $xy,yz,zx$. At each index at least two actual ratios
+are the indicated constants, and the three actual ratios multiply
+to one. If $\alpha\beta\gamma=1$, all three would be constant
+everywhere. Thus $t=\alpha\beta\gamma\ne1$. At every index exactly
+one pair has codimension two. After a
+cyclic permutation let $A=\{i:\delta_{xy}(i)=2\}$ be a largest such
+set. Then $|A|\ge\lceil\frac n3\rceil\ge3$. On $A$ the original ratio is
+$(\beta\gamma)^{-1}$. Divide the first list by $\alpha$ and replace
+$f(v)$ by $f(\alpha v)$. Keeping the letters for the rescaled data gives
+\begin{equation}\label{eq:tworatios}
+ x_i=y_i\quad(i\notin A),\qquad t x_i=y_i\quad(i\in A),\qquad
+ \dim(X\cap Y)=n-1,\quad \dim(tX\cap Y)=n-2 .
+\end{equation}
+
+\smallskip
+\noindent\emph{The three exceptional columns.}
+Put $R=\langle y_i:i\notin A\rangle$ and $M=\langle y_i:i\in A\rangle$.
+On $X\cap Y$ subtract the $Y$-coordinate vector from the $X$-coordinate
+vector. The kernel is exactly $R$, since
+\[
+                x(a)-y(a)=(t^{-1}-1)\sum_{i\in A}a_i y_i .
+\]
+Thus the difference map has rank $(n-1)-(n-|A|)=|A|-1$.
+Each basis has at most one coordinate vanishing identically on this
+hyperplane. Every coordinate off $A$ is nonzero there as a functional,
+since its column belongs to $R$. By \eqref{eq:commute} the difference
+is supported on at most two positions. It follows that $|A|=3$,
+and that exactly one $X$-coordinate $p$ and one distinct $Y$-coordinate
+$q$ vanish identically, both in $A$.
+
+Let $j$ be the third index of $A$. The intersection is the whole
+coordinate hyperplane in each basis. On it the coordinates outside
+$\{p,q\}$ agree. In particular $x_q$ has zero $Y$-coordinates except
+possibly at $p$, so $x_q=y_p$. Likewise $x_j=y_j+y_p$, since its
+$j$-th coordinate is $1$ and $x_j\ne y_j$. Multiplying by $t$ yields
+\[
+                  y_q=t y_p,\qquad (1+t)y_j=t y_p .
+\]
+Set $u=y_p+y_j$. Then $tu=y_j$ and $t^2u=y_q+y_j$, whence
+\begin{equation}\label{eq:powers}
+                        M=u\langle1,t,t^2\rangle .
+\end{equation}
+The dimension of $M+tM$ is four. Indeed, \eqref{eq:powers} gives the
+upper bound, and equality $tM=M$ would give
+$X=t^{-1}M+R=M+R=Y$, contrary to \eqref{eq:tworatios}.
+In particular $[K(t):K]\ge4$.
+
+\smallskip
+\noindent\emph{Two images of the kernel.}
+Write $D(v)=(f(vz_k))_{k=1}^n$ for the decoder after rescaling
+and $N=\ker D$. It has dimension $n+1$ by surjectivity.
+Put $F=R+tR$. From \eqref{eq:tworatios},
+\[
+           n+2=\dim(tX+Y)=\dim(M+F),\qquad \dim F\ge n-1 .
+\]
+Products with one index in $A$ and the other outside it lie in $N$
+in both orders. Using \eqref{eq:powers} gives
+\begin{equation}\label{eq:kernel}
+       N\supseteq t^{-1}MR+MR=t^{-1}MF
+                        =t^{-1}u(F+tF+t^2F).
+\end{equation}
+A nonzero subspace stable under multiplication by $t$ is a vector
+space over $K[t]=K(t)$. Its dimension over $K$ is divisible by
+$[K(t):K]$, which also divides $2n+1$. The greatest common divisors
+of $2n+1$ with $n-1,n,n+1$ divide $3,1,1$, respectively. Hence none
+of these three dimensions permits stability. Both inclusions in
+\[
+                     F\subseteq F+tF\subseteq F+tF+t^2F
+\]
+are strict, since equality would make the smaller space stable.
+By \eqref{eq:kernel} their dimensions are $n-1,n,n+1$ in order.
+
+Consequently $G=t^{-1}u(F+tF)$ has dimension $n$ and both $G$ and
+$tG$ lie in $N$. On $N$ the maps $v\mapsto D(tv)$ and
+$v\mapsto D(t^{-1}v)$ kill $G$ and $tG$, respectively, so each has
+rank at most one. The element $x_p y_q\in N$ identifies the two images.
+Indeed $t x_p y_q=x_q y_q$ and $t^{-1}x_p y_q=x_p y_p$, so
+\begin{equation}\label{eq:directions}
+                  D(tN)=K e_q,\qquad D(t^{-1}N)=K e_p .
+\end{equation}
+
+\smallskip
+\noindent\emph{Agreement on the shared columns.}
+Since $\dim(R+tR)=n-1$, we have
+\[
+   \dim(R\cap t^{-1}R)=2\dim R-\dim(R+tR)=2(n-3)-(n-1)=n-5>0 .
+\]
+Take $0\ne v\in R$ with $tv\in R$. For $i\notin A$ write $v_i,(tv)_i$
+for their coordinates in the shared basis of $R$. Then
+\[
+           D(v y_i)=v_i e_i,\qquad D((tv)y_i)=(tv)_i e_i .
+\]
+If $v_i=0$, then $v y_i\in N$ and \eqref{eq:directions} puts
+$(tv)_i e_i$ in $K e_q$. Since $i\ne q$, this forces $(tv)_i=0$.
+Conversely if $(tv)_i=0$, the second image in \eqref{eq:directions}
+gives $v_i e_i\in K e_p$, hence $v_i=0$. The two vectors have the
+same support in a binary basis, so $tv=v$. This contradicts
+$t\ne1$ and $v\ne0$.
+\end{proof}
+
+Proposition~\ref{prop:ordinary} and the lower bound $d\ge2n+1$
+from Section~\ref{sec:intro} prove Theorem~\ref{thm:threshold}.

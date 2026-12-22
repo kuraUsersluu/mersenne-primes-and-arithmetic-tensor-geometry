@@ -1,0 +1,66 @@
+\section{The common divisor on a short interval}\label{sec:batch}
+\begin{lemma}\label{lem:batch}
+Let $A\geq3$ be an integer and let $D$ be a finite list in $[A,2A)$, with repetitions allowed. Counting multiplicities on both sides,
+\begin{equation}\label{eq:batch}
+    \gcd\left(\prod_{d\in D}M_d,\ \prod_{d\in D}s_{d-2}\right)
+           =\prod_{\substack{d\in D\\M_d\ {\rm prime}}}M_d.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $q$ be an odd prime dividing $s_{d-2}$. Since $s_1=14\equiv2\pmod3$ and $2^2-2=2$, we have $q>3$. Choose $\sqrt3$ in $\F_{q^2}$ and put $u=2+\sqrt3$, so $u^{-1}=2-\sqrt3$. The recurrence gives
+\[
+    s_j=u^{2^j}+u^{-2^j}\quad\text{in }\F_{q^2},\qquad
+    0=s_{d-2}u^{2^{d-2}}=u^{2^{d-1}}+1 .
+\]
+Hence $u$ has order $2^d$. The Frobenius map fixes $\sqrt3$ or sends it to $-\sqrt3$. Thus $u^q=u$ or $u^{-1}$, respectively, and
+\begin{equation}\label{eq:sign}
+    q\equiv 1\ \text{or }-1\pmod{2^d}.
+\end{equation}
+
+Suppose also $q\mid M_c$ for some $c\in D$. By \eqref{eq:sign}, $q\equiv\sigma\pmod{2^A}$ for some $\sigma\in\{1,-1\}$. Then $\frac{M_c}{q}\equiv-\sigma\pmod{2^A}$, because $M_c\equiv-1\pmod{2^A}$. If both factors exceed one, the factor with residue one is at least $2^A+1$ and the other is at least $2^A-1$. This yields
+\[
+    2^c-1\geq(2^A+1)(2^A-1)=2^{2A}-1,
+\]
+contrary to $c<2A$. Therefore $q=M_c$ and every composite $M_c$ is coprime to the entire second product in \eqref{eq:batch}.
+
+Conversely, if $q=M_c$ is prime then $c\geq3$ is odd, so $q\equiv7\pmod{24}$. By quadratic reciprocity $2$ is a square and $3$ a nonsquare modulo $q$. Take $\sqrt2\in\F_q$ and $v=\frac{1+\sqrt3}{\sqrt2}$ in $\F_{q^2}$. Then
+\[
+   v^2=u,\qquad
+   u^{2^{c-1}}=v^{q+1}=\frac{(1-\sqrt3)(1+\sqrt3)}2=-1 .
+\]
+It follows that $q\mid s_{c-2}$. Each occurrence of $M_c$ divides its own term, so the whole product of prime values, including repetitions, divides the second product in \eqref{eq:batch}. This proves the equality.
+\end{proof}
+
+For a set of distinct indices, the two endpoint residues of the recurrence suffice. We use the closed interval $[A,B]$ in the next proposition to specify the last term.
+
+\begin{proposition}\label{prop:quotient}
+Let $3\leq A\leq B$ be integers, $D\subseteq[A,B]\cap\Z$ and $P=\prod_{d\in D}M_d$. If every $d\in D$ satisfies $d<2A$, then
+\begin{equation}\label{eq:quotient}
+    G(D)=\frac{\gcd(P,s_B-2)}{\gcd(P,s_{A-1}-2)} .
+\end{equation}
+For $A\geq4$ the same formula holds when every $d\in D$ is prime and $d<4A$. In both statements $B$ can be any common upper bound for the chosen indices with $B\ge A$.
+\end{proposition}
+
+\begin{proof}
+Direct factorization gives
+\[
+    s_{j+2}-2=(s_{j+1}-2)s_j^2,\qquad
+    s_B-2=(s_{A-1}-2)\prod_{j=A-2}^{B-2}s_j^2 .
+\]
+Distinct terms $s_j$ have no common odd prime divisor. Modulo a prime dividing $s_j$, the subsequent terms are $-2,2,2,\ldots$. Also $s_2-2=192$ has no odd prime divisor except $3$, which divides none of the terms $s_j$ for $j\geq1$. Applying the displayed identity back to $s_2-2$ proves that $s_{A-1}-2$ and the product from $A-2$ to $B-2$ have no common odd divisor. Since $P$ is odd, we obtain
+\[
+ \frac{\gcd(P,s_B-2)}{\gcd(P,s_{A-1}-2)}
+ =\gcd\left(P,\prod_{j=A-2}^{B-2}s_j^2\right).
+\]
+
+For $c\in D$ with $c<2A$, the proof of Lemma~\ref{lem:batch} excludes a composite $M_c$ from this common divisor. Indeed, for a factor shared with $s_{d-2}$ that proof uses only $d\ge A$ in \eqref{eq:sign}. The distinct prime values occur to exponent one in $P$ and all are detected. This proves the first assertion.
+
+For the second assertion we use Niwa's theorem \cite[Theorem 1.1]{Niwa}. For an odd prime $c$, if $2^c-1=EF$ with $E,F>1$ and
+\[
+    E\equiv1\pmod{2^a},\qquad F\equiv-1\pmod{2^a},\qquad a>c/4,
+\]
+then $(c,E,F)=(11,89,23)$. For $q\mid M_c$ and $q\mid s_{d-2}$ as in Lemma~\ref{lem:batch}, a proper divisor $q$ would give precisely this pair of congruences for the two factors $q,\frac{M_c}{q}$ in some order. Take $a=A>\frac c4$ since the selected exponent satisfies $c<4A$. The exceptional pair $89,23$ fails the congruences even modulo $16$, since $89\equiv9$ and $23\equiv7\pmod{16}$. Thus composite values are again excluded and the prime values contribute exactly once.
+\end{proof}
+
+For example, taking $A=4$ and $D=\{4,5,6,7\}$ gives $G(D)=31\cdot127=3937$ for every $B\ge7$. Several sets with different left endpoints can therefore use the same term $s_B$. For each set it suffices to compute $s_B-2$ and $s_{A-1}-2$ modulo its product $P$.

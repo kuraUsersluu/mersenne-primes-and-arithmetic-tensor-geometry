@@ -1,0 +1,83 @@
+\section{Indistinguishable inputs for adaptive procedures}\label{sec:adversary}
+
+\begin{proposition}\label{prop:failure}
+No deterministic procedure using at most four queries decides whether $z=t$ on all inputs of size $N$ if either of the following conditions holds.
+\begin{align*}
+  t&\ge\Delta,  &N&\ge t+360\,754,\\
+  t&\ge2\Delta, &N&\ge t+348\,626 .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+It suffices to take the least $t$ and the least $N$ in each row. Additional common ones raise $t$ and $N$ equally, and additional twos raise $N$ alone. These additions are included from the start, both in the initial data and in each reply.
+
+In each row we begin with a polynomial $F$ having $t$ ones. We may change it once, just before one of the first three replies. The replacement has the form
+\begin{equation}\label{eq:correction}
+              F_*=F+nX^r(1-X)(2^a-X)(2^b-X),\qquad a<b .
+\end{equation}
+Here $a,b$ include all earlier orders, so their replies, the size and the constant term are unchanged. With $U=2^a$ and $V=2^b$, the changes in degrees $r$ through $r+3$ are
+\[
+                   n(UV,\ -UV-U-V,\ 1+U+V,\ -1).
+\]
+They move entries to degrees $r,r+2$ while preserving all earlier observations. If no change occurs put $F_*=F$.
+
+\smallskip
+\noindent\emph{First row.}
+Take $t=\Delta$ and start with
+\[
+            F=t+12\,122X^4+348\,400X^6+232X^8 .
+\]
+Consider the first request outside $\{5,6,7\}$. If it is order one or two and occurs among the first three requests, use \eqref{eq:correction} with $r=5$ and $n=2$. Choose $a,b$ from $\{5,6,7\}$ by adjoining the largest unused orders to the earlier requests until two have been selected. In every other case keep $F$.
+
+\smallskip
+\noindent\emph{Second row.}
+Take $t=2\Delta$ and start with
+\[
+                 F=t+348\,394X^{11}+232X^{13}.
+\]
+Continue while the requests made so far lie in $\{4,5,6,7\}$ or in $\{3,5,6,7\}$. If the first request breaking this condition occurs among the first three, make the change with $r=10$. Complete the earlier requests to $a,b$ by adjoining the largest unused orders. Take $n=11$ for $a=3$, $n=6$ for $a=4$ and $n=4$ for $a\ge5$. Again keep $F$ if no change has been specified.
+
+\smallskip
+\noindent\emph{A second input for every sequence of replies.}
+Let $I$ be the final set of four distinct orders. We construct
+\[
+                  H=R\prod_{i\in I}(2^i-X),\qquad G=F_*-H .
+\]
+The table specifies the coefficients of $R$ in increasing degree. For brevity $1257$ in the table denotes $\{1,2,5,7\}$, and likewise for other sets. The last line of each group applies to the remaining sets.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$t$ & $I$ & Coefficients of $R$\\
+\midrule
+$\Delta$ & $4567$ & $(9,1,0,-1,-8,-1)$\\
+ & $1567$ & $(18,-4,-7,-4,-2,-1)$\\
+ & $1257,1267$ & $(9,0,-3,-3,-2,-1)$\\
+ & \begin{tabular}{@{}l@{}}$1347,1356,1357,1367,$\\$1456,1457,1467$\end{tabular} & $(9,-2,-3,-2,-1,-1)$\\
+ & Other $24$ sets & $(9,1,-3,-4,-2,-1)$\\
+\midrule
+$2\Delta$ & $4567$ & $(18,2,0,-1,-1,-1,-1,-6,-1,-8,-1)$\\
+ & $1234,1235,1236,1237$ & $(9,7,4,2,0,-6,-6,-4,-3,-2,-1)$\\
+ & \begin{tabular}{@{}l@{}}$1245,1246,1247,1256,1257,$\\$1267,1345,1346,3567$\end{tabular} & $(9,1,-1,-1,-1,-1,-1,-1,-1,-2,-1)$\\
+ & Other $21$ sets & $(9,0,-1,-1,-1,-1,-1,-1,-1,-1,-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every row has $R(1)=0$. In both groups $0<H(0)\le t$ and $36\mid H(0)$. To check nonnegativity, for each $I$ we take the least available coefficient in each degree among the $24$ possible orders of its four requests. For example, in the first group for $I=\{4,5,6,7\}$ no change occurs, and \eqref{eq:four-coeff} gives positive coefficients of $H$ in positive degrees only at six and eight. Their values are $348\,400$ and $232$. For $I=\{1,5,6,7\}$ the coefficient at four is $12\,122$, accounting for the extra entry compared with \eqref{eq:short}.
+
+Here are the full finite checks, with vectors indexed from zero and extended by zeros. They require four updates of a vector for each of the $35$ sets in each group. The minimum in the last line is taken separately in each degree.
+\begin{quote}
+For each four-element subset $I$ of $\{1,\ldots,7\}$, initialize $v$ to its row of coefficients. For each $i\in I$ replace all $v_j$ simultaneously by $2^iv_j-v_{j-1}$, including one new final entry. For each permutation $\pi$ of $I$ form $F_*(\pi)$ from the first three requests by \eqref{eq:correction} and the indicated rule. Compare $\min_\pi [X^j]F_*(\pi)$ with $\max(0,v_j)$ at every $j$.
+\end{quote}
+All comparisons hold. Restricting to $j\ge1$ with $v_j>0$, the smallest differences in the rows of the two groups, in table order, are
+\[
+                       (0,0,34,21,2),\qquad(0,81,2,1).
+\]
+The accompanying program repeats these comparisons and checks the four replies directly.
+
+It follows that both $F_*$ and $G$ have nonnegative coefficients. They have size $N$, their constant terms are congruent modulo $36$, and only $F_*$ has $t$ ones. The reply at each step depended only on the requests up to that step. The procedure therefore makes the same requests on the two final inputs by induction. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:four}]
+Section~\ref{sec:four} proves recovery and the first row. Proposition~\ref{prop:fixed} supplies the two remaining fixed thresholds. Propositions~\ref{prop:first} and~\ref{prop:second} give the adaptive procedures at the last successful sizes, and Proposition~\ref{prop:failure} proves failure at the next sizes. The padding argument of Section~\ref{sec:model} covers all other sizes.
+\end{proof}

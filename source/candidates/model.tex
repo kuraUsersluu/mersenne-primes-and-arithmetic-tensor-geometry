@@ -1,0 +1,126 @@
+\section{The local product and the exceptional multipliers}\label{sec:model}
+
+For $y\ge2$ put
+\[
+ \Lambda_y(n)=\prod_{\ell\le y}\frac{\ell}{\ell-1}\one_{\ell\nmid n}.
+\]
+The prime estimates used below are
+\begin{align*}
+ \sum_{\ell\le y}\frac1\ell&=\log\log y+C+O(\frac1{\log y}),&
+ \sum_{\ell\le y}\frac{\log\ell}{\ell}&=\log y+O(1),\\
+ \prod_{\ell\le y}(1-\frac1\ell)&\sim\frac{e^{-\gamma}}{\log y},&
+ \pi(y)&=\li(y)+O_A(y(\log y)^{-A}).
+\end{align*}
+Here $\gamma$ is Euler's constant and $\li(y)=\int_2^y\frac{\dd t}{\log t}$. See \cite[Theorems~6.10--6.12]{Dusart} and the modulus one case of \cite[(1.2), p.~6]{Xylouris}.
+
+Choose fixed numbers $\eta<\eta'<\vartheta<\frac12$ and $c\ge2$ such that
+\begin{equation}\label{eq:choice}
+       \beta=(\vartheta-\eta')\frac{\log c}{\log(8c)}>\delta .
+\end{equation}
+This is possible by first making $\vartheta-\eta'>\delta$ and then increasing $c$. Put
+\[
+   w=\exp((3L)^\vartheta),\qquad
+   y_*=\exp\left(\frac{L}{(\log L)^4}\right),\qquad
+   r=\lceil(\log L)^2\rceil .
+\]
+For large $X$ we have $\max(D,z)<w<y_*<p$. The next lemma gives an error term for a single value of $\sm{k}$. Its dependence on the number of such values will be controlled separately.
+
+\begin{lemma}\label{lem:local}
+Let $w\le y\le y_*$, and let $\mathcal S$ be a set of primes in $(\max(D,z,2),y]$. For $d$ supported on primes up to $z$ with $\Omega(d)\le r$, for every $A'>0$ and every interval $I\subset(K,2K]$,
+\begin{align}
+ \sum_{\substack{k\in I,\ \sm{k}=d\\kp+1\equiv e\bmod D\\
+                  \ell\nmid k\ (\ell\in\mathcal S)}}\Lambda_y(kp+1)
+ &=\frac{|I|\mathbb P_e(d)}{\varphi(D)}
+         \prod_{\ell\in\mathcal S}\left(1-\frac1{\ell-1}\right)
+          (1+O_{A'}(L^{-A'}))+O(X^{o(1)}).\label{eq:local}
+\end{align}
+The two errors are uniform in the displayed data. Here $\Omega$ counts prime factors with multiplicity.
+\end{lemma}
+
+\begin{proof}
+At primes dividing $Dd$ impose $kp+1\equiv e\pmod D$ and all the conditions from $\sm{k}=d$ and $(kp+1,\prod_{\ell\le y}\ell)=1$ that involve these primes. They are residue conditions modulo a divisor of
+\[
+             D\,\operatorname{rad}(D)\,d\,\operatorname{rad}(d)
+                 \le D^2 z^{2r}=X^{o(1)}.
+\]
+At a prime $\ell\mid D$ with $v_\ell(d)=0$ and $\ell\le z$ the condition on $k$ is a unit condition. If any local conditions conflict then both the count and $\mathbb P_e(d)$ vanish. At every remaining prime up to $y$ one excludes $k\equiv-p^{-1}\pmod\ell$. One also excludes $k\equiv0\pmod\ell$ if $\ell\le z$ or $\ell\in\mathcal S$. These two classes are distinct. The case in which both classes modulo two are excluded again gives zero.
+
+The product of the local densities, multiplied by $\prod_{\ell\le y}\frac{\ell}{\ell-1}$, is exactly the main density in \eqref{eq:local}. Indeed $k\mapsto pk+1$ permutes the classes modulo every power of $\ell$. Removing its nonunits and multiplying by $\frac{\ell}{\ell-1}$ gives uniform measure on units. The residue $e$ then has probability $\frac1{\varphi(D)}$. At an additional prime in $\mathcal S$, one of the $\ell-1$ unit classes has to be removed.
+
+To bound the error, apply the two Bonferroni inequalities at adjacent orders $r,r+1$ to the remaining excluded classes. The sum of their local probabilities is $O(\log L)$. The term of order $j$ in the product expansion has absolute value at most $\frac{(C_1\log L)^j}{j!}$. At an odd prime the smallest possible factor is
+\[
+   1-\frac2\ell=\left(1-\frac1\ell\right)^2
+                  \left(1-\frac1{(\ell-1)^2}\right).
+\]
+The last factors have a convergent positive product, so Mertens's estimate gives a lower bound $\gg(\log y)^{-2}$ for the full product. With $r=\lceil(\log L)^2\rceil$, the difference between the two truncations is therefore $O_{A'}(L^{-A'})$ times the full product for every fixed $A'$. Each term of the truncated expansion counts a union of residue classes by the Chinese remainder theorem. The number of terms times the largest number of classes per term is at most
+\[
+              D^2 z^{2r}(1+2y_*)^{r+1}=X^{o(1)} .
+\]
+This also absorbs the factor $O(\log y)$ from $\Lambda_y$. The bound for the integer parts is independent of $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For every fixed $A'>0$,
+\[
+ \#\{1\le k\le2K:\Omega(\sm{k})>r\}\ll_{A'} K L^{-A'},\qquad
+ \frac1{\varphi(D)}\sum_e^*\sum_{\Omega(d)>r}\mathbb P_e(d)\ll_{A'} L^{-A'} .
+\]
+There are at most $X^{o(1)}$ possible $d$ in Lemma~\ref{lem:local}.
+\end{lemma}
+
+\begin{proof}
+For $u=\frac32$ expand $u^{\Omega(\sm{k})}$ as a divisor sum with nonnegative multiplicative coefficients, equal to $u^j-u^{j-1}$ at $\ell^j$ for $\ell\le z$ and zero at the other prime powers. Its sum over $k\le2K$ is at most
+\[
+                   2K\prod_{\ell\le z}\left(1+\frac{u-1}{\ell-u}\right)
+                   \ll K(\log(2z))^{O(1)}.
+\]
+Averaging the conditional laws over $e$ restores independent uniform units. Formula \eqref{eq:tail} gives the same bound without $K$ for the corresponding expectation, since its local factor is $1+\frac{\ell}{\ell-1}\frac{u-1}{\ell-u}$. Markov's inequality proves the two assertions. Finally $d\le z^r=X^{o(1)}$ for the retained values.
+\end{proof}
+
+We now describe the prime intervals used in the comparison. Partition the possible values of $kp+1$ among a bounded number of intervals $(Q,2Q]$ with integral $Q\asymp XK$, each successive left endpoint twice the preceding one. Write $L_Q=\log Q$. Choose
+\[
+   0<\kappa_0<\min\left(\eta',\frac{1-2\vartheta}{3}\right),
+   \qquad t_1=L_Q^{\kappa_0},\qquad t_{i+1}=8c t_i .
+\]
+Use only the intervals
+\begin{equation}\label{eq:bands}
+ \mathcal P_i=\{\ell:e^{t_i}<\ell\le e^{c t_i}\},
+       \quad t_i\ge L_Q^{\eta'},\quad c t_i\le L_Q^\vartheta .
+\end{equation}
+Their primes exceed $\max(z,D,2)$ and are at most $w$ for large $X$. The numbers $t_i$ are logarithmic endpoints. The cutoff $w$ in $\Lambda_w$ is on the original prime scale.
+
+Fix an integer $s_0\ge1$. Call $k$ exceptional for $Q$ if it has a prime divisor in fewer than $s_0$ of \eqref{eq:bands}, or is divisible by the square of a prime in those intervals. The following estimate retains the factor $\mathbb P_e(d)$ in the exceptional contribution.
+
+\begin{lemma}\label{lem:exception}
+Choose independently for each $(p,e,d)$ an interval $I_{p,e,d}\subset(K,2K]$, possibly empty. Put
+\[
+              \mathcal M=\sum_{p,e,d}\frac{|I_{p,e,d}|\mathbb P_e(d)}{\varphi(D)}
+\]
+for the predicted total weight, with the summation ranges of \eqref{eq:variation}. Fix $Q$ as above. For every fixed $A'>0$ we have
+\[
+ \sum_{p,e,d}\ \sum_{\substack{k\in I_{p,e,d},\,\sm{k}=d\\
+             kp+1\equiv e\bmod D\\ k\ {\rm exceptional\ for}\ Q}}
+       \left(\one_{kp+1\ {\rm prime}}\log(kp+1)+\Lambda_w(kp+1)\right)
+ \ll \mathcal M L^{-\beta+o(1)}+XK L^{-A'}.
+\]
+\end{lemma}
+
+\begin{proof}
+Remove the large values of $\Omega(\sm{k})$ by Lemma~\ref{lem:tail}. Each pair $(p,k)$ contributes to at most one triple. For a square of a prime in \eqref{eq:bands}, there are
+\[
+           \ll K\sum_{n>\exp(L_Q^{\eta'})}n^{-2}
+\]
+possible $k$, so these terms also fit the second error.
+
+For the remaining exceptional $k$ remove at most $s_0-1$ of the intervals so that $k$ is divisible by no prime in their remaining union $\mathcal S$. There are $O_{s_0}((1+\log L)^{s_0})$ choices. Each interval has prime reciprocal sum $\log c+O(\frac1{t_i})$. The geometric progression for $t_i$ gives
+\[
+    \sum_{\ell\in\mathcal S}\frac1\ell=\beta\log L+O(1),\qquad
+    \prod_{\ell\in\mathcal S}\left(1-\frac1{\ell-1}\right)\ll L^{-\beta}.
+\]
+For the model use Lemma~\ref{lem:local} with $y=w$. For the prime term use
+\[
+    \one_{kp+1\ {\rm prime}}\log(kp+1)\ll
+                 \frac{L}{\log y_*}\Lambda_{y_*}(kp+1)
+\]
+and apply the lemma with $y=y_*$. This costs only $(\log L)^4$. The combined integer part errors are $O(X^{1+o(1)})$, which is $O_{A'}(XK L^{-A'})$ by $K\ge\frac{X^a}4$. Summation gives the result.
+\end{proof}

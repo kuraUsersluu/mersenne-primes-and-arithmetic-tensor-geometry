@@ -1,0 +1,154 @@
+\section{Two simultaneous relations at a prime}\label{sec:pairs}
+
+To prove Theorem~\ref{thm:random} we retain the exact projection at the small prime factors of $m_q$. On the other factors a nonzero determinant formed from two short vectors is invertible.
+
+\subsection{The part of the group kept fixed}
+Take $y=32C^2L^2$. Write
+\[
+ m_{q,\le y}=\prod_{\ell\le y}\ell^{v_\ell(m_q)},\qquad
+ m_{q,>y}=\frac{m_q}{m_{q,\le y}},\qquad
+ G_q=G_{q,\le y}\oplus G_{q,>y},
+\]
+where $\ell$ runs over primes and the two cyclic groups have the corresponding orders. Denote projection to the first summand by $\pi_{\le y}$. By Lemma~\ref{lem:count}, $D_q=N$ forces $m_q\ge N\ge X^{b-\epsilon}$. Discard the primes with $m_{q,\le y}>X^\theta$. To count these, observe that for each $w\mid k$ there are $O(X)$ possible $p$ and $O(\frac{M}{w})$ multiples of $w$ in the range $k\le2M$. The discarded count divided by $XM$ is at most a constant times
+\[
+ \begin{aligned}
+ \sum_{\substack{w>X^\theta\\ \ell\mid w\ \Rightarrow\ \ell\le y}}
+         \frac1w
+ &\le X^{-\theta/3}\prod_{\ell\le y}(1-\ell^{-2/3})^{-1}
+ \le X^{-\theta/3+o(1)}
+ \end{aligned}
+\]
+since the logarithm of the product is bounded by a constant times $\sum_{n\le y}n^{-2/3}=O_C(L^{2/3})$.
+
+For the rest of the proof let
+\[
+ \mathcal A=\{q\in\mathcal C_X:m_q\ge X^{b-\epsilon},\
+                  m_{q,\le y}\le X^\theta\},\qquad
+ \mathcal A_X[F(q)]=\frac1{XM}\sum_{q\in\mathcal A}F(q).
+\]
+Counting $p,k$ gives $\mathcal A_X[1]\ll1$. Keeping $XM$ in the denominator avoids any need for a lower bound on $|\mathcal A|$. We use $\E_u$ for expectation over the independent samples. Define
+\begin{equation}\label{eq:random-character}
+ \begin{aligned}
+ E_q(v)
+  &=\one_{Z_q(v)=0}-\frac{\one_{\pi_{\le y}Z_q(v)=0}}{m_{q,>y}}\\
+  &=\frac1{m_q}
+      \sum_{\substack{\chi\in\widehat G_q\\ \chi|_{G_{q,>y}}\ne1}}
+                          \chi(Z_q(v)).
+ \end{aligned}
+\end{equation}
+The second line follows by removing exactly the characters supported on the first summand. In particular the subtracted term in the first line still depends on the sampled primes.
+
+Put $Q=(2X)^{9/8}$, $\nu=\lceil\frac{2\log Q}{\log T}\rceil$, where $T=L^A$ as in Theorem~\ref{thm:random}. For a single uniform prime $u\in[T,2T]$ write $\widehat\mu_q(\chi)=\E_u\chi([u]_q)$. For every nonzero integer $e$ with $|e|\le4CL$,
+\begin{equation}\label{eq:moment}
+ \mathcal A_X\left[\frac1{m_q}
+   \sum_{\substack{\chi\in\widehat G_q\\\chi^e\ne1}}
+        |\widehat\mu_q(\chi^e)|^{2\nu}\right]\le X^{-17/16+\epsilon+o(1)} .
+\end{equation}
+For completeness we give the unnormalized estimate from the proof of \paperref{diagonal}{lem:moment}. Let $P_T$ be the number of primes in $[T,2T]$. By the prime number theorem $P_T\gg\frac T{\log T}$ for large $X$. Let $b_n$ be the probability that $\nu$ independent samples have product $n$. Unique factorization gives $b_n\le\frac{\nu!}{P_T^\nu}$, and hence $\sum_n b_n^2\le\frac{\nu!}{P_T^\nu}$. For each $\chi^e\ne1$, the lift is a primitive character modulo $q$, and any such character occurs at most $|e|$ times in the power map. Apply \paperref{candidates}{lem:large} to the coefficients $b_n$ supported on $n\le(2T)^\nu$. Since $Q^2\le T^\nu$, the resulting bound is
+\[
+ \begin{aligned}
+ \sum_{q\in\mathcal A}\sum_{\chi^e\ne1}
+       |\widehat\mu_q(\chi^e)|^{2\nu}
+ &\ll |e|(Q^2+(2T)^\nu)\frac{\nu!}{P_T^\nu}\\
+ &\le |e|(C_1\nu\log T)^\nu\le X^{3/16+o(1)}
+ \end{aligned}
+\]
+for an absolute constant $C_1$. Indeed $\nu\log T\ll L$ and $\nu\le(\frac3{16}+o(1))\frac L{\log L}$ since $A\ge12$ is fixed. Division by $XM X^{b-\epsilon}=X^{5/4-\epsilon}$ proves \eqref{eq:moment}.
+
+\subsection{The second moment at a fixed center}
+Fix $h\in I$. From the distinct vectors
+\[
+                  a_i+b_j-a_h-b_h,\qquad i,j\in I ,
+\]
+keep only those with at least $2\nu$ nonzero entries, and call the resulting set $\mathcal D_h$. All these vectors have $\ell^1$ norm at most $4CL$. At most
+\begin{equation}\label{eq:random-sparse}
+       \sum_{\ell\le2\nu}\binom H\ell 2^\ell\binom{\lfloor4CL\rfloor}\ell
+                            \le X^{\epsilon+o(1)}
+\end{equation}
+have been removed. The factors count positions, signs, and positive entries with bounded sum. Indeed $2\nu\le(\frac38+o(1))\frac L{\log L}$ and $H\le L^{1+\epsilon}$. By $\binom n\ell\le(\frac{en}{\ell})^\ell$ for $1\le\ell\le n$ the logarithms of the two binomial factors are at most $(\frac{3\epsilon}8+o(1))L$ and $o(L)$ respectively.
+
+We separate the following elementary step since it holds for any cyclic group, including those of composite order.
+
+\begin{lemma}\label{lem:minors}
+Let $s,n\ge1$ be integers, let $B>0$, and let $v,v'\in\Z^H$ have all entries of absolute value at most $B$. Assume that deleting any fewer than $s$ positions leaves the two vectors linearly independent over $\Q$. Suppose every prime divisor of $n$ exceeds $2B^2$. If $\chi,\psi$ are characters of a cyclic group of order $n$ and at least one is nonprincipal, then
+\[
+          \#\{\lambda:\chi^{v_\lambda}\psi^{v'_\lambda}\ne1\}\ge s.
+\]
+\end{lemma}
+\begin{proof}
+Write the characters as powers $x,y$ of a generator of the character group. If the count were smaller than $s$, delete the positions counted. At each remaining position we have $v_\lambda x+v'_\lambda y\equiv0\pmod n$. By independence, two remaining rows $(v_i,v'_i),(v_j,v'_j)$ have nonzero determinant $d=v_iv'_j-v_jv'_i$. Eliminating one variable at a time gives
+\[
+                   dx\equiv dy\equiv0\pmod n .
+\]
+Since $0<|d|\le2B^2$, we have $(d,n)=1$. Both characters would be principal.
+\end{proof}
+
+\begin{lemma}\label{lem:random-square}
+Uniformly in $h\in I$,
+\begin{equation}\label{eq:random-square}
+ \mathcal A_X\left[\E_u\left(\sum_{v\in\mathcal D_h}E_q(v)\right)^2\right]
+ \le S(I)X^{-b+\theta+2\epsilon+o(1)}
+                 +S(I)^2X^{-17/16+\epsilon+o(1)} ,
+\end{equation}
+where the expectation includes all sampled primes.
+\end{lemma}
+\begin{proof}
+For $v\in\mathcal D_h$ each nonzero entry is prime to $m_{q,>y}$. Hence $\chi^{v_\lambda}$ is nonprincipal for each nonzero entry and each character in \eqref{eq:random-character}. Independence gives the product of $\widehat\mu_q(\chi^{v_\lambda})$ on taking the expectation over the samples. Keep $2\nu$ factors, bound the others by one, and apply H\"older's inequality with \eqref{eq:moment}. This gives
+\[
+ \big|\mathcal A_X[\E_u E_q(v)]\big|\le X^{-17/16+\epsilon+o(1)},\qquad
+ \mathcal A_X[\E_u|E_q(v)|]\le X^{-b+\theta+\epsilon+o(1)} .
+\]
+For the second inequality we used $|E_q(v)|\le E_q(v)+\frac2{m_{q,>y}}$ and $m_{q,>y}\ge X^{b-\epsilon-\theta}$.
+
+Fix $v$ and first count $v'\in\mathcal D_h$ for which the two vectors become linearly dependent over $\Q$ after deleting fewer than $2\nu$ positions. The remaining $v$ is nonzero, so there are $O_C(L^2)$ possible ratios of proportionality, obtained from a pair of entries of absolute value at most $4CL$. For each ratio choose the deleted positions and the entries of $v'$ there. As in \eqref{eq:random-sparse}, now with $\binom{\lfloor4CL\rfloor+\ell}\ell$ for nonnegative sizes, this gives at most $X^{\epsilon+o(1)}$ such $v'$. For these pairs use $|E_q(v')|\le1$.
+
+For every other pair fix two characters $\chi,\psi$ from \eqref{eq:random-character}. The expectation over the primes $u_\lambda$ now contains
+\[
+            \prod_{\lambda=1}^H\widehat\mu_q(\xi_\lambda),\qquad
+            \xi_\lambda=\chi^{v_\lambda}\psi^{v'_\lambda}.
+\]
+Apply Lemma~\ref{lem:minors} to the restrictions of $\chi,\psi$ to $G_{q,>y}$. The two vectors remain independent after any fewer than $2\nu$ deletions and $2(4CL)^2=y$. Thus at least $2\nu$ factors have a character nonprincipal even on $G_{q,>y}$.
+
+Bound the product by the arithmetic mean of the $2\nu$th powers of any $2\nu$ nonprincipal factors in absolute value, then enlarge the sum,
+\[
+        \left|\prod_\lambda\widehat\mu_q(\xi_\lambda)\right|
+        \le\frac1{2\nu}\sum_{\lambda:\xi_\lambda\ne1}
+                         |\widehat\mu_q(\xi_\lambda)|^{2\nu}.
+\]
+For fixed $\lambda$ and $\xi\ne1$ there are at most $4CLm_q$ pairs giving $\xi_\lambda=\xi$. When both exponents vanish there are no such pairs. Otherwise fix the character paired with one exponent so that the other exponent $e$ is nonzero. The power equation for the other character has at most $(|e|,m_q)\le4CL$ solutions. Thus \eqref{eq:moment} with $e=1$ gives
+\[
+ \big|\mathcal A_X[\E_u(E_q(v)E_q(v'))]\big|
+   \le\frac{4CLH}{2\nu}
+       \mathcal A_X\left[\frac1{m_q}\sum_{\xi\ne1}|\widehat\mu_q(\xi)|^{2\nu}\right]
+   \le X^{-17/16+\epsilon+o(1)} .
+\]
+Summing the two estimates over pairs and using $|\mathcal D_h|\le S(I)$ proves \eqref{eq:random-square}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+Choose $h$ uniformly from $I$ independently of the primes. For fixed $q,u$ partition $I$ by the pair
+\[
+             \big(\pi_{\le y}Z_q(a_i),\,\pi_{\le y}Z_q(b_i)\big).
+\]
+There are at most $m_{q,\le y}^2$ classes. At least half of all $h$ lie in classes $I'$ of size at least $\frac{|I|}{2m_{q,\le y}^2}\ge\frac{|I|}{2X^{2\theta}}$. For each of these $h$, \eqref{eq:random-stable} supplies at least $S(I)X^{-\rho}$ distinct differences from $i,j\in I'$ with $\pi_{\le y}Z_q(v)=0$. By \eqref{eq:random-sparse} at least half of these remain in $\mathcal D_h$.
+
+If $D_q=N$, no vector in $\mathcal D_h$ maps to zero, since every such vector is nonzero and comes from an off-diagonal triple. Thus all $E_q(v)\le0$ and for at least half the centers,
+\[
+         \left|\sum_{v\in\mathcal D_h}E_q(v)\right|
+             \ge\frac{S(I)X^{-\rho}}{2m_{q,>y}}
+             \ge\frac{S(I)X^{-\rho}}{2M}.
+\]
+For each $q\in\mathcal A$ and each sample the last inequality gives
+\[
+ \one_{D_q=N}
+ \le \frac{8M^2X^{2\rho}}{S(I)^2}
+          \E_h\left(\sum_{v\in\mathcal D_h}E_q(v)\right)^2 .
+\]
+The centers giving the lower bound may vary with $q$ and the sample. The average on the right always runs over the fixed set $I$. We can therefore apply \eqref{eq:random-square} at each $h$ and then restore the discarded primes. The expected number of candidates with $D_q=N$, divided by $XM$, is at most a constant times
+\[
+ X^{-\theta/3+o(1)}
+ +\frac{X^{b+\theta+2\epsilon+2\rho+o(1)}}{S(I)}
+ +X^{-17/16+\epsilon+2b+2\rho+o(1)} .
+\]
+All powers are negative after using $S(I)\ge X^{b+2\eta}$ and the choices of $\theta,\epsilon,\rho$. Choose $\delta>0$ so this expected count is at most $X^{1+b-2\delta}$. Markov's inequality over the prime samples proves the claim.
+\end{proof}

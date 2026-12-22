@@ -1,0 +1,119 @@
+\section{The full product set}\label{sec:products}
+
+In the proof of \eqref{eq:full} we split each $R_j$ according to the valuation $i$ at one prime. For a given sum $k$ of the valuations, it suffices to keep the largest lower bound obtained from a decomposition $k=i_1+\cdots+i_m$. Proposition~\ref{prop:maximum} bounds the sum of these maxima. The next inequality combines the contributions from decompositions with different numbers of positive entries.
+
+\begin{lemma}\label{lem:average}
+For $m$ numbers $1\leq x_j\leq 1+\frac{2}{m-1}$, let $x_*=\max_j x_j$ and $\bar x=\frac1m\sum_j x_j$. Then
+\[
+    \prod_{j=1}^m x_j + \sum_{j=1}^m(x_*-x_j)\geq\bar x^m.
+\]
+Equality holds only when all the numbers coincide.
+\end{lemma}
+
+\begin{proof}
+Fix one coordinate equal to $x_*$ and let the others range in $[1,x_*]$. The difference between the two sides is concave in each of these coordinates separately, so it suffices to take every coordinate equal to $1$ or $x_*$. Put $t=x_*-1$ and let $r$ be the number equal to $x_*$. We need
+\begin{equation}\label{eq:average}
+    \left(1+\frac{rt}{m}\right)^m-(1+t)^r\leq (m-r)t,
+    \qquad 0\leq t\leq\frac2{m-1}.
+\end{equation}
+The case $r=m$ is immediate. For $r<m$ the left side has zero constant and linear coefficients and all other coefficients are nonnegative, since $\binom{r}{k}\leq\binom{m}{k}(\frac rm)^k$. Dividing by $t>0$ makes the left side increasing and the right side constant. Thus it suffices to take $t=\frac2{m-1}$. For $m=2,3,4,5$ the minima of the right side minus the left side over $r=1,\ldots,m-1$ are, by substitution, $1,\frac{10}{27},\frac{101}{432},\frac{9213}{50000}$, respectively.
+
+For $m\geq6$, the derivative of $m\log(1+\frac{rt}m)-r\log(1+t)$ is
+\[
+ \frac{r(1-\frac rm)t}{(1+\frac{rt}m)(1+t)}\le r\left(1-\frac rm\right)t.
+\]
+Integrating from zero and using $1-e^{-x}\leq x$, we get
+\[
+    \left(1+\frac{rt}{m}\right)^m-(1+t)^r
+    \leq \left(1+\frac{rt}{m}\right)^m\frac{r(m-r)t^2}{2m}.
+\]
+Since $rt\le2$ and $(1+\frac2m)^m<m$, the last expression is strictly less than $(m-r)t$ for $t>0$. The latter bound on the power follows directly for $m=6,7$ and from $e^2<8$ for $m\geq8$. We have strict inequality at every vertex with some coordinate below $x_*$. If an original coordinate lies below $x_*$, the successive concavity bounds give positive weight to such a vertex, proving strictness.
+\end{proof}
+
+\begin{proposition}\label{prop:maximum}
+For nonnegative summable functions $u_1,\ldots,u_m$ on $\Z$,
+\begin{equation}\label{eq:maximum}
+    \sum_{k\in\Z}\max_{i_1+\cdots+i_m=k}\prod_{j=1}^m u_j(i_j)
+    \geq \prod_{j=1}^m \left(\sum_{i\in\Z}m^{-|i|}u_j(i)\right).
+\end{equation}
+If all the functions are nonzero and at least one takes positive values at two distinct points, the inequality is strict.
+\end{proposition}
+
+\begin{proof}
+We may take all the $u_j$ nonzero. Summability of their product on $\Z^m$ ensures that the maxima exist. Translating the functions separately leaves the left side unchanged. Translate each so that its weighted sum on the right is maximal. Such a translate exists since the weighted sum tends to zero as the translation tends to either infinity. Write
+\[
+    U_{j,+}=\sum_{i\geq1}m^{-i}u_j(i),\qquad
+    U_{j,-}=\sum_{i\geq1}m^{-i}u_j(-i).
+\]
+Comparison with the sum centered at $1$ gives
+\[
+    u_j(0)+U_{j,+}+U_{j,-}\geq \frac{u_j(0)+U_{j,-}}m +mU_{j,+}.
+\]
+Comparison at $-1$ gives the inequality with the signs exchanged. Consequently
+\[
+ m\max(U_{j,+},U_{j,-})\le u_j(0)+\min(U_{j,+},U_{j,-}),
+ \qquad
+ \max(U_{j,+},U_{j,-})\le\frac{u_j(0)}{m-1}.
+\]
+In particular $u_j(0)>0$. Both sides of \eqref{eq:maximum} are homogeneous in each function. Normalize $u_j(0)=1$, using $U_{j,+},U_{j,-}$ from now on for the sums of the normalized functions.
+
+Let $k>0$. For each decomposition $k=i_1+\cdots+i_m$ into nonnegative integers with $d\geq2$ positive components, assign the product $\prod_j u_j(i_j)$ the weight $2^{d-1}m^{-k}$. Assign $\max_j u_j(k)$ the weight $m^{1-k}$. To see that the total weight is at most one, compare it with
+\[
+       m^{-k}\sum_{\substack{i_j\ge0\\ \sum i_j=k}}
+                       \frac{k!}{\prod_j i_j!}=1 .
+\]
+The $m$ decompositions with just one positive component contribute $m^{1-k}$. Each decomposition with $d$ positive components has multinomial coefficient at least $d!\geq2^{d-1}$, since the $d!$ permutations of the nonempty constant blocks in a word with $i_j$ copies of letter $j$ give distinct words.
+
+The maximum in \eqref{eq:maximum} for this $k$ is therefore at least the weighted sum. On adding over $k>0$ the terms with one positive component contribute at least $m\max_j U_{j,+}$. The rest give exactly the terms of degree at least two in $\frac12\prod_j(1+2U_{j,+})$. Hence
+\begin{align*}
+    \sum_{k>0}\max_{\sum i_j=k}\prod_j u_j(i_j)
+    & \geq m\max_j U_{j,+}-\sum_j U_{j,+}
+             +\frac12\left(\prod_j(1+2U_{j,+})-1\right)\\
+    & \geq\frac12\left(\left(1+\frac2m\sum_j U_{j,+}\right)^m-1\right)
+\end{align*}
+by Lemma~\ref{lem:average} with $x_j=1+2U_{j,+}\le 1+\frac2{m-1}$. Apply the same argument to $u_j(-i)$, and use the all-zero tuple at $k=0$. Convexity of $x^m$ on $[0,\infty)$ and the arithmetic and geometric mean inequality give
+\[
+    \sum_k\max_{\sum i_j=k}\prod_j u_j(i_j)
+    \geq\left(1+\frac1m\sum_j(U_{j,+}+U_{j,-})\right)^m
+    \geq\prod_j(1+U_{j,+}+U_{j,-}).
+\]
+Undoing the normalization proves the bound.
+
+For strictness, after reflection if needed, some normalized function is positive at a positive integer. Equality would force all $U_{j,+}$ to be equal by Lemma~\ref{lem:average}, hence all positive. At any $k\ge3$ the assigned weights sum to strictly less than one, since the decomposition $(1,k-1,0,\ldots,0)$ has multinomial coefficient $k>2$. Thus no choice of nonnegative indices of sum at least three can have positive product. For $m\ge3$ this contradicts positivity of all $U_{j,+}$. For $m=2$ the only possible positive index in either support is then one. At $k=2$ the product $u_1(1)u_2(1)$ is positive, but the weight on $\max_j u_j(2)=0$ is also positive. Again the bound is strict.
+\end{proof}
+
+\begin{corollary}\label{cor:val}
+For nonempty finite sets $R_1,\ldots,R_m$ of positive rationals, put $\Omega(r)=\sum_\ell |v_\ell(r)|$, with $\ell$ running over the primes. Then
+\[
+    |R_1\cdots R_m|\geq\prod_{j=1}^m\left(\sum_{r\in R_j}m^{-\Omega(r)}\right).
+\]
+\end{corollary}
+
+\begin{proof}
+Induct on the number of primes occurring in the sets. With no primes every set is $\{1\}$. At a prime $\ell$ occurring in the sets, define
+\[
+ R_{j,i}=\{\ell^{-i}r:r\in R_j,\ v_\ell(r)=i\},
+ \qquad u_j(i)=\sum_{x\in R_{j,i}}m^{-\Omega(x)}.
+\]
+For $\sum i_j=k$, each product in $\ell^k R_{1,i_1}\cdots R_{m,i_m}$ has valuation $k$. For different $k$ these sets are disjoint. At fixed $k$ we keep the largest bound given by induction, with zero for an empty product set. Proposition~\ref{prop:maximum} now gives
+\[
+ |R_1\cdots R_m|\ge\sum_k\max_{\sum i_j=k}\prod_j u_j(i_j)
+       \ge\prod_j\left(\sum_i m^{-|i|}u_j(i)\right).
+\]
+The factor $m^{-|i|}$ restores the contribution of $\ell$.
+\end{proof}
+
+To apply the corollary, put
+\[
+    P=\frac{\log H}{(\log\log H)^3}, \qquad
+    K_H=\left(1+2\left\lfloor\frac{\log H}{\log 2}\right\rfloor\right)^{\lfloor P\rfloor}.
+\]
+There are at most $K_H$ possible lists of valuations at $\ell\leq P$ and $\log K_H=o(B)$. Every $r=\frac ab\in\mathcal F_H$ satisfies
+\begin{equation}\label{eq:largeprimes}
+    \sum_{\ell>P}|v_\ell(r)|\leq \frac{\log(ab)}{\log P}\leq\frac{2\log H}{\log P}.
+\end{equation}
+In each $R_j$ take a largest subset with fixed valuations at $\ell\leq P$. Its size is at least $\frac{|R_j|}{K_H}$. Dividing each such subset by its common small-prime factor scales every product by the same rational. Corollary~\ref{cor:val} gives
+\[
+    |R_1\cdots R_m|\geq K_H^{-m}m^{-2m\log H/\log P}\prod_j|R_j|.
+\]
+Since $\log P\sim\log\log H$, this gives the upper bound for $D_m(H,1)$.

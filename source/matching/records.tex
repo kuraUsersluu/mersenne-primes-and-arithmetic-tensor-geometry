@@ -1,0 +1,98 @@
+\section{Local tensor values and stable recovery of records}\label{sec:records}
+
+We now derive the entropy formulas used above. This section and the next can be read after Section~\ref{sec:intro}. We use the local functional rules in \cite[Definitions~1.1--1.2, Theorem~1.3]{sim} and \cite[Theorem~A.1]{adelic}. The arguments below hold for every functional satisfying the indicated rules. Their existence in the respective comparison theorems is the external input.
+
+\subsection{Local rules}
+A leg is a based vector space placed at one point. Legs at the same point are grouped in the product basis, and one-dimensional legs may be added or removed. Tensor values add on tensor products, take the value $-\infty$ at zero and are finite otherwise. We use three cases.
+\begin{enumerate}
+\item For the geometric value $H$, every nonzero scalar has value zero and every linear map at one point is allowed.
+\item For the finite value $P_{\ell,\lambda}$, a scalar has value $\lambda\log|c|_\ell$ with $|\ell|_\ell=\ell^{-1}$. A map at one point is allowed if every entry has absolute value at most one.
+\item For the complex value $P_{\infty,\lambda}$, a scalar has value $\lambda\log|c|$. The allowed maps are Euclidean contractions. This case uses the rules at a complex place in \cite[Theorem~A.1(2)]{adelic}, for instance over $\Q(\mathrm i)$ for rational coefficients.
+\end{enumerate}
+Allowed maps do not increase the value. Put $\tau=0$ in the first two cases and $\tau=\frac{\lambda}{2}$ in the third. On a specified finite set of positions of diameter $w$ containing all nontrivial legs, the direct sum of tensors of values $a_j$ has value
+\[
+ (w+\tau)\log\sum_j\exp(\frac{a_j}{w+\tau}),
+\]
+with the maximum convention at zero. A direct sum has separate coordinate blocks at \emph{each} specified point. In particular a diagonal tensor of size $D$ on these points has value $(w+\tau)\log D$. A two-point diagonal is a wire. Moving a leg of dimension $D$ through distance $d$ raises the value by at most $d\log D$. In the first two cases this follows by multiplying by a wire and contracting the two coincident indices. In the complex case it is part of the stated local rules.
+
+For an ordinary sum of $J$ tensors in the same format at $a$ positions, folding a direct sum gives the upper bound
+\begin{equation}\label{eq:ordinary}
+ \max_j a_j+\big(w+(1+a)\tau\big)\log J.
+\end{equation}
+In the complex case each folding map has norm at most $\sqrt J$, so dividing it by $\sqrt J$ and restoring the scalar costs at most $\tau\log J$ per position.
+
+\begin{theorem}\label{thm:local}
+For \eqref{eq:tensor} the geometric and finite values are exactly \eqref{eq:entropy} and~\eqref{eq:finite}, respectively. For nonzero complex coefficients,
+\begin{equation}\label{eq:complex}
+ P_{\infty,\lambda}(T)=
+ \max_\pi\left(S(\pi)+\tfrac\lambda2\Ent(\pi)
+                    +\lambda\sum_e\pi_e\log|c_e|\right).
+\end{equation}
+\end{theorem}
+
+The extra entropy at infinity is that of the complete record. For instance, with $\rho_e=\frac{|c_e|^2}{\sum_f|c_f|^2}$ we obtain
+\[
+ H+\lambda\log\|T\|_F-P_{\infty,\lambda}(T)
+ =\min_\pi\left(H-S(\pi)+\tfrac\lambda2\KL(\pi\Vert\rho)\right).
+\]
+Thus the local Frobenius norm bound is sharp precisely when $S(\rho)=H$.
+
+\subsection{Removing a redundant label}
+Suppose a tensor records $f(b)$ at one point and $b$ at another. Deleting the first label leaves a tensor of no larger value. In the geometric and finite cases use the all-ones row. In the complex case embed the range of $f$ into $\Z/D\Z$ and make the isometric change at the first point
+\[
+ \mathbf e_x\longmapsto D^{-\frac{1}{2}}
+      \sum_{j\in\Z/D\Z}\mathbf e_j\otimes\mathbf e_{j+x}.
+\]
+The supports are disjoint for distinct $x$. Move the second leg to the point recording $b$ at distance $d$, and permute $(b,j+f(b))$ to $(b,j)$. The resulting tensor is the tensor with the first label deleted, times a wire normalized by $D^{-\frac{1}{2}}$. The normalized wire has value $d\log D$, exactly offsetting the permitted increase in the move. The argument allows other legs at both points.
+
+\subsection{Uniform prefixes}
+Consider a tensor $B$ with $E$ distinct records, all coefficients one, such that a uniform record gives the uniform law on the occurring prefixes at every layer. On each side let $M_i$ be the number of prefixes at layer $i$ and $M_0=1$. Each parent prefix has exactly $q_i=\frac{M_i}{M_{i-1}}$ children, since the two successive marginals are uniform. We prove, for any of the three values,
+\begin{equation}\label{eq:regular}
+ \operatorname{value}(B)=\sum_iw_i\log M_i+\tau\log E .
+\end{equation}
+For the upper bound start with $\sum_e\mathbf e_e$ at the centre, of value $\tau\log E$. Append the two complete prefixes isometrically at the centre. On each side move the complete prefix to the innermost point, separate off its local label, and move the parent prefix to the next point outwards. Continue to the endpoint. Each step uses an injection of basis vectors and the total cost is at most $\sum_iw_i\log M_i$.
+
+For the reverse bound we describe a construction on one copy of $B$ with an integer parameter $k\geq2$. At each layer $i\geq2$ assign every local label independently and uniformly to one of $k^2q_i$ classes. Append the class index at the layer by a basis injection and move it to the outer endpoint. Keep the original label at its old point. Given its parent prefix, a specified record collides with another possible child in the same class with probability at most $\frac{q_i-1}{k^2q_i}\leq k^{-2}$. At the centre also number the records within each complete prefix on this side, append this number and move it to the endpoint. Its range has size $\frac{E}{M_m}$.
+
+The endpoint sees the outermost label. It recovers the next one if exactly one child matches the received class, and then proceeds successively to the complete prefix and uses the final number to obtain the record. Sum the collision bounds over all layers of the two sides and average over the records. There is a choice of classes with at least $(1-O(k^{-2}))E$ records recovered on both sides, where the constant depends only on the number of positions. Project at the centre onto these records. Each successful endpoint tuple is now a function of the record and determines it uniquely. Thus at each endpoint a coordinate projection and injection replaces the tuple by the record itself. A side of length zero needs no transmission because the centre is already its endpoint.
+
+Remove every redundant interior label as above. The remaining diagonal on the endpoints and the centre has value $(1+\tau)\log((1-O(k^{-2}))E)$. On a side of length $d_1$ deduct the transmission costs from its share $d_1\log E$. This leaves
+\begin{equation}\label{eq:transmit}
+ \begin{aligned}
+ d_1\log E-d_1\log(\frac{E}{M_m})
+  -\sum_{i=2}^m(d_1-d_i)\log(k^2q_i)
+ &=\sum_i d_i\log q_i-O(\log k)\\
+ &=\sum_i w_i\log M_i-O(\log k).
+ \end{aligned}
+\end{equation}
+Apply the construction to $B^{\otimes k}$ with the same parameter $k$. All counts $E,M_i,q_i$ are replaced by their $k$th powers while the number of positions is unchanged. Divide by $k$ and let $k\to\infty$. This proves \eqref{eq:regular}.
+
+\subsection{Types and perturbations}
+A type of length $n$ is a law $\pi$ with every $n\pi_e$ an integer. In $T^{\otimes n}$ project the centre to the words of this type and remove the common scalar $\prod_ec_e^{n\pi_e}$. Denote the remaining tensor by $B_{n,\pi}$. Permutations of the word positions act transitively on every prefix image. Thus the uniformity hypothesis of \eqref{eq:regular} holds and
+\[
+ E=\frac{n!}{\prod_e(n\pi_e)!},\qquad
+ M_i=\frac{n!}{\prod_v(n\pi_i(v))!},\qquad
+ \|B_{n,\pi}\|_F^2=E .
+\]
+In particular $\log E=n\Ent(\pi)+O(\log(n+1))$ and $\log M_i=n\Ent(\pi_i)+O(\log(n+1))$, uniformly in the type for fixed $T$, by the integral bounds for $\log n!$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+There are at most $(n+1)^N$ types. Each type is available by a centre projection, and \eqref{eq:ordinary} bounds the value of their sum by the largest block value plus $O_{T,\lambda}(\log(n+1))$. Apply \eqref{eq:regular} to each block and restore its scalar. Divide by $n$ and let $n\to\infty$. The type laws approximate every law and the objectives are continuous.
+\end{proof}
+
+For the comparison at infinity we need a lower bound even for tensors whose support has changed.
+
+\begin{lemma}\label{lem:robust}
+Fix the positions, record set and labels in \eqref{eq:tensor}. Let $L_n$ be tensors of the same format as $B_{n,\pi}$ over a field embedded in $\C$, with
+\[
+ \|L_n-B_{n,\pi}\|_F=o(\|B_{n,\pi}\|_F).
+\]
+Then $H(L_n)\geq nS(\pi)-O(\log(n+1))$ for any geometric functional with the indicated rules. The type $\pi$ may vary with $n$.
+\end{lemma}
+\begin{proof}
+Use the transmission construction for the uniform tensor $B_{n,\pi}$ with parameter $k=n$, applying all operations also to $L_n$. The assignments can be extended arbitrarily to the unused local labels by appending a class while retaining the original coordinate. Project away unused centre words first. Before removing the redundant labels, all maps used are coordinate injections, permutations or projections, and moving a leg only rearranges entries. Hence the error still has squared Frobenius norm $o(E)$.
+
+Contract each remaining interior position, including the centre if it is interior, with an independent row of independent random signs. If an endpoint is the centre, keep the record there. The target becomes a diagonal matrix on the successful records with diagonal entries of modulus one. The expected squared error after contraction is at most the previous squared error, since two distinct interior tuples have sign products of zero mean when multiplied together. Choose signs attaining this bound and project the endpoints to the successful coordinates. On the kernel of the resulting matrix the error acts as the negative of an isometry. Summing over an orthonormal basis of the kernel gives kernel dimension $o(E)$, hence rank at least $E-o(E)$. Matrix rank is preserved by the embedding of fields.
+
+The geometric value of a two-point matrix at distance one is the logarithm of its rank, by row and column reduction and the diagonal rule. The sign contractions are allowed geometric maps. Deduct the costs in \eqref{eq:transmit} on the two sides with $k=n$. This gives $H(L_n)\geq\sum_iw_i\log M_i-O(\log(n+1))$, as required.
+\end{proof}

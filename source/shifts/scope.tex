@@ -1,0 +1,113 @@
+\section{Length thresholds and the cost of majorization}\label{sec:scope}
+
+\subsection{The three differencing estimates}
+For a single shift suppose that $A=\Pi^{\alpha+o(1)}$ and $R=\Pi^{r+o(1)}$. Write $\tau=\frac{\log(\frac1{d_\Pi})}{\log\Pi}$. On the term $D=\frac\Pi A$ the first and last summands of \eqref{eq:shiftbound} contain
+\[
+ \frac1{Hd_\Pi},\qquad \frac{\sqrt{\Pi/A}}{Rd_\Pi}.
+\]
+Since $AH\le R$, a power saving on both requires $r>\alpha+\tau$ and $r>\frac{1-\alpha}2+\tau$ with a fixed margin. The larger right side is smallest at $\alpha=\frac{1}{3}$. For $q=kp+1$ with $k\asymp X^{\frac{1}{8}}$, one has $\tau=\frac{1}{9}+o(1)$, giving the threshold $\frac{4}{9}$. In contrast, merely representing every coset vector requires $R\ge\prod_qm_q=\Pi^{\frac{1}{9}+o(1)}$ by counting. A bound on the actual discrepancy would have to take account of the signs lost in \eqref{eq:shiftbound}.
+
+With two shifts take $D=\frac\Pi A$, write $D=EC$ and denote the logarithmic sizes of $A,E,C$ to base $\Pi$ by $\alpha,\beta,c$. The first equal-shift bound in \eqref{eq:first} requires $\alpha<r-\tau$. In \eqref{eq:second} the second equal-shift bound and the nonzero-frequency term $\Pi^{2\tau}\frac{\sqrt C}R$ require
+\[
+ \beta<r-2\tau,\qquad c<2(r-2\tau).
+\]
+As $\alpha+\beta+c=1$, the three requirements yield $r>\frac{1+7\tau}4$. Their sum accounts for $\Lambda_0$ in \eqref{eq:costs}. Improving the estimate on either axis alone leaves these inequalities intact.
+
+There is a corresponding restriction in \eqref{eq:many}. Consider bounds that take absolute values separately in the character expansion, retain the equal shifts in \eqref{eq:step} and use $\frac{D_0}R$ for the remainder after complete periods. To obtain absolute accuracy $\exp(-B_0\frac W{L^\kappa})$ by these bounds for all cosets one needs
+\begin{equation}\label{eq:many-limit}
+ \frac{(\log2)W}{\log R}\le\kappa\log L-\log\log L+O(1).
+\end{equation}
+Indeed, prescribe the singleton coset $\{1\}$ at every prime. In the character expansion, the terms of conductor $\Pi$ have $e=1$ and $N=R$. Their total absolute coefficient is
+\[
+ \prod_{q\mid\Pi}\frac{q-2}{q-1}=\exp\big(-o(W/L)\big),
+\]
+since $\omega(\Pi)\ll\frac WL$ and $\min_{q\mid\Pi}q\to\infty$. For each such term a choice $D_0>R$ gives a normalized remainder bound greater than one. With $D_0\le R$, each $B_i\le R$ forces $k\ge \frac W{\log R}-1$. If $k=0$ we already have $R\ge\Pi$. Otherwise the final equal shifts give, after $k$ square roots, at least $H_k^{-1/2^k}\ge\exp(-2(\log R)2^{-W/\log R})$ in the normalized estimate. Thus for $1<R<\Pi$ the contribution of these terms to the upper bound is at least
+\[
+ \exp\big(-o(W/L)-2(\log R)2^{-W/\log R}\big).
+\]
+Writing $t=(\log2)\frac W{\log R}$ and comparing with the required accuracy gives $t+\log t\le\kappa\log L+O(1)$. For $t\ge(\frac\kappa2)\log L$ this implies \eqref{eq:many-limit} by substitution in $\log t$, and for smaller $t$ it follows directly. This accounts for the second term in the denominator of \eqref{eq:many}. An estimate of a single aggregate of cosets could instead combine their Fourier coefficients before applying \eqref{eq:step}.
+
+\subsection{A restriction on sums of squares}
+We next quantify the factor two in Theorem~\ref{thm:sieve-uniform}. Use the independent Bernoulli model of Section~\ref{sec:sieve} with $S=\varnothing$. For a finite list of nonnegative additive costs, write $\mathcal L$ for their maximum as in Section~\ref{sec:two}. Consider majorants $\sum_i T_i^2$ of $\one_{\{Z=0\}}$ with real $T_i=\sum_{E\in\mathcal F_i}t_{i,E}\zeta_E$ and
+\begin{equation}\label{eq:support}
+ \mathcal L(E\cup E')\le D\quad(E,E'\in\mathcal F_i),\qquad
+ \sum_i T_i(0)^2\ge1 .
+\end{equation}
+These conditions test each product before collecting like terms. Changing from products of $B_q$ to the $\zeta_E$ extends supports at most to their downward closures, which preserves the union condition. Let $\mathcal R(D)$ be the minimum of $\frac{\E\sum_iT_i^2}{\pi}$ under \eqref{eq:support}, for $D\ge0$.
+
+\begin{proposition}\label{prop:union}
+Let $E$ select each $q$ independently with probability $a_q$, and let $E_2$ use probabilities $2a_q\le1$. Then
+\[
+ \mathcal R(D)^{-1}
+ =\max_{\mathcal F}\Pr(E\in\mathcal F)
+ \le 1-\tfrac12\Pr(\mathcal L(E_2)>D),
+\]
+where $\mathcal F$ satisfies the first condition of \eqref{eq:support}. For a single cost $\Lambda$ with mean $\mathcal M=\E\Lambda(E)>0$ and $\sum_q a_q\Lambda(\{q\})^2=o(\mathcal M^2)$, a relative excess $\mathcal R(D)-1=o(1)$ requires $D\ge(2-o(1))\mathcal M$.
+\end{proposition}
+\begin{proof}
+Orthogonality and $\E\zeta_A^2=\zeta_A(0)=\frac{\Pr(E=A)}{\pi}$ imply
+\[
+ T_i(0)^2\le \E T_i^2\sum_{A\in\mathcal F_i}\E\zeta_A^2
+           =\E T_i^2\,\Pr(E\in\mathcal F_i)/\pi .
+\]
+Sum over $i$. Equality is attained using one maximizing family and normalizing $\sum_{A\in\mathcal F}\zeta_A$ to have value one at the origin. At each prime put it in the left set, in the right set or in neither with probabilities $a_q,a_q,1-2a_q$, independently at distinct primes. Both marginals have the law of $E$ and their union has the law of $E_2$. If the union violates the constraint at least one marginal lies outside $\mathcal F$. This proves the inequality. Finally $\E\Lambda(E_2)=2\mathcal M$ and $\Var\Lambda(E_2)\le 2\sum_q a_q\Lambda(\{q\})^2$. Apply Chebyshev's inequality.
+\end{proof}
+
+For the four costs in \eqref{eq:costs} one can evaluate the loss below this threshold on the exponential scale. Index them by $i\in\{0,+,\frac{1}{18},\frac{1}{9}\}$ and use the vector $h(y)$ with components
+\begin{align*}
+ h_0(y)&=(1+8y)/4,\qquad h_+(y)=2(1+y)\one_{\{y>3/25\}},\\
+ h_z(y)&=\frac{(16/7-4z)y+\one_{\{y\le1/11\}}\big(y-z(1+y)\big)}{4/7-2z}
+             \qquad(z=1/18,1/9).
+\end{align*}
+They are the limiting values of the costs per prime divided by $L$ away from the two cuts. For $s>0$ define
+\[
+ \Psi(t)=\int_{1/16}^{1/8}\frac{\exp(t\cdot h(y))-1}{1+y}\dd y,\qquad
+ I(s)=\max_{t_i\le0}\left(s\sum_i t_i-\Psi(t)\right).
+\]
+
+\begin{theorem}\label{thm:loss}
+Under \textup{\paperref{candidates}{thm:weights}}, for each fixed $d>0$,
+\begin{equation}\label{eq:loss}
+ \lim_{X\to\infty}\frac L X\log\mathcal R(dX)=I(d/2).
+\end{equation}
+The limit is positive precisely for $d<\frac{1}{4}-(\frac{7}{2})\log(\frac{18}{17})$.
+\end{theorem}
+\begin{proof}
+Let $Y=(\Lambda_i(E))_i$. The profile used in \eqref{eq:constant} gives
+\[
+ \frac L X\log\E e^{t\cdot Y/L}
+ =\frac L X\sum_q\log\left(1+a_q
+       \left(\exp\left(\sum_i t_i\Lambda_i(\{q\})/L\right)-1\right)\right)
+ \longrightarrow\Psi(t).
+\]
+Indeed the summands of the costs are $O(L)$, $\sum a_q^2\le F_0\max a_q=o(\frac XL)$ and the limiting measure has no mass at the cuts. The same argument gives convergence of the first derivatives for fixed $t$.
+
+We first show
+\begin{equation}\label{eq:lowercost}
+ \lim_{X\to\infty}\frac L X\log\Pr(\mathcal L(E)\le sX)=-I(s).
+\end{equation}
+The upper bound follows from Markov's inequality for each $t_i\le0$. The maximum defining $I$ exists and is continuous in $s>0$ since $-\log\frac{18}{17}\le\Psi(t)\le0$ on this orthant, so the maximization is over a bounded set locally in $s$. Fix $0<s'<s$ and take a maximizer $t$ at $s'$. Its partial derivatives satisfy
+\[
+ \partial_i\Psi(t)\le s',\qquad
+ t_i\,\partial_i\Psi(t)=t_i s'.
+\]
+Give each set the probability proportional to its old probability times $e^{\frac{t\cdot Y}L}$. The indicators remain independent with probabilities at most $a_q$. Under this law $\frac{Y_i}X$ has mean tending to $\partial_i\Psi(t)$ and variance $O(\frac LX)$, using $F_0=O(\frac XL)$. With probability tending to one, every component is below $s$ and $\frac{t\cdot Y}X$ is within any fixed positive tolerance of $s'\sum_i t_i$. Returning to the original law on this event gives the lower bound $-I(s')$ after letting the tolerance decrease to zero. Let $s'\uparrow s$.
+
+For the upper bound on $\mathcal R(dX)$ take the family $\mathcal L(E)\le \frac{dX}2$ in Proposition~\ref{prop:union}. For the reverse inequality take independent copies $E,E'$ and fix $\epsilon>0$. In any admissible family $\mathcal F$, if both copies belong to $\mathcal F$ and both satisfy $\Lambda_i>(\frac d2+\epsilon)X$ for the same $i$, then $\Lambda_i(E\cap E')>2\epsilon X$. Thus
+\[
+ \Pr(E\in\mathcal F,\ \Lambda_i(E)>(d/2+\epsilon)X)^2
+ \le\Pr(|E\cap E'|\ge c\epsilon X/L).
+\]
+Here all local costs are at most $\frac{2L}c$ for a fixed $c>0$. The size on the right is a Bernoulli sum of mean $\sum a_q^2\le X^{-\frac{1}{16}+o(1)}F_0$. At $k=\lceil \frac{c\epsilon X}L\rceil$ its tail is at most $(\frac{e\sum a_q^2}k)^k=\exp(-\Omega_\epsilon(X))$, by the expectation of its $k$th binomial coefficient. Summing over the four indices, we obtain
+\[
+ \Pr(E\in\mathcal F)
+ \le\Pr(\mathcal L(E)\le(d/2+\epsilon)X)+O(e^{-c_\epsilon X}).
+\]
+Use \eqref{eq:lowercost}, then let $\epsilon$ decrease to zero. Finally convexity gives $I(s)=0$ when $s\ge\max_i\partial_i\Psi(0)$, and a small negative increment in a maximizing coordinate gives $I(s)>0$ otherwise. Equation~\eqref{eq:constant} evaluates twice this maximum.
+\end{proof}
+
+The exponential loss concerns the cost restriction \eqref{eq:support}. An upper bound obtained by cancelling products first, or an estimate of signed averages of the intersection errors, could avoid that restriction. In particular the loss gives no lower bound of this size for a single integer avoiding all forbidden classes. The reweighted distribution in Theorem~\ref{thm:sieve-design} preserves moments of low degree. Prescribing a complete vector would require the joint law on all coordinates.
+\subsection{The number of readings and the norm of the inverse}
+The projection argument in Section~\ref{sec:stable} uses the requirement that even inconsistent readings give an additive function. With exactly $D$ independent rows, every input is consistent with some additive function. With more rows this need no longer hold. If the output need not be additive on inconsistent data, different points may be estimated separately, and averaging the resulting map over translations need not eliminate the higher frequencies. For example, when every point of the product can be read, the identity has norm one on arbitrary data.
+
+For linear recovery into the additive space, $4D$ readings give the correct order of the norm, and the full design gives the sharp leading constant. The estimate in \eqref{eq:norm-upper} becomes large as $k$ decreases to $D$. Its proof controls the least eigenvalue of a Gram matrix. For exactly $D$ readings a different possibility is to control the absolute sums of the interpolation coefficients directly. These sums give the norm even when the smallest singular direction is nearly orthogonal to most of the evaluation vectors.

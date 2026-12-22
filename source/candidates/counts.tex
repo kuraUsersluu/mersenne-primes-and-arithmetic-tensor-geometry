@@ -1,0 +1,164 @@
+\section{Counts for individual exponents}\label{sec:counts}
+
+Throughout this section assume \eqref{eq:hughes}. We begin with the uniform estimate needed when the allowed multipliers have few small prime factors.
+
+\begin{theorem}\label{thm:rough}
+Assume \eqref{eq:hughes}. Let $0<\eta<\frac12$, $2\le z\le\exp(L^\eta)$ and $0<\delta<\frac12-\eta$. Write
+\[
+ V(z)=\prod_{2<\ell\le z}\left(1-\frac1{\ell-1}\right),\qquad
+ P(z)=\prod_{2<\ell\le z}\ell .
+\]
+In the range \eqref{eq:range} we have
+\begin{equation}\label{eq:rough}
+ \sum_{X<p\le2X}
+ \sup_{I\subset(K,2K]}
+ \left|\sum_{\substack{k\in I,\ (k,P(z))=1\\
+                    q=kp+1\ {\rm prime},\ q\equiv7\bmod8}}\log q
+            -\frac{|I|}{4}V(z)\right|
+       \ll \frac{XK V(z)}{L^{1+\delta}} .
+\end{equation}
+For an arbitrary set $\mathcal D_p$ of possible $\sm{k}$, replace the coprimality condition by $\sm{k}\in\mathcal D_p$ using the law $\mathbb P_7$ for $D=8$. For any fixed $A>0$ the corresponding bound with main term $\frac{|I|\mathbb P_7(\mathcal D_p)}4$ is
+\[
+                  \ll K L^{-\delta}\sum_{X<p\le2X} \mathbb P_7(\mathcal D_p)+XK L^{-A}.
+\]
+\end{theorem}
+\begin{proof}
+Sum \eqref{eq:variation} over the indicated values of $d$ at $e=7$, $D=8$, with a common interval for each $p$. In the first assertion the admissible value of $\sm{k}$ is exactly $2$, since $v_2(k)=1$ in the class $7$. Thus $\mathbb P_7(2)=V(z)$ by \eqref{eq:tail}. In particular
+\begin{equation}\label{eq:twin}
+ V(z)\sim\frac{2C_{\mathrm{twin}} e^{-\gamma}}{\log z},\qquad
+           C_{\mathrm{twin}}=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)
+\end{equation}
+as $z\to\infty$, by dividing each factor of $V(z)$ by $1-\frac1\ell$. Thus $V(z)\gg L^{-\eta}$ in the full range and the second error can be absorbed.
+\end{proof}
+
+\subsection{Candidate divisors and their weights}
+For a fixed odd prime exponent $p$ let
+\[
+ \mathcal C(p)=\{q=kp+1:\ q\ {\rm prime},\ q\equiv\pm1\pmod8,\
+                      p^{1+a}<q\le p^{1+b}\}.
+\]
+For $X<p\le2X$ write
+\[
+ \mathcal C_X=\bigcup_{X<p\le2X}\mathcal C(p),\qquad
+ P_X=\pi(2X)-\pi(X),\qquad n_X=|\mathcal C_X|.
+\]
+Thus $P_X$ counts exponents and $n_X$ counts candidate divisors. Since $p>\sqrt q$, the prime $q$ determines $p$ as the unique prime factor of $q-1$ larger than $\sqrt q$. From here on an unrestricted sum over $p$ runs over the primes in $(X,2X]$, and an unrestricted sum or product over $q$ runs over $\mathcal C_X$.
+
+The divisor condition suggests a weight for each candidate. Write the cyclic group
+\[
+ G_q=\F_q^\times/\{x:x^{2p}=1\}
+\]
+additively. Since $2p\mid q-1$, its order is $m_q=\frac{q-1}{2p}=\frac k2$. Write $[t]_q$ for the image of a unit $t$ in $G_q$. For rational $t$ with reduced numerator and denominator prime to $q$, first reduce $t$ modulo $q$. In particular $[uv]_q=[u]_q+[v]_q$. Choose a square root $\alpha_q$ of $2$ modulo $q$, which exists because $q\equiv\pm1\pmod8$. Set
+\[
+                  c_*(q)=[\alpha_q^{-1}]_q .
+\]
+Both roots give the same class since $[-1]_q=0$. Directly from the quotient,
+\begin{equation}\label{eq:class}
+ [t]_q=c_*(q)\ \Longleftrightarrow\ [\alpha_q t]_q=0\
+ \Longleftrightarrow\ (2t^2)^p\equiv1\pmod q .
+\end{equation}
+In particular $q\mid 2^p-1$ precisely when $c_*(q)=0$. For a uniform unit modulo $q$, the probability of lying in this specified class is $\frac1{m_q}$. The sums of these indicators for varying $t$ are studied in \paperref{queries}{thm:queries}.
+
+We shall estimate both the size of the list $\mathcal C(p)$ and its total weight. Write
+\[
+ J=\int_a^b\frac{\dd s}{1+s}=\log\frac{1+b}{1+a},\qquad
+ F=\sum_q\frac1{m_q},\qquad \Pi=\prod_q q .
+\]
+
+\begin{theorem}\label{thm:weights}
+Assume \eqref{eq:hughes}. For $0<\delta<\frac12$, the following estimates hold as $X\to\infty$.
+\begin{align}
+ \sum_{X<p\le2X}
+       \left|\sum_{q\in\mathcal C(p)}\frac1{m_q}-J\right|
+       &\ll P_X L^{-\delta},\label{eq:perp}\\
+ \sum_{X<p\le2X}
+       \left||\mathcal C(p)|-\frac{p^b}{2(1+b)\log p}\right|
+       &\ll P_X X^b L^{-1-\delta}.\label{eq:perpn}
+\end{align}
+In particular, summing over the candidate lists gives
+\begin{align}
+ F&\sim JP_X,&
+ \sum_q\frac{m_q-1}{m_q^2}&\sim F,\label{eq:weights}\\
+ n_X&\sim\frac{2^{1+b}-1}{2(1+b)^2}\frac{X^{1+b}}{L^2},&
+ \log\Pi&\sim(1+b)Ln_X .\label{eq:total}
+\end{align}
+For every continuous $f$ on a neighborhood of $[a,b]$,
+\begin{equation}\label{eq:profile}
+ \frac1{P_X}\sum_q\frac1{m_q} f\left(\frac{\log k}L\right)
+              \longrightarrow\int_a^b f(s)\frac{\dd s}{1+s}.
+\end{equation}
+Each fixed reduced class $e\bmod D$ with $8\mid D$, $e\equiv\pm1\pmod8$, contributes the fraction $\frac2{\varphi(D)}$ of the limiting measure.
+\end{theorem}
+
+\begin{proof}
+First fix $2\le z\le\exp(L^\eta)$ with $0<\eta<\frac12-\delta$. For each $p$ allow a set $\mathcal D_p$ of values of $\sm{k}$. The fraction predicted by the two classes modulo eight is
+\[
+ \theta_p=\frac{\mathbb P_1(\mathcal D_p)+\mathbb P_7(\mathcal D_p)}2.
+\]
+We use the absolute error for the $\log q$ weight, maximized over subintervals of a single dyadic interval,
+\[
+ E_p=\sup_{I\subset(K,2K]}
+ \left|\sum_{\substack{k\in I,\,\sm{k}\in\mathcal D_p\\
+           q=kp+1\ {\rm prime},\ q\equiv\pm1\bmod8}}\log q
+                        -\frac{|I|\theta_p}2\right|.
+\]
+Theorem~\ref{thm:rectangle} gives
+\[
+        \sum_p E_p\ll K L^{-\delta}\sum_p \theta_p+XK L^{-A}.
+\]
+On any such subinterval $I_p$ the discrepancy for an additional positive decreasing weight $g_p(u)$ is at most $2g_p(K) E_p$, by partial summation. For example, using $g_p(u)=\frac{2}{u\log(pu+1)}$ gives
+\begin{equation}\label{eq:weighted-local}
+ \sum_{X<p\le2X}\left|
+   \sum_{\substack{k\in I_p,\ q=kp+1\ {\rm prime}\\
+              q\equiv\pm1\bmod8,\ \sm{k}\in\mathcal D_p}}\frac2k
+     -\theta_p\int_{I_p}\frac{\dd u}{u\log(pu+1)}\right|
+   \ll L^{-1-\delta}\sum_p \theta_p+XL^{-A}.
+\end{equation}
+The exponent of the last error can be prescribed afresh. If only one of the classes is kept, the main term has the extra factor $\frac12$ and $\theta_p$ is the conditional probability for that class.
+
+Now let $\mathcal D_p$ contain every possible value, so $\theta_p=1$. Intersect each of $O(L)$ consecutive dyadic intervals with $(p^a-\frac1p,p^b-\frac1p]$. Summing \eqref{eq:weighted-local}, the integral is
+\[
+    \int_{p^a-p^{-1}}^{p^b-p^{-1}}\frac{\dd u}{u\log(pu+1)}
+       =\int_a^b\left(1+\frac1{p^{1+s}-1}\right)\frac{\dd s}{1+s}
+       =J+O(p^{-1})
+\]
+by the substitution $pu+1=p^{1+s}$. This proves \eqref{eq:perp}. With $g_p(u)=\frac1{\log(pu+1)}$ the dyadic errors instead sum geometrically. The main term is
+\[
+      \frac12\int_{p^a-p^{-1}}^{p^b-p^{-1}}\frac{\dd u}{\log(pu+1)}
+          =\frac{p^b}{2(1+b)\log p}+O(p^b/L^2).
+\]
+This proves \eqref{eq:perpn}. Summing \eqref{eq:perp} gives $F\sim JP_X$, and the difference between the two sums in \eqref{eq:weights} is $\sum_q m_q^{-2}\ll X^{-a}F$. By the prime number theorem,
+\[
+ \sum_{X<p\le2X}\frac{p^b}{2(1+b)\log p}
+ \sim \frac1{2(1+b)L^2}\int_X^{2X}t^b\dd t
+ =\frac{2^{1+b}-1}{2(1+b)^2}\frac{X^{1+b}}{L^2},
+\]
+which proves the formula for $n_X$ by \eqref{eq:perpn}. For any fixed $\xi>0$ the number with $k<X^{b-\xi}$ is at most $P_X X^{b-\xi}=o(n_X)$. The remaining $\log q$ lie between $(1+b-\xi)L$ and $(1+b)L+O(1)$. Letting $\xi$ decrease proves the assertion about $\Pi$. Finally, the proof of \eqref{eq:perp} applies on any fixed subinterval of $[a,b]$, also with a fixed class in place of the two classes. Approximate $f$ uniformly by step functions and use \eqref{eq:weights}.
+\end{proof}
+
+\begin{corollary}\label{cor:weighted-window}
+Assume \eqref{eq:hughes}. Let $0<\nu\le1$, $L_0=\log Y$ and $I_\nu=(Y,Y\exp(L_0^\nu))$. Then
+\[
+          \sum_{p\in I_\nu}\sum_{q\in\mathcal C(p)}
+                       \frac2{q-1}\sim J\log(1+L_0^{\nu-1}) .
+\]
+For $0<\eta<\frac12$ and $2\le z\le \exp(L_0^\eta)$ the law of $\sm{k}$ under these normalized weights differs in total variation from the equal mixture of $\mathbb P_1,\mathbb P_7$ modulo eight by $O(L_0^{-\delta})$, for $0<\delta<\frac12-\eta$. For odd primes the two component laws coincide. The same conclusions for the law hold on each dyadic $p$ interval with weights $\frac2k$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:weighted-local} on each dyadic $p$ interval and sum over the dyadic $k$ ranges as above. For any selected event, with probability $\theta$ under the mixture, this gives
+\[
+ \sum_{X<p\le2X}
+ \left|\sum_{\substack{q\in\mathcal C(p)\\\sm{k}\ \text{in the event}}}\frac2k
+       -\theta J\right|\ll P_X L^{-\delta}.
+\]
+Multiplication by $\frac1p$ changes $\frac2k$ to $\frac2{q-1}$ and bounds the contribution of the error by $O(L_0^{-1-\delta})$, including a last partial interval. There are $O(L_0^\nu)$ intervals. By the prime number theorem and partial summation,
+\[
+ \sum_{p\in I_\nu}\frac1p
+   =\int_{I_\nu}\frac{\dd t}{t\log t}+O_A(L_0^{-A})
+   =\log(1+L_0^{\nu-1})+O_A(L_0^{-A}).
+\]
+The main term has order $L_0^{\nu-1}$. Taking the whole space first and dividing the event weights by the resulting total weight proves the claim uniformly in the event.
+\end{proof}
+
+For $\nu=1$ and $Y=2^{2^j}$ this is the interval in Zhou's conjecture \cite[p.~122]{Zhou}. Zhou predicts $2^{j+1}-1$ primes $p$ in this interval for which $2^p-1$ is prime. The corollary counts candidates one at a time, with mass $\frac2{q-1}$.

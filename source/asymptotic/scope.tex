@@ -1,0 +1,85 @@
+\section{The information used by the two bounds}\label{sec:scope}
+
+\subsection{Equality at a small degree}\label{sec:sharp}
+With the coefficient of $d$ fixed, the constant $6$ in
+$7Q_d\le3d+6$ is best possible for a bound valid in every degree.
+Indeed take a generator $a$ of $\F_{2^5}$ over $K$. On polynomials
+of degree at most two the map
+\[
+                v\longmapsto \bigl(v(0),v(1),[T^2]v\bigr)
+\]
+is an isomorphism onto $K^3$. Here $[T^j]v$ denotes the coefficient
+of $T^j$. An element of the kernel has degree at most one and two
+distinct roots, so is zero. Encode a triple by evaluating its
+interpolating polynomial at $a$. The product of two such polynomials
+has degree at most four, hence is recovered from its value at $a$.
+Evaluation at $0$ and $1$ and extraction of the coefficient of $T^4$
+give the three coordinate products. Thus $7Q_5\ge21=3\cdot5+6$.
+
+The corresponding constant in Lemma~\ref{lem:block} is also sharp.
+For $c=1$ and $m\ge6$, the even weight code has codimension one
+and least nonzero weight two, giving $2s=4=c+3$ at the minimum.
+Neither equality determines the limiting slope.
+
+\subsection{The restriction from the mean distance}
+For a fixed relative weight $0<t<\frac12$, take $k=\lceil tm\rceil$.
+Suppose along a subsequence with $m\to\infty$ that $\frac cm$ tends to a value
+strictly below both $H_2(t)$ and $\frac12(1-2t)^2$. The first
+inequality and the binomial estimate in Proposition~\ref{prop:entropy}
+make $2^{-c}\binom{m}{k}$ grow exponentially. The second gives
+\eqref{eq:gap} for large $m$, forcing every coset to contain at most
+$m+1$ words of that weight. Thus under the hypotheses of Lemma~\ref{lem:sphere},
+\[
+          \liminf_{m\to\infty}\frac cm\ge\min\left\{H_2(t),\frac{(1-2t)^2}{2}\right\}.
+\]
+The right side is largest at the crossing in \eqref{eq:root}. Better control of
+the integer rounding or of the factor $m+1$ changes only the finite
+error in this calculation.
+
+The estimate of the mean distance discards a specific nonnegative
+quantity. In the notation of Lemma~\ref{lem:sphere}, put
+$p_i=\frac{b_i}{M}$ and $p=\frac km$. The exact mean over ordered
+pairs is
+\[
+       2\sum_{i=1}^m p_i(1-p_i)
+            =2mp(1-p)-2\sum_{i=1}^m(p_i-p)^2 .
+\]
+All the $p_i$ are equal on the entire sphere. A positive lower bound
+$\epsilon m$ for the sum of squares in a large coset would therefore
+require additional information on the code. For a largest such family of size $M$ the distance
+bound would give
+\[
+ \left(1-\frac1M\right)\left(\frac{m+1}{2}-c\right)
+                  \le 2mp(1-p)-2\epsilon m .
+\]
+If $M$ grows exponentially and $p\to t$, division by $m$ gives
+$\liminf\frac cm\ge\frac12(1-2t)^2+2\epsilon$. Taking $t$ slightly above $\rho$ would then also raise the
+entropy term, provided the same $\epsilon$ holds on that interval.
+
+\subsection{Distance distributions and finite lengths}
+At $u=0$ the bound in \eqref{eq:mrrw} becomes $1-g(2\delta)$.
+For $\delta=\frac12-\alpha$ this is $1-\alpha$, since
+$2\delta=4\rho(1-\rho)$. The improvement in Theorem~\ref{thm:lp}
+comes from a positive $u$ and the restrictions on the full distance
+distribution inside a constant weight family. The strict margin in
+\eqref{eq:strict} yields an eventual bound. To obtain an explicit
+finite inequality at the improved slope one needs a length from
+which the code rate is below $0.6270562$, or a finite upper bound
+for $M(m,\lceil0.1270562m\rceil)$ with a controlled error.
+For example, if the stated rate threshold holds for every $m\ge B$
+with $B\ge1$, then
+\[
+                    Q_d\le\frac{5000000}{11864719}d+B+2 .
+\]
+This is immediate for $Q_d<B+2$. Otherwise $Q_d-2\ge B$ and the
+last inequality for $2.3729438n$ in the proof of
+Theorem~\ref{thm:lp} applies directly.
+
+Both arguments retain only the dimension and distance guaranteed by
+Proposition~\ref{prop:code}. In the multiplication problem every word
+also has the three expansions used in Section~\ref{sec:code}.
+For instance, the spaces $P$ and $R$ there are attached to the same
+field element $e$. The bound on $\dim R$ counts its nonzero coordinate
+functionals without comparing them for different $e$. A stronger
+restriction on their simultaneous supports could give a constraint
+on the distance distribution specific to these codes.

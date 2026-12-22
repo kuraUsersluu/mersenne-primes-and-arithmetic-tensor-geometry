@@ -1,0 +1,110 @@
+\section{The number of points on each side}\label{sec:size}
+
+The proof of Theorem~\ref{thm:strict} also works with three lists of points. For this version take
+\[
+  T(c)_{ijh}=U_c\left(\frac{r_i s_j}{r_hs_h}\right),\qquad
+  x_i(q)=[r_i]_q,\quad y_j(q)=[s_j]_q,\quad z_h(q)=-[r_hs_h]_q .
+\]
+The three index sets are disjoint, and $h$ now varies. One may choose $r_h$ first and prescribe $[s_h]_q=-z_h(q)-[r_h]_q$ at all primes by the Chinese remainder theorem. The available sums $x_i(q)+y_j(q)+z_h(q)$ must avoid zero for all triples.
+
+The rank of a tensor is the least number of simple tensors in a sum representing it. The subrank over a field $K$ is the largest $t$ such that separate $K$-linear maps give
+\[
+                  D_t=\sum_{i=1}^t e_i^{\otimes3},\qquad D_0=0.
+\]
+Flattening a tensor on one factor gives a matrix with that factor as row index and the other two as a joint column index. The rank of this matrix lies between the subrank and the rank of the tensor. Indeed restrictions cannot increase matrix rank, and a simple tensor gives a matrix of rank at most one.
+
+At a coordinate of order $m\ge5$ take interval lengths $a,b,f\ge2$ with $a+b+f=m+1$, and intervals starting at $0,0,1$, respectively. The triple sums cover exactly $1,\ldots,m-1$. The weights $w_a(x),w_b(y),w_f(z-1)$ have zero sums, with product of sign $(-1)^{t-1}$ on $x+y+z=t$. Applying \eqref{eq:additive} in each factor gives
+\begin{equation}\label{eq:three}
+  (P_1\otimes P_2\otimes P_3)T(c)
+   =\sum_q d_q^{(3)}(c(q)) e_q^{\otimes3},\quad
+ d_q^{(3)}(t)=\sum_{x+y+z=t}w_a(x)w_b(y)w_f(z-1).
+\end{equation}
+The superscript records the number of factors. For a given $c$ the tensor rank, subrank and every flattening rank of this output are all $n-\sum_p A_p(c)$. Indeed one can rescale all nonzero entries to one on a single factor, and flattening bounds subrank from above.
+
+\begin{theorem}\label{thm:size}
+Suppose $n\ge2$ and $m_q\ge5$ for all $q$. Consider a grid satisfying \eqref{eq:avoid} and fixed rational maps giving a diagonal of the form \eqref{eq:diagonal} or \eqref{eq:three} for all $c$. Allow arbitrary local coefficients as long as each vanishes exactly at zero. Then at least $n+1$ points are needed on each side. If $\max_q m_q\le n^{\frac19+o(1)}$ as $n\to\infty$, both constructions are possible with $n+O(n^{0.992})$ points on each side.
+\end{theorem}
+
+In the arithmetic application, assume the prime estimate in \paperref{candidates}{eq:hughes}. Then $m_q\le\frac{(2X)^b}2$, while
+$n\asymp \frac{X^{1+b}}{(\log X)^2}$ by \paperref{candidates}{thm:weights}. Thus $b\le\frac18$ gives the hypothesis since $\frac b{1+b}\le\frac19$.
+
+\subsection{Lower bounds from varying one target}
+Fix $q$ and denote by $I_q,J_q$ the actual sets of local row and column values. For the matrix, changing $c(q)$ from $0$ to $t\ne0$ adds the matrix $(\one_{x_i(q)+y_j(q)=t})_{ij}$ by \eqref{eq:avoid}. All nonzero $t$ must occur among the sums, since the output must change. Also $I_q$ and $-J_q$ are disjoint. Thus
+\begin{equation}\label{eq:cover}
+ |I_q||J_q|\ge m_q-1,\qquad |I_q|+|J_q|\le m_q.
+\end{equation}
+For a tensor take $J_q$ here to be the set of all $y_j(q)+z_h(q)$.
+
+When no coordinate is hit the output has rank $n$ on each flattening, so all the $P_i$ have row rank $n$. Suppose the first side has just $n$ points. Then $P_1$ is invertible. For the change just considered take column $q$ after applying $P_2$ and invert $P_1$ to get
+\[
+ \sum_{j:\ y_j(q)=t-x_i(q)}(P_2)_{qj}=(P_1^{-1})_{iq}d_q(t).
+\]
+For a tensor the left side sums $(P_2)_{qj}(P_3)_{qh}$ over $y_j(q)+z_h(q)=t-x_i(q)$ and the right side uses $d_q^{(3)}(t)$. Choose $i$ with $(P_1^{-1})_{iq}\ne0$. As $t$ varies the left side must be nonzero at $m_q-1$ different values of the other coordinates' sum. Thus $|J_q|\ge m_q-1$, forcing $|I_q|=1$ by \eqref{eq:cover}. This holds for every $q$. All first-factor slices of the input coincide, contrary to output flattening rank $n\ge2$. Permuting factors proves the lower bound on each side.
+
+\begin{lemma}\label{lem:kernel}
+In the setting of Theorem~\ref{thm:size}, let $N$ be the number of points on one side and $P$ the matrix on that side. Assume that at $q$ the local values have nonnegative integer representatives with every sum in $[1,m_q-1]$, or that $m_q$ is prime. Then $P$ sends the indicator of each local value at $q$ into $\Q e_q$. If this side uses $s$ distinct values at $q$, then $N\ge n+s-1$.
+\end{lemma}
+
+\begin{proof}
+For the first side put $U_i(z)=\sum_j P_{ij} z^{x_j(q)}$. Form the analogous polynomial from row $q$ on each other side and let $V(z)$ be their product. Write $d(t)$ for the local diagonal coefficient. Comparing each change from zero to $t$ gives
+\[
+       U_i(z)V(z)=\one_{i=q}\sum_{t=1}^{m_q-1}d(t)z^t .
+\]
+This is an ordinary polynomial identity under the interval hypothesis. In that case $V\ne0$, so $U_i=0$ for every $i\ne q$. If sums may wrap around, use least nonnegative representatives and read the identity modulo $z^{m_q}-1$. For prime $m_q$ the right side at $i=q$ cannot vanish at a primitive $m_q$th root. It has zero constant term and degree at most $m_q-1$, and the minimal polynomial is $1+z+\cdots+z^{m_q-1}$ by Eisenstein after translation. Thus each $U_i$ for $i\ne q$ is a constant multiple of that polynomial. By \eqref{eq:avoid} at least one local value is absent, so the multiple is zero.
+
+The coefficients of the $U_i$ give the asserted images. The $s$ indicators are independent, and their span has image of dimension at most one. Hence $N-n=\dim\ker P\ge s-1$.
+\end{proof}
+
+\subsection{A balanced matrix at one coordinate}
+For $n=1$ the least possible maximum of the two side lengths in \eqref{eq:diagonal} is $\lceil\sqrt{m-1}\rceil$. The lower bound is \eqref{eq:cover}. For the construction let $a=\lceil\sqrt{m-1}\rceil$, $b=\lceil\frac{m-1}{a}\rceil$, and choose
+\[
+ I=\{0,\ldots,a-1\},\qquad
+ J=\{1,1+a,\ldots,1+(b-2)a,m-a\}.
+\]
+Here $2\le b\le a$. The first $b-1$ translates of $I$ cover $1,\ldots,(b-1)a$ once. The last covers $m-a,\ldots,m-1$ and may overlap only the penultimate one. Their starting points differ by $r=m-1-(b-1)a$, with $1\le r\le a$.
+
+Use weight $1$ except at the last position of $I$, of weight $1-a$, and the penultimate position of $J$, of weight $1-b$. Each list sums to zero. In the overlap, at offset $h$ from the last starting point the convolution is
+\[
+  (1-b)u_{h+r}+u_h=
+  \begin{cases}
+      2-b,&h+r<a-1,\\
+      1+(a-1)(b-1),&h+r=a-1,
+  \end{cases}
+\]
+where $u$ is the weight on $I$. If $b=2$ then $(a-1)^2<m-1\le2a$ forces $m-1\in\{4,5,6\}$. Only $m-1=5$ has an overlap and then $h+r=a-1$. Hence every nonzero residue has nonzero coefficient. Using these local sets in \eqref{eq:additive} for any list of groups gives at most $1+\sum_q(\lceil\sqrt{m_q-1}\rceil-1)$ points on each side.
+
+\subsection{Simultaneous weights from binary characters}
+We prove the upper bound of Theorem~\ref{thm:size}. Let
+\[
+ d=\left\lfloor\frac{17}{18}\log_2 n\right\rfloor,\qquad
+ \ell=\left\lceil\log_2\max_q m_q\right\rceil.
+\]
+For large $n$ we have $\ell\le\frac d8$ since $\frac19<\frac{17}{144}$. Split the coordinates into batches. Each batch will use $2^d$ points indexed by $x\in\F_2^d$ on each side.
+
+In a batch choose an $\ell$-dimensional subspace $S_q\subseteq\F_2^d$ for each $q$ with a vector $\chi_q\in S_q$ lying in none of the other subspaces of that batch. Let $L_q(x)$ be the $\ell$ dot products with a basis starting with $\chi_q$. Each fibre has $2^{d-\ell}$ points. Choose the local value on this side as a function of $L_q(x)$ and take row coefficients
+\begin{equation}\label{eq:walsh}
+                   2^{\ell-d}(-1)^{\chi_q\cdot x}.
+\end{equation}
+These coefficients realize any integer weights with zero sum and sum of absolute values at most $2^\ell$. Indeed for weight $w(i)$ assign $\max(w(i),0)$ words with first bit zero and $\max(-w(i),0)$ words with first bit one to local value $i$. The two unused sets have the same size. Pair them and give each pair a common value. Summing over each fibre of $L_q$ contributes the sign of the first bit. The weights of \eqref{eq:weights} and \eqref{eq:three} meet this bound since each interval length plus one is at most $m_q$.
+
+For $q'\ne q$ in this batch, $\chi_q\notin S_{q'}$ gives a vector $z\in\ker L_{q'}$ with $\chi_q\cdot z=1$. Pairing $x$ with $x+z$ in each fibre shows that the row annihilates every function of coordinate $q'$. Fix all coordinates outside the batch at any allowed values. Their contributions vanish by the zero sum of \eqref{eq:walsh}. Use a separate group of rows for each batch and extend each row of coefficients by zero outside its own batch. This works independently on each side. Even a query using points from different batches has each local value in its prescribed interval, so it still satisfies \eqref{eq:avoid}.
+
+\subsection{The number of coordinates in a batch}
+Take the distinguished vectors $\chi_q$ from the set of vectors of Hamming weight in $[\frac{4d}9,\frac{5d}9]$, without repetition in a batch. For one of weight $w$, sample $\ell-1$ vectors independently and uniformly on its $w$ support positions, setting all other entries to zero. Each linear combination using at least one of these new vectors, with or without $\chi_q$, is uniform on these positions. If $Z$ is its weight, then
+\[
+ \Pr(Z\ge\frac{4d}9)\le4^{-4d/9}\E 4^Z
+       =4^{-4d/9}(\tfrac52)^w\le(\tfrac{3125}{8192})^{d/9}.
+\]
+There are fewer than $2^\ell\le2^{d/8}$ such combinations, and $2^{1/8}(\frac{3125}{8192})^{1/9}<1$. Thus all such combinations can have weight below $\frac{4d}9$ at once. None can be zero, since adding $\chi_q$ would then give weight at least $\frac{4d}9$. This gives the required dimension and excludes every other distinguished vector. Each subspace can be chosen separately.
+
+Let $K_d$ be the number of possible distinguished vectors. For the weight $Z$ of a uniformly chosen vector in $\F_2^d$ we have $\E(\frac54)^Z=(\frac98)^d$. Applying Markov's inequality to the upper tail and using symmetry gives
+\[
+ K_d\ge2^d(1-2\cdot2^{-\theta d}),\qquad
+ \theta=\frac59\log_2\frac54-\log_2\frac98 .
+\]
+Here $2^{9\theta}=\frac{2^{17}5^5}{9^9}>\frac{19}{18}$ and $(\frac{19}{18})^{13}>2$, so $\theta>\frac1{117}$. On each side we use at most
+\[
+    2^d\lceil \frac n{K_d}\rceil
+         \le n+O(n2^{-\theta d}+2^d)=n+O(n^{0.992})
+\]
+points, since $1-\frac{17}{18}\theta<0.992$. This proves Theorem~\ref{thm:size}. The same proof allows any fixed multiple of $\max_q m_q$ in the choice of $2^\ell$, since $\ell$ changes by a bounded amount.

@@ -1,0 +1,93 @@
+\section{The upper bound and the supports of columns}\label{sec:rank}
+
+Fix a nonzero $K$-linear functional $\lambda_j$ on each field $L_j$. For $S\subseteq M$ write
+\[
+          T_S(x,y,z)=\sum_{j\in S}\lambda_j(x_jy_jz_j),
+\]
+where the subscripts inside the sum indicate field components. We use the same expression for vectors of $A_S$ or of $A$. Whenever $x$ is nonzero on every factor of $S$, the pairing $T_S(x,-,-)$ on $A_S$ is nondegenerate. In fact, if $y_j\ne0$, varying $z$ on that factor makes $x_jy_jz_j$ run through $L_j$.
+
+Taking $x=1$ on $M$ identifies $A$ with its dual. Thus each coordinate functional of $D$ has a unique representative $z_k\in A$ such that
+\[
+                   D_k(w)=T_M(1,w,z_k).
+\]
+In particular the components on which $z_k$ is nonzero are exactly the factors on which $D_k$ is nonzero. Write $Ze_k=z_k$. Equation~\eqref{eq:columns} becomes
+\begin{equation}\label{eq:triple}
+       T_M(x_i,y_j,z_k)=\one_{i=j=k},\qquad
+       T_M(Xa,Yb,Zd)=\sum_{i=1}^r a_i b_i d_i .
+\end{equation}
+All three lists now play the same role. To distinguish the column index from a field component we write $(x_i)_j$ for component $j$ of column $i$.
+
+Let $X_S$ denote $X$ followed by projection to $A_S$ and put $p_X(S)=\rank X_S$. We use the same notation for $Y$ and $Z$.
+
+\begin{lemma}\label{lem:eliminate}
+For every $S\subseteq M$ there is a diagonal on $A_{M\setminus S}$ of size $r-p_X(S)$. Its three lists belong to the respective projected spans of the original lists.
+\end{lemma}
+
+\begin{proof}
+Take indices $B$ for a basis of the span of the projections of the $x_i$ to $A_S$. For $i\notin B$ choose coefficients such that
+\[
+                x'_i=x_i-\sum_{h\in B}a_{ih}x_h,
+                \qquad (x'_i)|_S=0.
+\]
+For $i,j,k\notin B$ we have
+\[
+ T_{M\setminus S}(x'_i,y_j,z_k)
+ =T_M(x'_i,y_j,z_k)
+ =\one_{i=j=k}-\sum_{h\in B}a_{ih}\one_{h=j=k}
+ =\one_{i=j=k}.
+\]
+The number of retained indices is $r-|B|$.
+\end{proof}
+
+\begin{lemma}\label{lem:pairing}
+Let $S=\supp x_i=\{j\in M:(x_i)_j\ne0\}$. Then $S$ is nonempty and
+\begin{equation}\label{eq:pairing}
+                     p_Y(S)+p_Z(S)\le \dim_K A_S+1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The equality $T_M(x_i,y_i,z_i)=1$ gives a common nonzero component of the three columns. The pairing $T_S(x_i,-,-)$ is nondegenerate on $A_S$. On the two projected lists its matrix has just one nonzero entry, at $(i,i)$. Its restriction to the projected spans therefore has rank one.
+
+More generally, in a nondegenerate pairing on an $N$-dimensional space the rank on two subspaces of dimensions $u,v$ is at least $u+v-N$. The kernel on the first subspace lies in the annihilator of the second, of dimension $N-v$. Applying this with $N=\dim_K A_S$ gives \eqref{eq:pairing}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:upper}]
+Induct on the number of fields. For the empty product we have $r=0$. For a positive $r$ take $S=\supp x_1$. Lemma~\ref{lem:pairing} gives
+\[
+        \min\{p_Y(S),p_Z(S)\}
+              \le\left\lceil\frac{\dim_K A_S}{2}\right\rceil\le c(S).
+\]
+Apply Lemma~\ref{lem:eliminate} to the list with smaller rank. The complement has fewer fields, so induction gives
+\[
+             r\le\min\{p_Y(S),p_Z(S)\}+c(M\setminus S)\le c(M).
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:support}
+Suppose $r=c(M)-h$. For every $S\subseteq M$,
+\begin{equation}\label{eq:lower}
+             p_X(S),p_Y(S),p_Z(S)\ge c(S)-h.
+\end{equation}
+Every column in any list meets at most $2h+1$ odd-degree factors. At $h=0$, if $S=\supp x_i$ contains an odd-degree factor then $p_Y(S)=p_Z(S)=c(S)$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:eliminate} and the upper bound,
+\[
+                c(M)-h-p_X(S)\le c(M\setminus S)=c(M)-c(S).
+\]
+This gives \eqref{eq:lower} after permuting the lists. For $S=\supp x_i$ we obtain
+\[
+       2c(S)-2h\le p_Y(S)+p_Z(S)\le \dim_K A_S+1.
+\]
+Since $2c(S)-\dim_K A_S$ is exactly the number of odd-degree factors in $S$, the column bound follows. At $h=0$ one odd degree forces equality throughout and the two ranks are each at least $c(S)$.
+\end{proof}
+
+\begin{corollary}\label{cor:allodd}
+Suppose every $d_j$ is odd and $r=c(M)$. For each index $i$ the three columns $x_i,y_i,z_i$ are supported on the same single field. Exactly $\lceil\frac{d_j}2\rceil$ triples are supported on $L_j$, where they give a diagonal of that size.
+\end{corollary}
+
+\begin{proof}
+Each support has at most one member by Proposition~\ref{prop:support}. The three supports at $i$ meet by \eqref{eq:triple}. The triples assigned to $L_j$ give a diagonal there, so their number is at most $\lceil\frac{d_j}2\rceil$. The sum of these upper bounds equals $r$.
+\end{proof}

@@ -1,0 +1,52 @@
+\section{Multiplicity from exact observations}\label{sec:model}
+
+Let a multiset consist of $N$ numbers from $1,2,4,8,\ldots$. Write $z$ for the number of ones, and write
+\[
+                  C_i=\sum_u u^i
+\]
+for the power sum of order $i$, with each entry counted according to its multiplicity. We are given $N$ and $z\bmod36$. One query returns the exact integer $C_i$ for a chosen $i\in\{1,\ldots,7\}$. A fixed procedure chooses all its orders from the initial data. An adaptive procedure can use all earlier answers as well. Throughout the paper the procedures are deterministic.
+
+This problem arises from counting Mersenne primes. For a prime $p>2$ the number of unordered coprime factorizations of $2^p-1$ is a power of two, equal to one exactly when $2^p-1$ is prime \paperref{powers}{lem:one}. A product congruence gives the count modulo $36$ \paperref{products}{eq:countmod}. The target for the fifth interval of Zhou's conjecture is $31$. Five sums suffice for this test by \paperref{powers}{cor:five}. We study the information in four sums for arbitrary multiplicities of powers of two.
+
+\begin{theorem}\label{thm:four}
+With at most four queries, recovery of $z$ on every input is possible precisely when
+\[
+                     N<38\,094\,968 .
+\]
+This holds for both fixed and adaptive procedures.
+
+Put $\Delta=9\cdot2^{22}=37\,748\,736$. For each integer $0\le t<3\Delta$, the following table gives the first size $N$ at which deciding $z=t$ fails. For every smaller size a correct procedure exists, and for every larger size none exists in the indicated class.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Prescribed multiplicity & Fixed orders & Adaptive orders\\
+\midrule
+$0\le t<\Delta$        &$t+38\,094\,968$ & $t+38\,094\,968$\\
+$\Delta\le t<2\Delta$  &$t+346\,232$     & $t+360\,754$\\
+$2\Delta\le t<3\Delta$ &$t+346\,232$     & $t+348\,626$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every range of success for fixed orders, $4,5,6,7$ suffice.
+\end{theorem}
+
+In particular, the first failing size for $z=31$ is $38\,094\,999$. The jump at $\Delta$ occurs when $t$ can be the larger of two indistinguishable multiplicities for the four largest orders. At $2\Delta$ a second possible difference appears. We will see that the positions of the other entries are then severely constrained. The adaptive improvements come from using this constraint to choose a different last order.
+
+\subsection{Polynomials and replies}
+If there are $n_j$ copies of $2^j$, put
+\[
+             F(X)=\sum_{j\ge0}n_jX^j .
+\]
+Thus the size, the multiplicity and the answers have the same form,
+\[
+              F(1)=N,\qquad F(0)=z,\qquad F(2^i)=C_i .
+\]
+We call a polynomial with nonnegative integer coefficients and value $N$ at one an input. When $F,G$ agree at the orders in $I$,
+\[
+            F-G=R\prod_{i\in I}(2^i-X),\qquad R\in\Z[X].
+\]
+This follows by division by monic linear factors, absorbing the sign into $R$. We have $R(1)=0$, and equality of the initial residues implies $9\mid R(0)$. In particular $\Delta\mid F(0)-G(0)$ when $I=\{4,5,6,7\}$.
+
+All positive results below give finite procedures. They include order seven, so every occupied degree $j$ satisfies $128^j\le C_7$. Given $C_7$ one may enumerate the consistent inputs and test whether any two of them yield different decisions. The empty input is determined by its size. If $N<t$ the decision is always negative.
+
+Adding common entries to two inputs preserves all agreements. In particular a procedure at size $N+1$ gives a procedure at size $N$ for the same target by adjoining a two, adding $2^i$ to the answer of order $i$. Thus it suffices to prove success just below a proposed threshold and failure at the threshold. For lower bounds we may assume four distinct orders are asked. Supply a repeated answer from memory, and after an early stop ask unused orders without changing the decision.

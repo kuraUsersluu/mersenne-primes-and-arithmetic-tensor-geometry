@@ -1,0 +1,140 @@
+\section{A simultaneous choice of integer labels}\label{sec:diag-construction}
+
+\subsection{Fewer relations than triples}
+A direct union bound treats $N^3-N$ off-diagonal triples separately in a group of order at most $M$. We instead arrange that many triples give the same rational quotient. Choose an integer $d\ge2$ with $\log d\le\sqrt L$ and set
+\[
+     H=\left\lfloor\frac{bL-5\log(dL)}{\log(4d)}\right\rfloor .
+\]
+Take a largest set of distinct vectors $a_1,\ldots,a_N\in\{0,\ldots,d-1\}^H$ of the same Euclidean norm. There are at most $H(d-1)^2+1$ possible squared norms. Thus
+\begin{equation}\label{eq:shell-size}
+ N\ge\frac{d^H}{H(d-1)^2+1},\qquad
+ \log N\ge bL-O\left(\frac L{\log d}\right).
+\end{equation}
+In the second bound the loss $O(\log(dL))$ from rounding and counting the norms is absorbed since $(\log d)^2\le L$. The use of equal norms is Behrend's construction. Indeed, if $a_i+a_j=2a_h$, then
+\[
+       \|a_i-a_j\|^2=2\|a_i\|^2+2\|a_j\|^2-4\|a_h\|^2=0 ,
+\]
+so $i=j=h$.
+
+Take $u_1,\ldots,u_H$ independently and uniformly with replacement among the primes in $[T,2T]$, where $T=(dL)^{12}$. For large $X$ the sampled primes are all odd and below $X$, hence prime to $\Pi$. Put
+\[
+ r_i=s_i=\prod_{\lambda=1}^H u_\lambda^{12a_{i,\lambda}},
+ \qquad
+ t_{ijh}=\prod_{\lambda=1}^H u_\lambda^{12\delta_\lambda},
+ \qquad \delta=a_i+a_j-2a_h.
+\]
+Each off-diagonal triple gives a nonzero vector $\delta$. To obtain the second line of \eqref{eq:criterion} at $q$ it suffices to exclude the relations
+\begin{equation}\label{eq:box-diff}
+    \sum_{\lambda=1}^H 12\delta_\lambda[u_\lambda]_q=0,
+    \qquad 0\ne\delta\in\Z^H,\qquad |\delta_\lambda|\le2(d-1).
+\end{equation}
+The number of vectors to consider is less than $(4d)^H\le M(dL)^{-5}$. This bound replaces the number $N^3-N$ of off-diagonal triples.
+
+\subsection{An average over the candidate primes}
+The same primes $u_\lambda$ will be used at all candidates. Put $Q=(2X)^{1+b}$, an upper bound for every $q$. For a single uniform prime $u\in[T,2T]$, write $\mu_q$ for the distribution of $[u]_q$ and
+\[
+          \widehat\mu_q(\chi)=\E\chi([u]_q),\qquad \chi\in\widehat G_q .
+\]
+We use a moment of order $2\nu$ so that products of $\nu$ sampled primes reach the square of the largest possible modulus.
+
+\begin{lemma}\label{lem:moment}
+Suppose $\mathcal A\subseteq\mathcal C_X$, $|\mathcal A|\ge X^{1+b-o(1)}$ and $m_q\gg M$ on $\mathcal A$. Let $T\ge L^{12}$, $2T<X$, and $\nu=\lceil \frac{2\log Q}{\log T}\rceil$. Uniformly for nonzero integers $e$ with $|e|=X^{o(1)}$,
+\begin{equation}\label{eq:diag-moment}
+ \frac1{|\mathcal A|}\sum_{q\in\mathcal A}\frac1{m_q}
+ \sum_{\substack{\chi\in\widehat G_q\\\chi^e\ne1}}
+       |\widehat\mu_q(\chi^e)|^{2\nu}
+ \le X^{-\frac{17}{16}+o(1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P$ count the primes in $[T,2T]$ and let $b_n$ be the probability that $\nu$ independent samples have product $n$. Unique factorization gives
+\[
+         \sum_n b_n^2\le\max_n b_n\sum_n b_n\le\frac{\nu!}{P^\nu},
+ \qquad \widehat\mu_q(\chi^e)^\nu=\sum_n b_n\chi^e([n]_q)
+\]
+with the sum over products of sampled primes. Every nonprincipal character of $G_q$ lifts to a primitive Dirichlet character modulo $q$. Each character occurs at most $|e|$ times under $\chi\mapsto\chi^e$. The multiplicative large sieve \paperref{candidates}{lem:large} gives
+\[
+ \begin{aligned}
+ \sum_{q\in\mathcal A}\sum_{\chi^e\ne1}|\widehat\mu_q(\chi^e)|^{2\nu}
+    &\ll |e|\big(Q^2+(2T)^\nu\big)\frac{\nu!}{P^\nu}\\
+    &\le |e|(C\nu\log T)^\nu
+     \le X^{\frac3{16}+o(1)}.
+ \end{aligned}
+\]
+Here $P\gg\frac T{\log T}$ by the prime number theorem, $Q^2\le T^\nu$ and $\nu\log T\le2\log Q+\log T\ll L$. For the last inequality use
+\[
+      \nu\log(CL)\le\left(\frac{2(1+b)(L+\log2)}{12\log L}+1\right)
+                    \log(CL)\le\left(\frac3{16}+o(1)\right)L
+\]
+after adjusting $C$. Division by $|\mathcal A|\min_{q\in\mathcal A}m_q\ge X^{\frac54-o(1)}$ proves \eqref{eq:diag-moment}.
+\end{proof}
+
+\subsection{Vectors with few nonzero entries}
+We allow a prescribed class on the right of \eqref{eq:box-diff}, since the second construction will require two such classes.
+
+\begin{lemma}\label{lem:avoid}
+Take $\mathcal A$ as in Lemma~\ref{lem:moment}, $T=(dL)^{12}$, $H\ll L$ and $2\le d=X^{o(1)}$. Before sampling fix $c(q)\in G_q$ for each $q\in\mathcal A$ and a set $\mathcal D$ of at most $M(dL)^{-5}$ nonzero integer vectors of length $H$ with $|\delta_\lambda|\le2d$. All these data may depend on $X$. With probability $1-o(1)$, for all but $o(|\mathcal A|)$ primes $q\in\mathcal A$ we have
+\begin{equation}\label{eq:avoid}
+       \sum_{\lambda=1}^H12\delta_\lambda[u_\lambda]_q\ne c(q)
+                       \qquad(\delta\in\mathcal D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $\delta$ with $\ell$ nonzero entries. Orthogonality gives the probability of equality at $q$ as
+\[
+      \frac1{m_q}\sum_{\chi\in\widehat G_q}
+       \overline{\chi(c(q))}
+       \prod_{\lambda:\delta_\lambda\ne0}
+                 \widehat\mu_q(\chi^{12\delta_\lambda}).
+\]
+The cyclic group $\widehat G_q$ contains at most $\sum_{1\le e\le24d}e=O(d^2)$ characters of order at most $24d$. Summing their absolute contributions over the vectors at $q$ gives $O(\frac{d^2|\mathcal D|}{m_q})=O(d^2(dL)^{-5})$.
+
+For the remaining characters each power in the product is nonprincipal. Give $q$ the uniform distribution on $\mathcal A$, then $\chi$ the uniform distribution on $\widehat G_q$. For a nonzero entry $\delta_\lambda$, the factor $\widehat\mu_q(\chi^{12\delta_\lambda})$ multiplied by $\one_{\ord\chi>24d}$ has $2\nu$-th moment at most $X^{-\frac{17}{16}+o(1)}$ by \eqref{eq:diag-moment}. If $\ell<2\nu$, use H\"older's inequality with exponent $2\nu$ for each factor and $2\nu-\ell$ further factors equal to one. Otherwise bound every factor beyond the first $2\nu$ by one. The mean absolute contribution per vector is at most
+\[
+                 \big(X^{-\frac{17}{16}+o(1)}\big)^{\min(1,\frac{\ell}{2\nu})}.
+\]
+For $\ell\ge2\nu$ summation gives at most $MX^{-\frac{17}{16}+o(1)}=o(1)$. For $\ell<2\nu$ we count supports. Since $\log(dL)=o(L)$,
+\[
+ 2\nu\sim\frac{4(1+b)L}{12\log(dL)},\qquad
+ X^{\frac{-\frac{17}{16}+o(1)}{2\nu}}=(dL)^{-\frac{17}6+o(1)} .
+\]
+At most $\binom H\ell(4d)^\ell$ vectors have support size $\ell$. Their contributions sum to at most
+\[
+              \sum_{\ell\ge1}\left(4dH(dL)^{-\frac{17}6+o(1)}\right)^\ell=o(1).
+\]
+Thus the expected proportion of primes at which some equality holds is $o(1)$. Markov's inequality gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diag-Q-realization}]
+Apply Lemma~\ref{lem:avoid} to $\mathcal A=\mathcal Q_0$, $c(q)=0$ and the vectors in \eqref{eq:box-diff}. Fix a successful choice of the primes and let $\mathcal G$ be the set where no relation occurs. The twelfth powers give the other line of \eqref{eq:criterion} by Proposition~\ref{thm:diag-Q}. The choice of $v$ following the theorem proves \eqref{eq:main-D}. Taking $j=h$ shows that the $[r_i]_q$ are pairwise distinct on every $q\in\mathcal G$. Hence the labels themselves are distinct.
+
+The side length and the largest label satisfy
+\begin{equation}\label{eq:dimension-size}
+ \log N\ge bL-O\left(\frac L{\log d}\right),\qquad
+ \log\max_i r_i\le12dH\log(2T)\ll Ld\,\frac{\log(dL)}{\log d}.
+\end{equation}
+Take $d=\lfloor\min(\sqrt{\omega(L)},\sqrt{\log L})\rfloor$. Then $d\to\infty$, and \eqref{eq:dimension-size} gives the required bounds since $N\le d^H\le M$.
+\end{proof}
+
+A sufficiently large constant $d$ gives $N\ge X^{b-\epsilon}$ with $O_\epsilon(L\log L)$ bits per label. Taking $d=\lfloor e^{\sqrt L}\rfloor$ gives $N\ge M e^{-O(\sqrt L)}$ with at most $e^{O(\sqrt L)}$ bits per label. The integer $v$ is chosen separately for each $S$.
+
+\subsection{Prime labels}
+With a smaller side length one can use individual primes as labels.
+
+\begin{proposition}\label{prop:prime-labels}
+Assume the estimate of Hughes. Take $N=\lfloor(\frac M{100})^{\frac13}\rfloor$. There are distinct primes $r_i=s_i\le 2Q^{\frac17}$ for which \eqref{eq:criterion} holds on at least $\frac23|\mathcal Q_0|$ primes in $\mathcal Q_0$.
+\end{proposition}
+\begin{proof}
+Take independent uniform primes in $[T,2T]$ with $T=Q^{\frac17}=X^{\frac9{56}+o(1)}$. In Lemma~\ref{lem:moment}, $\nu=14$ and $T^{14}=Q^2$. For $e=\pm1,\pm2$ the unnormalized moment is $O(L^{14})$. On $\mathcal Q_0$ the normalizing denominator is $\gg\frac{X^{\frac54}}{L^2}$ by Proposition~\ref{thm:diag-Q}. The right side of \eqref{eq:diag-moment} thus becomes $O(X^{-\frac54}L^{16})$.
+
+On the diagonal $Y_1=0$ by Proposition~\ref{thm:diag-Q}. Off the diagonal the exponent vector $e_i+e_j-2e_h$ in the standard basis has $\ell=2$ or $3$ nonzero entries, all in $\{\pm1,\pm2\}$. We exclude both $0$ and $c_*(q)$. For each class the characters with $\chi^2=1$ contribute at most $\frac2{m_q}$. The same H\"older bound as in Lemma~\ref{lem:avoid} now gives an average probability of at most
+\[
+               \frac{24}M+O\big((X^{-\frac54}L^{16})^{\frac\ell{28}}\big)
+\]
+for the union of the two events. There are at most $3N^2$ triples with $\ell=2$ and $N^3$ with $\ell=3$. The error terms sum to
+\[
+ O\left(X^{\frac1{12}-\frac5{56}}L^{\frac87}
+              +X^{\frac18-\frac{15}{112}}L^{\frac{12}7}\right)=o(1).
+\]
+There are $N^3-N$ off-diagonal triples altogether, so the first term contributes at most $\frac{24N^3}M\le0.24$. The expected excluded proportion is less than $\frac13$ for large $X$. Fix a sample attaining at most this proportion. As before, taking $j=h$ at a retained prime proves distinctness.
+\end{proof}

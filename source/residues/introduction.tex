@@ -1,0 +1,83 @@
+\section{Introduction}\label{sec:introduction}
+
+If $p$ and $q=kp+1$ are prime, every divisor $n$ of $k$ gives a necessary condition
+\[
+ q\mid 2^p-1 \quad\Longrightarrow\quad
+ 2^{(q-1)/n}=(2^p)^{k/n}\equiv1\pmod q .
+\]
+As $n\mid q-1$, this congruence says that $2$ is an $n$th power modulo $q$. Equivalently $q$ splits completely in $\Q(\zeta_n,2^{\frac1n})$, where $\zeta_n=\exp(\frac{2\pi i}n)$. We use splitting in two ranges of $p$. The weights in the two ranges differ by a factor of $p$.
+
+Throughout, $p,q,\ell$ denote primes and $k$ a positive integer. Put
+\[
+ a=\frac1{16},\qquad b=\frac18,\qquad
+ J=\log\frac{1+b}{1+a}=\log\frac{18}{17}.
+\]
+For odd $p$ consider the candidates
+\[
+ \mathcal C(p)=\{q=kp+1:\ q\text{ prime},\
+            p^{1+a}<q\le p^{1+b},\ q\equiv\pm1\pmod8\}.
+\]
+Here $p>\sqrt q$, so $q$ determines $p$ and $k$. At a prime divisor of $2^p-1$ the order of $2$ is $p$, and Euler's criterion gives the indicated condition modulo eight.
+
+\begin{theorem}\label{thm:window}
+As $Y\to\infty$,
+\begin{equation}\label{eq:window-absolute}
+ \sum_{Y<p<Y^2}
+      \sum_{\substack{q\in\mathcal C(p)\\q\mid2^p-1}}\frac2{q-1}
+                    \ll\frac1{\log\log Y}.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:window} also follows from the bound on all divisors in \paperref{orders}{thm:prime}, since $\frac2{q-1}\le\frac3q$ for $q\ge3$. Both proofs are independent of any asymptotic for the number of candidates. With the estimate in \paperref{candidates}{eq:hughes}, the corresponding sum over all the candidates tends to $J\log 2$ by \paperref{candidates}{cor:weighted-window}. In Section~\ref{sec:window} we prove more generally that small orders in the cyclic quotients
+\[
+          G_q=\F_q^\times/\{t:t^{2p}=1\}
+\]
+have small weight, even when several rational bases vary with $Y$.
+
+For the second range put $L=\log X$ and $\mathcal C_X=\bigcup_{X<p\le2X}\mathcal C(p)$. Give $q$ weight $\frac2k=\frac{2p}{q-1}$, the reciprocal of $|G_q|$. The upper bound for divisors now has to retain the condition on $p$.
+
+\begin{theorem}\label{thm:exclusion}
+Assume \textup{\paperref{candidates}{eq:hughes}}. Then
+\[
+ \liminf_{X\to\infty}
+ \frac{\displaystyle\sum_{\substack{q\in\mathcal C_X\\q\nmid 2^p-1}}\frac2k}
+      {\displaystyle\sum_{q\in\mathcal C_X}\frac2k}
+ \ \ge\ \mathcal B,\qquad
+ 0.26616253201138<\mathcal B<0.26616253201139 .
+\]
+The constant is the integral in \eqref{eq:fixed-B}. In each residue class and multiplier interval it uses at most one of nine power tests.
+\end{theorem}
+
+The assumption is the second assertion of Hughes's Theorem~12. It supplies the candidate estimates in \paperref{candidates}{thm:rectangle} and \paperref{candidates}{thm:weights}. The sieve bound for the complementary proportion is independent of those estimates.
+
+\subsection{The sieve bound}
+Fix a Galois extension $E/\Q$ containing a cyclotomic field $K$ with $E/K$ abelian. Write $m=[K:\Q]$. For this dyadic estimate $Y$ denotes the scale of the multiplier. Take
+\[
+  a\le s\le b,\qquad Y=X^s,\qquad x=XY,\qquad
+  1<c<1.1,\qquad z=X^\xi .
+\]
+Here $x$ is the scale of $q$ and $z$ is the cutoff in the square Selberg weight. Let $D\le L^B$ be even with prime divisors in a fixed finite set, where $B>0$ is fixed. We sum over $p,k$ in
+\begin{equation}\label{eq:rectangle}
+ X<p\le2X,\quad Y<k\le cY,\quad D\mid k,\quad p,\ q=kp+1\ \text{prime}.
+\end{equation}
+Let $U(D)$ be the sum of $\log q$ over \eqref{eq:rectangle} with $q$ split completely in $E$. When $D=2$ let $U_e(M)$ impose also $q\equiv e\pmod M$ for a fixed modulus $M$ and a reduced class $e$. We omit ramified primes.
+
+\begin{theorem}[Power residues in a multiplier interval]\label{thm:main}
+Take $0<\theta<\min(\frac12,\frac2m)$ and $0<\xi<\frac12$ with $cYz^2\le x^\theta$. Let $f\in C_c^\infty((\frac12,3))$ be nonnegative, with $f\ge1$ on $[1,2c+\epsilon]$ for some $\epsilon>0$. Write $I_f=\int_0^\infty f(t)\dd t$. With $\varphi$ denoting Euler's function,
+\begin{equation}\label{eq:split}
+ U(D)\le (I_f+o(1))
+ \frac{x\log c}{\varphi(D)\log z}
+ \frac{[E\cap\Q(\zeta_D):\Q]}{[E:\Q]} .
+\end{equation}
+For a fixed additional class,
+\begin{equation}\label{eq:class-split}
+ U_e(M)\le (I_f+o(1))
+ \frac{x\log c}{\varphi(M)\log z}
+ \frac{[E\cap\Q(\zeta_M):\Q]}{[E:\Q]} .
+\end{equation}
+In \eqref{eq:class-split} the sum is zero unless $\zeta_M\mapsto\zeta_M^e$ fixes $E\cap\Q(\zeta_M)$. The errors are uniform in $s,D$ and in $\xi$ on compact subintervals of $(0,\frac12)$ satisfying the stated conditions.
+\end{theorem}
+
+In \eqref{eq:split}, $D\mid k$ already forces $q\equiv1\pmod D$. In \eqref{eq:class-split} we specify the class directly. Both bounds count the part of complete splitting already forced by the congruence through the degree in the numerator. At $E=\Q(\zeta_{24},2^{\frac{1}{24}})$ and $24\mid M$ the degree ratio in \eqref{eq:class-split} is $\frac1{12}$. Section~\ref{sec:field} proves this identity and explains the role of $K$.
+
+Section~\ref{sec:selberg} averages the Selberg coefficients before estimating the prime ideal sums. Sections~\ref{sec:analytic} and~\ref{sec:small} treat the large and small conductors. Section~\ref{sec:application} proves Theorem~\ref{thm:main}. Section~\ref{sec:fixed} computes the proportion and a count near the upper end of the multiplier range. Section~\ref{sec:mixed} optimizes a quadratic cost for combinations of characters. Section~\ref{sec:scope} describes the range of these bounds.

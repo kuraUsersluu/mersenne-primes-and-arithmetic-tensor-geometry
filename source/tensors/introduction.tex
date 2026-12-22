@@ -1,0 +1,85 @@
+\section{Introduction}\label{sec:intro}
+
+For a finite abelian group $G$, consider the family of tensors
+\[
+                (x,y,z)\longmapsto\one_{x+y+z=c}-\frac1{|G|},
+                       \qquad c\in G .
+\]
+Translation in the first variable takes any member of the family to any other. We study the dependence on $c$ that remains after we apply the same three linear maps to every member. We first describe a counting problem in which sums of these tensors arise.
+
+Let $p$ be an odd prime. If an odd prime $q$ divides $M_p=2^p-1$, the order of $2$ modulo $q$ is $p$. Hence $2p$ divides $q-1$ and $2$ is a square modulo $q$. These conditions give a list of candidates. On each candidate the original divisibility test is a test for the zero element of a cyclic group. We study sums of the corresponding tests at other elements, with the same rational number used at all candidates.
+
+Fix $0<a<b\le \frac18$ and let $X$ be large. In the arithmetic application $p$ runs over the primes in $(X,2X]$. We write
+\begin{align}
+ \mathcal C(p)&=\{q\text{ prime}: q=kp+1,\ k\in\N,\
+                 p^{1+a}<q\le p^{1+b},\ q\equiv\pm1\pmod8\},\notag\\
+ \mathcal C_X&=\bigcup_{\substack{X<p\le2X\\ p\ {\rm prime}}}\mathcal C(p),
+ \qquad
+ \Pi=\prod_{q\in\mathcal C_X}q .
+ \label{eq:candidates}
+\end{align}
+The sets in the union are disjoint since two different prime exponents in this interval would have product greater than $X^2>q-1$. Unless specified otherwise, $q$ runs over $\mathcal C_X$. For each $q\in\mathcal C(p)$ choose $\alpha_q^2=2\bmod q$ and use additive notation in
+\[
+ G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad
+ m_q=|G_q|=\frac k2,\qquad c_*(q)=[\alpha_q^{-1}]_q .
+\]
+Here $[t]_q$ is the class of a rational number with numerator and denominator prime to $q$. The congruence modulo eight ensures that the roots of $2$ exist. They give the same class since $[-1]_q=0$. The group $\F_q^\times$ is cyclic and $2p\mid q-1$, giving the stated order $m_q$. Thus
+\[
+ [t]_q=c_*(q) \quad\Longleftrightarrow\quad
+ (\alpha_qt)^{2p}=1\bmod q \quad\Longleftrightarrow\quad (2t^2)^p=1\bmod q .
+\]
+In particular $c_*(q)=0$ if and only if $q\mid M_p$.
+
+We allow an arbitrary target vector $c\in G=\prod_qG_q$. For a positive odd rational label $t$ whose numerator and denominator are prime to $\Pi$, define the response
+\begin{equation}\label{eq:U}
+ U_c(t)=\sum_{q\in\mathcal C_X}\left(\one_{[t]_q=c(q)}-\frac1{m_q}\right).
+\end{equation}
+Here an odd rational has odd numerator and denominator in lowest terms. On $G$ itself we write $U_c(x)$ with $x_q$ in place of $[t]_q$. Our two counting functions are
+\[
+ A_p(c)=\sum_{q\in\mathcal C(p)}\one_{c(q)=0},\qquad
+ H(c)=\#\{p:A_p(c)>0\}.
+\]
+A prime exponent with two distinct divisors in its list contributes two to $\sum_p A_p(c_*)$ and one to $H(c_*)$.
+
+Given labels $r_i,s_i$, the array $U_c(\frac{r_i s_j}{r_h s_h})$ has $U_c(1)$ on its diagonal. We take $i,j$ from one set of indices and $h$ from a disjoint set. With
+\[
+ R=\sum_q(m_q-1),\qquad Q=(2X)^{1+b},
+\]
+we shall use the table
+\begin{equation}\label{eq:table}
+ B(c)_{ijh}=U_c\left(\frac{r_i s_j}{r_{R+h}s_{R+h}}\right),
+ \qquad 1\le i,j,h\le R .
+\end{equation}
+The labels will satisfy $r_i s_j\ne r_{R+h}s_{R+h}$ as integers. Requiring the image of this ratio to be nonzero in every $G_q$ leads to the grids of \paperref{grids}{sec:strict}.
+
+For a field $K$, a restriction of a tensor $T$ is an image $(P_1\otimes P_2\otimes P_3)T$ by $K$-linear maps. In a tensor power we put the copies of each factor together before applying the maps. The subrank over $K$ is the largest $t$ for which a restriction gives $D_t=\sum_{i=1}^t e_i^{\otimes3}$, with $D_0=0$. We call tensors equivalent over $K$ if the three maps are invertible. In a direct sum we take disjoint blocks in all three factors. In a restriction to a matrix, the third factor is one-dimensional. By a fixed restriction we mean that all three maps are independent of $c$.
+
+\begin{theorem}\label{thm:recovery}
+Suppose $\mathcal C_X\ne\varnothing$ and $X$ is sufficiently large in terms of $a,b$. There are $4R$ distinct positive odd integer labels $r_i,s_i\le Q^5$, $1\le i\le2R$, prime to $\Pi$, for which every label in \eqref{eq:table} differs from $1$. They have the following properties.
+\begin{enumerate}[(i)]
+ \item All $B(c)$ are equivalent over $\Q$ by invertible maps on the first factor. Over $\C$ each is equivalent to $D_R$.
+ \item A fixed rational restriction of $B(c)$ gives a matrix of rank $h_1+H(c)$, where $h_1=\#\{p:|\mathcal C(p)|=1\}$. Another matrix obtained by a fixed rational restriction gives all the numbers $\#\{p:A_p(c)\ge j\}$ by differences of ranks of nested sets of columns.
+ \item For integers $0\le n_p\le\min_{q\in\mathcal C(p)}\lfloor\frac{m_q-1}2\rfloor$ in the nonempty blocks, a fixed rational restriction of $B(c)^{\otimes2}$ gives
+ \[
+             \bigoplus_{p:\mathcal C(p)\ne\varnothing} A_p(c)D_{n_p}.
+ \]
+ Over $\C$ the exact range is $0\le n_p\le\min_{q\in\mathcal C(p)}(m_q-2)$.
+\end{enumerate}
+\end{theorem}
+
+With $n_p=1$, the output in (iii) has subrank $H(c)$ over both fields. The maps taking one $B(c)$ to another depend on $c$. Those producing the counts are chosen once for the entire family.
+
+For a single group $G$ of order $m\ge3$, take the tensor at the start of this section. The sum over any one variable is zero. We may delete one evaluation in each variable and recover it by taking the negative sum of the others. Thus fixed restrictions are unchanged by these deletions. For $d\ge1$ the largest $t$ for which a fixed restriction of $d$ copies gives $\one_{c=0}D_t$ over $\C$ is
+\[
+ t=\begin{cases}
+ \dfrac{(m-1)^d-1}{m},&d\text{ even},\\[4pt]
+ \dfrac{(m-1)^d-(m-1)}{m},&d\text{ odd}.
+ \end{cases}
+\]
+For a cyclic group the rational maximum is $\lceil\frac t2\rceil$. Theorem~\ref{thm:orders} gives the answer for all $G$ in terms of the number of characters killed by two.
+
+One can also keep the output rational and measure its subrank over $\C$. Theorem~\ref{thm:class} shows that for $d\ge2$ a fixed rational restriction giving $\one_{c=0}C$ with $\subrank_\C C=t$ exists exactly when $d$ is odd, $m$ is even, or $G$ is a $3$-group. In these cases $C$ is unique up to rational changes of basis on its three supports. The proof compares the character tuples with a given sum under the Galois action. Each orbit gives a trace form, whose rational subrank we compute in Theorem~\ref{thm:trace}. A quantitative estimate for linear dependence yields the same classification near the maximum of a planar spectral functional.
+
+If rational restrictions are allowed to converge entrywise at all targets, the full complex subrank $t$ is always possible. Theorem~\ref{thm:real-limit} characterizes all rational tensors $C$ attaining it by the number of real terms in their complex diagonal decomposition. In the case of odd $m$ and even $d$, the zero frequency supplies $t+1$ terms in conjugate pairs. Lemma~\ref{lem:real-terms} shows that the limiting diagonal must have exactly one real term.
+
+For a product of groups, Theorem~\ref{thm:threshold} gives exact conditions for a fixed rational restriction of $j$ copies to produce the coefficients $\binom{A_p(c)}j$ on blocks of size $j!$. With one copy, Proposition~\ref{prop:corner} characterizes when a matrix rank can equal $\sum_p\min(j,A_p(c))$ for all targets. When all $r\ge3$ blocks are singletons, a matrix rank equal to $H(c)$ plus a constant requires a positive constant. Theorem~\ref{thm:offset} shows that a constant of one over $\C$ requires some group of order $\gg r^2$, and an order of at least $(6+o(1))r^2$ suffices.

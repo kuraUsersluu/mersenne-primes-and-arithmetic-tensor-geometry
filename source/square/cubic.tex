@@ -1,0 +1,47 @@
+\section{Products of three basis elements}\label{sec:cubic}
+
+We continue under \eqref{eq:sizes}. The kernel of $D_i$ here is taken in $X^2$. It has dimension $2n$, and
+\begin{equation}\label{eq:third}
+ x_i\ker D_i
+     =x_i\bigl(U+\langle x_r^2:r\ne i\rangle_K\bigr)
+     \subseteq XU .
+\end{equation}
+Indeed $x_i x_r^2=x_r(x_i x_r)$ when $r\ne i$. We first exclude equality in \eqref{eq:third}. In the next section a functional vanishing on the left side will then be available for each $i$.
+
+\begin{proposition}\label{prop:strict}
+Under \eqref{eq:sizes} one has $\dim XU>2n$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\dim XU=2n$. Then $XU=x_i\ker D_i$ for every $i$. Fix $j$ and consider on $U$ the symmetric bilinear map
+\[
+          (u,v)\longmapsto \frac{uv}{x_j}+XU\quad\text{in }L/XU.
+\]
+We claim that its radical, the space of $u$ pairing to zero with every $v\in U$, is exactly $A_j$. For $u=x_j a$ with $a\in X_j$, we have $\frac{uv}{x_j}=av\in XU$, proving one inclusion.
+
+For the converse take $u$ in the radical and put $w=\frac{u}{x_j}$. Since $x_k u\in XU=x_j\ker D_j$, we have $wx_k\in X^2$ for every $k$. If $l\ne k$, the radical condition gives
+\[
+                 x_l w x_k\in XU=x_l\ker D_l,\qquad
+                 D_l(wx_k)=0 .
+\]
+Subtract from $w$ the element of $X$ with coordinates $D_k(wx_k)$. For
+\[
+                    t=w-\sum_k D_k(wx_k)x_k
+\]
+we get $D_l(tx_k)=0$ for all $l,k$ by \eqref{eq:decode}. Hence $tX\subseteq U$. If $t\ne0$, then $t\ne x_j$ since $x_j^2\notin U$, but
+\[
+       \dim(tX\cap x_jX)\ge\dim(tX\cap A_j)
+                  \ge n+(n-1)-(n+1)=n-2 .
+\]
+This contradicts Lemma~\ref{lem:shift}. Thus $w\in X$, and $u=x_jw\in U$ gives $w_j=0$. This proves the claim.
+
+Let $b$ denote the induced map on $W=U/A_j$. Its radical is zero. Use the array $p_{rs}$ of Lemma~\ref{lem:rows}, fix a row $k$, and on the $n-2$ indices other than $j,k$ set
+\[
+                        q_r(v)=b(p_{kr},v).
+\]
+These maps span at most two dimensions. Their common kernel is zero, since row $k$ spans $W$. For distinct $r,s,t$ among the remaining indices,
+\[
+      q_r(p_{st})=\frac{x_k x_r x_s x_t}{x_j}+XU=q_s(p_{rt}).
+\]
+Moreover $q_r=0$ implies $p_{kr}=0$, so removing column $k$ preserves the span of row $r$. If $q_r=q_s$, then $p_{kr}=p_{ks}$, so rows $r,s$ already agree in column $k$. They must differ in another column. Lemma~\ref{lem:plane} now gives a nonzero common kernel vector, a contradiction.
+\end{proof}

@@ -1,0 +1,39 @@
+\section{The target determined by the base two}\label{sec:diag-scope}
+
+Take $c=c_*$. The individual records in Theorem~\ref{thm:diag-rough-full} determine every off-diagonal entry of \eqref{eq:table}. Yet the number of diagonal successes at each exponent on the retained primes ranges from zero to the entire list size. This gives a lower bound on the error of estimates valid for \emph{every} common multiplier $v$, even with the bound \eqref{eq:diag-short}. The arithmetic target is the single choice $v=1$. On $\mathcal G$ its diagonal is known because the power test fails there. On $\mathcal G_z$ the characters of small order are principal and take value one at every possible target.
+
+The distribution of a varying multiplier is a separate question. For the related table of \paperref{compatible}{prop:table}, with a smaller exceptional set and a wider interval for $k$, \paperref{compatible}{thm:tails} gives concentration and tail estimates for the number of exponents with a success when $v$ is sampled uniformly among the compatible integers in a suitable interval. This law assigns no special weight to $v=1$. Even a set of probability tending to zero could contain that particular integer.
+
+The choice of labels is essential. If the first list instead consists of distinct positive integers at most $X^C$, $0<C<\frac14$, and $N=X^{\frac18+o(1)}$, \paperref{collisions}{thm:integer} gives at least $NX^\epsilon$ off-diagonal copies of the diagonal test outside $O(X^{\frac98-\epsilon})$ candidates for some $\epsilon>0$ depending on $C$. A single such copy determines the diagonal indicator from the off-diagonal records.
+
+The constant $\log3$ in Theorem~\ref{thm:height} concerns rational quotients before reduction. The upper bound there uses $\Delta_0\sqrt L\to\infty$ to absorb the loss in the size of the matching. In fact, for $\log d\sim\frac{\log3}{\Delta_0}$ the construction has $H\asymp L\Delta_0$. The allowable error in $\log N$ for the sharp constant is $o(H)$, whereas \eqref{eq:tri-matching} gives $O(\sqrt L)$ when $\log d=O(\sqrt L)$. At $\Delta_0\asymp L^{-\frac12}$ $H$ itself is of order $\sqrt L$, so this error may affect the leading constant. An estimate $H\log d-\log N=o(H)$ uniform for $\log d\asymp H$ would extend the sharp upper bound to that range by letting $\rho$ decrease sufficiently slowly. Lemma~\ref{lem:avoid} already permits these values of $d$.
+
+Extra observations can also determine the diagonal. For instance, suppose that at each $q\in\mathcal G_z$ one supplies the indicator of $[2v^2]_q=0$. Since
+\[
+                  [2v^2]_q=2[\alpha_q v]_q=-2c_v(q),
+\]
+and $m_q$ is odd, this extra indicator equals $Y_v(q)$. Alternatively, \eqref{eq:diag-Gz} supplies at least $N-1\ge3$ distinct excluded nonzero classes for large $X$. By \paperref{grids}{prop:three-exclusions} these exclusions allow one new grid of queries to recover $\one_{c_v(q)\ne0}$ at each retained coordinate. Subtracting from one gives the diagonal indicator $Y_v(q)$. For fixed lists of additional queries returning sums, \paperref{queries}{sec:mix} treats the same exclusions using integer linear combinations.
+
+For the arithmetic target on \emph{all} candidates, write
+$A_p(c_*)=\sum_{q\in\mathcal C(p)}Y_1(q)$. Character orthogonality gives
+\[
+    \sum_p A_p(c_*)=F_{\mathcal C_X}
+            +\sum_{q\in\mathcal C_X}\frac1{m_q}
+                    \sum_{\substack{\chi\in\widehat G_q\\\chi\ne1}}
+                              \overline{\chi(c_*(q))}.
+\]
+Under the estimate of Hughes we have $F_{\mathcal C_X}\sim\frac{JX}L$. Thus $\sum_p A_p(c_*)\gg\frac XL$ along a sequence if and only if, for some fixed $\epsilon>0$, eventually along it
+\begin{equation}\label{eq:real-target}
+ \sum_{q\in\mathcal C_X}\frac1{m_q}
+       \sum_{\substack{\chi\in\widehat G_q\\\chi\ne1}}
+            \overline{\chi(c_*(q))}
+           \ge -(1-\epsilon)F_{\mathcal C_X}.
+\end{equation}
+For every $q\in\mathcal Q_0$ the inner sum equals $-1$. Thus a gain over the trivial lower bound must come from the other primes. The spectral estimate for differences uses two targets. Even on all candidates, the exceptional tensor in Proposition~\ref{thm:perturb} could correspond to the original one. To use the fixed base in \eqref{eq:real-target}, a proof would have to distinguish the phases at $[\alpha_q^{-1}]_q$ from those at $[\alpha_q^{-1}]_q-[v]_q$.
+
+The number of distinct exponents with a listed divisor is a separate count. Together with \eqref{eq:real-target}, a bound $\sum_p A_p(c_*)^2\ll\frac XL$ would suffice, since
+\[
+           \#\{p:A_p(c_*)>0\}\ge
+                 \frac{(\sum_p A_p(c_*))^2}{\sum_p A_p(c_*)^2}.
+\]
+A second route uses a different table $B(c)$ in \paperref{tensors}{thm:recovery}. For $1\le n\le\min_{q\in\mathcal C_X}\lfloor\frac{m_q-1}2\rfloor$, a fixed rational restriction of $B(c_*)^{\otimes2}$ produces $\bigoplus_{p:\mathcal C(p)\ne\varnothing} A_p(c_*)D_n$. By \paperref{tensors}{eq:spectrum-H} the desired count is $\gg\frac XL$ exactly when the spectral value of this tensor is at least $\frac32\log_2\frac{nX}L-O(1)$. Such a lower bound must hold after the fixed restriction, since the unrestricted spectral value is the same at every target. Both counts concern only divisors in $p^{1+a}<q\le p^{1+b}$. Primality of $2^p-1$ requires excluding divisors in the other ranges as well.

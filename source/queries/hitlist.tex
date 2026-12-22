@@ -1,0 +1,205 @@
+\section{One integer per block}\label{sec:hitlist}
+
+If we could average a single match indicator over the nonzero classes at $q$, we would obtain $\frac1{r_q}$ for a nonzero target and zero for a zero target. A sum of these averages would fall below $\sum_q\frac1{r_q}$ by the weight of the zeros. A query tests one nonzero class at each coordinate. We combine many queries with signs to approximate these averages. The signs introduce an integer correction. Choosing the blocks to have weight at most one half makes the deficit visible modulo one.
+
+\subsection{Dividing a candidate set into blocks}
+Fix the cap $\tau$ with $J=\log\frac{18}{17}<\tau\le\frac12$. In any fixed order divide each nonempty $\mathcal C(p)$ into consecutive blocks $\mathcal B$ with
+\[
+              W_{\mathcal B}=\sum_{q\in\mathcal B}\frac1{r_q}\le\tau .
+\]
+Start a new block only if adding the next position would exceed the cap. The weight $W_p$ of all the candidates at $p$ satisfies
+\[
+ \sum_p|W_p-J|=o(P_X)
+\]
+by \eqref{eq:candidates}, since $\frac1{r_q}-\frac1{m_q}=\frac1{r_qm_q}\ll\frac{X^{-\frac1{16}}}{m_q}$. In particular only $o(P_X)$ exponents have no candidates. When $W_p>\tau$, we have $W_p-J\ge(1-\frac J\tau)W_p$. Thus the total weight at exponents requiring more than one block is $o(P_X)$. Every block except the last at its exponent has weight at least $\tau-\max_q\frac1{r_q}=\tau-o(1)$. The number of blocks is therefore $(1+o(1))P_X$.
+
+For $\tau=\frac12$ an upper bound alone follows from \paperref{candidates}{lem:sieve}. Every block except the last at its exponent has weight greater than $\frac13$ for large $X$. The number of blocks is then at most $P_X+3\sum_q\frac1{r_q}=O(\frac XL)$ since $\frac1{r_q}\le\frac2{m_q}$.
+
+\subsection{The residue of a block sum}
+Take a positive integer $P$. At each $q$ distribute $P$ places as evenly as possible among the $r_q$ nonzero classes. Their multiplicities $a_{q,u}$ satisfy
+\[
+ a_{q,0}=0,\qquad
+ \sum_{u\ne0}a_{q,u}=P,\qquad
+ a_{q,u}\in\left\{\left\lfloor\frac P{r_q}\right\rfloor,
+                    \left\lceil\frac P{r_q}\right\rceil\right\}
+                         \quad(u\ne0).
+\]
+Fix a reference class $u_q\ne0$ at each $q$. Subtracting $P$ copies of the match at this class makes the coefficients sum to zero at $q$. Our integer for a block is
+\begin{equation}\label{eq:integer}
+ B_{\mathcal B}=\sum_{q\in\mathcal B}
+       \big(a_{q,c(q)}-P\one_{\{c(q)=u_q\}}\big).
+\end{equation}
+For the construction in this section we use only its residue modulo $P$. Before the subtraction in \eqref{eq:integer}, the total when no coordinate is zero ranges over all integers between the sums of the individual floors and ceilings. This gives an exact test even for small $P$.
+
+\begin{proposition}\label{prop:block}
+Suppose $\mathcal B$ is nonempty, $W_{\mathcal B}\le\frac12$ and all combinations of target symbols are allowed. Write
+\[
+       r=\max_{q\in\mathcal B}r_q,\qquad
+       R=\#\{q\in\mathcal B:r_q\nmid P\}.
+\]
+Suppose the observation is $B_{\mathcal B}+e\bmod P$, where $e$ is any integer with $|e|\le E$ and $E$ is a nonnegative integer. This observation determines whether the block contains a zero for every target and every such error if and only if
+\begin{equation}\label{eq:block-modulus}
+                           P>r(R+2E).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set
+\[
+ A=\sum_{q\in\mathcal B}\left\lfloor\frac P{r_q}\right\rfloor,\qquad
+ U=\sum_{q\in\mathcal B}\left\lceil\frac P{r_q}\right\rceil=A+R .
+\]
+If $r_q\nmid P$, both multiplicities occur at nonzero symbols. Thus without a zero the sum before subtraction fills the integer interval $[A,U]$. With a zero the sum is at most $U-\lceil\frac Pr\rceil$. In fact setting just one coordinate of size $r_q=r$ to zero gives every integer in
+\[
+          \left[A-\left\lfloor\frac Pr\right\rfloor,\,
+                    U-\left\lceil\frac Pr\right\rceil\right].
+\]
+If \eqref{eq:block-modulus} fails, the right endpoint is at least $A-2E$. The last interval therefore contains a value within $2E$ of $A$. Two allowed errors make the observations identical.
+
+Conversely, \eqref{eq:block-modulus} gives $U-\lceil\frac Pr\rceil+E<A-E$ and
+\[
+                 U+2E\le P W_{\mathcal B}+R+2E
+                    <\frac P2+\frac Pr\le P
+\]
+since $r\ge2$. Hence $[A-E,U+E]$ contains all possible least nonnegative residues without a zero. With a zero the sum after error lies below $A-E$, and a negative value wraps to at least $P-E>U+E$. This proves sufficiency.
+\end{proof}
+
+\begin{corollary}\label{cor:common-moduli}
+Consider all nonempty blocks with $r_q\le M_*$ and $W_{\mathcal B}\le\frac12$, allowing repeated sizes. Let $M_*\ge2$ be integral. A positive integer $P$ works in Proposition~\ref{prop:block} for every such block precisely under the following conditions.
+\begin{enumerate}[(i)]
+\item If $M_*\nmid P$, then $P>M_*(\lfloor\frac{M_*}2\rfloor+2E)$.
+\item If $M_*\mid P$, let $t$ be the largest integer in $[2,M_*]$ not dividing $P$, or zero if there is none. Then $2P>4M_*E+t(M_*-2)$.
+\end{enumerate}
+The least threshold above which every modulus works, including the threshold itself, is
+\[
+                 M_*\left(\left\lfloor\frac{M_*}2\right\rfloor+2E\right).
+\]
+For $E=0$ the least single modulus working for every block is $2$ when $M_*=2$ and $M_*\lfloor\frac{M_*-1}2\rfloor$ otherwise.
+\end{corollary}
+\begin{proof}
+In (i), $|\mathcal B|\le M_* W_{\mathcal B}\le\frac{M_*}2$, and a block of $\lfloor\frac{M_*}2\rfloor$ equal sizes $M_*$ attains the largest possible $r$ and $R$ together.
+
+In (ii), a block containing size $M_*$ has room for at most $\lfloor t(\frac12-\frac1{M_*})\rfloor$ sizes not dividing $P$. This bound is attained by adding that many copies of $t$ to one $M_*$. Thus the exact condition on these blocks is
+\[
+       \frac{P}{M_*}>2E+\left\lfloor t\left(\frac12-\frac1{M_*}\right)\right\rfloor,
+\]
+equivalent to (ii) since $\frac P{M_*}$ is integral. For blocks with $r<M_*$ we have $R\le\lfloor\frac t2\rfloor$. The displayed bound gives $\frac P{M_*}\ge2E+\lfloor\frac t2\rfloor$, since $t<M_*$. Hence $P>r(R+2E)$ for these blocks as well.
+
+At the stated threshold equality in $P\ge r(R+2E)$ would require $r=M_*$ and every $r_q\nmid P$, which are incompatible. All larger moduli work, and the preceding integer fails by (i).
+
+Finally take $E=0$. For $M_*=2$ there is only the block of one size $2$. For $M_*\ge3$ put $K=\lfloor\frac{M_*-1}2\rfloor$. The value $P=M_*K$ satisfies (ii) since $2M_* K>(M_*-1)(M_*-2)$. A smaller positive $P$ must be divisible by $M_*$ by (i), so $P\le M_*(K-1)<(M_*-1)K$. A block of $K$ equal sizes $M_*-1$ forces $M_*-1\mid P$ by Proposition~\ref{prop:block}. These two divisibilities contradict $P<M_*K$.
+\end{proof}
+
+\subsection{A threshold for real errors}
+Real errors in the responses lead to small changes in the normalized block sums. We use the distance $\dist{x}=\min_{n\in\Z}|x-n|$. Before reduction modulo one we have
+\[
+ \sum_{q\in\mathcal B}\frac{a_{q,c(q)}}P-W_{\mathcal B}
+   =-\sum_{\substack{q\in\mathcal B\\c(q)=0}}\frac1{r_q}
+       +\sum_{\substack{q\in\mathcal B\\c(q)\ne0}}
+                   \left(\frac{a_{q,c(q)}}P-\frac1{r_q}\right).
+\]
+The weight of the zeros lies in $[0,\frac12]$. The distance is $1$-Lipschitz and unchanged by the reference term in \eqref{eq:integer} after division by $P$. Thus
+\begin{equation}\label{eq:circle}
+ \left|\dist{\frac{B_{\mathcal B}}P-W_{\mathcal B}}
+       -\sum_{\substack{q\in\mathcal B\\c(q)=0}}\frac1{r_q}\right|
+ \le \frac{|\mathcal B|}P\le\frac{M_*}{2P}.
+\end{equation}
+For $P\ge2M_*|\mathcal B|$, the distance exceeds $\frac1{2M_*}$ precisely when the block contains a zero. Indeed, with a zero the deficit is at least $\frac1{M_*}$ and the rounding error is at most $\frac{|\mathcal B|-1}P$. We take $P$ larger to allow for errors in the responses.
+
+\subsection{Many block sums from the same queries}
+Index $2^d$ rows by $y\in\F_2^d$. We identify subsets $S$ of $\{1,\ldots,d\}$ with their indicator vectors and write $\chi_S(y)=(-1)^{S\cdot y}$ for the Walsh characters. A different character will recover each block sum. Write $\nu$ for the number of auxiliary binary variables used to assign classes on the rows of a given sign.
+
+\begin{lemma}\label{lem:walsh}
+For $d\to\infty$ let
+\[
+ \mathcal R=\left\{S\subseteq\{1,\ldots,d\}:
+              \left||S|-\frac d2\right|\le d^{\frac23}\right\}.
+\]
+Suppose $\nu\ge0$ is an integer with
+\[
+             \frac{\frac d2-\nu}{d^{\frac23}\log d}\longrightarrow\infty .
+\]
+Assign to each $S\in\mathcal R$ a set of coordinates $I_S$, the sets being pairwise disjoint. At $q\in I_S$ prescribe integer weights with
+\[
+ w_q(0)=0,\qquad \sum_{u\ne0}w_q(u)=0,\qquad
+                      \sum_{u\ne0}\max\{w_q(u),0\}\le2^\nu .
+\]
+There exist $2^d$ queries avoiding zero for which, simultaneously at all $|\mathcal R|=(1-o(1))2^d$ assigned frequencies,
+\begin{equation}\label{eq:walsh}
+ 2^{\nu+1-d}\sum_{y\in\F_2^d}\chi_S(y)U_c(t_y)
+       =\sum_{q\in I_S} w_q(c(q)) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The binomial law of $|S|$ for a uniform subset has variance $\frac d4$, giving the count by Chebyshev's inequality. For each $S\in\mathcal R$ we construct a subspace $V_S$ of dimension $\nu$ such that
+\[
+ S\notin V_S,\qquad (V_S+\F_2 S)\cap\mathcal R=\{S\}.
+\]
+Choose $\ell=\lfloor\frac d2-2d^{\frac23}\rfloor$ positions of $S$. Sample $\nu$ vectors independently and uniformly on these positions, setting the other entries to zero. Each nonempty sum of the sampled vectors is uniform on the same cube. The probability of any such sum having weight at most $2d^{\frac23}$ is at most
+\[
+ 2^{\nu-\ell}\sum_{j\le2d^{\frac23}}\binom\ell j
+    \le 2^{\nu-\ell+O(d^{\frac23}\log d)}=o(1).
+\]
+For a choice avoiding this event, the vectors form a basis of a space $V_S$ supported on a proper subset of $S$. Each nonzero $v\in V_S$ has $|v|\le\ell$ and $|S+v|=|S|-|v|<\frac d2-d^{\frac23}$. This proves both assertions.
+
+Write $v_1,\ldots,v_\nu$ for the chosen basis. Separately on the rows with $\chi_S(y)=1$ and on those with $\chi_S(y)=-1$, the tuple
+\[
+                   (v_1\cdot y,\ldots,v_\nu\cdot y)
+\]
+takes each of its $2^\nu$ values exactly $2^{d-\nu-1}$ times, by independence of the $\nu+1$ linear forms including $S\cdot y$. At each $q\in I_S$ assign $\max\{w_q(u),0\}$ of these values to $u$ on the positive rows and $\max\{-w_q(u),0\}$ on the negative rows. The number of unused values is the same for both signs. Assign all of them to the same nonzero class. For each $u$ the resulting signed count of rows specifying $u$ at $q$ equals $2^{d-\nu-1}w_q(u)$.
+
+At this coordinate the match indicator is a function of the $\nu+1$ forms alone. Expanding it in characters of $\F_2^{\nu+1}$ shows that its Walsh frequencies in $y$ all belong to $V_S+\F_2S$. Thus its coefficient at every other assigned frequency vanishes. Use a constant nonzero class at every unused coordinate. All constants, including the centering in $U_c$, disappear since $S\ne\varnothing$. Multiplication by $2^{\nu+1-d}$ gives \eqref{eq:walsh}.
+\end{proof}
+
+The construction of the signed counts works with any nonempty set of permitted symbols at $q$. The weights must be supported on this set, sum to zero and satisfy the same bound on their positive part. Section~\ref{sec:arrays} uses this observation on individual axes.
+
+\begin{proposition}\label{thm:hitlist}
+Put $d=\lfloor\log_2\frac{P_X}{L^2}\rfloor$. There is a fixed list of $(1+o(1))P_X$ queries in batches of $2^d$ which determines the set $\{p:A_p(c)>0\}$ for every $c$. If row $y$ in batch $j$ has additive error $e_{j,y}\in\R$, the number of misclassified exponents is at most
+\[
+ \left(\frac{4M_*}{1-\frac1L}\right)^2\sum_j 2^{-d}\sum_y |e_{j,y}|^2 .
+\]
+\end{proposition}
+\begin{proof}
+Use $\tau=\frac12$ and the smallest power $P=2^\nu\ge L M_*^2$. Since $M_*\le X^{\frac18}$ and $d=\log_2 X+O(\log L)$, we have $\nu\le(\frac14+o(1))d$. The coefficients in \eqref{eq:integer} satisfy Lemma~\ref{lem:walsh}. Assign one block per frequency, using all $|\mathcal R|$ frequencies except possibly in the last batch. Its unused capacity costs at most $2^d=o(P_X)$ rows. For a block assigned to $S$ the normalized sum is
+\[
+ \frac{B_{\mathcal B}}P=2^{1-d}\sum_y\chi_S(y)U_c(t_y).
+\]
+Use \eqref{eq:circle} for every block. An exponent belongs to the required set if at least one of its blocks contains a zero.
+
+By the Lipschitz bound and Walsh orthogonality the squared changes of the distances in batch $j$ sum to at most
+\[
+ 2^{2-2d}\sum_{S\subseteq\{1,\ldots,d\}}
+                \left|\sum_y\chi_S(y)e_{j,y}\right|^2
+             =4\cdot2^{-d}\sum_y|e_{j,y}|^2 .
+\]
+A wrong decision at one exponent requires a change of at least $\frac1{2M_*}-\frac{M_*}{2P}\ge\frac{1-\frac1L}{2M_*}$ in at least one block. The blocks of different exponents are disjoint, so summing proves the assertion.
+\end{proof}
+
+Using only the upper bound on the number of blocks from \paperref{candidates}{lem:sieve} gives $O(\frac XL)$ queries with $t<2\Pi$ by ordinary Chinese remaindering. An empty candidate family requires no query.
+
+\subsection{A table for four small primes}
+The finite construction can be seen on four pairs chosen solely for their quotient groups,
+\[
+ \begin{array}{c|rrrr}
+        p&11&17&17&19\\ q&89&137&239&191\\ r_q&3&3&6&4
+ \end{array}.
+\]
+Use one block per exponent. Their weights are $\frac13,\frac12,\frac14$, and $P=29$ exceeds $2M_*|\mathcal B|$ for each block. Take $d=9$ and $\nu=5$. Assign the three frequencies
+\[
+                \{1,\ldots,7\},\qquad \{1,\ldots,8\},\qquad \{3,\ldots,9\}
+\]
+in order of increasing exponent. For each frequency $S$ use the even-weight subspace on its first six positions, spanned by the sums of the first unit vector there and each of the other five. Every nonzero element has weight between two and six. Its sum with $S$ has weight at most six, so the span with $S$ contains only $S$ among the three frequencies.
+
+To specify the table completely, number the classes at $q$ by increasing residues $u^{2p}\bmod q$ for $1\le u<q$, with repeated residues counted once and $1$ labeled zero. Use class $1$ as the reference. Give the first $29\bmod r_q$ nonzero classes one extra occurrence in the equal division. On the positive rows first place all copies of classes $2,\ldots,r_q$ in increasing order. Fill all remaining slots with class $1$. Index the resulting $32$ entries by the five binary forms in increasing order of the second unit vector, the first bit least significant. On the negative rows use class $1$ throughout. For an integer label take the least positive representative of each specified class and lift to the unique odd integer below $2\Pi$. Repeated labels are allowed. This prescription gives $51$ distinct labels. To check the count, form the four prescribed representatives at each of the $512$ binary rows, lift by Chinese remaindering and count distinct values in the resulting list.
+
+For each of the $4\cdot4\cdot7\cdot5=560$ targets, sum the matches in each of the $512$ rows. The signed sums divided by $2^{9-5-1}=8$ give the three block integers by \eqref{eq:walsh}. The centering can be omitted because the signs sum to zero. For instance, at $p=17$ the numbers of available nonzero classes are $3,6$. If both target symbols are $1$, the block integer is $10+5-58=-43$ and its residue is $15\bmod29$. Replacing the second symbol by zero gives residue $10$. The two distances from the reference weight $\frac12$ lie on opposite sides of the threshold,
+\[
+       \dist{\frac{15}{29}-\frac12}=\frac1{58}<\frac1{12},
+       \qquad
+       \dist{\frac{10}{29}-\frac12}=\frac9{58}>\frac1{12}.
+\]
+The numbers of targets giving $H=0,1,2,3$ are the coefficients of
+\[
+                (3+z)(18+10z)(4+z)=216+246z+88z^2+10z^3 .
+\]
+Indeed the middle block has $3\cdot6$ targets with no zero among its $4\cdot7$ possible targets.

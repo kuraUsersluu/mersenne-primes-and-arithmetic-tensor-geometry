@@ -1,0 +1,112 @@
+\section{The factorial ratio for one block}\label{sec:gram}
+
+The finite formula \eqref{eq:nodes} involves many choices of nodes. The estimates below require only factorials. In this section let $0\le r<D$, $n=r+1$ and
+\[
+            B_D(j)=\frac{(D-j)!(D+j)!}{(D!)^2},\qquad 0\le j\le D .
+\]
+
+\begin{theorem}\label{thm:factorial}
+The optimal error satisfies
+\begin{equation}\label{eq:factorial}
+             \sqrt{B_D(n)}\ \le\ \frac1{e_r(D)}
+                  \ \le\ 9\max\left(1,\frac n{\sqrt D}\right)\sqrt{B_D(n)} .
+\end{equation}
+For every $r\ge0$, including $r\ge D$,
+\begin{equation}\label{eq:simple}
+                         e_r(D)\le\exp\left(-\frac{r^2}{2D}\right).
+\end{equation}
+If $r/\sqrt D\to\infty$ and $r/D\to0$, then
+\begin{equation}\label{eq:rate}
+                 \log e_r(D)=-(1+o(1))\frac{r^2}{2D}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Changing the norm.}
+On the integers $1,\ldots,D$ use the counting norm $\|P\|_2^2=\sum_{x=1}^D |P(x)|^2$. Let $K_r$ be the maximum of $|P(0)|$ over $\deg P\le r$ with $\|P\|_2\le1$. Equation~\eqref{eq:max} gives
+\begin{equation}\label{eq:sandwich}
+                 K_r\le M_r(D)\le K_{r+t}/K_t
+                        \qquad(t\ge0,\ r+t<D).
+\end{equation}
+Indeed an extremizer for $M_r(D)$ times one for $K_t$ has counting norm at most one and value of absolute size $M_r(D)K_t$ at zero. Choosing $t$ will reduce the loss in this comparison.
+
+\smallskip
+\noindent\emph{An orthogonal basis.}
+Use the polynomial convention $\binom{x}j=x(x-1)\cdots(x-j+1)/j!$ and write $\Delta f(x)=f(x+1)-f(x)$, $\nabla f(x)=f(x)-f(x-1)$. Set
+\[
+ R_j(x)=\binom{x-1}j\binom{x-D-1}j,\qquad Q_j(x)=\Delta^j R_j(x)
+                                  \quad(0\le j<D).
+\]
+The polynomial $R_j$ vanishes at $1,\ldots,j$ and $D+1,\ldots,D+j$. Expanding each difference and putting $y=x+h$ gives
+\begin{align*}
+ \sum_{x=1}^D Q_j(x)f(x)
+    &=\sum_{h=0}^j(-1)^{j-h}\binom jh
+                        \sum_{y=1+h}^{D+h}R_j(y) f(y-h)\\
+    &=(-1)^j\sum_{y=1}^D R_j(y)\nabla^j f(y).
+\end{align*}
+Thus $Q_j$ is orthogonal to all polynomials of degree less than $j$. Only the term $h=0$ survives in $Q_j(0)$, and the leading term $x^{2j}/(j!)^2$ in $R_j$ gives
+\[
+             Q_j(0)=(-1)^j\binom{D+j}j,\qquad
+             \nabla^j Q_j=\frac{(2j)!}{(j!)^2}=\binom{2j}j .
+\]
+With $f=Q_j$, the norm is
+\[
+  \|Q_j\|_2^2
+    =\binom{2j}j\sum_{y=1}^D\binom{y-1}j\binom{D+j-y}j
+    =\binom{2j}j\binom{D+j}{2j+1}.
+\]
+The last sum counts the choices of $2j+1$ points from $1,\ldots,D+j$ by their middle point $y$.
+
+By Cauchy--Schwarz in this orthogonal basis, with equality for coefficients proportional to $Q_j(0)/\|Q_j\|_2^2$,
+\begin{align}
+ K_r^2
+   &=\sum_{j=0}^r\frac{Q_j(0)^2}{\|Q_j\|_2^2}
+     =\sum_{j=0}^r(2j+1)\frac{(D+j)!(D-j-1)!}{(D!)^2}\notag\\
+   &=\sum_{j=0}^r\big(B_D(j+1)-B_D(j)\big)=B_D(n)-1 .
+                                                        \label{eq:kernel}
+\end{align}
+
+\noindent\emph{Choosing the auxiliary degree.}
+For the lower bound in \eqref{eq:factorial} we have
+\[
+           1+M_r(D)\ge1+\sqrt{B_D(n)-1}\ge\sqrt{B_D(n)} .
+\]
+For the upper bound take $u=\max(n,\sqrt D)$ and $t=\lfloor\frac{D}{4u}\rfloor$. Since
+\[
+  \frac{B_D(j+1)}{B_D(j)}=1+\frac{2j+1}{D-j},
+\]
+we have $K_t^2\ge\sum_{j=0}^t(2j+1)/D=(t+1)^2/D$ and $K_t>\sqrt D/(4u)$. If $t>0$, then $u\le D/4$ and $n+t\le5u/4\le5D/16$. In particular $r+t<D$. Also
+\[
+      \log\frac{B_D(n+t)}{B_D(n)}
+       \le\sum_{j=n}^{n+t-1}\frac{2j+1}{D-j}
+       \le\frac{5ut}D\le\frac54 .
+\]
+For $t=0$ this bound holds with left side zero. Combining \eqref{eq:sandwich} and \eqref{eq:kernel} now gives
+\[
+        1+M_r(D)\le 1+4e^{5/8}\frac{u}{\sqrt D}\sqrt{B_D(n)}.
+\]
+This proves the upper bound of \eqref{eq:factorial} since $1+4e^{5/8}<9$.
+
+\smallskip
+\noindent\emph{The logarithmic estimate.}
+For $x\ge1$ we have $\log x\ge2(x-1)/(x+1)$ by differentiation. Consequently
+\begin{equation}\label{eq:logB}
+   \log B_D(n)
+     =\sum_{j=0}^{n-1}\log\frac{D+j+1}{D-j}
+     \ge\sum_{j=0}^{n-1}\frac{2j+1}{D+1/2}
+     =\frac{n^2}{D+1/2}\ge\frac{r^2}D .
+\end{equation}
+The last inequality uses $D(2r+1)\ge r^2/2$ for $r<D$. This gives \eqref{eq:simple}, and for $r\ge D$ the error vanishes. For $n\le D/2$, Taylor expansion of the two logarithms in each term gives
+\[
+   \log B_D(n)=\sum_{j=0}^{n-1}
+       \left(\frac{2j+1}D+O\left(\frac{(j+1)^2}{D^2}\right)\right)
+      =\frac{n^2}D+O\left(\frac{n^3}{D^2}\right).
+\]
+Thus
+\begin{equation}\label{eq:uniform}
+ \log e_r(D)=-\frac{r^2}{2D}
+   +O\left(\frac{n^3}{D^2}+\log\left(2+\frac n{\sqrt D}\right)\right)
+                   \qquad(n\le D/2).
+\end{equation}
+In the stated regime both error terms are $o(r^2/D)$, giving \eqref{eq:rate}.
+\end{proof}

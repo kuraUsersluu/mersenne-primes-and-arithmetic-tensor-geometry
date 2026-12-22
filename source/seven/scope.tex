@@ -1,0 +1,101 @@
+\section{The next degree and extensions of a fixed list}\label{sec:scope}
+
+Two numerical thresholds enter the argument. At $n=6$ two distinct ratios
+at codimension one would give only $3(1+1)\ge6$ in
+Lemma~\ref{lem:ratios}. The dimension estimate allows the two
+subspaces to meet trivially. The conclusion of Theorem~\ref{thm:threshold}
+would in fact fail there, since six common inputs exist in degree
+thirteen by \paperref{even}{prop:binary-table}. At $d=2n+2$ the
+dimension of $B$ rises to $2m+3$. Now $\dim(U\cap V)\ge m-3$,
+and a pair meeting in codimension two gives
+$\dim (U+V)^\perp=m+1$. The inclusion of $W$ in this complement
+leaves one dimension unaccounted for. The step $e z_k\in W$ in
+Lemma~\ref{lem:two} used equality here.
+
+For eight products the first undecided degree is eighteen. One
+possible construction would keep the seven pairs of
+Section~\ref{sec:certificate} and allow an arbitrary new decoder.
+The following test requires only $127$ linear maps, one for each
+hyperplane of $K^7$.
+
+\begin{proposition}\label{prop:extension}
+In degree eighteen no diagonal of size eight has the seven pairs
+$(x_i,x_i)$ of Section~\ref{sec:certificate} as its first seven pairs.
+The two entries of the eighth pair may be chosen independently.
+\end{proposition}
+
+\begin{proof}
+Write $N_0=\langle x_i x_j:1\le i<j\le7\rangle$ and
+$X=\langle x_1,\ldots,x_7\rangle$. If the last pair were $(t,s)$,
+the new decoder would have a ten-dimensional kernel containing
+$N_0+tX$. Since $\dim N_0=9$, the map
+\[
+             K^7\longrightarrow L/N_0,\qquad b\longmapsto t x(b)+N_0
+\]
+would have rank at most one. Its kernel therefore contains the kernel
+of some nonzero row $r\in K^7$. In rank one, identify the image with
+$K$ to obtain $r$. In rank zero any nonzero row will do.
+
+Let $p$ be the first nonzero position of $r$. A basis of $\ker r$
+is given by $e_j+r_j e_p$ for $j\ne p$. Thus $t$ belongs to the
+kernel of the linear map
+\begin{equation}\label{eq:test}
+       L\longrightarrow (L/N_0)^6,\qquad
+       v\longmapsto \bigl(v(x_j+r_j x_p)+N_0\bigr)_{j\ne p}.
+\end{equation}
+The following table groups all $2^7-1$ rows by rank.
+\[
+\begin{array}{c|r|r}
+ \text{weight of }r&\text{number of rows}&\text{rank in \eqref{eq:test}}\\ \hline
+ 1&7&17\\
+ 2\text{ through }7&120&18
+\end{array}
+\]
+To reproduce the table, form a binary echelon basis of $N_0$ with
+highest nonzero bit as pivot. For each $v=1,a,\ldots,a^{17}$,
+reduce the six products
+in \eqref{eq:test} by those pivots in descending order. Concatenate
+the six remainders and count independent columns by binary elimination.
+The last part of \texttt{verify.py} performs these operations.
+
+In the first row $x_p$ belongs to the kernel by the definition of $N_0$,
+so the kernel is $Kx_p$. In the second row the kernel is zero.
+In either case $t\in X$. Then $ts$ lies in the span of the mixed
+products $x_i s$, although the decoder must send $ts$ to $e_8$.
+This is impossible.
+\end{proof}
+
+\subsection{A test for other choices of the seven pairs}
+Proposition~\ref{prop:extension} fixes all seven pairs. To apply
+the argument to any other diagonal of size seven in degree eighteen,
+let $X,Y$ be the input spans and put
+\[
+              N_0=\langle x_i y_j:1\le i,j\le7,\ i\ne j\rangle .
+\]
+For a proposed pair $(t,s)$ the mixed span of the eight pairs is
+$N_0+tY+sX$. An extension requires
+\[
+             t\notin X,\qquad s\notin Y,\qquad
+             \dim(N_0+tY+sX)\le10 .
+\]
+When $\dim N_0=9$, the images of $tY$ and $sX$ in $L/N_0$ must lie in
+a single line. The two hyperplane tests must therefore give compatible
+images. When $\dim N_0=10$ both images must vanish.
+
+For common inputs \paperref{square}{thm:square} gives $\dim N_0\ge9$,
+since adjoining the seven squares adds precisely seven dimensions.
+For arbitrary inputs the products $x_1 y_j$ with $j\ne1$ give
+$\dim N_0\ge6$. If $\dim N_0<9$, the bound on the rank of
+$Y\to L/N_0$, $y\mapsto ty+N_0$, becomes $10-\dim N_0$.
+Its kernel then has dimension at least $\dim N_0-3$. Enumerating subspaces of this dimension in place of hyperplanes
+covers these cases as well.
+
+For any fixed choice of the eight pairs the remaining condition is
+exact. The eight classes
+\[
+             x_1y_1,\ldots,x_7y_7,ts\pmod{N_0+tY+sX}
+\]
+must be linearly independent, since the decoder sends them to the
+eight unit vectors. Conversely, given independence, prescribe these
+images and extend linearly to the entire quotient. Composition with
+the quotient map gives the required decoder.

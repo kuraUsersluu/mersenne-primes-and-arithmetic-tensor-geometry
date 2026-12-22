@@ -1,0 +1,70 @@
+\section{Comparison with the prime weight}\label{sec:comparison}
+
+We state the external input in the notation of Section~\ref{sec:model}. For any fixed $A_0>0$, \cite[Theorem~12, p.~5, and Section~2, p.~7]{Hughes} supplies a positive integer $s_0$ and a constant $B_0$ depending on $A_0,c,\vartheta,\kappa_0$. Take any $s_0$ of the intervals \eqref{eq:bands}, with index set $T$. Let $\mathcal A_T$ consist of the products of one prime from each of them. For arbitrary $|\xi(\ell)|\le1$ put $\xi(s)=\prod_{\ell\mid s}\xi(\ell)$ for $s\in\mathcal A_T$. The second estimate of that theorem, with shift $-1$, is
+\begin{equation}\label{eq:hughes}
+   \sum_{h\ge1}\left|
+      \sum_{\substack{s\in\mathcal A_T\\ Q<sh+1\le2Q}}
+        \xi(s)(\Lambda-\Lambda_w)(sh+1)
+   \right|\ll QL_Q^{-A_0}.
+\end{equation}
+Here $\Lambda$ is the von Mangoldt function. Our choice of $w$ lies between $L_Q^{B_0}$ and $\exp(L_Q^{1-\kappa_0})$ for all large $X$. The retained intervals form a subset of the original sequence, and the estimate is uniform in the choice of $T$ and in the weights.
+
+\subsection{Separation of the two factors}
+Write $\omega_i(v)$ for the number of distinct primes of $\mathcal P_i$ dividing $v$. Use
+\[
+ \rho_T(v)=\prod_{i\in T}\frac1{1+\omega_i(v)}
+            \prod_{\substack{j<\max T\\ j\notin T}}\one_{\omega_j(v)=0},
+\]
+where the second product is over retained intervals. The decomposition in \cite[Lemma~14]{Hughes} takes the form
+\begin{equation}\label{eq:partition}
+    0\le \sum_T\sum_{\substack{s\in\mathcal A_T\\s\mid k}}\rho_T(k/s)\le1 .
+\end{equation}
+To check this, order the intervals that contain a prime factor of $k$. If fewer than $s_0$ occur, the sum is empty. Otherwise the second product in $\rho_T$ forces $T$ to consist of the first $s_0$ such indices. In an interval with $\omega_i(k)$ choices the weight for each choice of $\ell$ is
+\[
+              \frac{1}{1+\omega_i(k/\ell)}\le\frac{1}{\omega_i(k)}.
+\]
+There is equality whenever $\ell^2\nmid k$. Multiplying the sums over the chosen intervals proves \eqref{eq:partition}, with equality on the right for every nonexceptional $k$.
+
+We give the separation of interval restrictions explicitly. Let $I=(u_0,u_1]\subset(K,2K]$. We only change the endpoints for the purpose of evaluating the indicator at integers. Fix a smooth function $\psi$ equal to zero on $(-\infty,0]$ and to one on $[1,\infty)$. For real $x$ put
+\[
+       f_I(x)=\psi(Ke^x-\lfloor u_0\rfloor)
+                     \psi(\lfloor u_1\rfloor+1-Ke^x).
+\]
+Take $f_I=0$ if the interval contains no integers. At $x=\log(\frac kK)$ this is the required indicator. Its support has bounded length, $\|f_I'\|_1\ll1$ and $\|f_I''\|_1\ll K$. With $\widehat f(t)=\int_\R f(x)e^{-itx}\dd x$, integration by parts gives the common bound
+\begin{equation}\label{eq:fourier}
+    |\widehat f_I(t)|\ll\min(1,|t|^{-1},K|t|^{-2}),\qquad
+       \int_\R\min(1,|t|^{-1},K|t|^{-2})\dd t\ll L .
+\end{equation}
+The bound holds pointwise for the supremum over $I$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rectangle}]
+Choose the intervals as in Lemma~\ref{lem:exception} with total predicted weight $\mathcal M$. Take arbitrary complex coefficients $b_{p,e,d}$ of modulus at most one. We first prove
+\begin{equation}\label{eq:linear}
+ \left|\sum_{p,e,d} b_{p,e,d}
+     \left(S_{p,e,d}(I_{p,e,d})-\frac{|I_{p,e,d}|\mathbb P_e(d)}{\varphi(D)}\right)\right|
+ \ll \mathcal M L^{-\beta+o(1)}+XK L^{-A}.
+\end{equation}
+By Lemmas~\ref{lem:local} and~\ref{lem:tail}, the model $\Lambda_w$ gives the required main term with error $O(XK L^{-A})$. On the prime side the contribution of proper prime powers to the sum with $\Lambda$ is $O(\sqrt{XK}L^2)$. Indeed a given prime power $n=kp+1\le4XK+1<X^2$ allows at most one prime $p>X$ dividing $n-1$ and hence at most one pair $(p,k)$. This error is also $O(XK L^{-A})$.
+
+Insert the sum \eqref{eq:partition} in the comparison on each $(Q,2Q]$. Lemma~\ref{lem:exception} bounds the change, with the prime powers already accounted for. In a term indexed by $T,s$ put $k=sv$ and $h=pv$, so $kp+1=sh+1$. Since $h\le 4XK<X^2$ for large $X$, the prime $p>X$ dividing $h$ is unique. Set the outer coefficient to zero when it does not exist or fails \eqref{eq:range} for $p$. Knowing $h$ then determines $v=\frac hp$, hence $\rho_T(v)$ and $\sm{k}=\sm{v}$, since all primes in $s$ exceed $z$. In particular the index $d$ can be read off from $h$ before the summation over $s$.
+
+For fixed $e$ the function $u\mapsto\one_{uh+1\equiv e\bmod D}$ on $(\Z/D\Z)^\times$ is a sum of $\varphi(D)$ characters with coefficients of modulus at most one. We may use it at $u=s$ since every prime in $s$ exceeds $D$. Insert Fourier inversion using \eqref{eq:fourier} for $I_{p,e,\sm{v}}$. At a fixed frequency $t$ the inner weight becomes
+\[
+              s^{it}\chi(s)=\prod_{\ell\mid s}\ell^{it}\chi(\ell).
+\]
+If $a_\chi(h,e)$ denotes the character coefficient, the factor multiplying this inner sum in Fourier inversion is
+\[
+ \frac1{2\pi} b_{p,e,d}\,\rho_T(v)\,a_\chi(h,e)
+       \left(\frac vK\right)^{it}\widehat f_{I_{p,e,d}}(t),
+       \qquad d=\sm{v}.
+\]
+Its modulus is bounded by the common majorant in \eqref{eq:fourier} up to an absolute factor. Thus \eqref{eq:hughes} gives a bound
+\[
+                  \ll D^2(1+\log L)^{s_0} L\,Q L_Q^{-A_0}
+\]
+after summing over $T$, the reduced classes and the characters. Take $A_0>A+2B+4$. This proves \eqref{eq:linear}.
+
+For each triple take an interval approaching the supremum in \eqref{eq:variation} and choose the sign of its discrepancy. Take the empty interval if the positive part is zero. The constant multiplying $\mathcal M L^{-\beta+o(1)}$ in \eqref{eq:linear} is absorbed by $L^{-\delta}\mathcal M$ for all sufficiently large $X$. For an infinite set of triples first do this on finite subsets and use monotone convergence. This proves \eqref{eq:variation}.
+
+Finally, sum over $d$ and over primes $p\in P$ for one fixed class. The prime number theorem gives $(1+o(1))\frac{|P|}L$ primes in $P$, uniformly at the stated lengths. Divide by $\log(XK)+O(1)$ and take $A>3B+4$. This yields \eqref{eq:rect}. The classes $1,7$ modulo eight give \eqref{eq:rect8}.
+\end{proof}

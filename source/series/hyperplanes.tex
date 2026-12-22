@@ -1,0 +1,42 @@
+\section{The generic hyperplane}\label{sec:hyperplanes}
+
+Let $Y\subset\mathbb P^{u-1}$ be a positive-dimensional geometrically integral projective variety spanning its ambient space. Let $B$ be the function field of the dual projective space and let $Z$ be the intersection of $Y_B$ with the generic hyperplane. Thus the coefficients of a defining linear form, after setting one of them equal to one, are independent indeterminates. In particular this construction works over finite fields.
+
+\begin{lemma}\label{lem:incidence}
+The scheme $Z$ is integral. Its function field $E$ has no proper intermediate field of finite degree over $B$. If $Y$ is a curve, $Z$ is one closed point and $[E:B]=\deg Y$. In higher dimension $E/B$ has positive transcendence degree.
+\end{lemma}
+
+For a curve the argument is the double transitivity of the sectional monodromy group, as in \cite[Lemmas~2.1 and~2.2]{K}. The same incidence of ordered pairs also gives the assertion in higher dimension.
+
+\begin{proof}
+The incidence of $(y,H)$ with $y\in Y$ and $H$ a hyperplane through $y$ is a projective bundle with fibers $\mathbb P^{u-2}$ over $Y$. It is integral and dominates the dual space since a hyperplane meets every positive-dimensional projective variety. Its generic fiber $Z$ is integral by localization and has dimension $\dim Y-1$.
+
+For $u=2$ we have $Y=\mathbb P^1$ and $E=B$. Otherwise consider triples $(y_1,y_2,H)$ with $y_1\ne y_2$ and both points in $Y\cap H$. Over $Y\times Y$ off the diagonal this is a $\mathbb P^{u-3}$-bundle, since the points impose two independent linear conditions. Its base is integral by geometric integrality. Thus whenever the generic fiber
+\begin{equation}\label{eq:pairs}
+                          (Z\times_B Z)\setminus\Delta
+\end{equation}
+is nonempty, it too is integral.
+
+If $\dim Y=1$, the length of $Z$ is $\deg Y$. Over an algebraic closure a general hyperplane misses the finitely many singular points. At each smooth point the hyperplanes containing its tangent line form a $\mathbb P^{u-3}$, so their incidence has dimension at most $u-2$, less than the dimension $u-1$ of the dual space. Hence $Z$ is geometrically reduced. It is the spectrum of a separable extension $E/B$ of degree $\deg Y$. For degree at least two, \eqref{eq:pairs} is a nonempty integral finite \'etale scheme. Its geometric points form one Galois orbit of ordered pairs of distinct embeddings of $E$. A strict intermediate field would separate these pairs into two nonempty invariant sets according as the embeddings agree or disagree on that field. This is impossible.
+
+Suppose $\dim Y\ge2$. If $B\subsetneq H\subset E$ were finite over $B$, choose a nonempty affine open $\operatorname{Spec} R\subset Z$ where a $B$-basis of $H$ is regular. Then $H\subset R$. Choose $a\in R$ transcendental over $B$. Tensoring the two inclusions $H[a]\subset R$ over $B$ and localizing gives an injection
+\[
+   (H\otimes_B H)[x,y,(x-y)^{-1}]
+      \ \longrightarrow\
+   (R\otimes_B R)[(a\otimes1-1\otimes a)^{-1}].
+\]
+The left side contains $H\otimes_B H$ since $x-y$ is monic in $x$. In particular the open on the right is nonempty, and it lies in \eqref{eq:pairs}. Its coordinate ring is a domain. The algebra $H\otimes_B H$ has zero divisors by the multiplication argument of Section~\ref{sec:fields}. This gives the contradiction, including for inseparable $H/B$.
+\end{proof}
+
+\begin{lemma}\label{lem:restriction}
+Let a generating system $V$ of a line bundle $\mathcal L$ on a geometrically integral projective variety $X$ define a birational map onto $Y$. Write $h\in V_B$ for the generic section, and $P\subset X_B$ for its zero scheme. Then $P$ is integral with function field $E$ as in Lemma~\ref{lem:incidence}. For any line bundle $\mathcal N$ on $X$ the kernel of restriction of its sections to the generic point of $P$ is
+\begin{equation}\label{eq:kernel}
+                h\cdot H^0(X_B,\mathcal N_B\otimes\mathcal L_B^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The incidence over $X$ is again a projective bundle, since the system has no base points. Over the dense open of $Y$ where the map is an isomorphism the two incidence varieties agree. Consequently their generic fibers are integral with the same function field. A section vanishing at the generic point of the integral divisor $P$ vanishes throughout $P$. Its ideal sheaf is $\mathcal L_B^{-1}$ embedded by $h$, which gives \eqref{eq:kernel}.
+\end{proof}
+
+In using \eqref{eq:kernel} we extend spaces of sections by scalars from $K$ to $B$. Cohomology commutes with this field extension, and the only regular functions on $X_B$ are constants \cite[Tags 02KH and 04L2]{Stacks}. In particular the kernel for $\mathcal N=\mathcal L$ is exactly $Bh$.

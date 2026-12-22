@@ -1,0 +1,49 @@
+\section{Two finite tables}\label{sec:diag-examples}
+
+We give exact examples of the order in which the choices are made. In each case the table and a list of primes are fixed first. The tests below are on the displayed samples. The congruence $v\equiv1\bmod q$ extends the choices to the other candidate primes.
+
+\subsection{A table of side thirty}
+Take $X=2^{576}$ and $d=3$. In Section~\ref{sec:diag-construction} this gives $H=5$. The vectors in $\{0,1,2\}^5$ of squared norm six are the permutations of $(2,1,1,0,0)$, so $N=30$. For exact interval endpoints put
+\[
+ L_- = 1152\sum_{j=0}^{15}\frac{3^{-(2j+1)}}{2j+1},
+ \qquad L_+=L_-+\frac{1152\cdot3^{-33}}{33(1-3^{-2})}.
+\]
+The expansion of $\log 2$ gives $L_-<L<L_+$. In particular
+$12^5(3L_+)^5\le2^{72}<12^6(3L_-)^5$.
+
+We use the following rule for choosing primes in an integer interval $[A,B]$. If $B$ has $s$ binary digits, take $h=\lceil \frac s2\rceil+1$. Scan the integers $n\equiv1\bmod 2^h$ in increasing order. Accept $n$ if
+\[
+           a^{\frac{n-1}2}\equiv-1\pmod n
+           \quad\text{for some }a\in\{3,5,7,11,13,17\}.
+\]
+For such a witness the order of $a$ at every prime divisor of $n$ is divisible by $2^h>\sqrt n$, proving primality. All integers scanned here exceed $17$, so Euler's criterion also permits immediate rejection if one of these powers differs from both $1$ and $-1$ modulo $n$. Take the first five accepted primes in
+\[
+       [\lfloor(3L_+)^{12}\rfloor+1,\lfloor2(3L_-)^{12}\rfloor]
+\]
+as $u_\lambda$. Use the first two accepted primes in $[X+1,2X]$ as exponents. For each exponent scan the allowed multiples of $24$ in \eqref{eq:diag-Q} in increasing order and retain the first two for which $q=kp+1$ fails the power test and
+\[
+               2^{kp}\equiv1\pmod q,\qquad
+               \gcd(2^k-1,q)=1,\qquad p^2>q .
+\]
+These conditions prove primality of $q$, since at every prime divisor of $q$ the order of $2$ divides $kp$ and does not divide $k$, hence is divisible by $p$.
+
+At each of these four candidates the product $\prod_{\lambda=1}^5 u_\lambda^{24p\delta_\lambda}$ equals $1$ modulo $q$ only for the zero vector in $\{-4,\ldots,4\}^5$. This checks all $59\,048$ nonzero vectors in \eqref{eq:box-diff}. Change the target at the first, third and fourth candidates. All $4(30^3-30)=107\,880$ off-diagonal indicators stay fixed. The counts increase by one and two for the two exponents, and the change before multiplication by $\frac L{JX}$ is $3D_{30}$.
+
+\subsection{All subsets on eight retained primes}
+Take $M=4\,608\,000$, $X=M^8$ and $r_i=s_i$ from $3^{12},5^{12},7^{12}$ in that order. Use $k=24(64000+i)$ for the ten offsets
+\[
+                      i=1,3,5,7,57,59,61,63,9,11.
+\]
+For each offset take the first accepted exponent for which the preceding primality test and \eqref{eq:diag-Q} hold and the $27$ entries satisfy \eqref{eq:criterion}. Keep the first eight offsets. Direct addition gives
+\[
+                 v_2\left(\sum_{i\ {\rm retained}}\frac1{12(64000+i)}\right)=6 .
+\]
+For each of the $256$ subsets choose a common odd $v$ by the congruences following \eqref{eq:criterion}. All $256\cdot10\cdot27=69\,120$ indicators satisfy \eqref{eq:main-D} on the sample. The scaling in Theorem~\ref{thm:balanced} gives the prescribed parity in all $255\cdot27=6\,885$ entries for nonempty subsets.
+
+We also check the deletion rule \eqref{eq:balance-z} on abstract denominators. For all $720$ permutations of $(4,6,10,12,15,20)$ the least common multiple is $60$, and we check the identity and coefficient bounds at each integer $360\le z\le420$. For a larger example take
+\[
+     (m_i)_{i=1}^{15}=(12,24,36,48,60,84,108,132,156,204,228,276,348,372,444)
+\]
+with multiplicities $800+13(i-1)$. Choose the least $z\ge15D$ in the prescribed class modulo $2^{\lfloor\log_2 D\rfloor}$. The rule leaves $13\,073$ terms with sum of valuation $44$. The two coefficient parities hold for each of the $13\,073$ positive subset sizes.
+
+Finally, take selected denominators $(5,7,11)$ with multiplicities $(190,170,160)$ and append eight other terms with denominators in $\{3,4,6\}$. For each of the $3^8$ ordered lists, apply the partial sum rule in the proof of Lemma~\ref{lem:balance}, retaining the block given by the first repeated residue each time. Here $D=385$ and $R=8$. Taking the least admissible $z$ checks that in every case the remaining sum has valuation at least eight.

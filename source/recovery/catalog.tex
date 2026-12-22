@@ -1,0 +1,155 @@
+\section{Adaptive recovery by subdividing blocks}\label{sec:catalog}
+
+We prove the upper bound in Theorem~\ref{thm:catalog}. Number the nonzero symbols $1,\ldots,r_q$ at each coordinate. Divide the $n$ coordinates as equally as possible among $\lceil\frac n{X^\gamma}\rceil$ groups. Each group has size $N=X^{\gamma+o(1)}$, including when $\gamma=1+b$ and there is just one group. In a query for one group, use symbol $1$ at every coordinate outside it. Since $r_q\le M_*$, the total number of query vectors available across all branches is at most
+\[
+               \left\lceil\frac n{X^\gamma}\right\rceil M_*^{\max N}.
+\]
+Its logarithm is at most $X^{\gamma+o(1)}$. We work on a single group of size $N$ until the end of the proof.
+
+We shall count the occurrences of each symbol in blocks of positions, split each block in half and repeat until the blocks are singletons. Two preliminary steps let us read counts from selected blocks in one query. First we find a symbol at each position that cannot contribute a match. We then use those symbols to omit positions from a count.
+
+\subsection{Fixed subset sums}
+Suppose $B$ nonnegative integers have sum at most $N_0\le B^C$, with $C$ fixed and $B\to\infty$. Then
+\begin{equation}\label{eq:subset}
+              O_C\left(\frac{B(1+\log(1+\frac{N_0}B))}{\log B}\right)
+\end{equation}
+fixed subset sums distinguish all such vectors. To prove this, include each position in a subset independently with probability $\frac12$. For a nonzero difference of two vectors let $t$ be the number of nonzero entries. Complement the inclusion decisions at the negative entries. Equality of the two subset sums now requires a prescribed sum of positive coefficients on the $t$ positions. The subsets attaining that sum form an antichain. The prefixes of a uniform random ordering meet at most one of them. Each subset of size $j$ is met with probability $\frac1{\binom tj}$, so the probability of a collision is at most
+\[
+                2^{-t}\binom t{\lfloor\frac t2\rfloor}
+                         \le\min\left\{\frac12,O(t^{-\frac12})\right\}.
+\]
+For the order estimate use $\prod_{j=1}^{\frac t2}(1-\frac1{2j})$ when $t$ is even and compare to the preceding even case when $t>1$ is odd.
+
+For $t\le\frac B{\log^2 B}$, specifying the positions and signed values gives at most
+\[
+                 \sum_{1\le t\le \frac B{\log^2 B}}\binom Bt(2N_0)^t
+                       \le\exp\left(O_C\left(\frac B{\log B}\right)\right)
+\]
+differences. Use the collision bound $\frac12$ here. For larger $t$ the collision probability is at most $B^{-\frac12+o(1)}$, and the number of pairs of vectors is at most
+\[
+                 \binom{B+N_0}B^2
+                       \le\exp\left(2B\left(1+\log\left(1+\frac{N_0}B\right)\right)\right).
+\]
+For independent subsets numbering a sufficiently large constant times the expression in \eqref{eq:subset}, the two union bounds sum to less than one. One may therefore fix such a family, for example the first successful family in a given ordering.
+
+\subsection{Symbols that never match and initial block counts}
+Both symbols $1,2$ exist everywhere for large $X$. Compare a query using $2$ throughout the group with queries changing a subset to $1$. Subtract the first response and add the subset size. We obtain the subset sums of
+\[
+                   1+\one_{\{c(q)=1\}}-\one_{\{c(q)=2\}}\in\{0,1,2\}.
+\]
+Use \eqref{eq:subset} with $B=N$ and $N_0=2N$ to recover these integers in $O(\frac NL)$ queries. Wherever the integer is $2$, the target is $1$, so choose $2$ as a symbol guaranteed not to match. Elsewhere choose $1$. Call this choice at each coordinate its spare symbol. A query using spare symbols throughout the group returns the contribution of the other groups. Subtract this constant from every subsequent response. Omitting a position now means using its spare symbol there.
+
+Put $D=\lceil\log_2 M_*\rceil$. Divide the group into $B=\lceil\frac N{2^D}\rceil$ blocks of length $2^D$ with empty positions at the end. For each $1\le u\le M_*$ ask its total multiplicity $N_u$ in the group. Use the symbol $u$ wherever available and omit the positions where $u>r_q$. In the same way a query on a subset of the blocks gives the sum of their multiplicities of $u$. Apply \eqref{eq:subset} to the $B$ block counts with sum $N_u$. We have $BM_*\asymp N$, $\log B\asymp L$ and $N\le B^{O(1)}$. Also $\sum_uN_u\le N$. By concavity, the total number of queries for all symbols is at most
+\[
+ M_*+O\left(\frac{BM_*}{\log B}
+             \left(1+\log\left(1+\frac N{BM_*}\right)\right)\right)
+                             =O\left(\frac NL\right).
+\]
+The zero count in any block is its number of actual positions minus the sum of the nonzero counts.
+
+\subsection{The counts in one round}
+Consider a block of length $2^\ell$ whose symbol counts are known. If a nonzero symbol occurs $\nu>0$ times, we need just its left-half count $a\in\{0,\ldots,\nu\}$, since its right-half count is $\nu-a$. To ask for $a$, specify the symbol in the left half wherever it exists and omit all other positions. A single query can ask for the sum of such counts over disjoint blocks, using at most one symbol from each block.
+
+When $\nu>L^2$, request that count by itself. Over all $D$ subdivisions these requests cost at most $\frac{DN}{L^2}=O(\frac NL)$ queries because the total multiplicity at one subdivision depth is at most $N$. For every remaining count reserve $\lceil\log_2(\nu+1)\rceil\le\nu$ binary digits. The required number of digits is known before the subdivision. It is at most $2^\ell$ in total for a block, and at most
+\[
+                     w_*=\lceil\log_2(L^2+1)\rceil
+\]
+for any one count.
+
+The rows in a round will subdivide many disjoint blocks, possibly of different lengths. We first describe the information in one Walsh coefficient. Then we ensure that two counts from the same block are never requested in the same row.
+
+\subsection{Reading several counts from one coefficient}
+For a binary row index $y\in\F_2^m$ and $S\subseteq\{1,\ldots,m\}$ write
+\[
+       \chi_S(y)=(-1)^{\sum_{j\in S}y_j},\qquad
+       w(S)=\max\{|S|-1,0\},\qquad W(S)=2^{w(S)} .
+\]
+There are exactly $W(S)$ assignments of the bits in $S$ for which $\chi_S=1$, also when $S=\varnothing$. For $0\le u\le W(S)$ let $f_{S,u}$ be the indicator of any $u$ of these assignments, independent of the remaining bits. Fix the choices throughout a round. Each assignment occurs $2^{m-|S|}$ times, so
+\begin{equation}\label{eq:Walsh-normalization}
+ 2^{|S|-m}\sum_y\chi_S(y)f_{S,u}(y)=u,\qquad
+           \sum_y\chi_T(y)f_{S,u}(y)=0\quad(T\not\subseteq S).
+\end{equation}
+For the second identity sum first over a bit in $T\setminus S$.
+
+Assign counts to disjoint consecutive intervals in the first $w(S)$ binary digits, numbering the digits from zero. For a count $a$ starting at digit $h$, include it in a row precisely when $f_{S,2^h}(y)=1$. Its contribution to the normalized coefficient in \eqref{eq:Walsh-normalization} is $2^h a$. Their sum is less than $W(S)$ because the digit intervals are disjoint and each count fits its interval. Thus all these counts are recovered even in the presence of an unknown multiple of $W(S)$. For example with $|S|=3$ two counts in $\{0,1\}$ occupy the two low digits. A coefficient $a_1+2a_2+4v$ gives $a_1,a_2$ by reduction modulo four, and division after subtraction gives $v$.
+
+Decode the sets $S$ in decreasing order of size. Before taking a coefficient at $S$, subtract the contributions of the already decoded columns. Any remaining columns indexed by a different set have zero coefficient at $S$ by \eqref{eq:Walsh-normalization}, since all strict supersets have been removed.
+
+\subsection{Separate rows for different symbols in the same block}
+Take $2^d$ rows per round, now with $d=\lfloor\log_2\frac N{L^3}\rfloor$. Thus $d>D$ for large $X$. Fix an integer $J\ge2$ and split $D=D_1+\cdots+D_J$ into integers differing by at most one. Write the $d$ bits of a row index in successive groups
+\[
+ (y_1,\ldots,y_J,z),\qquad
+ y_i\in\F_2^{d_i},\quad z\in\F_2^{D_J},\qquad
+ d_1=d-D,\quad d_i=D_{i-1}\ (2\le i\le J).
+\]
+At step $i$ the suffix $(y_{i+1},\ldots,y_J,z)$ has length $R_i=D_i+\cdots+D_J$. We assign an entire block of length $2^\ell$ to one step $i$ with $\ell\le R_i$. Its at most $2^\ell$ left-half counts can then be assigned distinct suffixes $v$. This is the reason for the length condition.
+
+For each count assigned to step $i$ choose a suffix $v$, sets $S_j\subseteq\{1,\ldots,d_j\}$ for $1\le j\le i$, and a starting digit $h$ in the $w(S_i)$ digits available for this tuple. The following column specifies exactly the rows requesting this count,
+\begin{equation}\label{eq:column}
+ \one_{\{(y_{i+1},\ldots,y_J,z)=v\}}
+   \left(\prod_{j<i} f_{S_j,W(S_j)}(y_j)\right) f_{S_i,2^h}(y_i).
+\end{equation}
+The suffixes in each block are distinct, so at most one of its columns is one in any row. After subtraction of the outside contribution, the actual response is the sum of the counts multiplied by their columns. The queries use only nonzero symbols.
+
+At the first step of decoding, process the sets $S_1$ in decreasing order of size. For a given $S_1$, compute the normalized coefficient in \eqref{eq:Walsh-normalization} for every suffix $(y_2,\ldots,y_J,z)$, after removing the contributions already decoded. The columns still contributing have first set exactly $S_1$. The coefficient equals
+\[
+     \sum_{\substack{\text{step 1 counts with}\\
+                \text{this }S_1\text{ and suffix}}}2^h a
+                   + W(S_1)\,V(y_2,\ldots,y_J,z) .
+\]
+Here $V$ is the sum from later steps having this first set, with the first factor $f_{S_1,W(S_1)}$ removed from each column. Taking the remainder recovers the first sum. After subtraction and division by $W(S_1)$, the values of $V$ as the suffix varies form a table of precisely the same kind beginning with $y_2$. Decode it recursively with $S_1$ fixed. Subtract the complete contributions of the decoded columns from the original table before moving to the next $S_1$. Equal-sized distinct sets do not affect one another. If $w(S_i)=0$, there are no low digits at this step and the procedure simply continues with the next table. The recursion ends at $i=J$.
+
+\subsection{An example with two successive coefficients}
+Take $d_1=d_2=2$ and a final bit $z$. The table has $32$ rows. Regard $y_1,y_2$ as integers $0,\ldots,3$ written in binary. On the full set $S=\{1,2\}$ take $f_{S,1}(y)=\one_{\{y=0\}}$. On every subset $T$ take $f_{T,W(T)}=\one_{\{\chi_T=1\}}$.
+
+At step one let one block of length eight contain each of $1,\ldots,8$ once. Denote by $a_{y_2,z}$ the left-half count of $2y_2+z+1$. At step two use four disjoint blocks of length two, one for each $T\subseteq S$, each containing $1,2$ once. Write $b_{T,z}$ for the left-half count of $z+1$ in block $T$. Use symbol $9$ to omit positions. Formula \eqref{eq:column} gives the response
+\[
+          a_{y_2,z}\one_{\{y_1=0\}}+
+             \one_{\{y_2=0\}}\sum_{T\subseteq S} b_{T,z}\one_{\{\chi_T(y_1)=1\}} .
+\]
+Its coefficient at $S$ in $y_1$ is $a_{y_2,z}+2b_{S,z}\one_{\{y_2=0\}}$. The low digit gives $a_{y_2,z}$. The remaining quotient, as a function of $y_2$, has coefficient $b_{S,z}$ at $S$. Subtract both contributions and repeat for the two singletons and then the empty set in $y_1$. Each of those steps has $W(T)=1$, so only the second coefficient is needed. This recovers all $\binom84\,2^4=1120$ possible assignments of the left halves. The example illustrates a single round with given block counts.
+
+\subsection{The number of counts that fit in a round}
+For one suffix at step $i$ the total number of available binary digits, summed over all choices of $S_1,\ldots,S_i$, is
+\[
+ \begin{aligned}
+ 2^{d_1+\cdots+d_{i-1}}\sum_{S_i}w(S_i)
+    &=2^{d_1+\cdots+d_{i-1}}(d_i2^{d_i-1}-2^{d_i}+1)\\
+    &=2^{d-R_i}\left(\frac{d_i}2-1+2^{-d_i}\right).
+ \end{aligned}
+\]
+We distribute the counts among the $2^{R_i}$ suffixes before assigning their digit intervals. For each block in turn, order its counts by decreasing numbers of required digits and pad the sequence of lengths with zeros to $2^{R_i}$ terms. Match this sequence to the suffixes in increasing order of the total numbers of digits already assigned to them. No two counts from the block use the same suffix. The largest and smallest totals continue to differ by at most $w_*$. Indeed if two old totals are $a\le b'$ and the two increments are $u\ge v$, the new difference in absolute value is $|(b'-a)-(u-v)|\le w_*$, by induction.
+
+For each suffix, place its assigned counts in the available strings of $w(S_i)$ digits, one string for each tuple $(S_1,\ldots,S_i)$. Move to the next string whenever a count does not fit. If a count could not be placed, fewer than $w_*$ digits would remain in each string already passed. Since there are $2^{d-R_i}$ strings per suffix and the largest suffix total exceeds the average by at most $w_*$, the total number of digits we can always place at step $i$ is at least
+\[
+ 2^d\left(\frac{d_i}2-1+2^{-d_i}-w_*\right)-2^{R_i}w_*
+                             =2^d\left(\frac{d_i}2-O(\log L)\right).
+\]
+Requiring whole blocks at the boundary between successive steps loses at most another $2^D=o(2^d)$ digits per boundary.
+
+Fix $0<\delta<1$ and let $A$ be the greatest multiple of $2^D$ not exceeding
+\[
+                    (1-\delta)\frac{2^d(d-D_J)}{2D}.
+\]
+Suppose in one round the blocks of each length $2^\ell$, $1\le\ell\le D$, occupy at most $A$ positions, with all the blocks disjoint. Assign whole blocks in decreasing order of $\ell$, moving from step $1$ to step $J$ as each step fills. For $i<J$ all blocks with $\ell>R_{i+1}$ must fit in the first $i$ steps. Their total requirement is at most $A(D_1+\cdots+D_i)$ digits, whereas the first $i$ steps allow
+\[
+                2^{d-1}(d-D+D_1+\cdots+D_{i-1})-O_J(2^d\log L).
+\]
+Since $D=b\log_2 X+O(1)$ and $d=(\gamma+o(1))\log_2 X$, dividing by $2^{d-1}\log_2 X$ reduces the strict inequality of the leading terms to
+\[
+ (1-\delta)\frac iJ\left(\gamma-\frac bJ\right)
+                         <\gamma-b+\frac{(i-1)b}J .
+\]
+At $\delta=0$ the difference is $(1-\frac iJ)(\gamma-b-\frac bJ)>0$ for $i<J$. For $i=J$ all blocks fit because the factor $1-\delta$ gives strict inequality. Thus the procedure never has to assign a block to a step where the suffix would be too short.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:catalog}]
+Partition the original blocks into batches of $A$ positions, padding the last batch with empty positions. Start batch $j$ in round $j$. In round $j+i$ subdivide its blocks of length $2^{D-i}$ for $0\le i<D$. For instance, the second round splits the original blocks of batch two and both halves of the preceding blocks of batch one. In general each round contains at most one batch at each length, and the batches are disjoint. The counts needed to design that round are known either from the initial queries or from the preceding round. All its rows can be chosen before reading any of its responses.
+
+After $D$ subdivisions of a batch each block is a singleton. The nonzero counts then reveal the symbol, with all counts zero indicating the zero class. There are $\lceil\frac NA\rceil+D-1=O(L^3)$ rounds in this group, since $A\asymp 2^d\asymp\frac N{L^3}$ and $2^D=o(A)$. With $D2^d=O(\frac N{L^2})$, the total query count including the preliminary and separately requested counts is at most
+\begin{align*}
+ 2^d\left(\left\lceil\frac NA\right\rceil+D-1\right)+O\left(\frac NL\right)
+ &\le\left(\frac{2D}{(1-\delta)(d-D_J)}+o(1)\right)N\\
+ &=\left(\frac{2b}{(1-\delta)(\gamma-\frac bJ)}+o(1)\right)N .
+\end{align*}
+All estimates are uniform over the groups. Sum over them, then increase $J$ and decrease $\delta$ in successive stages as $X$ grows. This gives the asserted upper bound. At $\gamma=1$ the initial list and single further query of Theorem~\ref{thm:strict-list} attain the same count with $\log t=O(X)$. Their union across all branches is a subset of the vectors represented by these short labels, as required.
+\end{proof}

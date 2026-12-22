@@ -1,0 +1,170 @@
+\section{Joint counts for the divisors of the index}\label{sec:comparison}
+
+Fix $m\le T$ supported on the allowed primes. We will prove that for every function $f$ on the recorded data with $|f|\le1$,
+\begin{equation}\label{eq:onem}
+  \left|\E_x[f(W(q))\one_{m\mid I(q)}]-\E[f(W)\one_{m\mid I}]\right|
+        \ll\frac{T^{-\frac12}}{m\varphi(m)}+e^{-V}.
+\end{equation}
+The main point is the uniformity in $f$. We do not sum separate errors for every possible set of prime divisors in $\mathcal J$.
+
+\subsection{A finite probability space}
+Choose independently a uniform reduced residue $r\bmod R$ and uniform units $r_\ell\bmod\ell$ for $\ell\in\mathcal J$. The recorded data are
+\begin{equation}\label{eq:W}
+        \big((\min(v_\ell(r-1),J_\ell))_{\ell\le T},
+                   \{\ell\in\mathcal J:r_\ell=1\}\big)
+\end{equation}
+with $v_\ell(0)=+\infty$ here. This has the law of $W$ by \eqref{eq:Alaw} and the Chinese remainder theorem. Moreover, if $\E_r$ denotes expectation over all these residues, then
+\begin{equation}\label{eq:coupling}
+             \E[f(W)\one_{m\mid I}]=\E_r[f(W)h_m(r)]
+\end{equation}
+with $n=R$ in \eqref{eq:hm}.
+
+Indeed, condition on the data \eqref{eq:W}. For $\ell^j\parallel m$ odd, the condition $v_\ell(r-1)\ge j$ can be read from the data. When it holds, the chance that $A_\ell-B_\ell\ge j$ is $\ell^{-j}$. These are exactly the odd factors of $h_m(r)$. For odd $m$ the factor at two is one. For $2^j\parallel m$ with $j\ge1$, the factor of $h_m(r)$ is $2^{1-j}$ if $r\equiv1\bmod 2^j$ and $r\equiv\pm1\bmod8$, and zero otherwise. When $v_2(r-1)=1$, the residues $3,7\bmod8$ are equally likely. Thus the mean factor is $\frac12$ if $j=1$ and zero otherwise. When $v_2(r-1)=2$, the factor vanishes. For $v_2(r-1)\ge3$ it is $2^{1-j}$ provided $j\le v_2(r-1)$. These are the three cases in the table of Section~\ref{sec:intro}. Since $J_\ell>v_\ell(m)$ and $J_2\ge3$ when used, the same calculation holds at a truncated exponent. Independence proves \eqref{eq:coupling}.
+
+\subsection{One exceptional character for all the counts}
+Let $b_0=\lceil100V\rceil$. For $S\subseteq\mathcal J$ put $d_S=\prod_{\ell\in S}\ell$ and
+\[
+                    L_S=E_m(\zeta_{Rd_S}).
+\]
+For $|S|\le 2b_0$ we have $\log R\ll T\log(2T)$, $\log d_S\le2b_0\log Z$. The definition of $T$ and \eqref{eq:cutoffs} give, by \eqref{eq:size},
+\begin{align}
+      \log(3^{\varphi(m)}\mathcal Q(L_S/K_m))
+        &\ll T\big(T\log(2T)+2b_0\log Z+\log H(u)\big)
+                  \ll\frac{\log x}{V^{10}}. \label{eq:threshold}
+\end{align}
+Indeed $T b_0\log Z\ll zV^{-13}$, $T^2\log(2T)=o(zV^{-10})$ and $T\log H(u)\le CT\frac{\log x}z$. The error in \eqref{eq:cheb} is $O(e^{-cV^2})$ for some $c>0$. Retain only zeros with
+\begin{equation}\label{eq:close}
+                      0<1-\beta\le\frac{V^2}{\log x}.
+\end{equation}
+Any remaining exceptional term is absorbed by the error, since $\frac{\Li(x^\beta)}{\Li(x)}\ll x^{\beta-1}$ for $\frac12\le\beta<1$.
+
+By Lemma~\ref{lem:degree}, over $K_m$ we have
+\[
+       \Gal(L_S/K_m)\simeq\Gal(E_m(\zeta_R)/K_m)
+                       \times\prod_{\ell\in S}(\Z/\ell\Z)^\times.
+\]
+For this fixed $m$, at most one primitive character is retained as $S$ ranges over sets of cardinality at most $b_0$. To prove this, inflate any two such characters to the group for $L_{S\cup S'}$. Restriction of Frobenius gives the same values on ideals prime to a common modulus. Uniqueness of the inducing primitive character \cite[Theorem~22.14]{Sutherland} shows that their primitive Hecke characters are unchanged. By \cite[(2.14), (3.1) and Theorem~3.1]{TZ}, the product of the primitive Hecke $L$-functions for the compositum has at most one zero in the real interval
+\[
+               1-\frac{c_0}{\log(3^{\varphi(m)}\mathcal Q(L_{S\cup S'}/K_m))}<s<1,
+\]
+for an absolute $c_0>0$. It is simple if present. For any $U$ with $|U|\le 2b_0$, \eqref{eq:threshold} and \eqref{eq:close} give
+\[
+ (1-\beta)\log(3^{\varphi(m)}\mathcal Q(L_U/K_m))
+                  \ll_{C,N} V^{-8}.
+\]
+This quantity is eventually less than $\min(c_0,\frac18)$. With $U=S\cup S'$ this places both zeros in the interval above, so they come from the same character.
+
+If one is present, write that character as $\chi_0\prod_{\ell\in S_*}\chi_\ell$ with $\chi_0$ on the first factor and $S_*$ the set of nontrivial remaining factors. The character occurs for $L_S$ exactly when $S_*\subseteq S$. Indeed restriction forgets precisely the cyclotomic factors outside $S$, and the zero in \eqref{eq:close} then belongs to the exceptional range in \cite[Theorem~1.4]{TZ} by the same inequality with $U=S$. Put $\eta=\frac{\Li(x^\beta)}{\Li(x)}$. On the finite probability space above take the weight
+\begin{equation}\label{eq:density}
+            h_m(r)\left(1-\eta\,\chi_0(g_r)
+                             \prod_{\ell\in S_*}\chi_\ell(r_\ell)\right).
+\end{equation}
+We set the weight to zero on disallowed $r$. If there is no such zero, use $h_m(r)$ alone. The weight is nonnegative and at most $2h_m(r)$. Denote integration against this weight by $\mathcal M_m$. It need not have mass one.
+
+\begin{lemma}\label{lem:moments}
+Let $S\subseteq\mathcal J$, $|S|\le b_0$ and $|g(r)|\le1$ on reduced classes modulo $R$. Then
+\begin{align}
+ &\E_x\left[g(q\bmod R)\one_{m\mid I(q)}\one_{d_S\mid q-1}\right]\notag\\
+ &\qquad=\mathcal M_m\left(g(r)\prod_{\ell\in S}\one_{r_\ell=1}\right)
+       +O\left(\frac{e^{-cV^2}}{[E_m:\Q]\varphi(d_S)}\right).\label{eq:moments}
+\end{align}
+\end{lemma}
+\begin{proof}
+For fixed $r$ apply \eqref{eq:cheb} at $n=Rd_S$ to the class equal to $r$ modulo $R$ and to $1$ modulo $d_S$. Its Frobenius is $(g_r,1)$ when allowed. Its degree factor is $\frac{h_m(r)}{\varphi(R)\varphi(d_S)}$. Integrating \eqref{eq:density} with the same restrictions gives precisely the main term including the retained zero. If $S_*\not\subseteq S$, one free nontrivial factor has mean zero. Otherwise all its specified factors are one. Summing over $r$ uses $\E_r h_m(r)=\frac1{[E_m:\Q]}$.
+
+Removing primes up to $Z$ or dividing $ab$ changes the normalized count by $O(\frac{Z+\log(2ab)}{\Li(x)})$ in total. This is absorbed uniformly, since $Rd_S[E_m:\Q]=x^{o(1)}$, $Z=x^{o(1)}$ and $V\le\log\log x+O(1)$. Every remaining prime is unramified in $L_S$.
+\end{proof}
+
+\subsection{Reconstruction of the set of primes}
+Write the data in \eqref{eq:W} as $(v,P)$, so that $v$ depends only on $r$ and $P$ is the set of primes in $\mathcal J$ with residue one. At a prime $q$ take $P=\{\ell\in\mathcal J:\ell\mid q-1\}$. Put
+\[
+          g_S(r)=\sum_{D\subseteq S}(-1)^{|S|-|D|}f(v,D).
+\]
+The bound $|g_S(r)|\le 2^{|S|}$ follows by counting subsets. We need a uniform error estimate after discarding all terms with $|S|\ge b_0$. Taking one difference at a time gives the sharp constant for this truncation.
+
+\begin{lemma}\label{lem:reconstruction}
+Let $f$ be a function on the subsets of a finite set, with $|f|\le1$. For $b\ge0$ integral put
+\[
+ R_b(f,P)=f(P)-\sum_{\substack{S\subseteq P\\|S|<b}}
+                    \sum_{D\subseteq S}(-1)^{|S|-|D|}f(D).
+\]
+Then
+\begin{equation}\label{eq:tail}
+                  |R_b(f,P)|\le 2^b\binom{|P|}b .
+\end{equation}
+For $|P|=b$ the supremum over $f$ is $2^b$.
+\end{lemma}
+\begin{proof}
+The bound holds for $b=0$ and for the empty set. For $a\notin P$ put $\Delta_a f(D)=f(D\cup\{a\})-f(D)$. Separating the subsets that contain $a$ gives
+\[
+       R_{b+1}(f,P\cup\{a\})=R_{b+1}(f,P)+R_b(\Delta_a f,P).
+\]
+Since $|\Delta_a f|\le2$, induction on $|P|$ bounds the right side in absolute value by
+\[
+    2^{b+1}\binom{|P|}{b+1}+2\cdot2^b\binom{|P|}b
+        =2^{b+1}\binom{|P|+1}{b+1}.
+\]
+In particular $R_{b+1}(f,P)=0$ when $|P|=b$. In this case $R_b(f,P)$ is just the difference indexed by $S=P$. For $f(D)=(-1)^{|D|}$ all its $2^b$ summands equal $(-1)^b$.
+\end{proof}
+
+Apply the lemma to $D\mapsto f(v,D)$ with $b=b_0$. The truncated sum is $\sum_{S\subseteq P,\,|S|<b_0}g_S(r)$ and equals the test whenever $|P|<b_0$.
+
+We have $\sum_{\ell\in\mathcal J}\frac1{\ell-1}\le2V$ for large $x$ by \cite[Theorem~6.10]{Dusart}. Thus
+\[
+          \sum_{|S|=j}\frac1{\varphi(d_S)}
+             \le\frac1{j!}\left(\sum_{\ell\in\mathcal J}\frac1{\ell-1}\right)^j
+             \le\frac{(2V)^j}{j!}.
+\]
+Under either $\mathcal M_m$ or the arithmetic measure restricted by $m\mid I(q)$, the integral of $\binom{|P|}{b_0}$ is $O(\frac{(2V)^{b_0}}{b_0!})$. Indeed expand the binomial coefficient over subsets of size $b_0$ and use the bound $2h_m$ in \eqref{eq:density} and Lemma~\ref{lem:moments} with $g=1$. By \eqref{eq:tail} the discarded terms cost
+\[
+           \ll\frac{(4V)^{b_0}}{b_0!}
+               \le\left(\frac{4eV}{b_0}\right)^{b_0}\ll e^{-2V}.
+\]
+For the retained terms apply \eqref{eq:moments} to $2^{-|S|}g_S$ and sum. The total error is $O(e^{-cV^2}\sum_{j<b_0}\frac{(4V)^j}{j!})=O(e^{-2V})$. We have proved
+\begin{equation}\label{eq:reconstructed}
+        \E_x[f(W(q))\one_{m\mid I(q)}]
+                =\mathcal M_m(f(W))+O(e^{-2V}).
+\end{equation}
+
+\subsection{Averaging the remaining character}
+It remains to remove the second term in \eqref{eq:density} for a function of $W$. Assume there is a retained character. Apart from the primes dividing $2m$, the cyclotomic factors of the group for $L_{S_*}$ are direct factors by Lemma~\ref{lem:degree}. At a prime $\ell\nmid 2m$ every real character modulo $\ell^j$ factors through $\ell$, since the kernel of reduction has odd order. Let $d_0$ be the product of the primes away from $2m$ at which the character is nontrivial, including those in $S_*$.
+
+At any such $\ell$, condition on the recorded exponent. If it is positive the character is one. At exponent zero its mean is $-\frac1{\ell-2}$, since the sum over the nonidentity residues is $-1$. The mean of the absolute values of these conditional means is
+\[
+       \frac1{\ell-1}+\frac{\ell-2}{\ell-1}\frac1{\ell-2}
+                         =\frac2{\ell-1}.
+\]
+The weight $h_m(r)$ is independent of all these coordinates. After fixing the other residues, the function $f$ depends only on their recorded exponents. Conditioning on these exponents and using independence gives
+\begin{equation}\label{eq:averaged}
+    \left|\mathcal M_m(f(W))-\E_r[f(W)h_m(r)]\right|
+          \le\frac1{[E_m:\Q]}\prod_{\ell\mid d_0}\frac2{\ell-1}
+          \ll\frac1{[E_m:\Q]\sqrt{d_0}}.
+\end{equation}
+For the last bound use $\ell-1\ge2\sqrt\ell$ for $\ell\ge7$.
+
+We now exclude $d_0\le T$. Put
+\[
+          n_0=d_0\prod_{\substack{\ell\mid 2m\\\ell\mid R}}\ell^{J_\ell}.
+\]
+Then $m\mid n_0$ and $\log n_0\ll\log^2(2T)$ since there are $O(\log(2T))$ primes in the last product and $\ell^{J_\ell}\le T\ell^2$. The character factors through $E_m(\zeta_{n_0})/K_m$. For odd $m$ it even factors through $\Q(\zeta_{n_0})/K_m$ because it is real and the remaining radical subgroup has odd order. Denote the resulting upper field by $L$.
+
+The primitive character is unchanged on descent, so $\beta$ is a zero of $\zeta_L$ by \cite[(2.14)]{TZ}. Both choices of $L$ are Galois over $\Q$. For $L=\Q$ there is no such zero, by the alternating series for the Riemann zeta function on the real interval $(0,1)$. Otherwise
+\[
+      [L:\Q]\le m n_0,\qquad
+                 |D_L|^{\frac1{[L:\Q]}}\le 2\varphi(n_0)n_0 m.
+\]
+For the cyclotomic field the derivative argument above suffices. In the other case $u=2$, and \cite[Proposition~9]{Sgobba} applies with ground field $\Q$, rank one and the group generated by $2$, supported only at two. By \cite[(7) and Proposition~7]{Sgobba}, with ground field $\Q$, a real zero satisfies
+\[
+           (1-\beta)^{-1}\ll
+              \log |D_L|+|D_L|^{\frac1{[L:\Q]}}
+                \le \exp\big(O(\log^2(2T))\big).
+\]
+Outside the interval in (7) the logarithmic term alone suffices. Since $\log T=(8N+16)\log V$ and $\log x\gg e^V$, this contradicts \eqref{eq:close} for all sufficiently large $x$.
+
+Thus a retained character has $d_0>T$. Equations \eqref{eq:coupling}, \eqref{eq:reconstructed} and \eqref{eq:averaged} give \eqref{eq:onem}. To finish the proof of Theorem~\ref{thm:strong}, apply \eqref{eq:onem} to $\frac{f_m}{\tau(m)}$ from Lemma~\ref{lem:inversion}. The total additional error is
+\[
+       \ll \frac1{\sqrt T}\sum_{m\le T}\frac{\tau(m)}{m\varphi(m)}
+                  +e^{-V}\sum_{m\le T}\tau(m)
+       \ll V^{-N}.
+\]
+This proves the claimed estimate for every test of absolute value at most one, and hence for every event.

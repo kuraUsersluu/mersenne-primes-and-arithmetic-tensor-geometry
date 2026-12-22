@@ -1,0 +1,12 @@
+\subsection{Successive recovery of the exponents}\label{sec:symbols}
+For instance, for $D=\{4,5,6,7\}$ we have $G(D)=3937\equiv1\pmod4$. The relevant residue is
+\[
+    (1-3937)\bmod 256=160=2^5+2^7.
+\]
+The two nonzero digits show that the prime values come from $5$ and $7$.
+
+For arbitrary $D$ we can still read the exponents one by one. Let $\nu_2(n)$ denote the exponent of $2$ in a nonzero integer $n$. If $G(D)>1$, take $\sigma\in\{1,-1\}$ with $\sigma\equiv G(D)\pmod4$. Then
+\[
+    \nu_2(1-\sigma G(D))=\min\hits(D).
+\]
+Indeed, in the expansion of $1-\prod_{p\in\hits(D)}(1-2^p)$ the smallest power of two occurs once. All other powers have strictly larger exponents. If the least exponent is $p$, divide $G(D)$ by $M_p$, choose the sign again from the new residue modulo four and repeat until the product is one. This procedure also applies to the product in Theorem~\ref{thm:interval}.

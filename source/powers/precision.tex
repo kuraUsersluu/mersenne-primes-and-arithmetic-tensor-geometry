@@ -1,0 +1,73 @@
+\subsection{Optimal precisions for the count test}\label{sec:bits}
+We now allow the digits of the first seven sums to be read in any order, subject to reading from the least significant digit upwards within each sum.
+
+\begin{proposition}\label{prop:bits}
+Let a multiset of $203\,273\,679$ powers of two have $z$ ones. Give the residue $z\bmod36$ and a bound $z\le U$. The least worst-case cost of deciding $z=31$ is as follows. Each row gives the orders and the number of bits at each order in a minimizing fixed allocation.
+\begin{center}
+\begin{tabular}{@{}clllr@{}}
+\toprule
+$h$& Range of $U$ & Orders & Bits & Total\\
+\midrule
+$25$ & $31+9\cdot2^{24}\le U<31+9\cdot2^{25}$ & $3,4,5,6,7$ & $15,19,22,24,25$ & $105$\\
+$24$ & $31+9\cdot2^{23}\le U<31+9\cdot2^{24}$ & $2,4,5,6,7$ & $10,18,21,23,24$ & $96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case the minimizing allocation fixed in advance is unique. If the allocation may depend on the initial residue, uniqueness holds on the branch $z\equiv31\pmod{36}$. On every other branch the decision is already negative. There is one multiset with $31$ ones on which every optimal adaptive procedure uses the displayed allocation for its row. The same multiset works for both rows and all the indicated bounds $U$.
+\end{proposition}
+
+\begin{proof}
+Since $31+12\cdot2^{24}=201\,326\,623<203\,273\,679$, Theorem~\ref{thm:adaptive-bits} applies to both rows. The four largest orders sum to $22$. For $h=25$ add order three, and for $h=24$ add order two. The costs in \eqref{eq:minimum} are
+\begin{align*}
+      25+2(18+12+7+3)&=105,\\
+      24+2(17+11+6+2)&=96 .
+\end{align*}
+Theorem~\ref{thm:minimum} gives the allocations and their uniqueness. On the common input of Theorem~\ref{thm:adaptive-bits}, every correct procedure reaches the minimum or exceeds it. A procedure with optimal worst-case cost must attain equality there, so uniqueness applies to its final precisions.
+\end{proof}
+
+The trivial bound $U=203\,273\,679$ gives the first line. To obtain the test using $96$ bits, we replace $X^3$ in the proof of Corollary~\ref{cor:five} by $X^2(15X+16)$. The coefficients $15,16$ cancel the term of degree three, since $15\cdot1024=16\cdot960$. This gives
+\begin{align*}
+    X^2(15X+16)\prod_{j=1}^4(X-2^j)
+       &=15X^7-434X^6+3720X^5\\
+       &\hspace{1em}{}-9920X^4+16\,384X^2 .
+\end{align*}
+The value at one is $9765$. For $X=2^r$ with $r\geq5$ the product on the left is divisible by $2^{2r+4+10}$, hence by $2^{24}$. In particular the sum of the polynomial over the multiset is $9765z$ modulo $2^{24}$. Since $9765$ is odd, if $z<31+9\cdot2^{24}$ and $z\equiv31\pmod{36}$, the condition $z=31$ is equivalent to
+\begin{equation}\label{eq:bits}
+    15C_7+3720C_5+16\,384C_2\equiv302\,715+434C_6+9920C_4
+                  \pmod{2^{24}} .
+\end{equation}
+
+\begin{corollary}\label{cor:bits}
+For the Mersenne numbers indexed by the prime exponents in \eqref{eq:primes}, $Z_4=31$ if and only if $Z_4\equiv31\pmod{36}$ and \eqref{eq:bits} holds. All five sums use the full set $D$.
+\end{corollary}
+
+\begin{proof}
+We verify the required upper bound on $Z_4$ by counting prime exponents $p$ with a proper divisor of $M_p$ of the form $kp+1$. Enumerate the primes $2^{16}<p<2^{32}$ by sieving out the multiples of primes below $2^{16}$. For each $p$, take the even integers $2\leq k\leq8192$ in increasing order and put $q=kp+1$. Count $p$ once and pass to the next prime as soon as
+\[
+                          2^p\equiv1\pmod q .
+\]
+Here $1<q<2^{45}<M_p$, so each success certifies a composite value. We can skip $q$ unless $q\equiv\pm1\pmod8$ and no odd prime up to $47$ divides $q$. Indeed each prime divisor $\ell$ of a successful $q$ has $2$ of order $p$ modulo $\ell$. Thus $\ell>p$ and $2\equiv (2^{\frac{p+1}2})^2\pmod\ell$, giving $\ell\equiv\pm1\pmod8$ by the supplementary law of quadratic reciprocity. The same two residue classes are closed under multiplication, so they contain $q$.
+
+The calculation uses only residues. For each $q$ start with $r=1$, read the binary digits $b$ of $p$ from left to right and replace $r$ by the least nonnegative residue of $2^br^2$ modulo $q$. After reading a prefix of value $e$, we have $r\equiv2^e\pmod q$. The following counts allow a check in separate ranges.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range of $p$ & Primes $p$ & With a proper divisor found\\
+\midrule
+$[2^{16},2^{28})$ & $14\,624\,301$ & $4\,339\,476$\\
+$[2^{28},2^{29})$ & $13\,561\,907$ & $3\,818\,470$\\
+$[2^{29},2^{30})$ & $26\,207\,278$ & $7\,199\,498$\\
+$[2^{30},2^{31})$ & $50\,697\,537$ & $13\,607\,144$\\
+$[2^{31},2^{32})$ & $98\,182\,656$ & $25\,743\,387$\\
+\midrule
+Total & $203\,273\,679$ & $54\,707\,975$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently
+\[
+      Z_4\leq203\,273\,679-54\,707\,975
+                  =148\,565\,704<9\cdot2^{24}.
+\]
+This proves the assertion by \eqref{eq:bits}.
+\end{proof}

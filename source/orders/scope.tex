@@ -1,0 +1,47 @@
+\section{The remaining condition for prime order}\label{sec:scope}
+
+Take $u=2$, $z=\log x$ and restrict to primes $2<q\le x$ whose order has no prime divisor up to $z$. For every fixed $A>1$, Corollary~\ref{thm:larger} with $\mathcal D=\{0\}$ gives
+\begin{equation}\label{eq:sifted}
+ \#\{2<q\le x:\mathbf v_z(\ord_q(2))=0,\ T(q)=\varnothing\}
+             =\left(\frac{C_2}{A}+o(1)\right)
+                         \frac{x}{\log x\log\log x}.
+\end{equation}
+If the order is prime and larger than $z^A$, every member $\ell$ of $T(q)$ divides the index $\frac{q-1}{\ord_q(2)}$. Thus $2^{(q-1)/\ell}\equiv1\bmod q$ for every such $\ell$. Orders at most $z^A$ account for $O(z^{2A})$ primes by the divisor count in the proof of Corollary~\ref{cor:few}.
+
+Let $E_A(x)$ count primes in the same restriction $\mathbf v_z(\ord_q(2))=0$ for which $T(q)\ne\varnothing$ and the last congruence holds for every $\ell\in T(q)$. We have proved the bound
+\[
+      M(x)\le\left(\frac{C_2}{A}+o(1)\right)
+                         \frac{x}{\log x\log\log x}
+                      +E_A(x).
+\]
+In particular $E_A(x)=o(\frac{x}{\log x\log\log x})$ for each fixed $A>1$ would imply an upper bound of smaller order than \eqref{eq:prime}, by taking $A$ arbitrarily large after the limit in $x$. Even a saving of a fixed proportion of the mass with $T(q)\ne\varnothing$ for one $A$ would lower the constant in \eqref{eq:prime}.
+
+The obstruction to repeating the argument of Lemma~\ref{lem:index} occurs already at one $\ell>\log x$. In the estimate for $\Q(\zeta_\ell,2^{\frac1\ell})$ over $K_\ell=\Q(\zeta_\ell)$ the base field has degree $d=[K_\ell:\Q]=\ell-1$. The factor $d^d$ in the Chebotarev threshold has logarithm $(\ell-1)\log(\ell-1)$, which exceeds every fixed multiple of $\log x$ for large $x$. Recording just $\ell\mid q-1$ uses an abelian extension over $\Q$ and costs only $\log\ell$ in the logarithm of the conductor. Corollary~\ref{thm:larger} therefore measures the available primes $\ell$ accurately while leaving their power residue conditions to be estimated. An average estimate over $\ell$ for those conditions would suffice, since $E_A(x)$ is bounded by the sum of the individual counts with $\ell\in T(q)$.
+
+\subsection{A sufficient estimate with the larger primes retained}
+More generally, a comparison for a decreasing condition on order exponents can use a weaker restriction at each exceptional prime. The following finite observation gives the precise restriction. It is useful when the desired probability is much smaller than an available absolute error.
+
+\begin{proposition}\label{prop:exception}
+On a finite set of primes $q$ at which $u$ is a unit, use any probability measure. Take a finite list of distinct primes in increasing order and choose a subset $I$ of these coordinates. Write $a_\ell=v_\ell(q-1)$ and $b_\ell=v_\ell(\ord_q(u))$ on the list. On $I$ replace both exponents by $\one_{\ell\mid q-1}$, keeping the other coordinates unchanged, to obtain $a',b'$. For $\ell\in I$ put $c^{(\ell)}_s=\one_{s\mid q-1}$ at $s\in I$ with $s>\ell$ and zero elsewhere. Suppose that for every input $q,a,b$ we have $|F(q,a,b)|\le\one_{\mathcal D}(b)$ for a decreasing set $\mathcal D$. Then
+\begin{align*}
+ &\left|\E F(q,a,b)-\E F(q,a',b')\right|\\
+ &\quad\le 2\sum_{\ell\in I}\Pr\left(
+ c^{(\ell)}\in\mathcal D,\quad
+ \ell^2\mid q-1\ \text{or}\
+ \left(\ell\mid q-1,\ u^{(q-1)/\ell}\equiv1\bmod q\right)\right),
+\end{align*}
+where membership in $\mathcal D$ is required for both alternatives.
+\end{proposition}
+\begin{proof}
+If a test changes, take the largest $\ell$ at which the pair changes. Above it $c^{(\ell)}$ agrees on $I$ with both order vectors. Elsewhere it is zero. Thus $c^{(\ell)}\le b,b'$ and one of $b,b'$ lies in $\mathcal D$. Since $0\le b_\ell\le a_\ell$, a change requires $a_\ell\ge2$ or $a_\ell=1$, $b_\ell=0$. In the second case $\ord_q(u)$ divides $q-1$ and is prime to $\ell$, hence divides $\frac{q-1}\ell$. Bounding the difference by two and summing gives the result.
+\end{proof}
+
+The cost of the weaker restriction is explicit in the independent model. Take a nonempty $\mathcal D$ and suppose the coordinates in $I$ form a terminal interval of the list. Let $\mathcal C_\ell$ be the indicator vectors above $\ell$ which belong to $\mathcal D$ when extended by zeros and put $U_s=\one_{A_s>0}$. For every $\ell\in I$,
+\begin{equation}\label{eq:erase}
+       \Pr\big((U_s)_{s>\ell}\in\mathcal C_\ell\big)
+           \ll \log(2\ell)\Pr\big((B_s)_s\in\mathcal D\big).
+\end{equation}
+Indeed conditioning on $\mathcal C_\ell$ can only decrease each probability $\Pr(U_s=1)$, since after fixing all other bits the allowed values are either none, zero alone or both. The conditional chance of any $A_s\ge2$ above $\ell$ is therefore at most $\sum_{s>\ell}\frac1{s(s-1)}\le\frac1\ell$. Here $A_s$ given $U_s$ is independent of the other bits. Otherwise $B_s\le U_s$ above $\ell$. Imposing zero order exponents on the remaining coordinates costs an independent factor $\prod_{s\le\ell}\Pr(B_s=0)\gg\frac1{\log(2\ell)}$ by \eqref{eq:empty}. This proves \eqref{eq:erase}. In particular an upper bound for each arithmetic event in the proposition by a constant times $\frac{\Pr((U_s)_{s>\ell}\in\mathcal C_\ell)}{\ell(\ell-1)}$ would cost only $O(\sum_{\ell\in I}\frac{\log(2\ell)}{\ell(\ell-1)})$ relative to the model probability.
+
+\subsection{Prime values at a specified exponent}
+There is a second distinction for the distribution of Mersenne primes. The sum in \eqref{eq:divisors} counts a prime divisor $q$ with weight $\frac1q$, whereas the primality of $2^p-1$ depends on the absence of every proper prime divisor. Even one divisor just above $p$ at each exponent in a short range could have a small reciprocal sum. For example, the bound $\frac1q\le\frac1{2p+1}$ for one divisor at each $Y<p\le2Y$ gives a total of only $O(\frac1{\log Y})$. The estimate \eqref{eq:divisors} permits this size of contribution. To count prime values by exclusion one needs to control the exponents hit by the divisors, including overlaps for distinct $q$. The estimate in \paperref{candidates}{eq:hughes} allows one to treat a specified range of candidate divisors with a weight retaining the size of $p$, as in \paperref{residues}{thm:exclusion}. An exact criterion over a full exponent interval is given in \paperref{products}{thm:interval}.

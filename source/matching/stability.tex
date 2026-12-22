@@ -1,0 +1,138 @@
+\section{The exponential rate and near equality}\label{sec:stability}
+
+We continue with a single price vector and the laws $\pi,\nu$ of \eqref{eq:gap}. Throughout the section set
+\[
+ u=\eta\log N,\quad C=\eta H,\quad F=\log\cosh(\frac{u}{2}),\quad
+ U_i(e)=\min\left(\eta\log\frac1{\pi_i(v_i(e))},u\right).
+\]
+Thus $0\leq C\leq u$. Write $X=\sum_{\rm left}w_iU_i$ and $Y=\sum_{\rm right}w_iU_i$. By \eqref{eq:direction},
+\begin{equation}\label{eq:truncation}
+ X+Y\leq C,\qquad
+ M:=C-\E_\pi(X+Y)\leq\frac{\eta}{\ee}.
+\end{equation}
+Indeed, $\E_\pi Q_\pi=H$ and at any layer there are at most $N$ prefix probabilities. Each truncated probability $p<\frac{1}{N}$ contributes $\eta p\log(\frac{1}{Np})\leq\frac{\eta}{\ee N}$ to the mean error.
+
+\begin{proposition}\label{prop:stability}
+Uniformly for $u$ in a compact subinterval of $(0,\infty)$,
+\begin{equation}\label{eq:stability}
+ G\leq F-\frac F{2u}\max\left(u|s-\tfrac12|,\ |C-\frac{u}{2}|\right)+O(\eta).
+\end{equation}
+In particular $G\geq1$ implies $\log N\geq LR-O(1)$.
+\end{proposition}
+
+We need an estimate that respects the order of the prefixes. On one side the prefixes form a rooted tree. A node at level $i-1$ has as its children all extensions by the $i$th label. The root has level zero. For a function $Z$ of the final prefix on this side define
+\[
+ V(Z)=\max_\sigma\left(-\E_\sigma Z-\sum_iw_i\KL(\sigma_i\Vert\pi_i)\right),
+\]
+where $\sigma$ runs through laws on the leaves and the sum is restricted to this side.
+
+\begin{lemma}\label{lem:tree}
+Suppose that below each node at level $i-1$ the oscillation of $Z$ is at most $ud_i$. If $Z\in[l,l+D]$ with $D>0$ and $p=\frac{\E_\pi Z-l}{D}$, then
+\begin{equation}\label{eq:tree}
+ V(Z)\leq-l+\frac D u\log(1-p+p\ee^{-u}).
+\end{equation}
+For constant $Z$, $V(Z)=-Z$.
+\end{lemma}
+\begin{proof}
+Factoring each prefix probability into conditional probabilities shows that the relative entropy of the choice at step $i$ has total weight $\sum_{j\geq i}w_j=d_i$. With leaf value $V_m=-Z$, successive applications of \eqref{eq:gibbs} yield
+\[
+ V_{i-1}=d_i\log\E_\pi(\exp(\frac{V_i}{d_i})\mid v_{i-1}).
+\]
+Here $V_i$ is the optimized value from level $i$ inwards. The root value is $V(Z)$. Decreasing $d_i$ in this recursion can only raise the value, since it decreases a nonnegative penalty.
+
+At a fixed mean the right side of \eqref{eq:tree} increases under enlarging the interval. To see this, rewrite it as
+\[
+ -\E_\pi Z+\frac D u\Psi(p),\qquad
+ \Psi(p)=up+\log(1-p+p\ee^{-u}).
+\]
+The function $\Psi$ is concave and vanishes at both endpoints. Increasing the upper endpoint to $l+D'$ replaces $p$ by $\frac{pD}{D'}$ and $D'\Psi(\frac{pD}{D'})\geq D\Psi(p)$. Lowering the other endpoint uses the same argument for $1-p$.
+
+Induct from the leaves. At a node with actual range $[l_*,l_*+D_*]$, the case $D_*=0$ is immediate. Otherwise decrease $d_i$ to $\frac{D_*}{u}$, enlarge each child bound to this range, and write $p_i=\frac{\E_\pi(Z\mid v_i)-l_*}{D_*}$. The recursion gives
+\[
+ V_{i-1}\leq-l_*+\frac{D_*}u
+ \log\E_\pi(1-p_i+p_i\ee^{-u}\mid v_{i-1}).
+\]
+The conditional mean of $p_i$ is the corresponding parent parameter. Enlarge the range at the root once more to obtain \eqref{eq:tree}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stability}]
+The possible left contributions to the equality $X+Y=C$ lie in
+\[
+ I=[0,su]\cap[C-(1-s)u,C]=[l,l+D].
+\]
+Its length is $D=\frac{u}{2}-\Delta$, where $\Delta=\max(u|s-\tfrac12|,|C-\frac{u}{2}|)$. Project $X$ to $I$ and $Y$ to $C-I$, obtaining $X',Y'$. By $X+Y\leq C$, these projections only increase their arguments, and $X'+Y'\leq C$. Thus
+\begin{equation}\label{eq:projection}
+ 0\leq \E_\pi(X'-X+Y'-Y)\leq M .
+\end{equation}
+The oscillation hypotheses of Lemma~\ref{lem:tree} hold because the unseen weights sum to $d_i$ and projection is $1$-Lipschitz.
+
+For brevity in this proof write $c_u=\frac{2\tanh(\frac{u}{2})}{u}$, $k_u=\frac{2F}{u}$. In the two bounds \eqref{eq:tree}, use the tangent of $\Psi$ at $\frac12$. Its value is $F$ and its derivative is $u(1-c_u)$. The sum of the two mean parameters minus one is $\frac{\E_\pi(X'+Y')-C}{D}$. Hence
+\begin{equation}\label{eq:pair}
+ C+V_{\rm left}(X')+V_{\rm right}(Y')
+ \leq \frac{2D}u F+c_u(C-\E_\pi(X'+Y'))
+ \leq F-k_u\Delta+M .
+\end{equation}
+For $D=0$ the projections are constants with sum $C$. Applying \eqref{eq:gap} and then optimizing the two laws separately gives
+\begin{equation}\label{eq:projected}
+ G\leq F-k_u\Delta+M+\E_\nu(X'-X+Y'-Y).
+\end{equation}
+
+To pass from $\pi$ in \eqref{eq:projection} to $\nu$ in \eqref{eq:projected}, retain the relative entropy discarded by separate optimization at each layer. Define
+\[
+ r_i=\frac{\pi_i\ee^{-U_i}}{\E_\pi \ee^{-U_i}},\qquad
+ \Sigma=\sum_iw_i\KL(\nu_i\Vert r_i),\qquad
+ p=\frac{\E_\pi(X+Y)}u .
+\]
+Formula~\eqref{eq:gibbs}, the endpoint chord of $\ee^{-U_i}$ and concavity of the logarithm give
+\begin{equation}\label{eq:independent}
+ \begin{aligned}
+ G&\leq C+\sum_iw_i\log\E_\pi\ee^{-U_i}-\Sigma\\
+ &\leq C+\log(1-(1-\ee^{-u})p)-\Sigma\\
+ &\leq F+(1-c_u)\Delta+c_u M-\Sigma.
+ \end{aligned}
+\end{equation}
+The last line uses the tangent at $p=\frac12$ and $up=C-M$.
+
+On the left put
+\[
+ P_i=\left(l-\sum_{j\leq i}w_jU_j-u d_{i+1}\right)_+,\qquad
+ B_i=\frac{P_i-P_{i-1}}{uw_i}.
+\]
+We have $P_0=0$, $P_m=X'-X$, and $B_i$ is a function of $v_i$ in $[0,1]$. On the right use the lower endpoint $C-l-D$ in place of $l$. Then $X'-X+Y'-Y=u\sum_iw_iB_i$. For $t>0$, \eqref{eq:gibbs} gives
+\[
+ t\E_{\nu_i}B_i
+ \leq\KL(\nu_i\Vert r_i)+\log\E_{r_i}\ee^{tB_i}
+ \leq\KL(\nu_i\Vert r_i)+(\ee^t-1)\ee^u\E_{\pi_i}B_i ,
+\]
+since $r_i\leq\ee^u\pi_i$. Multiply by $\frac{uw_i}{t}$ and sum. Equations~\eqref{eq:projected} and~\eqref{eq:projection} now give
+\[
+ G\leq F-k_u\Delta+\frac ut\Sigma+
+       \left(1+\frac{(\ee^t-1)\ee^u}t\right)M .
+\]
+Choose $\frac{u}{t}=\min(1,\frac{k_u}{2(1-c_u)})$ and add $\frac{u}{t}$ times \eqref{eq:independent}. The terms in $\Sigma$ cancel. Division by $1+\frac{u}{t}\leq2$ leaves a coefficient at most $-\frac{k_u}{4}$ on $\Delta$. This proves \eqref{eq:stability}. For $G\geq1$ we already have $u\geq C\geq1$ by \eqref{eq:gap}. When $u<L$, apply the bound on $[1,L]$ and use the positive minimum derivative of $\log\cosh(\frac{u}{2})$ there.
+\end{proof}
+
+\begin{corollary}\label{cor:polar}
+Suppose $G\geq1$ and $\log N=LR+O(1)$ as $R\to\infty$. Then
+\[
+ s=\tfrac12+O(\eta),\qquad C=\frac{L}{2}+O(\eta),\qquad \Sigma=O(\eta).
+\]
+Under $\pi$ the law of $(X,Y)$ tends to $\tfrac12\delta_{(0,\frac{L}{2})}+\tfrac12\delta_{(\frac{L}{2},0)}$. On each side the weighted mean absolute difference between $U_i$ and the corresponding endpoint value $0$ or $L$ tends to zero in expectation.
+\end{corollary}
+\begin{proof}
+The first assertions follow from \eqref{eq:stability} and~\eqref{eq:independent}. Put $u_i=\frac{U_i}{u}$, $p_i=\E_\pi u_i$. In \eqref{eq:independent} retain the errors in the chord bound and Jensen's inequality. The lower bounds on the second derivatives of $\exp(-uz)$ and $-\log(1-(1-\ee^{-u})z)$ on $[0,1]$, and $\log x-\log y\geq x-y$ for $0<y\leq x\leq1$, give
+\begin{equation}\label{eq:binary}
+ \begin{aligned}
+ &\frac{u^2\ee^{-u}}2\sum_iw_i\E_\pi u_i(1-u_i)
+ +\frac{(1-\ee^{-u})^2}2\sum_iw_i(p_i-p)^2\\
+ &\hspace{18mm}\leq C+\log(1-(1-\ee^{-u})p)-G=O(\eta).
+ \end{aligned}
+\end{equation}
+Here $p\to\frac12$. On a side of length $s_0$ put $Z=\frac{\sum_iw_i u_i}{s_0}$. The $u_i$ increase along each path, so $\E_\pi(u_i-u_j)^2\leq|p_i-p_j|$. Expanding the variance within the side gives
+\[
+ \E_\pi Z(1-Z)\leq
+ \frac1{s_0}\sum_iw_i\E_\pi u_i(1-u_i)
+ +\frac1{2s_0^2}\sum_{i,j}w_iw_j|p_i-p_j|=o(1).
+\]
+Thus $Z$ is within $o(1)$ in mean of $\one_{\{Z\geq\frac{1}{2}\}}$, whose expectation tends to $\frac12$. Its mean distance from this indicator equals the mean of the individual distances with weights $\frac{w_i}{s_0}$. By \eqref{eq:truncation} the two indicators are opposite with probability tending to one.
+\end{proof}

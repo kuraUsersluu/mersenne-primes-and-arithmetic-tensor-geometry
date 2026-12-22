@@ -1,0 +1,78 @@
+\section{Splitting at equality in one projected rank}\label{sec:split}
+
+Eliminating a basis on $S$ recovers a diagonal on the complement. The next theorem gives a diagonal on $S$ as well. This direction requires a change in the output functionals.
+
+\begin{theorem}\label{thm:split}
+Suppose \eqref{eq:triple} holds with $r=c(M)$. If $S\subseteq M$ and $p_Z(S)=c(S)$, both $A_S$ and $A_{M\setminus S}$ attain their bounds. The same conclusion holds with $X$ or $Y$ in place of $Z$.
+\end{theorem}
+
+The proof reduces to a smaller product while preserving the third rank on $S$. We first give the reduction in the case where eliminating columns on the complement of $S$ would lose too many indices.
+
+\begin{lemma}\label{lem:maximal}
+Suppose $r=c(M)$. Let $U\subsetneq M$ satisfy $p_Z(U)=c(U)$ and
+\[
+               p_Z(T)>c(T)\qquad(U\subsetneq T\subsetneq M).
+\]
+Write $H=M\setminus U$ and assume
+\begin{equation}\label{eq:strict}
+             p_X(R),p_Y(R)>c(R)
+                  \qquad(\varnothing\ne R\subseteq H).
+\end{equation}
+Then $A_U$ admits a diagonal of size $c(U)$ whose third list lies in the span of the original third list projected to $A_U$.
+\end{lemma}
+
+\begin{proof}
+Put $q=c(H)$ and $V=\ker Z_U$. Then
+\[
+            \dim_K V=r-c(U)=q .
+\]
+We first count the columns that meet $H$. Let $x_i$ be one such column and set $R=H\cap\supp x_i$. For $b\in K^r$ and $d\in V$, only the factors in $R$ can contribute to
+\begin{equation}\label{eq:detect}
+              T_R(x_i,Yb,Zd)=T_M(x_i,Yb,Zd)=b_i d_i.
+\end{equation}
+Projecting $Z_{U\cup R}(K^r)$ onto the $U$ coordinates gives a surjection onto $Z_U(K^r)$. Its kernel is identified with $Z_R(V)$. Consequently
+\[
+           \dim_K Z_R(V)=p_Z(U\cup R)-p_Z(U)\ge c(R),
+\]
+with strict inequality if $R\ne H$. On $A_R$ the pairing with $x_i$ fixed is nondegenerate. Its restriction to $Y_R(K^r)$ and $Z_R(V)$ has rank at most one by \eqref{eq:detect}. Using \eqref{eq:strict} and the dimension argument of Lemma~\ref{lem:pairing}, we obtain
+\[
+  2c(R)+1\le p_Y(R)+\dim_K Z_R(V)
+                   \le\dim_K A_R+1\le2c(R)+1.
+\]
+Thus $R=H$, $p_Y(H)=q+1$ and the restricted pairing has rank one. In particular some $d\in V$ has $d_i\ne0$. By \eqref{eq:detect},
+\[
+                        b\in\ker Y_H\quad\Longrightarrow\quad b_i=0.
+\]
+Taking $b=e_i$ shows that $y_i$ meets $H$ as well. Interchanging $X$ and $Y$ gives a common set $J$ of indices meeting $H$ in these two lists. This set is nonempty by \eqref{eq:strict}. Write $I$ for its complement among the $r$ indices. The columns of $Y$ on $I$ vanish on $H$, and every vector of $\ker Y_H$ vanishes on $J$. Hence
+\begin{equation}\label{eq:indices}
+         \ker Y_H=\langle e_i:i\in I\rangle,\qquad
+         |J|=q+1,\qquad |I|=c(U)-1 .
+\end{equation}
+
+We now supply the missing entry on $U$. There exist $i,j,k\in J$ with
+\[
+                       v=T_U(x_i,y_j,z_k)\ne0.
+\]
+Otherwise $T_H$ on the columns in $J$ would give a diagonal of size $q+1$ on $A_H$, contradicting Theorem~\ref{thm:upper}. The indices $i,j,k$ need not coincide.
+
+Project all the following columns to $U$. Keep the first and second columns on $I$ and replace each third column there by
+\[
+              z'_\ell=z_\ell-\frac{T_U(x_i,y_j,z_\ell)}{v}z_k
+                             \qquad(\ell\in I).
+\]
+Append a new index $\ast$ with columns $v^{-1}x_i,y_j,z_k$. The entry at $(\ast,\ast,\ast)$ is one. The choice of $z'_\ell$ makes
+\[
+        T_U(v^{-1}x_i,y_j,z'_\ell)
+          =v^{-1}\left(T_U(x_i,y_j,z_\ell)
+                 -\frac{T_U(x_i,y_j,z_\ell)}v v\right)=0.
+\]
+Every other entry contains an old first or second column, which vanishes on $H$. Expand the correction in that entry and evaluate on $M$. The term involving $z_k$ in a correction is zero since $k\in J$ and at least one input index lies in $I$. The remaining term retains its original diagonal value, with mixed terms zero. This gives the claimed diagonal of size $|I|+1=c(U)$. The third columns all belong to the required projected span.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+Lemma~\ref{lem:eliminate} applied to $Z$ gives size $r-c(S)=c(M\setminus S)$ on the complement. To obtain the result on $S$, take a smallest subset of $M$ containing $S$ that admits a diagonal of its own bound with third rank $c(S)$ on $S$. Such a subset exists by hypothesis. For this part of the proof denote the chosen set again by $M$ and use the chosen diagonal.
+
+Suppose $S\subsetneq M$. For any nonempty $R\subseteq M\setminus S$, equality $p_X(R)=c(R)$ would give a diagonal of size $c(M\setminus R)$ on the complement of $R$ by Lemma~\ref{lem:eliminate}. Its third rank on $S$ would be at most the old rank $c(S)$ and at least $c(S)$ by Proposition~\ref{prop:support}. This contradicts minimality. The same argument applies to $p_Y(R)$.
+
+Take $U$ maximal among proper subsets containing $S$ with $p_Z(U)=c(U)$. The two strict inequalities just proved apply on $M\setminus U$. Lemma~\ref{lem:maximal} gives a diagonal on $U$ attaining its bound. The inclusion of the third list in the projected span again keeps its rank on $S$ at most $c(S)$, hence equal to $c(S)$. This contradicts minimality and proves $M=S$ for the chosen subset. Symmetry gives the remaining assertions.
+\end{proof}

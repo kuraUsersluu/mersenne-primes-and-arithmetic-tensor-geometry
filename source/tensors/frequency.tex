@@ -1,0 +1,68 @@
+\section{Fixed restrictions over the complex numbers}\label{sec:frequency}
+
+Use the family $B(c)$ of Section~\ref{sec:family}. For a tensor-valued function $Z$ on $G$ use the Fourier convention
+\[
+ \widehat Z(u)=\frac1{|G|}\sum_{c\in G}u(c)Z(c),\qquad
+ Z(c)=\sum_{u\in\widehat G}\overline{u(c)}\,\widehat Z(u).
+\]
+For $d\ge1$ the relevant sets of ordered tuples are
+\begin{equation}\label{eq:tuples}
+ S_{d,u}=\{(\chi_1,\ldots,\chi_d)\in\mathcal X^d:
+                              \chi_1+\cdots+\chi_d=u\}.
+\end{equation}
+The support of $u$ is the set of coordinates at which its component is nonprincipal. A frequency with support of size $j$ requires at least $j$ factors.
+
+\begin{theorem}\label{thm:freq}
+Let $d\ge1$ and let $Z$ take values in a fixed tensor product of three finite-dimensional complex spaces. There is a fixed complex restriction of $B(c)^{\otimes d}$ to $Z(c)$ for all $c\in G$ if and only if
+\begin{equation}\label{eq:freq}
+               \rank_\C\widehat Z(u)\le |S_{d,u}|\qquad(u\in\widehat G).
+\end{equation}
+Here rank is the minimum number of simple tensors in a sum. If we allow a sequence of fixed restrictions converging to $Z(c)$ for every $c$, the criterion holds with rank replaced by border rank, the least rank bound for a sequence converging to the tensor.
+\end{theorem}
+
+\begin{proof}
+For $\boldsymbol\chi=(\chi_1,\ldots,\chi_d)$ write
+$v_{\boldsymbol\chi}^{(i)}=\bigotimes_{j=1}^d v_{\chi_j}^{(i)}$.
+The $u$ coefficient of \eqref{eq:expansion} raised to the $d$th tensor power is
+\begin{equation}\label{eq:frequency-input}
+ \sum_{\boldsymbol\chi\in S_{d,u}}
+ \left(\prod_{j=1}^d m_{q(\chi_j)}^{-1}\right)
+    v_{\boldsymbol\chi}^{(1)}\otimes v_{\boldsymbol\chi}^{(2)}
+                      \otimes v_{\boldsymbol\chi}^{(3)} .
+\end{equation}
+Each term contributes at most one simple tensor after restriction. Conversely, assign the terms of a rank decomposition of $\widehat Z(u)$ to distinct tuples in $S_{d,u}$. Map their basis vectors to the specified factors, multiplying the first factors by $\prod_jm_{q(\chi_j)}$, and send unused vectors to zero. Each frequency uses a disjoint part of each basis. This gives three maps on the full tensor power. The limit assertion follows by continuity of the finite Fourier transform and its inverse, choosing approximations at the finitely many frequencies simultaneously.
+\end{proof}
+
+For $d=2$, counting first entries gives
+\begin{equation}\label{eq:paircount}
+ |S_{2,u}|=
+ \begin{cases}
+     R,& u=0,\\
+     m_q-2,&\supp u=\{q\},\\
+     2,&|\supp u|=2,\\
+     0,&|\supp u|>2 .
+ \end{cases}
+\end{equation}
+Indeed at zero the pairs are $(\chi,-\chi)$. On one coordinate the first entry can be any local character except $0,u$. On two coordinates the only choice is the ordering of the components of $u$.
+
+\begin{corollary}\label{cor:complex}
+For $m_q\ge2$ and nonnegative integers $t_q$ the tensor
+\begin{equation}\label{eq:local}
+            \bigoplus_q\one_{c(q)=0}D_{t_q}
+\end{equation}
+is obtainable by a fixed complex restriction of $B(c)^{\otimes2}$ exactly when $t_q\le m_q-2$ for each $q$. At these largest sizes one may add a constant summand $D_{|\mathcal C_X|}$, where $\mathcal C_X$ denotes the full set of coordinates. For the tensor
+\begin{equation}\label{eq:group}
+       Z(c)=\bigoplus_{p:\mathcal C(p)\ne\varnothing} A_p(c)D_{n_p}
+\end{equation}
+the exact condition is $0\le n_p\le\min_{q\in\mathcal C(p)}(m_q-2)$. Both bounds also hold for simultaneous limits.
+\end{corollary}
+
+\begin{proof}
+Write $\one_{c(q)=0}=m_q^{-1}\sum_{u\in\widehat G_q}\overline{u(c(q))}$. At each frequency supported on $\{q\}$ the rank in \eqref{eq:local} is $t_q$. At zero it is $\sum_q t_q\le R-|\mathcal C_X|$ under the stated bounds. A weighted diagonal has rank and border rank equal to its number of nonzero entries, since any matrix flattening has this rank. This proves the first assertion by \eqref{eq:paircount}. To obtain \eqref{eq:group} take $t_q=n_p$ on each $\mathcal C(p)$ and map corresponding axes of its blocks to the same axes in a single block. Necessity follows again at any frequency supported on a single $q\in\mathcal C(p)$.
+\end{proof}
+
+For \eqref{eq:group}, fix $c$ and absorb each nonzero $A_p(c)$ into a change of basis in the first factor. The remaining nonzero diagonal has size $\sum_{p:A_p(c)>0}n_p$. Thus
+\begin{equation}\label{eq:spectrum-H}
+ \ATG(Z(c))=\frac32\log_2\sum_{p:A_p(c)>0} n_p .
+\end{equation}
+In particular, for a common positive size $n$, $H(c)=\frac{2^{\frac23\ATG(Z(c))}}n$ with $2^{-\infty}=0$. The fixed maps producing $Z(c)$ are the same at every target, including those for which some blocks vanish. One copy has zero mean by \eqref{eq:expansion}. Any nonzero function of the form \eqref{eq:group} has a nonzero mean, so its exact realization requires at least two copies.

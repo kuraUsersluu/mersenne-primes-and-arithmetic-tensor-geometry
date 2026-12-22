@@ -1,0 +1,82 @@
+\section{Power sums at prescribed precisions}\label{sec:criterion}
+Fix an integer $q\geq2$. Consider a finite multiset of numbers $u$ drawn from
+\[
+   1,\ q,\ q^2,\ q^3,\ldots .
+\]
+Write $z$ for the multiplicity of one and $C_i=\sum_u u^i$ for the power sum of order $i$. In particular $C_0$ is the size of the multiset.
+
+Each order $i\geq1$ gives $z\equiv C_i\pmod{q^i}$. Several orders together can give more. For example,
+\[
+   C_2-qC_1=\sum_u u(u-q)\equiv (1-q)z\pmod{q^3}.
+\]
+Indeed the summand vanishes at $q$ and is divisible by $q^3$ at $q^r$ for $r\geq2$. Thus $C_2$ modulo $q^3$ and $C_1$ modulo $q^2$ recover $z$ modulo $q^3$. We give a criterion for all choices of orders and precisions. The application in Section~\ref{sec:mersenne} uses $q=2$ and $h=28$ to distinguish a proposed count of Mersenne primes from every other possible count in the same interval.
+
+\begin{theorem}\label{thm:criterion}
+Fix integers $m\geq0$ and $h\geq1$. For each $1\leq i\leq m$ suppose that $C_i$ is given modulo $q^{b_i}$, with $b_i$ a nonnegative integer. A missing order has $b_i=0$. An exact value may be assigned $b_i=h$.
+
+The following test decides whether these data determine $z$ modulo $q^h$ for every finite multiset. Start with target $h$ and inspect orders $j=m,m-1,\ldots,1$.
+\begin{enumerate}[(i)]
+\item If $b_j<h$, discard order $j$.
+\item If $b_j\geq h$, retain order $j$ and replace $h$ by $\max(0,h-j)$. For each remaining order $i<j$ replace $b_i$ by $\max(0,b_i-i)$.
+\end{enumerate}
+Recovery holds exactly when the target reaches zero. Otherwise, writing $h$ for the original target, there are two multisets of equal size with the prescribed agreements whose multiplicities of one differ by $q^{h-1}$. Their sums agree exactly at every order originally assigned $b_i\geq h$.
+\end{theorem}
+
+\begin{proof}
+For a multiset with $n_r$ copies of $q^r$, put
+\[
+   F(X)=\sum_{r\geq0}n_rX^r .
+\]
+The data and the quantity sought have the same form,
+\[
+   F(q^i)=C_i,\qquad F(1)=C_0,\qquad F(0)=z.
+\]
+For two multisets use the difference $H$ of their polynomials. Conversely, every $H\in\Z[X]$ is such a difference. A positive coefficient of $X^r$ gives that many copies of $q^r$ in the first multiset, and a negative coefficient gives its absolute value in the second.
+
+Suppose the test succeeds. We show by induction on the remaining number of orders that $q^{\min(b_i,h)}\mid H(q^i)$ at every remaining order implies $q^h\mid H(0)$. A zero target is immediate. A discarded order requires no information for the induction. If the highest order $j$ is retained, divide by $q^j-X$ to obtain
+\[
+   H(X)=H(q^j)+(q^j-X)L(X),\qquad L\in\Z[X].
+\]
+Since $q^h\mid H(q^j)$, the new target for $L(0)$ is $\max(0,h-j)$. For $i<j$,
+\begin{equation}\label{eq:divide}
+   H(q^i)-H(q^j)=q^i(q^{j-i}-1)L(q^i).
+\end{equation}
+The factor $q^{j-i}-1$ is a unit modulo every power of $q$. Consequently $L(q^i)$ is divisible by $q^{\max(0,\min(b_i,h)-i)}$. This supplies all the required digits up to the new target, since
+\[
+    \max(0,\min(b_i,h)-i)\geq
+    \min\big(\max(0,b_i-i),\max(0,h-j)\big).
+\]
+The induction gives the asserted divisibility for $L(0)$ and hence for $H(0)$. Applied to a single polynomial $F$, the same divisions compute the required residues of $L$ from the available residues of $F$. On returning from each division, use $F(0)=F(q^j)+q^jL(0)$.
+
+Suppose the test fails. Use $h,b_i$ for the original inputs and let $J$ consist of the retained orders. Then $\sum_{j\in J}j<h$. For every discarded $i$, the target was still positive and
+\begin{equation}\label{eq:discard}
+   b_i+\sum_{\substack{j\in J\\j>i}}(j-i)<h.
+\end{equation}
+Indeed, when inspecting $i$, each retained $j>i$ has reduced the target by $j$ and the available precision by $i$, with the latter truncated at zero. Take
+\[
+   H(X)=q^{h-1-\sum_{j\in J}j}(1-X)\prod_{j\in J}(q^j-X).
+\]
+Then $H(1)=0$, $H(0)=q^{h-1}$ and $H(q^j)=0$ for every $j\in J$. For $i\notin J$ each factor $q^j-q^i$ contributes $q^{\min(i,j)}$ times a unit modulo $q$. Thus $H(q^i)$ is divisible by
+\[
+    q^{\,h-1-\sum_{j\in J,\ j>i}(j-i)},
+\]
+which is a multiple of $q^{b_i}$ by \eqref{eq:discard}. In particular no order with $b_i\geq h$ was discarded. Splitting the coefficients of $H$ gives the claimed pair.
+\end{proof}
+
+The test admits a calculation with the original precisions alone. Inspect $i$ in decreasing order and append $i$ to $J$ exactly when
+\[
+   b_i+\sum_{j\in J}(j-i)\geq h .
+\]
+Stop as soon as $\sum_{j\in J}j\geq h$. For instance, for target $h=6$ and $(b_1,b_2,b_3,b_4)=(0,4,5,6)$, order $4$ is retained. Order $3$ now meets the threshold because $5+(4-3)=6$. The two retained orders sum to $7$, so they suffice. If $b_3$ is reduced to $4$, then order $3$ is discarded and order $2$ takes its place.
+
+\begin{corollary}\label{cor:exact}
+Let $I$ be any finite set of positive integers. The values of $C_i$ for $i\in I$, given exactly, determine $z$ modulo a positive integer $d$ for all finite multisets if and only if
+\[
+   d\mid q^{\sum_{i\in I}i}.
+\]
+The criterion is unchanged if $C_0$ is also supplied.
+\end{corollary}
+
+\begin{proof}
+For the displayed power of $q$, all available orders may be retained until the target reaches zero. If $I$ is empty, this modulus is one. Conversely, taking $H(X)=(1-X)\prod_{i\in I}(q^i-X)$ gives equal sizes, equal moments at the indicated orders and a difference $q^{\sum_{i\in I}i}$ in the multiplicities of one.
+\end{proof}

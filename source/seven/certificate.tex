@@ -1,0 +1,64 @@
+\section{Three common input constructions}\label{sec:certificate}
+
+For each row let $L=K[T]/(P)$ and let $a$ be the class of $T$.
+An integer represents the polynomial whose coefficient of $T^i$
+is bit $i$, starting at bit zero. For $P$ this includes the leading
+coefficient. For a column it means evaluation at $a$.
+\[
+\small
+\begin{array}{c@{\quad}r@{\quad}l}
+ d&P&(x_1,\ldots,x_n)\\ \hline
+17&131117&(116488,37352,107568,1090,98576,28736,33128)\\
+18&262657&(165918,33174,55296,163844,34832,229392,200838)\\
+19&524327&(192,8488,166149,8584,16976,332298,17168,15920)
+\end{array}
+\]
+Use $y_i=x_i$. The decoder is specified by the successive images of
+the power basis. Each entry is an $n$-bit output vector with first
+coordinate in the lowest bit. For instance, in degree seventeen
+$D(1)=0$ and $D(a)=43=e_1+e_2+e_4+e_6$ in this encoding.
+\[
+\small
+\begin{array}{c@{\quad}l}
+d&(D(1),D(a),\ldots,D(a^{d-1}))\\ \hline
+17&(0,43,92,76,114,83,1,105,97,122,109,2,43,77,23,94,66)\\
+18&(123,0,44,109,0,82,88,101,122,30,108,51,27,7,53,54,12,27)\\
+19&(183,165,22,211,248,78,186,228,157,18,131,209,136,208,137,209,216,233,204)
+\end{array}
+\]
+
+\begin{proposition}\label{prop:exact}
+These three rows give diagonals of sizes seven, seven and eight,
+respectively. The dimensions of the spans of the mixed products
+are $9,9,11$, and those of the full product spaces are $16,16,19$.
+\end{proposition}
+
+\begin{proof}
+The following finite calculations are reproduced in the accompanying
+\texttt{verify.py}. Divide each modulus by every monic binary polynomial
+of degrees $1$ through $\lfloor\frac d2\rfloor$. All remainders are nonzero,
+so all three moduli are irreducible. For each ordered pair of columns,
+multiply their binary polynomials and reduce by $P$. If the remainder
+is $\sum_{\ell=0}^{d-1} b_\ell T^\ell$, sum the entries $D(a^\ell)$
+with $b_\ell=1$ by bitwise exclusive or. The numbers of zero outputs
+off the diagonal are $42,42,56$. The successive diagonal outputs are
+$1,2,4,8,16,32,64$ in the first two rows and the same list followed
+by $128$ in the third. This proves \eqref{eq:diag}. Binary elimination
+on the remainders with $i<j$ gives $9,9,11$ pivots. Equation~\eqref{eq:diag}
+shows that adjoining the squares adds exactly $n$ pivots.
+\end{proof}
+
+\subsection{Origin of the columns}
+The last row is the degree-nineteen example of
+Pullagurla~\cite[Section~3, Table~2]{P} with every column multiplied
+by $192=a^6+a^7$. Such a change multiplies all products by the same
+nonzero square. The first two rows use the cubics from the degree-sixteen
+construction in the supplement to \cite{P}. In the order
+\[
+ X^3,\ X^2Y,\ X^2Z,\ XY^2,\ XYZ,\ XZ^2,\ Y^3,\ Y^2Z,\ YZ^2,\ Z^3
+\]
+their binary coefficient vectors are $374,670,54,30,394,430,46$,
+again with the first coefficient in the lowest bit. In degree seventeen
+evaluate at $(a,10020,1)$ and send each value $v$ to $6457v^8$.
+In degree eighteen evaluate at $(a,31013,1)$ and send $v$ to
+$3823v^{256}$. These evaluations reproduce the columns above.

@@ -1,0 +1,111 @@
+\section{Queries avoiding zero}\label{sec:strict}
+
+Let $\mathcal C$ be a nonempty set of $n$ distinct odd primes. For $q\in\mathcal C$ choose a cyclic quotient $G_q$ of $\F_q^\times$ of order $m_q\ge5$, and identify it with $\Z/m_q\Z$. Put $\Pi=\prod_{q\in\mathcal C}q$. When the numerator and denominator of a rational number $t$ are prime to $q$, write $[t]_q$ for its class in $G_q$. We use additive notation, so $[ts]_q=[t]_q+[s]_q$. A label is a positive rational number $t$ whose reduced numerator and denominator are both odd and prime to $\Pi$. For an unknown target vector $c\in\prod_qG_q$ the response is
+\begin{equation}\label{eq:query}
+ U_c(t)=\sum_{q\in\mathcal C}\left(\one_{[t]_q=c(q)}-\frac1{m_q}\right).
+\end{equation}
+The query is the vector $([t]_q)_{q\in\mathcal C}$. We choose all queries before seeing $c$ and require
+\begin{equation}\label{eq:avoid}
+                         [t]_q\ne0\qquad(q\in\mathcal C).
+\end{equation}
+We call $c(q)=0$ a hit at $q$. A hit gives no match at that coordinate in any allowed query. To detect a hit we will vary the nonzero classes and take differences of responses.
+
+Partition $\mathcal C$ into blocks $\mathcal C(p)$, allowing empty blocks. Write
+\[
+  A_p(c)=\#\{q\in\mathcal C(p):c(q)=0\},\qquad H(c)=\#\{p:A_p(c)>0\}.
+\]
+A matrix restriction will locate the hits, and two ranks will give $H(c)$. Sections~\ref{sec:size} and~\ref{sec:small} bound the number of points on each side of the grid. With three factors and two tensor copies we will obtain the indicators $\one_{c(q)\ne0}$ for $m_q\ge9$. Section~\ref{sec:height} gives a separate bound on the sizes of the integer labels.
+
+If enough coordinates are known to be nonzero, we can also obtain the counts $A_p(c)$ as tensor coefficients. For every choice of orders the minimum degree of a polynomial in the responses that equals $\one_{A_p(c)>0}$ is $\min(2s,N)$. Here $s$ is the number of unrestricted coordinates in the block and $N$ the total number of unrestricted coordinates. Theorem~\ref{thm:block-degree} gives the exact degree for arbitrary functions of $A_p(c)$. By Corollary~\ref{cor:one-threshold} every nonconstant threshold on the same block has the same cost.
+
+For the arithmetic application, fix $0<a<b\le\frac18$. For primes $X<p\le2X$ take
+\[
+ \mathcal C(p)=\{q=kp+1\text{ prime}:p^{1+a}<q\le p^{1+b},
+                       \ q\equiv\pm1\pmod8,\ k\in\N\}.
+\]
+Put $\mathcal C=\mathcal C_X=\bigcup_p\mathcal C(p)$. For large $X$ the blocks are disjoint since $q-1<X^2$, and $k$ is even. Take
+\[
+ G_q=\F_q^\times/\{x:x^{2p}=1\},\qquad
+ m_q=\frac k2,\qquad c_*(q)=[\alpha_q^{-1}]_q,\qquad \alpha_q^2=2\bmod q.
+\]
+The supplementary law for $2$ gives the root, and $[-1]_q=0$ makes its choice immaterial. In this quotient
+\[
+ [t]_q=c_*(q)\quad\Longleftrightarrow\quad
+ (\alpha_qt)^{2p}=1\bmod q\quad\Longleftrightarrow\quad(2t^2)^p=1\bmod q.
+\]
+Thus $c_*(q)=0$ records $q\mid 2^p-1$. Conversely, every prime divisor $q$ in the indicated size range belongs to $\mathcal C(p)$. Indeed $\ord_q(2)=p$ gives $2p\mid q-1$, so $2^{(q-1)/2}=1\bmod q$ and $q\equiv\pm1\bmod8$. This is the setting of \paperref{tensors}{sec:intro}. The extra condition \eqref{eq:avoid} excludes every local zero class, even when $t\ne1$ as a rational number.
+
+Use disjoint sets of indices for the rows, columns and a fixed index $h$. We take positive odd integer labels prime to $\Pi$ and form the matrix
+\[
+ B(c)_{ij}=U_c\left(\frac{r_i s_j}{r_hs_h}\right),\quad
+ x_i(q)=[\frac{r_i}{r_h}]_q,\quad y_j(q)=[\frac{s_j}{s_h}]_q .
+\]
+Thus \eqref{eq:avoid} requires $x_i(q)+y_j(q)\ne0$ for every $i,j,q$. By a restriction we mean separate linear maps on the factors, over $\Q$ unless otherwise stated. In a tensor power we group all copies of each factor together before applying a map to it. A scalar restriction takes every factor to a one-dimensional space. A fixed map is independent of $c$.
+
+\begin{theorem}\label{thm:strict}
+For any such family of cyclic quotients with $m_q\ge5$, there exist labels satisfying \eqref{eq:avoid} and fixed rational matrices $P_1,P_2$ such that for every $c$
+\begin{equation}\label{eq:diagonal}
+ P_1B(c)P_2^{\mathsf T}=\diag\bigl(d_q(c(q)):q\in\mathcal C\bigr),\qquad
+ d_q(0)=0,\quad |d_q(t)|\ge1\quad(t\ne0).
+\end{equation}
+One may take $1+\sum_q(\lfloor \frac{m_q}2\rfloor-1)$ rows and
+$1+\sum_q(\lceil \frac{m_q}2\rceil-1)$ columns. The nullity of the output is $\sum_p A_p(c)$.
+\end{theorem}
+
+\begin{proof}
+At one coordinate of order $m$ put $a=\lfloor \frac m2\rfloor$, $b=m-a$ and take
+\[
+          I_q=\{0,\ldots,a-1\},\qquad J_q=\{1,\ldots,b\}.
+\]
+All sums lie between $1$ and $m-1$, and each such integer occurs. For an interval of length $\ell\ge2$ take the weights
+\[
+       w_\ell(t)=(-1)^t(1+\one_{\ell\ {\rm odd},\ t=1}),\qquad 0\le t<\ell.
+\]
+When $\ell$ is odd the second weight changes from $-1$ to $-2$, so in both parities the sum of the weights is zero. With $x\in I_q$, $y\in J_q$, their action on the local term of \eqref{eq:query} gives
+\begin{align}
+ d_q(t)
+ &=\sum_{x,y} w_a(x) w_b(y-1)
+                       \left(\one_{x+y=t}-\frac1m\right)\notag\\
+ &=\sum_{x+y=t}w_a(x)w_b(y-1).\label{eq:weights}
+\end{align}
+For $t=0$ the sum is empty. For $1\le t\le m-1$ every summand has sign $(-1)^{t-1}$ and magnitude at least one.
+
+We realize these weights using just the sums in \eqref{eq:query}. On $\prod_q I_q$ consider the rational-valued functions
+\begin{equation}\label{eq:additive}
+              f(x)=\alpha+\sum_q f_q(x_q),\qquad f_q(x_q^0)=0,
+\end{equation}
+where $x^0$ is a base point and $x_q$ denotes the $q$th coordinate of $x$. The value at $x^0$ gives $\alpha$. Varying only coordinate $q$ and subtracting $\alpha$ gives all $f_q$. These $1+\sum_q(|I_q|-1)$ evaluations form a basis of the dual. Any list of points with invertible evaluation matrix on this space also works.
+
+To see the row of $P_1$ indexed by $q$ explicitly, let $x^0(q\gets t)$ denote $x^0$ with its $q$th entry replaced by $t$. Then
+\[
+   \sum_{t\in I_q}w_a(t) f(x^0(q\gets t))
+      =\sum_{t\in I_q}w_a(t) f_q(t),
+\]
+since $\sum_{t\in I_q}w_a(t)=0$. This row kills the constant and all other coordinates. With another evaluation basis we express the same functional in that basis. Similarly the $q$th row of $P_2$ uses weights $w_b(y-1)$ on $J_q$. Every entry of $B(c)$ as a function of either list alone belongs to its respective space \eqref{eq:additive}. If the output indices differ, each term of \eqref{eq:query} is killed by at least one row. Equal indices leave just \eqref{eq:weights}. This proves \eqref{eq:diagonal} in the groups.
+
+For integer labels, choose $r_h,s_h$ to be distinct odd units modulo $\Pi$. At each prime prescribe $[r_i]_q=x_i(q)+[r_h]_q$ and $[s_j]_q=y_j(q)+[s_h]_q$. Choose a representative unit at each prime and lift by the Chinese remainder theorem, imposing odd parity modulo two. Adding multiples of $2\Pi$ gives distinct positive labels as required.
+\end{proof}
+
+\begin{corollary}\label{cor:strict-rank}
+Let $s_p=|\mathcal C(p)|$. From the matrix in \eqref{eq:diagonal} one can form fixed column restrictions with ranks $r_j(c)$, $j\ge0$, satisfying
+\begin{align}
+ r_j(c)&=\sum_p\min\{(s_p-j)_+,\,s_p-A_p(c)\},\label{eq:rj}\\
+ \#\{p:A_p(c)\ge j\}
+       &=\#\{p:s_p\ge j\}-r_{j-1}(c)+r_j(c)\qquad(j\ge1).\notag
+\end{align}
+Here $x_+=\max(x,0)$. In particular two ranks give $H(c)$.
+\end{corollary}
+
+\begin{proof}
+Choose distinct rational numbers $\xi_q$ within each block, for example $m_q$ in the arithmetic application. Multiply the block on the right by the Vandermonde matrix $(\xi_q^{i-1})_{q\in\mathcal C(p),\,1\le i\le s_p}$ and keep the first $(s_p-j)_+$ columns. Exactly $s_p-A_p(c)$ rows have nonzero multipliers before the truncation. The Vandermonde minors give \eqref{eq:rj}. A block with $s_p\ge j$ loses one rank at step $j$ exactly when $s_p-A_p(c)\ge s_p-j+1$, or $A_p(c)<j$. No smaller block loses rank. Subtracting the number of losses from $\#\{p:s_p\ge j\}$ proves the count.
+\end{proof}
+
+For example, four blocks of size two with hit counts $0,1,1,2$ give $r_0=4$, $r_1=3$, $r_2=0$. Hence $H=4-4+3=3$ and exactly $4-3+0=1$ block has two hits.
+
+\begin{proposition}\label{prop:scalar}
+Fix a nonempty block of size $s_p$ and allow all target vectors. The least $d$ for which a fixed scalar restriction of $B(c)^{\otimes d}$ is nonzero exactly when $A_p(c)=0$ is $s_p$, using the grid of Theorem~\ref{thm:strict}. The lower bound holds for every grid of responses.
+\end{proposition}
+
+\begin{proof}
+The product of the $s_p$ diagonal entries for the block is obtained by tensoring their scalar restrictions. Conversely, allow $c(q)$ to vary between $0$ and a fixed nonzero $t_q$ at each coordinate in the block. In a scalar restriction of $d$ copies each expanded summand depends on at most $d$ coordinates, by \eqref{eq:query}. For $d<s_p$ the iterated difference, taking the value at $t_q$ minus that at $0$ successively for each $q$ in the block, vanishes. For the required scalar only the choice of all $t_q$ contributes and it contributes a nonzero value.
+\end{proof}

@@ -1,0 +1,128 @@
+\section{Matrix restrictions and nested ranks}\label{sec:matrices}
+
+We return to one copy of $B(c)$ and cyclic groups $G_q=\Z/m_q\Z$ of order at least two. The third factor now has one output coordinate. By Theorem~\ref{thm:freq}, a matrix function $M$ is obtainable over $\C$ exactly when
+\begin{equation}\label{eq:matrix-criterion}
+ M(c)=\sum_q M_q(c(q)),\qquad
+ \widehat M_q(0)=0,\qquad \rank\widehat M_q(u)\le1\quad(u\ne0).
+\end{equation}
+The mean-zero decomposition is unique by averaging over all coordinates except $q$. For rational $M$ the criterion also suffices over $\Q$. Indeed the matrix $\widehat M_q(u)$ has entries in $K_u$ and factors over that field as a column times a row if nonzero. The frequency $u$ uses a single character, so Theorem~\ref{thm:rational} applies.
+
+To construct rational maps, use the inverse of each evaluation matrix in the rational basis of \eqref{eq:V}. This lets us project onto the summand at $q$ and evaluate that summand at any point of $G_q$. Evaluate the third factor at zero and the first at $h$. For a rational row vector $g(x)$ depending on $x\in G_q$, weight the second factor at $y$ by $g(-y)$ and sum. The resulting row is
+\begin{equation}\label{eq:shiftrow}
+ \sum_{y\in G_q}g(-y)\left(\one_{h+y=c(q)}-\frac1{m_q}\right)
+      =g(h-c(q))-\frac1{m_q}\sum_{x\in G_q}g(x).
+\end{equation}
+
+\begin{theorem}\label{thm:matrices}
+Let the $G_q$ be cyclic of orders $m_q\ge5$. Write $n_X=|\mathcal C_X|$ and $h_1=\#\{p:|\mathcal C(p)|=1\}$. If each block of size at least two contains two distinct orders, a fixed rational restriction of $B(c)$ gives a matrix of rank $h_1+H(c)$. Without any condition on repetitions, a fixed rational restriction gives one matrix with nested sets of columns whose submatrices $M_j(c)$, indexed by integers $j\ge0$, satisfy
+\[
+ \begin{aligned}
+ \rank M_j(c)&=n_X+\sum_p\min\{j,A_p(c)\} &&(j\ge0),\\
+ \rank M_j(c)-\rank M_{j-1}(c)&=\#\{p:A_p(c)\ge j\} &&(j\ge1).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Call $q$ a hit if $c(q)=0$. In a block with $s\ge2$ candidates let $q_*$ be a coordinate of largest order. Take the scalar
+\[
+ \sum_{q\in\mathcal C(p)\setminus\{q_*\}}m_q\one_{c(q)=0}
+       -(s-1)m_{q_*}\one_{c(q_*)=0}.
+\]
+Centering every indicator leaves this expression unchanged, so \eqref{eq:matrix-criterion} applies. If the orders in this block are not all equal, then $\sum_{q\ne q_*}m_q<(s-1)m_{q_*}$, with the sum taken in the block. Thus the scalar is negative whenever $q_*$ is hit. Otherwise it is positive if any candidate in the block is hit and zero if none is hit.
+
+For one candidate of order $m$ take the mean-zero row function on $0,\ldots,m-1$ given by
+\[
+ g(0)=(m-4,0),\quad g(1)=(0,1),\quad g(2)=(0,-1),\quad
+ g(3)=0,\quad g(x)=(-1,0)\quad(4\le x<m).
+\]
+Use $h=0,1$ in \eqref{eq:shiftrow}. The two rows cannot both vanish, and the only consecutive pair with independent rows starts at zero. The determinant is $(m-4)\one_{c(q)=0}$. Taking the direct sum of this two-row matrix for every singleton block and the scalar for every larger block proves the first assertion.
+
+To see that the order bound is sharp for a single cyclic group, suppose a matrix restriction has rank $1+\one_{c(q)=0}$. Then some two-by-two minor is a nonzero multiple of $\one_{c(q)=0}$, so all its Fourier coefficients are nonzero. By \eqref{eq:matrix-criterion} each frequency matrix has rank at most one and the constant coefficient vanishes. In the expansion of the determinant, two copies of the same frequency therefore contribute zero. For $m=2,3,4$ the frequencies $0,1,2$, respectively, cannot be sums of two distinct nonzero frequencies.
+
+For nested column sets, use the two-row matrix at every $q$ and write its columns as $u_q,w_q$. The sum $u_q+w_q$ never vanishes since each nonzero row has just one nonzero entry. Also
+\[
+       \det(u_q+w_q,w_q)=\det(u_q,w_q)=(m_q-4)\one_{c(q)=0}.
+\]
+Place the matrices on disjoint pairs of rows and start with the $n_X$ columns $u_q+w_q$. For each $p$ choose distinct rational numbers $\xi_q$ for $q\in\mathcal C(p)$ and add $|\mathcal C(p)|$ columns. Column $i$ of this block has entries $\xi_q^{i-1}w_q$ on the rows of each $q\in\mathcal C(p)$ and zero elsewhere. This is a fixed column operation. Keep the first $n_X$ columns and those with $i\le j$ in each block to obtain $M_j(c)$.
+
+The first $n_X$ columns are independent. In the quotient by their span only the images of $w_q$ for hits are nonzero. Using these images as basis vectors, the remaining columns for $p$ form the matrix
+\[
+ (\xi_q^{i-1})_{\substack{q\in\mathcal C(p),\,c(q)=0\\
+                  1\le i\le\min(j,|\mathcal C(p)|)}} .
+\]
+Its Vandermonde minors give rank $\min(j,A_p(c))$. Summing over the blocks and adding back $n_X$ gives the first formula. The difference of successive minima is $\one_{A_p(c)\ge j}$, proving the second.
+\end{proof}
+
+In the arithmetic application $m_q=\frac{q-1}{2p}$ is distinct within a block and tends uniformly to infinity with $X$. This completes the proof of Theorem~\ref{thm:recovery}(ii). The construction also works with any prescribed rational row vectors in place of the power rows. After subtracting $n_X$ the rank is then the sum, over the blocks, of the ranks of the selected rows.
+
+\begin{proposition}\label{prop:corner}
+Let the $G_q$ be cyclic of orders $m_q\ge2$ and fix an integer $j\ge1$. A fixed complex matrix restriction of $B(c)$ has rank
+\begin{equation}\label{eq:truncated}
+                         \sum_p\min(j,A_p(c))
+\end{equation}
+for every $c$ if and only if every nonempty block has size $s\ge2j$ and no order occurs more than $s-j$ times in that block. Under these conditions a fixed rational restriction gives a direct sum of $j$ by $j$ matrices, one per block. The leading $h$ by $h$ submatrix in block $p$ has rank $\min(h,A_p(c))$ for every $1\le h\le j$.
+\end{proposition}
+
+\begin{proof}
+We first construct the rational restriction. In one block of size $s$ put $D(S)=\diag(m_q\one_{q\in S})$ for a subset $S$ of its indices. For a single invertible rational matrix $P$ of size $s$ we take rows $1,\ldots,j$ and columns $j+1,\ldots,2j$ of $P D(S)P^{-1}$. At the actual set $S$ of hits we may subtract the identity from $D(S)$ without changing these entries. Thus each coordinate contributes a centered scalar times a rational outer product. This is a fixed restriction by \eqref{eq:matrix-criterion}.
+
+For each $S,h$, the desired rank $r=\min(h,|S|)$ is an upper bound. For $r>0$ sort the diagonal entries of $D(S)$ as $x_1\le\cdots\le x_s$. The multiplicity of zero is $s-|S|\le s-r$, and each positive entry has multiplicity at most $s-j\le s-r$. Hence
+\[
+                   x_i<x_{s-r+i}\qquad(1\le i\le r).
+\]
+Equality would require $s-r+1$ equal entries. The two sets of indices are disjoint since $2r\le s$. Permute the pair $x=x_i$, $y=x_{s-r+i}$ to positions $(i,j+i)$, then use
+\[
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}x&0\\0&y\end{pmatrix}
+ \begin{pmatrix}1&-1\\0&1\end{pmatrix}
+      =\begin{pmatrix}x&y-x\\0&y\end{pmatrix}.
+\]
+This makes the leading minor of size $r$ nonzero. Multiply this minor by $(\det P)^r$ to obtain a nonzero polynomial. The product of these finitely many polynomials with $\det P$ is nonzero, so it has a nonzero value at some rational matrix since $\Q$ is infinite. The same $P$ works for all $S,h$ in the block. The case $r=0$ is automatic.
+
+For necessity, let $M(c)$ be any fixed matrix restriction with rank \eqref{eq:truncated}. When all coordinates are nonzero $M(c)=0$. Varying one coordinate in \eqref{eq:matrix-criterion} shows that $M_q$ is constant away from zero. Put $C_q=M_q(0)-M_q(x)$ for $x\ne0$. Centering gives
+\[
+ M_q(x)=\left(\one_{x=0}-\frac1{m_q}\right)C_q,\qquad
+ \sum_q\frac{C_q}{m_q}=0,\qquad
+ M(c)=\sum_{q:\,c(q)=0}C_q.
+\]
+A single hit gives $\rank C_q=1$. Write $C_q=u_qv_q^{\mathsf T}$.
+
+Fix a nonempty block $\mathcal C(p)$ of size $s$ and put $r=\min(j,s)$. We isolate this block even if the restriction mixes different blocks. In every other block of size $s'$ select $\min(j,s')$ indices. Let $B$ be the sum of the selected matrices. By \eqref{eq:truncated} its rank equals the number selected, so the selected columns $u_q$ are independent and the selected rows $v_q^{\mathsf T}$ are independent. For an unselected index in any of those blocks, adding its matrix to $B$ leaves the rank unchanged. Thus either its column belongs to the selected column span or its row belongs to the selected row span. Otherwise both lists would stay independent and the rank would increase by one.
+
+Pass to the quotients by these two spans. All terms outside $\mathcal C(p)$ vanish. Write $\widetilde C_q$ for the images in the quotients. The matrix $D=\sum_{q\in\mathcal C(p)} C_q$ has rank $r$, and $B+D$ has rank $\rank B+r$. Hence the column spaces of $B$ and $D$ meet only at zero, and the same holds for their row spaces. We obtain
+\[
+           \rank\sum_{q\in\mathcal C(p)}\widetilde C_q=r,\qquad
+           \sum_{q\in\mathcal C(p)}\frac{\widetilde C_q}{m_q}=0.
+\]
+Assemble the projected columns and rows into $U,V^{\mathsf T}$ so that $UV^{\mathsf T}=\sum_{q\in\mathcal C(p)}\widetilde C_q$. The diagonal matrix with entries $\frac1{m_q}$ is invertible. The image of $V^{\mathsf T}$ after multiplication by this diagonal lies in the kernel of $U$, so
+\[
+                     2r\le \rank U+\rank V\le s.
+\]
+Since $s>0$ this gives $r=j$. If an order $m$ occurs $a$ times, subtract $m$ times the zero sum to obtain
+\[
+       j=\rank\sum_{q\in\mathcal C(p)}
+                \left(1-\frac m{m_q}\right)\widetilde C_q\le s-a.
+\]
+This proves both conditions.
+\end{proof}
+
+\begin{proposition}\label{prop:baseline}
+For cyclic groups of orders at least two, a fixed complex restriction with $\rank M(c)=H(c)$ exists exactly when every nonempty block contains two distinct orders. Suppose every block of size at least two contains two distinct orders and all orders are at least eight. Then the rank $\lceil \frac{h_1}2\rceil+H(c)$ is attainable over $\Q$.
+\end{proposition}
+
+\begin{proof}
+The first assertion is Proposition~\ref{prop:corner} with $j=1$.
+
+To obtain the second assertion pair the singleton blocks. For a pair of orders $m\ge8,n\ge2$ with targets $x,y$, define a row function on $\Z/m\Z$ by
+\[
+ g(0)=e_1^{\mathsf T},\quad g(2)=e_2^{\mathsf T},\quad
+ g(i)=(i-4)e_3^{\mathsf T}\ (5\le i\le m-3)
+\]
+and zero elsewhere. Let $L(x)$ have rows $g(-x),g(1-x),g(2-x)$. Each run of three consecutive positions has a nonzero row, and only the run starting at zero contains two directions. Hence $\rank L(x)=1+\one_{x=0}$. Its mean is
+\[
+ C=\frac1m\begin{pmatrix}1\\1\\1\end{pmatrix}
+                  \left(1,1,\frac{(m-7)(m-6)}2\right).
+\]
+The row direction of $C$ lies outside the row space of $L(x)$, which omits a coordinate. Its column direction also lies outside the column space, since $L(x)$ has a zero row or three distinct positive multiples of $e_3^{\mathsf T}$ as rows. Equation~\eqref{eq:shiftrow} gives $L(x)-C$ from the first coordinate. The second contributes $(1-n\one_{y=0})C$. Their sum $L(x)-n\one_{y=0}C$ has rank $1+\one_{x=0}+\one_{y=0}$. Use the two-row matrix for an unpaired singleton and the scalar construction elsewhere.
+\end{proof}

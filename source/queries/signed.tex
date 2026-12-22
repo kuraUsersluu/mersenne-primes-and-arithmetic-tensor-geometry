@@ -1,0 +1,95 @@
+\subsection{The signed integer and its residue}
+For a single block let $P$ be any positive integer. Keeping the integer in \eqref{eq:integer} gives information about the number of reference classes in the target. For instance, take three sizes $6,7,8$ and $P=19$. At each position choose a reference class of largest multiplicity. The sums before subtraction
+\[
+              3+2+2=7,\qquad 4+3+0=7
+\]
+can have respectively zero and one reference match. The signed sums are $7$ and $-12$. The next result shows that the signed sum distinguishes the presence of a zero for \emph{every} target in this example.
+
+For $z=-1,0,1$ write $a_q^-(z),a_q^+(z)$ for the minimum and maximum over $u\ne0$ of
+\[
+                   a_{q,u}-z\one_{\{u=u_q\}} .
+\]
+Write $\Delta(z)=\sum_q(a_q^+(z)-a_q^-(z))$, with sums over the block. In the example, at $z=1$ the three intervals are $[3,3],[2,3],[2,3]$. The sum of the widths is two and the smallest upper endpoint is three.
+
+\begin{theorem}\label{thm:signed}
+Under the assumptions of Proposition~\ref{prop:block}, observe $B_{\mathcal B}+e$ as an integer. Suppose $E\ge1$, or at some position all multiplicities of nonzero classes agree or two different multiplicities occur among the nonreference nonzero classes. The observation determines the presence of a zero for all targets and all allowed errors if and only if
+\begin{equation}\label{eq:signed}
+               \min_q a_q^+(z)>\Delta(z)+2E
+\end{equation}
+for at least one $z\in\{-1,0,1\}$. It suffices to try the smallest minimizer of $\Delta(z)$.
+
+In the remaining case $E=0$ and at each $q$ all nonreference nonzero classes have the same multiplicity, say $l_q$. Let $\mathcal H$ and $\mathcal L$ consist of the positions where the reference multiplicity is $l_q+1$ and $l_q-1$, respectively. The observation fails precisely when
+\begin{equation}\label{eq:parity}
+       \sum_{q\in J} l_q\le 2\min\{|\mathcal L|,|\mathcal H\setminus J|\}
+\end{equation}
+for a singleton $J$ with $l_q$ even or a pair $J$ with both $l_q$ odd.
+\end{theorem}
+\begin{proof}
+Compare a target $x$ with no zero and a target $y$ with at least one zero. Two allowed integer errors can make their observations agree exactly when their signed sums differ by at most $2E$.
+
+\smallskip
+\noindent\textit{Equal numbers of reference matches.}
+First require these numbers to be equal. Replacing $P$ by any $z$ in the subtraction in \eqref{eq:integer} preserves the difference. Fix a position $j$ and require $y$ to have its only zero there. The maximum of the signed sum at $y$ minus that at $x$ is
+\begin{equation}\label{eq:ref-max}
+         \min_{z\in\{-1,0,1\}}\big(\Delta(z)-a_j^+(z)\big).
+\end{equation}
+Indeed, for fixed $z$ the unrestricted maximum is
+$\sum_{q\ne j}a_q^+(z)-\sum_q a_q^-(z)$. At $z=-1$ the maximizing choices can use the reference everywhere in $y$ except at $j$ and nowhere in $x$. At $z=1$ the reverse choices are possible. As $z$ increases, a reference leaves the maximizing choices for $y$ or enters the minimizing choices for $x$ only at a tie. A tie between the reference and a nonreference class can occur only at an integer $z$, since the multiplicities differ by at most one. At a tie, change the choices one at a time. The difference of the two reference counts goes from $|\mathcal B|-1$ to $-|\mathcal B|$ in steps of one, so an unrestricted maximum is attained with equal counts. This proves \eqref{eq:ref-max}.
+
+The same $z$ minimizes \eqref{eq:ref-max} at every $j$. Indeed $\Delta$ is convex as a sum of maxima of affine functions. In a unit step to the right, $a_j^+$ decreases by zero or one. Up to the first minimum of $\Delta$ the total width decreases by at least one per step. From that minimum onward it never decreases. Thus the first minimizer works for all $j$.
+
+If \eqref{eq:signed} holds, every difference in \eqref{eq:ref-max} is strictly below $-2E$. Filling all but one zero of $y$ with nonreference nonzero classes can only increase its sum and leaves the reference count fixed. This proves separation for any number of zeros.
+
+\smallskip
+\noindent\textit{Attaining a difference in the error range.}
+Suppose \eqref{eq:signed} fails for all three values. There is a $j$ for which \eqref{eq:ref-max} is at least $-2E$. Let $h(k)$ be the maximum difference with exactly $k$ reference matches in each target, with the only zero still at $j$. At $k=0$ one can attain a nonpositive difference by taking equal classes outside $j$. The attainable differences at $k=0$ form an integer interval, since each nonreference choice has one or two consecutive weights. This gives a collision if $h(0)\ge-2E$.
+
+Otherwise take the first $k$ with $h(k)\ge-2E$. Starting from a maximizing pair, replace one reference in $x$ and one in $y$ by nonreference nonzero classes. The difference decreases by at most two. Since $h(k-1)<-2E$, we obtain
+\[
+                         -2E\le h(k)\le 1-2E .
+\]
+This suffices unless $E=0$ and $h(k)=1$. In that event \emph{every} such replacement decreases the difference by two. Thus each chosen reference in $x$ is uniquely lightest at its position and each in $y$ uniquely heaviest. If two nonreference weights occur at some position, $x$ uses the lower one there and can increase it by one. If all nonzero weights agree at some position, $x$ can instead take the reference there and relinquish any one of its old references. This also increases its sum by one, keeping the reference count fixed.
+
+\smallskip
+\noindent\textit{The parity case.}
+In the remaining case let $J$ be the nonempty zero set of $y$. With equal reference counts the difference is
+\[
+                -\sum_{q\in J}l_q+
+                  2\big(\#\text{ references in }\mathcal H\text{ for }y
+                    -\#\text{ references in }\mathcal H\text{ for }x\big).
+\]
+The parenthesis also counts the excess of references in $\mathcal L$ for $x$ over those for $y$. Every integer from zero to $\min\{|\mathcal L|,|\mathcal H\setminus J|\}$ occurs by choosing that many references in each of the two sets, for $x$ and $y$ respectively. Hence equality of sums requires and suffices that \eqref{eq:parity} hold with an even sum. Any such $J$ contains a singleton or pair of the stated kind. Passing to that subset preserves the inequality.
+
+\smallskip
+\noindent\textit{Different numbers of reference matches.}
+Suppose no collision is possible with equal counts. At a fixed position let $l$ be the least nonreference nonzero weight and $\beta$ the reference weight. Changing a class of weight $l$ to zero shows $l\ge2E+1$. Since $P\ge (r_q-1)l+\beta$, every multiplicity $a$ at this position satisfies
+\[
+  2(P-2E)-r_q a
+       \ge (r_q-2)(2l-a)+2(l+\beta-a-2E)\ge0 .
+\]
+Indeed $a\le l+1$ and $a\le\beta+1$. The inequality is strict for $a=\beta$. Dividing by $r_q$ and summing shows that the sum before subtraction is strictly less than $P-2E$ whenever there is a reference match, since $W_{\mathcal B}\le\frac12$. Of two targets with different reference counts, the one with more reference matches therefore has a signed sum smaller by more than $2E$.
+\end{proof}
+
+\begin{corollary}\label{cor:signed-read}
+Whenever Theorem~\ref{thm:signed} permits detection, let $Y=B_{\mathcal B}+e$. The number of reference matches is
+\[
+          k=\max\left\{0,-\left\lfloor\frac{Y+E}P\right\rfloor\right\}.
+\]
+If \eqref{eq:signed} holds, the target has no zero precisely when
+\[
+             Y+(P-z)k\ge\sum_q a_q^-(z)-E .
+\]
+In the parity case the test for no zero is
+\[
+    Y+Pk=\sum_q l_q+2h-k,\qquad
+    \max\{0,k-|\mathcal L|\}\le h\le\min\{k,|\mathcal H|\}
+\]
+for some integer $h$.
+\end{corollary}
+\begin{proof}
+If there is a reference match, the last estimate of the proof gives $0\le Y+E+Pk<P$. Otherwise $Y+E\ge0$. This proves the formula for $k$. Adding $(P-z)k$ to the observation gives the sum adjusted by $z$ with error $e$. Without a zero the displayed lower bound follows. A zero at $j$ reduces the largest possible adjusted sum by at least $a_j^+(z)$, which exceeds the total width plus $2E$. In the parity case $h$ counts the references in $\mathcal H$ for a zero-free target. Every feasible $h$ is realized by taking $h$ references in $\mathcal H$ and $k-h$ in $\mathcal L$. Since the criterion excludes collisions, this is also sufficient.
+\end{proof}
+
+For example take sizes $4,6$ and $P=5$, with reference weights $2,0$. All other nonzero weights are one. The possible signed weights of nonzero classes are $1,-3$ and $1,-5$, respectively. A zero makes the total either zero or odd, and without a zero the total is a nonzero even integer. Here \eqref{eq:signed} fails for all three $z$ and \eqref{eq:parity} fails for the only possible pair.
+
+If the decision must work for \emph{every} choice of references, Proposition~\ref{prop:block} gives the exact condition for the signed integer as well. Its sufficiency follows by reduction. At each position with $r_q\ge3$ one may choose a reference of a most frequent weight, leaving both weights available off the reference whenever they differ. The collision in the necessity proof of Proposition~\ref{prop:block} then uses no references. A position with $r_q=2$ forms a singleton block. Choosing a heaviest reference leaves a nonreference weight $\lfloor\frac P2\rfloor$, which is at most $2E$ whenever \eqref{eq:block-modulus} fails.

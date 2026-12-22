@@ -1,0 +1,86 @@
+\section{Threshold counts from higher tensor powers}\label{sec:threshold}
+
+Let $G=\prod_qG_q$ be a finite product of finite abelian groups of orders $m_q\ge2$. Partition the coordinates into blocks $\mathcal C(p)$ as in \eqref{eq:candidates}. Fix an integer $j\ge2$. Call a block eligible if it has at least $j$ coordinates. Let $h_{\ge j}$ count these blocks and set
+\[
+ Z_j(c)=\bigoplus_{p:\,|\mathcal C(p)|\ge j}
+             \binom{A_p(c)}jD_{j!}.
+\]
+When an eligible block exists, frequencies supported on $j$ coordinates force the power to be at least $j$ and the size at that power to be at most $j!$. To decide whether this size is attainable over $\Q$, it suffices to examine two smaller support sizes.
+
+\begin{theorem}\label{thm:threshold}
+For $j\ge2$ and finite abelian groups $G_q$ of orders at least two, a fixed rational restriction of $B(c)^{\otimes j}$ gives $Z_j(c)$ for every $c$ if and only if the following conditions hold.
+\begin{enumerate}[(i)]
+\item Each eligible block has at most $j-2$ groups of order two. If it has exactly $j-2$, none of its remaining groups is cyclic of order three or four.
+\item For $j=3$ we have $b_3(0)\ge6h_{\ge j}$. For $j\ge4$, if some eligible block contains at least $j-3$ groups of order two, we have $b_3(0)\ge6$.
+\end{enumerate}
+Here $b_3(0)$ includes all coordinates, even those outside the eligible blocks. With $e_q=|\widehat G_q[2]|$ the number of characters killed by two, it is given by
+\begin{equation}\label{eq:triple-cap}
+ b_3(0)=\frac12\sum_q\bigl((m_q-1)(m_q-2)+(e_q-1)(e_q-2)\bigr).
+\end{equation}
+The spectral value of the output is
+\[
+ \ATG(Z_j(c))=\frac32\log_2\!\left(j!\,
+                  \#\{p:A_p(c)\ge j\}\right).
+\]
+For any eligible block, realizing $\binom{A_p(c)}jD_s$ with $s>0$ requires at least $j$ copies, and at $j$ copies one must have $s\le j!$. These last two bounds hold over $\C$ even for simultaneous limits of fixed restrictions.
+\end{theorem}
+
+In particular, it suffices that every order in an eligible block be at least $5$ for $j=2$, at least $4$ for $j=3$, and at least $3$ for $j\ge4$. These uniform lower bounds are sharp. Take one block of size $j$. For $j=2$ use two cyclic groups of order four. For $j=3$ take three groups of order three, so that $b_3(0)=3$. For $j\ge4$ take all groups of order two.
+
+\begin{proof}
+For an eligible block we have
+\[
+ \binom{A_p(c)}j
+   =\sum_{\substack{S\subseteq\mathcal C(p)\\|S|=j}}
+       \prod_{q\in S}\one_{c(q)=0}.
+\]
+At a frequency $u$ with support $U$, the Fourier coefficient is
+\[
+ \sum_{\substack{S\subseteq\mathcal C(p),\ |S|=j\\U\subseteq S}}
+       \prod_{q\in S}\frac1{m_q}.
+\]
+It is positive exactly when $U\subseteq\mathcal C(p)$ and $|U|\le j$. For $U\ne\varnothing$ at most one block contributes. Thus \eqref{eq:cap} requires $b_j(u)\ge j!$ at each such nonzero frequency and $b_j(0)\ge h_{\ge j}\,j!$ at zero. For $|U|=j$ only the $j!$ permutations of the specified characters occur in $S_{j,u}$. All are fixed by $H_u$. Fewer than $j$ letters cannot cover $U$. This proves the two optimality assertions by Theorem~\ref{thm:freq}, since a nonzero multiple of $D_s$ has flattening rank $s$.
+
+We count the contributions to \eqref{eq:cap} by prescribing the coordinate of each letter of a tuple. Each nonempty set of tuples with such a prescription is $H_u$-stable and contributes at least one. If we retain the letters on one coordinate and allow any admissible choices on the others, the contribution is at least that of the retained letters alone. Indeed, projection is equivariant and surjective onto the allowed local tuples. Over each local orbit there is an orbit of at least the same size.
+
+\smallskip
+\noindent\emph{One extra letter.}
+Suppose $|U|=j-1$. Some $q\in U$ must occur twice, with its two nonzero letters summing to $u_q$. There are $\frac{j!}2$ placements for each $q$, and $m_q-2$ local pairs for each placement. A group of order two gives none. Every other group contributes at least one to \eqref{eq:cap} per placement, and at least two unless it is cyclic of order three or four. In fact, four or more pairs suffice. At order five $u_q$ generates $\widehat G_q$ and $H_u$ fixes every pair. In the noncyclic group of order four all characters are fixed.
+
+Consequently (i) suffices at these frequencies. If an eligible block has at least $j-1$ groups of order two, take $j-1$ of these as $U$ and there is no tuple. If $U$ consists of $j-2$ such groups and one cyclic group of order three, there is just one pair per placement. For a cyclic group of order four choose $u_q$ of order two. Inversion belongs to $H_u$ and exchanges the two pairs, again giving just one term per placement. This proves necessity of (i).
+
+\smallskip
+\noindent\emph{Three extra letters.}
+At zero, a triple of nonzero letters summing to zero must lie on one coordinate. On $q$ there are $(m_q-1)(m_q-2)$ such triples, by choosing the first two letters with nonzero sum. Inversion pairs the members of any $\Gamma$-orbit unless the letters are all killed by two. In that case the triple is fixed by $\Gamma$. There are $(e_q-1)(e_q-2)$ fixed triples, proving \eqref{eq:triple-cap}.
+
+For $j\ge3$ let $|U|=j-3$ and suppose that every group on $U$ has order two, allowing $U=\varnothing$. Each of these coordinates occurs an odd number of times. Hence the only possible arrangement uses each once and puts a zero-sum triple on a coordinate outside $U$. Since $H_u=\Gamma$ and groups of order two contribute no such triples,
+\[
+                   b_j(u)=\frac{j!}6 b_3(0).
+\]
+At $U=\varnothing$ the coefficient includes every eligible block. Otherwise it includes just the block containing $U$. This gives precisely (ii).
+
+Suppose instead that some group on $U$ has order at least three. Write the prescribed character there as a sum of two nonzero letters and a pair of opposite letters at one of three unused coordinates in the block. This gives $\frac{3j!}4$ placements for each choice of the split coordinate. If two coordinates in $U$ admit a split, or one contributes at least two per placement, this suffices. Otherwise the only group on $U$ of order greater than two is cyclic of order three or four. By (i) the block has at most $j-3$ groups of order two, of which $j-4$ are in $U$. At least two unused coordinates have order at least three. Each supports a zero-sum triple, giving $\frac{j!}6$ further placements with all coordinates of $U$ used once. These disjoint choices contribute at least $(\frac34+\frac26)j!>j!$.
+
+\smallskip
+\noindent\emph{Other support sizes.}
+For $j-|U|=2k\ge2$, choose $2k$ unused coordinates of the block. Put pairs of opposite letters on $k$ of them and use the specified letter once at each coordinate of $U$. The number of placements is
+\[
+                  \binom{2k}k\frac{j!}{2^k}\ge j!.
+\]
+Indeed, we may choose one coordinate from each of $k$ disjoint pairs. When $U=\varnothing$, different blocks give disjoint sets of tuples, as required at zero.
+
+Finally let $j-|U|=2k+1$ with $k\ge2$. We use
+\[
+       \binom{2k}{k-1}\ge2^k,\qquad
+       \binom{2k+1}k=\binom{2k}k+\binom{2k}{k-1}\ge2^{k+1}.
+\]
+For the first inequality choose one of four coordinates and one from each of $k-2$ disjoint pairs. If some coordinate on $U$ admits a split into two letters, use that split and put opposite pairs on $k$ of $2k+1$ unused coordinates. The $\binom{2k+1}k\frac{j!}{2^{k+1}}$ placements suffice.
+
+Otherwise all groups on $U$ have order two, or $U$ is empty. The contribution of this block to \eqref{eq:triple-cap} is at least three. Indeed, by (i) it has either at least three groups of order greater than two or at least two such groups, each of order at least five or noncyclic of order four. Each of the latter groups contributes at least six. For each choice of a coordinate for the triple, choose $2k$ other unused coordinates in the same block and put opposite pairs on $k-1$ of them. Projection onto the triple gives a contribution of at least
+\[
+                3\binom{2k}{k-1}\frac{j!}{6\cdot2^{k-1}}\ge j!
+\]
+in this block. Again the sets used at zero are disjoint for distinct blocks.
+
+This proves sufficiency by Theorem~\ref{thm:rational}. For a fixed $c$ the nonzero block coefficients can be absorbed into the first factor, leaving a diagonal of size $j!\#\{p:A_p(c)\ge j\}$. The spectral formula follows from \eqref{eq:spectral}.
+\end{proof}

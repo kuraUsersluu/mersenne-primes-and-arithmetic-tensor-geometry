@@ -1,0 +1,214 @@
+\section{Rational outputs of maximal complex subrank}\label{sec:classification}
+
+For a single group let $t$ be the largest complex diagonal size in Theorem~\ref{thm:orders}. We seek a rational output $\one_{c=0}C$ with complex subrank $t$ at zero. A frequency with just $t$ terms will force such an output to be equivalent to $D_t$ over $\C$. Over $\Q$ the form of the output also depends on the action of the Galois group. For example, for the cyclic group of order $9$ the largest rational diagonal from the square has size $4$. The trace form of $\Q\times\Q(\zeta_9)$ has complex subrank $7$ and is attainable. For $\Z/3\Z\times\Z/3\Z$ the same subrank is attained by the trace form of $\Q\times\Q(\zeta_3)^3$. In this product the last three factors are separate copies of the quadratic field.
+
+\begin{theorem}\label{thm:class}
+Let $G$ be a finite abelian group of order $m\ge3$, let $B(c)$ be the associated single-group family of Section~\ref{sec:family}, let $d\ge2$, and put $t=\min_u|S_{d,u}|$ as in Theorem~\ref{thm:orders}. There exists a rational tensor $C$ with $\subrank_\C C=t$ and a fixed rational restriction of $B(c)^{\otimes d}$ to $\one_{c=0}C$ if and only if at least one of the following conditions holds
+\[
+          d\text{ is odd},\qquad m\text{ is even},\qquad
+          \text{or}\qquad m=3^k\quad(k\ge1).
+\]
+The same classification holds under the condition
+\[
+        \ATG(C)>\frac32\log_2\left(t-\frac1{3t^2}\right)
+\]
+in place of the subrank condition. In either case the tensor $C$ on its three supports is unique up to rational changes of basis. It is equivalent there to a trace form and satisfies $\ATG(C)=\frac32\log_2 t$.
+\end{theorem}
+
+\begin{proof}
+Let $n$ be the exponent of $G$, the least positive integer annihilating every element. The character indices are elements of $\widehat G$, also of exponent $n$. We will describe $C$ by the action of $\Gamma=(\Z/n\Z)^\times$ on its simple terms. The action multiplies all character indices by the same unit. For any frequency $u$ the coefficient of the required output is $\frac Cm$. In \eqref{eq:frequency-input} the coefficient of each input term is $m^{-d}$. If the images of the input basis vectors are $x_a,y_a,z_a$, then
+\[
+     \frac Cm=m^{-d}\sum_{a\in S_{d,u}}x_a\otimes y_a\otimes z_a.
+\]
+Absorb $m^{1-d}$ into the first vector. We must express $C$ as a sum of $|S_{d,u}|$ simple terms over $E=\Q(\zeta_n)$, allowing zero terms, with all three lists of vectors $H_u$-equivariant. As in Theorem~\ref{thm:rational}, it suffices to do this on one representative of each frequency orbit.
+
+\smallskip
+\noindent\emph{Frequencies with exactly $t$ terms.}
+At such a frequency all three lists of vectors must be independent. Indeed, a dependence gives flattening rank below $t$ in that factor, and no restriction can increase a flattening rank. It also gives $\phi(C)\le t-\frac1{3t^2}$ for every $\phi$ by Lemma~\ref{lem:gap}, ruling out the strict spectral inequality. On the three supports the tensor is therefore equivalent to $D_t$. Each support is defined over $\Q$ since it is the column space of a rational matrix. We may project onto these supports over $\Q$ in the other decompositions as well.
+
+The $t$ simple terms are unique up to permutation. Indeed, in bases where $C=D_t$, contract a second length-$t$ decomposition against the dual basis of its first vectors. Each resulting matrix on the last two factors is diagonal of rank one. It is supported on just one diagonal entry. These entries are distinct by independence, and comparison on each entry determines the first vector up to the compensating scale. Thus the set $\Omega$ of simple terms, including their coefficients, is intrinsic. Rationality of $C$ makes $\Omega$ a $\Gamma$-set. Normalize the first two vectors of each term to have first nonzero coordinate one in rational bases, putting the scalars in the third vector. This normalization commutes with the action of $\Gamma$.
+
+For completeness the associated algebra is
+\[
+ A=\{(z_\omega)_{\omega\in\Omega}\in E^\Omega:
+                  z_{g\omega}=g(z_\omega)\quad(g\in\Gamma)\}.
+\]
+On each orbit the value at one representative ranges over the fixed field of its stabilizer. Thus $A$ is a product of number fields, of total degree $t$. After extension to $E$ its coordinate evaluations give a basis of the dual, since each factor splits into its distinct embeddings. Send each normalized vector in each of the three lists to its corresponding evaluation. The three maps are rational by equivariance, and the sum of the resulting cubes of evaluations is $T_A$. In particular the rational form of $C$ is determined by $\Omega$.
+
+For every $u$ with $|S_{d,u}|=t$ we have proved the necessary condition
+\begin{equation}\label{eq:equivariant}
+                  S_{d,u}\simeq \Omega\quad\text{as }H_u\text{-sets}.
+\end{equation}
+A bijection in \eqref{eq:equivariant} also suffices at that frequency, by assigning the corresponding three evaluation vectors. When a frequency has one extra tuple fixed by $H_u$, we may send that tuple to zero if the remaining set is isomorphic to $\Omega$.
+
+\smallskip
+\noindent\emph{Comparison by fixed points.}
+Two finite sets with an action of an abelian group are isomorphic as sets with that action if and only if every subgroup fixes equally many points in both. In fact, the number of points with stabilizer exactly $K$ follows by subtracting the counts for all strictly larger stabilizers, in decreasing order of size. Dividing by the index of $K$ gives the number of orbits with this stabilizer, each isomorphic to the quotient by $K$.
+
+For a subgroup $K\subseteq H_u$, write $f$ for the order of the subgroup of $\widehat G$ fixed pointwise by $K$. A tuple fixed by $K$ uses only nonzero members of that subgroup. When $u\ne0$ we have $f\ge2$ and \eqref{eq:N} gives
+\begin{equation}\label{eq:marks}
+       |S_{d,0}^K|-|S_{d,u}^K|=N_{f,d}(0)-N_{f,d}(*)=(-1)^d .
+\end{equation}
+Thus for odd $d$ we take $\Omega=S_{d,0}$. At every nonzero $u$ the $H_u$-set $S_{d,u}$ is isomorphic to $\Omega$ with one fixed point adjoined. This proves existence and uniqueness for odd $d$.
+
+Now take $d$ even. If $m$ is even, choose any character $v$ of order two. Such a character exists by Cauchy's theorem in $\widehat G$, and is fixed by all of $\Gamma$. Hence $\Omega=S_{d,v}$ is forced by \eqref{eq:equivariant}. For any nonzero $u$ and $K\subseteq H_u$, both $u$ and $v$ are fixed, so $S_{d,u}$ and $S_{d,v}$ have the same fixed point counts. At zero, \eqref{eq:marks} gives $S_{d,0}\simeq\Omega\sqcup\{*\}$ as $\Gamma$-sets, with $*$ fixed. This handles all frequencies when $m$ is even.
+
+\smallskip
+\noindent\emph{The extra tuple for even $d$ and odd $m$.}
+There are $t+1$ input terms at zero and $t$ at every other frequency by \eqref{eq:N}. No tuple at zero is fixed by inversion, since no nonzero character has order two. We prove that two of the $t+1$ terms must combine into a single fixed term.
+
+Use the three normalized lists of vectors indexed by $\Omega$ as bases of the supports of $C$. Let $X,Y,Z$ be the $t$ by $t+1$ matrices of the images at zero in these bases. Thus
+\[
+     \sum_{a\in S_{d,0}}X_a\otimes Y_a\otimes Z_a=D_t,
+\]
+where subscripts denote columns. Each matrix has row rank $t$, by flattening. Its one-dimensional kernel is carried to itself by conjugating coefficients and permuting the tuple indices. Hence the support of a nonzero kernel vector is $\Gamma$-invariant and has even size by inversion. A zero column would give a kernel vector supported on one index, so every column is nonzero.
+
+Some row of $X$ has support $S$ of size at least two, since $t$ rows cover $t+1$ columns. If this is row $i$, contraction gives a matrix of rank one. The restricted matrices $Y_S,Z_S$ each have rank at least $|S|-1$, so
+\[
+ 1=\rank\bigl(Y_S\diag(X_{ia}:a\in S)Z_S^{\mathsf T}\bigr)
+       \ge \rank Y_S+\rank Z_S-|S|\ge |S|-2.
+\]
+Thus $2\le|S|\le3$. If both restricted matrices had full column rank, the product would have rank $|S|$. The kernel support of at least one of $Y,Z$ is therefore contained in $S$. It has even size and is contained in a set of at most three elements, so it has two elements. Inversion exchanges them, making them a single orbit. For a tuple put $\ell$ equal to the least common multiple of its letter orders. A unit fixes the tuple precisely when it is one modulo $\ell$. The orbit therefore has size $\varphi(\ell)$, since the units modulo $n$ surject onto the units modulo $\ell$. This uses the exponent of the subgroup generated by the letters, which may be smaller than its order. For odd $\ell>1$, $\varphi(\ell)=2$ forces $\ell=3$.
+
+Repeating the row argument with the three factors permuted shows that at least two matrices have kernel supports of size two. These supports have to coincide. Indeed, suppose $Y,Z$ have distinct such supports. They are distinct orbits and hence disjoint. For every row of $X$ of support size at least two, the preceding rank bound forces that row to contain one of the two pairs. For a three-element support the rank inequality would force both restricted matrices to have rank two. Then the support would contain both disjoint pairs, which is impossible. A two-element support must equal one pair. Consequently every row of $X$ is supported on a singleton or on one of the two pairs. In a pair belonging to the kernel of $Y$, the two $Y$ columns are proportional, while the two $Z$ columns are independent. Each nonzero contraction using only that pair has the same left direction. Since distinct rows of $X$ contract to distinct diagonal matrix units, at most one row of $X$ can meet this pair. The same holds for the pair belonging to $Z$, using the right direction. The two pairs and the remaining $t-3$ columns can therefore support at most $t-1$ independent rows of $X$, a contradiction.
+
+After permuting the factors, let $P$ be the common pair for $Y,Z$. The two terms indexed by $P$ add to a simple tensor, since the corresponding columns are proportional in both factors. The sum is nonzero by rank and is fixed by $\Gamma$. Uniqueness of the resulting $t$-term decomposition gives
+\[
+                 \Omega\simeq (S_{d,0}\setminus P)\sqcup\{*\}
+\]
+with $*$ fixed. All possible pairs $P$ have the same stabilizer, the units congruent to one modulo three. They therefore give the same isomorphism class of $\Omega$. Conversely, such a pair exists whenever $3\mid m$. Choose a character $a$ of order three and take the alternating tuple $(a,-a,\ldots,a,-a)$ and its negative. Assign both tuples to the fixed term, scaling their first vectors by $\frac12$. This realizes the required coefficient at zero.
+
+For nonzero $u$, compare the numbers of $H_u$-fixed points on the two sides of \eqref{eq:equivariant}. By \eqref{eq:marks} the difference is
+\[
+        |\Omega^{H_u}|-|S_{d,u}^{H_u}|
+        =|S_{d,0}^{H_u}|-|P^{H_u}|+1-|S_{d,u}^{H_u}|
+        =2-|P^{H_u}|.
+\]
+Thus $H_u$ must fix $P$ pointwise. Conversely, if $H_u$ fixes $P$ pointwise, then every subgroup of $H_u$ does also, so \eqref{eq:marks} gives equality of all fixed point counts in \eqref{eq:equivariant}. Since $H_u$ consists of the units congruent to one modulo $\ord u$, it fixes $P$ pointwise if $3\mid\ord u$. Otherwise, the Chinese remainder theorem supplies a unit equal to $-1$ on the full power of three dividing $n$ and equal to $1$ on the coprime part of $n$, which fixes $u$ but exchanges $P$. Every prime dividing $m$ is the order of some element of $\widehat G$. Thus all nonzero frequencies are compatible exactly when $m$ is a power of three. In every existence case the constructed trace form splits into $D_t$ over $E$. It therefore has complex subrank $t$ and spectral value $\frac32\log_2t$, as claimed.
+\end{proof}
+
+\subsection{The square for a cyclic group}
+For $G$ cyclic of order $m$ identify its characters with $\Z/m\Z$. For $d=2$ the tuple $(a,u-a)$ is determined by $a$. At zero the available indices are all nonzero $a$, and at a nonzero frequency one also omits $a=u$. For even $m$ the deleted index at zero is $\frac m2$. For $u\notin\{0,\frac m2\}$ map the index $u$ of $\Omega$ to $\frac m2$ and leave the others unchanged. Both indices are fixed by $H_u$. For odd $m=3^k$ the pair replaced by a fixed point is $\{\frac m3,-\frac m3\}$. If $u$ lies in that pair, send the fixed point to its other member and keep the other indices unchanged. If $u$ is nonzero and lies outside the pair, send the fixed point and $u$ to the two members of the pair. These bijections are $H_u$-equivariant. Grouping the indices by their order gives the algebras
+\[
+ \prod_{\substack{\ell\mid m\\\ell>2}}\Q(\zeta_\ell)\quad(2\mid m),\qquad
+ \Q\times\prod_{\substack{\ell\mid m\\\ell>3}}\Q(\zeta_\ell)\quad(m=3^k).
+\]
+
+\subsection{Simultaneous limits of rational restrictions}
+
+Fix the output spaces over $\Q$. In a simultaneous limit we use a sequence of triples of rational linear maps, each triple independent of $c$. We require the outputs to converge entrywise in the usual absolute value for every $c\in G$. Since $G$ is finite, convergence is uniform in $c$. The matrices of the maps themselves need not converge.
+
+For example, for the cyclic group of order five the square admits no exact rational restriction giving $\one_{c=0}C$ with $\subrank_\C C=3$. Such a limit exists with $C$ the trace form of $\Q\times\Q(\mathrm i)$. To describe all the limiting forms at maximal complex subrank, we first examine complex conjugation on a diagonal decomposition.
+
+Let a real tensor $C$ be equivalent on its supports to $D_t$ over $\C$. By uniqueness of the $t$ simple terms, complex conjugation permutes them. If it fixes $r$ terms and exchanges $k$ pairs, then $t=r+2k$. Normalizing the first two vectors of each term as in the proof of Theorem~\ref{thm:class} makes all three bases equivariant under conjugation. This identifies $C$ over $\R$ with the trace form of $\R^r\times\C^k$, using the real coordinates and the two embeddings of each complex factor. Thus $r$ determines its real equivalence class.
+
+\begin{lemma}\label{lem:real-terms}
+Let real tensors $C_n$ converge entrywise to $C$, equivalent to $D_t$ over $\C$ on its three supports, with $t\ge1$. Suppose each $C_n$ has a complex decomposition whose three lists of vectors are permuted by conjugation according to the same involution on the term indices. Let the involution have $a$ fixed indices and $b$ pairs. If $r$ terms of $C$ are real, then $t\le a+2b$ and
+\begin{enumerate}[(i)]
+\item $r=a$ when $t=a+2b$,
+\item $r<a+3(a+2b-t)$ when $t<a+2b$.
+\end{enumerate}
+In particular, if $t$ is odd and the decompositions consist of $t+1$ terms interchanged in pairs, the limiting diagonal has exactly one real term.
+\end{lemma}
+
+\begin{proof}
+Project the $C_n$ onto the three supports of $C$ by real maps. Each projected space has dimension $t$ and all three flattenings of $C_n$ have rank $t$ for large $n$, since some minor of size $t$ has nonzero limit. In particular $t\le a+2b$. Use the equivariant bases above, so $C=D_t$. Denote the permutation of the coordinates by $s\mapsto\bar s$. In these bases conjugation sends a vector with entries $x_s$ to the vector with entries $\overline{x_{\bar s}}$, and acts in the same way on the dual bases. We use the usual Euclidean norms in these coordinates.
+
+For (i), let $W_n$ be the space of matrices obtained by contracting $C_n$ in the first factor. It has dimension $t$ and tends to the space of diagonal matrices, since contraction of the $t$ dual basis vectors gives matrices tending to the $t$ diagonal units. The first vectors of the $t$ terms are independent, so the corresponding outer products of the other two vectors form a basis of $W_n$.
+
+Normalize each of these matrices to have norm one and pass to a subsequence on which all converge. Their limits are nonzero diagonal matrices of rank one. Two cannot be supported on the same diagonal entry $(s,s)$. Otherwise rescale the two matrices to have entry one there and call the results $P_n,Q_n$. Both converge to the same diagonal unit. By rank one,
+\[
+ (P_n)_{ij}=(P_n)_{is}(P_n)_{sj},\qquad
+ (Q_n)_{ij}=(Q_n)_{is}(Q_n)_{sj}.
+\]
+For $i,j\ne s$ this gives
+\[
+ |(P_n-Q_n)_{ij}|\le\|P_n-Q_n\|_F
+         \bigl(|(P_n)_{sj}|+|(Q_n)_{is}|\bigr)
+       =o(\|P_n-Q_n\|_F).
+\]
+The $(s,s)$ entry of the difference vanishes. A limit of the normalized differences would then be a diagonal matrix of norm one with every diagonal entry zero. This contradiction proves that the $t$ limiting directions give all $t$ diagonal units. Conjugation respects this bijection of directions, proving (i).
+
+For (ii), choose one index from each conjugate pair, using the same choice in all three factors. In the dual of factor $i$ let $U_{i,n}$ be the annihilator of the vectors at the chosen indices. In factors two and three impose the additional condition that all vectors at fixed indices be annihilated. Thus
+\[
+        \dim U_{1,n}\ge t-b,\qquad \dim U_{i,n}\ge t-b-a\quad(i=2,3).
+\]
+In factors two and three the full list spans, so $U_{i,n}\cap\overline{U_{i,n}}=0$. For distinct $i,j$, write $C_n(x_i,y_j)$ for the vector in the remaining factor obtained by contraction against $x_i,y_j$ in factors $i,j$. Every term vanishes in
+\begin{equation}\label{eq:cross-real}
+ C_n(x_i,\overline{x_j})=0,\qquad x_i\in U_{i,n},\quad x_j\in U_{j,n}.
+\end{equation}
+Indeed, the chosen terms vanish in factor $i$ and their partners vanish in factor $j$. At least one of these two factors also removes the fixed terms.
+
+Pass to a subsequence on which the dimensions are constant and the three subspaces converge to $U_i$, for example by taking limits of their orthogonal projections. The limiting projections have the same ranks by continuity of the trace. Applying the projections to any vector in $U_i$ approximates it by vectors in $U_{i,n}$. The $s$ coordinate in the limit of \eqref{eq:cross-real} gives
+\[
+               (x_i)_s\,\overline{(x_j)_{\bar s}}=0
+                    \qquad(x_i\in U_i,\ x_j\in U_j,\ i\ne j).
+\]
+The support of a subspace consists of the coordinates that are nonzero in some vector of the subspace. Thus a fixed coordinate occurs in the support of at most one of the three spaces. A conjugate pair accounts for at most three occurrences. Indeed, if both members occur, they can occur only in a single space. If only one occurs, it can occur in all three.
+
+Let $k$ be the number of conjugate pairs of terms in $C$, so $t=r+2k$. Each space has dimension at most the size of its support. Consequently
+\[
+             3t-3b-2a\le\sum_i\dim U_i\le r+3k=\frac{3t-r}2,
+      \qquad r\le a+3(a+2b-t).
+\]
+
+We must exclude equality when $\delta=a+2b-t>0$. In case of equality, each $U_i$ is the full coordinate space on its support. Each pair contributes the same one of its members to all three spaces. Write $H$ for the span of these $k$ dual basis vectors. The $r$ real coordinates split into disjoint sets $I_i$ with
+\[
+          U_i=H\oplus\operatorname{span}\{e_s^*:s\in I_i\}.
+\]
+Since $r=a+3\delta$, we have $b=k+2\delta$. Equality in the dimension bounds gives $|I_1|=a+\delta$ and $|I_2|=|I_3|=\delta$.
+
+Project a basis of $U_i$ orthogonally onto $U_{i,n}$. The resulting vectors tend to the original basis, so their components in $U_i$ still form a basis for large $n$. Hence $U_{i,n}$ is the graph over $U_i$ of a complex linear map $L_{i,n}$ into the complementary coordinate space, with $\|L_{i,n}\|\to0$. For every $s\in I_i$ we choose a vector $x_{s,n}$ in this graph whose projection onto the coordinates in $I_i$ is $e_s^*$ and whose entries on every nonreal pair are conjugates. Write
+\[
+ x_{s,n}=e_s^*+h+L_{i,n}(e_s^*+h),\qquad h\in H .
+\]
+With $\pi_{\bar H}$ denoting projection onto $\bar H$, the condition on the pairs is
+\[
+                 h=\overline{\pi_{\bar H}L_{i,n}(e_s^*+h)}.
+\]
+As a real affine map on $H$ the right hand side has linear part of norm tending to zero. It has a unique fixed point for large $n$, tending to zero.
+
+Write $x_{s,n}=v_{s,n}+\mathrm i w_{s,n}$ with $v_{s,n},w_{s,n}$ real for the given conjugation. Then $v_{s,n}\to e_s^*$ and $w_{s,n}$ is supported on the real coordinates outside $I_i$. For $s\in I_2$ we have $w_{s,n}\ne0$, since $U_{2,n}\cap\overline{U_{2,n}}=0$. As $I_2$ is nonempty, we may divide all $w_{s,n}$ by $\max_s\|w_{s,n}\|$ and pass to limits $w_s$ along a subsequence. At least one $w_s$ has norm one. For $s\in I_i$ and $l\in I_j$ with $i\ne j$, insert $x_{s,n}$ and $x_{l,n}$ into \eqref{eq:cross-real}. Since $C_n$ is real, the imaginary part gives
+\[
+              C_n(w_{s,n},v_{l,n})=C_n(v_{s,n},w_{l,n}).
+\]
+Divide by the same maximum and take limits to get
+\[
+           (w_s)_l e_l=C(w_s,e_l^*)=C(e_s^*,w_l)=(w_l)_s e_s .
+\]
+Both coefficients must vanish. This holds for every $l$ in the other two sets, forcing every $w_s=0$, a contradiction. This proves (ii). In the final case of the lemma $r<3$ and $r$ is odd, so $r=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:real-border}
+Let $A=\R^a\times\C^b$ with $a\ge0$ and $b\ge1$, as a real algebra. If $D_s$ is an entrywise limit of real restrictions of $T_A$, then
+\[
+                      s\le a+\left\lfloor\frac{3b-1}2\right\rfloor.
+\]
+\end{corollary}
+
+\begin{proof}
+The assertion is immediate for $s=0$. Otherwise the complex splitting of $T_A$ supplies the $a$ fixed indices and $b$ pairs in Lemma~\ref{lem:real-terms}. All $s$ terms of $D_s$ are real. Part (i) excludes $s=a+2b$ since $b>0$. Part (ii) gives $s<a+3(a+2b-s)$, or $2(s-a)<3b$.
+\end{proof}
+
+\begin{theorem}\label{thm:real-limit}
+Let $G$ be finite abelian of order $m\ge3$, let $d\ge2$, and set $t=\min_u|S_{d,u}|$ and $e=|\widehat G[2]|$. Among rational tensors $C$ for which $\one_{c=0}C$ is a simultaneous limit of fixed rational restrictions of the single-group family $B(c)^{\otimes d}$, the largest complex subrank is $t$. The rational tensors giving such a limit with complex subrank $t$ are precisely those equivalent on their three supports over $\R$ to the trace form of $\R^r\times\C^k$, where $r+2k=t$ and
+\[
+ r=\begin{cases}
+     N_{e,d}(0), & d\text{ odd},\\
+     N_{e,d}(*), & d\text{ even and }e\ge2,\\
+     1, & d\text{ even and }e=1 .
+   \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+At a frequency with $t$ tuples each approximating coefficient has complex rank at most $t$ by Theorem~\ref{thm:freq}. The finite Fourier transform commutes with entrywise limits. Every flattening of the limiting coefficient $\frac Cm$ therefore has rank at most $t$, since all minors of size $t+1$ vanish in the limit. This gives $\subrank_\C C\le t$. If equality holds, all three supports have dimension $t$, and a restriction to $D_t$ must be invertible there. Thus $C$ has the form considered in Lemma~\ref{lem:real-terms}.
+
+At a self-inverse frequency $u$, conjugation acts on the terms of \eqref{eq:frequency-input} by negating all letters. The approximating coefficients are real, with equivariant lists of vectors since the maps are rational. The fixed tuples have all letters in $\widehat G[2]$. The limit $\frac Cm$ has the same number of real terms as $C$. For odd $d$ the zero frequency has $t$ tuples, of which $N_{e,d}(0)$ are fixed. For even $d$ and $e\ge2$, any frequency of order two has $t$ tuples with $N_{e,d}(*)$ fixed. Part (i) of the lemma gives the stated $r$ in both cases. For even $d$ and $e=1$, the $t+1$ tuples at zero are exchanged in pairs. Here $t$ is odd, and part (ii) gives $r=1$.
+
+Conversely let $C$ have the stated real form. Its $t$ simple terms over $\C$ consist of $r$ real terms and $k$ conjugate pairs, so $\subrank_\C C=t$. At every self-inverse frequency with $t$ tuples, match the fixed tuples to the real terms and the pairs to the conjugate pairs. When $d$ is odd, a nonzero self-inverse frequency has one more tuple and one more fixed tuple than zero, by \eqref{eq:N} for $m$ and $e$. When $d$ is even and $e\ge2$, zero has one extra fixed tuple compared with any frequency of order two. In each case discard one fixed tuple and use the same matching. For even $d$ and $e=1$, assign both members of one pair at zero to the unique real term, scaling the first vector of each by $\frac12$. Match the remaining pairs in the usual way. At a frequency $u\ne-u$ assign any $t$ tuples to the terms and use the conjugate assignment at $-u$.
+
+Send unused vectors to zero and multiply the assigned first vectors by $m^{d-1}$. This gives the coefficient $\frac Cm$ at every frequency. Equivariance under conjugation gives three real maps in the original rational bases. Approximate their matrices by rational matrices. Each output entry is a polynomial in the matrix entries, so these fixed restrictions converge at all targets at once.
+
+Finally the stipulated real form always has a rational representative. Take $r$ copies of $\Q$ and $k$ copies of an imaginary quadratic field $L$ in the product defining the trace form. If $k>0$, distinct choices of $L$ give inequivalent rational tensors. Indeed, over the compositum of two such fields a rational equivalence would induce a Galois-equivariant bijection between their unique sets of simple terms. The stabilizer of any nonreal term fixes precisely the corresponding quadratic field, so such a bijection would force the two fields to coincide.
+\end{proof}

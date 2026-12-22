@@ -1,0 +1,75 @@
+\section{Introduction}\label{sec:intro}
+
+For a reduced positive rational $\frac ab$, its height is $\max(a,b)$. Write
+\[
+ \mathcal F_H=\left\{\frac ab: a,b\in\Z,\ 1\le a,b\le H,\ \gcd(a,b)=1\right\}.
+\]
+Fix an integer $m\ge2$ and take nonempty sets $R_1,\ldots,R_m\subset\mathcal F_H$. The product table has one entry for every ordered tuple in $R_1\times\cdots\times R_m$. If we retain just the tuples in a set $G$, their distinct products form the set
+\[
+    \mathcal P(G)=\{r_1\cdots r_m:(r_1,\ldots,r_m)\in G\}.
+\]
+For the full table this is $R_1\cdots R_m$. For example, the two copies of $2$ in the table of $\{1,2\}$ with itself count once in $\{1,2,4\}$. Deleting the entry $(2,2)$ removes the product $4$, whereas deleting $(1,2)$ alone preserves all three products.
+
+For $0<\eta\le1$ let
+\[
+    D_m(H,\eta)=\max
+    \log\frac{|R_1|\cdots |R_m|}{|\mathcal P(G)|},
+\]
+where the maximum runs over all such sets $R_j$ and all $G\subseteq R_1\times\cdots\times R_m$ with $|G|\ge\eta |R_1|\cdots |R_m|$. The parameter $\eta$ is the proportion we must retain. The numerator always counts the full table, including deleted tuples. We use natural logarithms. For $H$ sufficiently large put
+\[
+    B=\frac{2m\log H}{\log\log H}.
+\]
+The factor $2m$ counts the numerators and denominators in one tuple.
+
+For two sets, Cilleruelo \cite[Corollary~1, p.~2]{Cilleruelo} bounded $D_2(H,1)$ by $(4\sqrt{\log 2}+o(1))\frac{\log H}{\sqrt{\log\log H}}$. Shteinikov \cite[Theorem~2, p.~359]{Shteinikov} records the bound $(8\log 2+o(1))\frac{\log H}{\log\log H}$. For equal sets he records the coefficient $6\log 2$ and the lower bound $4\log 2$ on any such coefficient. The first result below gives $4\log 2$ for two arbitrary sets.
+
+For a single set $R$, the multiplicative energy $E_m(R)$ counts ordered solutions in $R^{2m}$ of
+\[
+    r_1\cdots r_m=r_{m+1}\cdots r_{2m}.
+\]
+Thus $E_m(R)$ is the sum of squares of the multiplicities in the table of $m$ copies of $R$.
+
+\begin{theorem}\label{thm:full}
+As $H\to\infty$, for each fixed $m\geq 2$,
+\begin{align}
+    D_m(H,1) & = (\log m+o(1))B, \label{eq:full}\\
+    \max_{\varnothing\ne R\subset\mathcal F_H} \log\frac{E_m(R)}{|R|^m}
+    & = (\log(2m-1)+o(1))B. \label{eq:energy}
+\end{align}
+In \eqref{eq:full} one may require $R_1=\cdots=R_m$. A common sequence of examples attains the two leading terms.
+\end{theorem}
+
+Deleting all occurrences of products of small multiplicity can change the leading term. To describe the resulting coefficient, let $\Ent(Z)=-\sum_x p(x)\log p(x)$ for a discrete variable or vector $Z$ with mass function $p$, taking $0\log 0=0$. We also write $\Ent(p)$ for this entropy. Conditional entropy is the average of the entropies of the conditional distributions.
+
+\begin{theorem}\label{thm:dense}
+Fix $m\ge2$ and $0<\eta<1$. As $H\to\infty$,
+\[
+    D_m(H,\eta)=(C_m+o(1))B,\qquad
+    C_m=\sup\frac{\Ent(X_1,\ldots,X_m\mid X_1+\cdots+X_m)}
+                          {\sum_{j=1}^m\E|X_j|}.
+\]
+The supremum is over independent integer variables of finite support with positive denominator. We have
+\[
+    \log m<C_m<\log(2m-1).
+\]
+For $m=2$ one has $4C_2>3.41114841212828447$. The asymptotic formula also holds for varying $\eta$ if both $\log\frac1\eta$ and $\log\frac1{1-\eta}$ are $o(B)$.
+\end{theorem}
+
+For example, deleting a proportion as small as $\frac1{\log H}$ can already raise the leading coefficient from $\log m$ to $C_m$. Theorem~\ref{thm:transition} treats the cases when either logarithm is asymptotic to a positive multiple of $B$. Theorem~\ref{thm:profiles} gives the following two comparisons.
+\begin{enumerate}[(i)]
+\item If we may delete a proportion $e^{-\sigma B}$ with fixed $\sigma>0$, the coefficient decreases strictly with $\sigma$ until it reaches $\log m$ at a threshold $\sigma_m$ strictly between $0$ and $\log m$. It then remains equal to $\log m$. The minimum total correlation in \eqref{eq:least-information} determines this threshold.
+\item If we need to retain only a proportion $e^{-\lambda B}$, with $\lambda>0$ fixed, the energy bound gives an upper bound of $2\lambda+\log(2m-1)$ for the coefficient. The difference between this upper bound and the optimal coefficient is of order
+\[
+          \exp\left(-\frac{2(2m-1)}{m-1}\lambda\right)
+          \qquad(\lambda\to\infty).
+\]
+\end{enumerate}
+Here we take $H\to\infty$ first. Section~\ref{sec:numeric} gives finite approximations to $C_2$ and the tail asymptotics of the optimizing distributions for every $m$.
+
+The common starting point is
+\[
+ v_\ell(r_1\cdots r_m)=v_\ell(r_1)+\cdots+v_\ell(r_m),
+\]
+where $v_\ell(r)$ is the exponent of the prime $\ell$ in $r$, negative for a denominator factor. To count each product once we take a maximum over representations of a sum at each prime. To count equal products we sum over pairs of representations. These operations give different weights for a valuation $i$, namely $m^{-|i|}$ and $(2m-1)^{|i|}$. For a partial table we choose a random tuple. The conditional entropy in Theorem~\ref{thm:dense} measures how much information about its valuations is lost in passing to their sum. In a nearly full table we can correlate the factors to increase the entropy of the product while keeping the tuple in $G$ with high probability.
+
+When all $|R_j|=N$ and $B$ exceeds $\log N$, the lower bound in Theorem~\ref{thm:full} may fall below the elementary bound $N$. Section~\ref{sec:growth} gives a gain over $N$ that is sharp to first order for large heights. Applying this estimate to three sets gives a height bound for tables of quotients $\frac{r_i s_j}{r_hs_h}$ in Corollary~\ref{cor:ratios}. This is the source of the coefficient $\log 3$ in \paperref{diagonal}{thm:height}.

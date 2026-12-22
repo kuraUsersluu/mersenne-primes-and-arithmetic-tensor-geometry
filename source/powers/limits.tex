@@ -1,0 +1,23 @@
+\section{The role of the size and of arithmetic information}\label{sec:limits}
+Theorem~\ref{thm:criterion} allows arbitrary sizes, even when both multisets must have the same size. For a fixed size we have $0\leq z\leq C_0$, so a residue modulo a number larger than $C_0$ determines $z$ outright. A polynomial witnessing failure must have positive and negative coefficient sums at most $C_0$. Additional factors may shorten the two multisets by cancellation of coefficients, as in Proposition~\ref{prop:seven-sharp}.
+
+For the size in \eqref{eq:primes}, the proposition shows that reducing any one of the seven precisions by one bit can change the answer to the test $z=31$ even with the remaining sums given exactly. In particular six exact sums of orders $1$ through $6$ do not suffice. This assertion concerns the first seven orders. With unrestricted choice of orders the single sum $C_{28}$ modulo $2^{28}$ already suffices, since every even entry contributes zero. The seven sums keep the number of factorizations in each tuple at most seven.
+
+The lower bound for adaptive choices in Theorem~\ref{thm:adaptive-bits} uses one common multiset. The coefficient bounds in the proof give the sufficient factor $12$ in \eqref{eq:sizes} by covering all negative coefficients of the differences at once. A smaller multiset could still admit separate pairs for each fixed allocation. Such pairs alone would leave open the choice of the next order from the replies already given.
+
+For the two rows of Proposition~\ref{prop:bits} we can also bound the entries of a common input. A failed test retains at most six orders, since $h\le25$ and $T_7=28$. Each $R_J$ in \eqref{eq:adaptive-change} has degree at most four, so $\deg H_J\le10$. Only orders one through seven are available. Thus $2^{24}B_7^-$ bounds the negative parts in both rows, and its coefficient of degree eleven may be discarded. For $2\le r\le10$ take $\lfloor 2^{24}[X^r]B_7^-\rfloor$ copies of $2^r$. Add $31$ ones and fill the remaining places with twos. The multiplicities in increasing degree are
+\[
+ \begin{aligned}
+  (&31,\ 171\,918\,090,\ 3\,997\,696,\ 17\,512\,960,\ 100\,628,\ 1\,172\,816,\\
+   &8\,497\,792,\ 2510,\ 71\,140,\ 0,\ 16).
+ \end{aligned}
+\]
+The same lower bounds therefore hold even if every entry is at most $2^{10}$.
+
+The witnesses in Proposition~\ref{prop:seven-sharp} and Corollary~\ref{cor:five} prescribe multiplicities of powers of two. Requiring $u_p=2^{\omega(M_p)-1}$ for each prime $p$ imposes further restrictions. For instance, a certified prime divisor of $M_p$ smaller than $M_p$ excludes $u_p=1$ by Lemma~\ref{lem:one}. The witnesses give no bound on how often a particular value of $\omega(M_p)$ can occur. If only orders up to six are available, an independent bound $Z_4<2^{21}$ would suffice by Theorem~\ref{thm:powers}. With $Z_4\bmod36$ also known, the weaker bound $Z_4<9\cdot2^{21}$ would suffice since $\lcm(36,2^{21})=9\cdot2^{21}$. Allowing order seven gives the five sums in Corollary~\ref{cor:five} with no further bound beyond \eqref{eq:primes}.
+
+The $96$ bits in Proposition~\ref{prop:bits} count only the digits read from the sums. Finding proper divisors and obtaining the count residue are separate computations. To apply \eqref{eq:bits} it suffices to exclude $52\,278\,705$ of the $203\,273\,679$ prime exponents, since this gives $Z_4\le150\,994\,974<31+9\cdot2^{24}$. The calculation in Corollary~\ref{cor:bits} exceeds this number by $2\,429\,270$. It also gives $Z_4<9\cdot2^{24}$, so the same inputs recover the whole count.
+
+Charging for the number of exact sums instead of their digits changes the problem. Removing certified composite values before forming the sums leaves $Z_4$ unchanged. By \paperref{choices}{thm:four}, four exact sums of orders at most seven decide the equality $Z_4=31$ given the residue if at most $38\,094\,998$ candidates remain. To reach this size by exclusions alone requires $165\,178\,681$ excluded exponents. The calculation above leaves a further $110\,470\,706$ to exclude. This threshold comes from arbitrary multisets, whose multiplicities need not be realized by the factorizations of $M_p$.
+
+Finally, the criterion prescribes the precision of the sums, leaving the cost of obtaining them open. Factoring every $M_p$ to compute $\omega(M_p)$ already decides primality at each index. A distinct use of \eqref{eq:powercount} would require a way to count tuples of coprime factorizations in aggregate, retaining only the indicated low bits. The nonnegative shifts in \eqref{eq:shifts} make the left side a count of tuples with additional choices and give a single explicit integer for which such a method could be sought.

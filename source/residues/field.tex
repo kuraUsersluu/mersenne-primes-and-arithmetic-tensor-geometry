@@ -1,0 +1,106 @@
+\section{Splitting and the choice of base field}\label{sec:field}
+
+We first count the characters that give a main term in the sieve. Then we compute the count for radical extensions and minimize the base degree for the powers of two used here. Throughout, $N\mathfrak a$ is the absolute norm of a nonzero integral ideal. We identify a character with its primitive representative when comparing characters on ideals prime to both moduli. We write the superscript $\mathrm{prim}$ when a sum actually uses this representative. Existence and uniqueness are given by \cite[Theorem~22.14]{Sutherland}.
+
+\subsection{Characters induced from rational congruences}
+For $E,K$ as in Theorem~\ref{thm:main}, view each character $\psi$ of $\Gal(E/K)$ as a finite order Hecke character of $K$ by the Artin map. If $\rho$ is a Dirichlet character, its pullback by the norm takes $\mathfrak a$ to $\rho(N\mathfrak a)$ away from its modulus. The Artin map is surjective even if we omit a prescribed finite set of primes, and pullback corresponds to restriction of Galois characters \cite[Chap.~V, \S3 and Chap.~VII, Corollary~4.8]{Milne}.
+
+\begin{lemma}[Principal twists]\label{lem:principal}
+Let $D\ge1$. Among all pairs $(\psi,\rho)$ with $\psi$ a character of $\Gal(E/K)$ and $\rho$ a primitive Dirichlet character of conductor dividing $D$, exactly
+\[
+                            [E\cap\Q(\zeta_D):\Q]
+\]
+have $(\psi(\rho\circ N))^{\mathrm{prim}}=1$. For a fixed primitive Hecke character the number of representations $(\psi,\rho)$ is at most $[E:\Q]$, even without a restriction on the conductor of $\rho$.
+\end{lemma}
+\begin{proof}
+The primitive characters of conductor dividing $D$ represent the characters of $\Gal(\Q(\zeta_D)/\Q)$ without repetition. Work in $E(\zeta_D)$. The restriction of $\rho$ to the group fixing $K$ can be canceled by $\psi$ exactly when it is trivial on the subgroup fixing $E$. On $\Q(\zeta_D)$ this subgroup has fixed field $E\cap\Q(\zeta_D)$. Thus $\rho$ can be any character of the intersection over $\Q$, and then $\psi$ is uniquely determined as the inverse of its restriction. This proves the count.
+
+For a finite list of representations of the same Hecke character take $D$ to be the least common multiple of the conductors. Divide each pair by the first, taking the primitive part on the Dirichlet side. This sends the list injectively to the principal pairs just counted. The bound is independent of $D$.
+\end{proof}
+
+\subsection{Power residues}
+Let $u\ne1$ be a positive rational number whose nonzero valuations have greatest common divisor one in absolute value. For this subsection take
+\[
+      K=\Q(\zeta_n),\qquad E=K(u^{1/n}),\qquad m=\varphi(n),
+\]
+with the positive real root. Two squarefree integers describe different properties of the extension,
+\[
+ d_u=\prod_{v_\ell(u)\ {\rm odd}}\ell,\qquad
+ R_n(u)=\prod_{n\nmid v_\ell(u)}\ell .
+\]
+Thus $\Q(\sqrt u)=\Q(\sqrt{d_u})$, whereas the primes in $R_n(u)$ are those at which one cannot remove the valuation by multiplying $u$ by a rational $n$th power. For instance $u=18$ has $d_u=2$ and $R_3(u)=6$.
+
+\begin{lemma}\label{lem:kummer-degree}
+If $n\ge2$ is odd, or $n$ is even and $\sqrt{d_u}\notin K$, then $[E:K]=n$. In particular the assertion holds for $n=8$ if $d_u\ne2$, and for $n=12$ if $d_u\ne3$.
+\end{lemma}
+\begin{proof}
+For each prime $\ell\mid n$ choose a rational prime $r$ with $\ell\nmid v_r(u)$. If $u^{\frac1\ell}$ has degree $j$ over $\Q$, taking norms in $(u^{\frac1\ell})^\ell=u$ gives $\ell\mid jv_r(u)$, hence $j=\ell$. For odd $\ell$ the real field it generates lacks its nonreal conjugates, so cannot be a subfield of the abelian extension $K/\Q$. The assumption excludes the remaining square root. Since $\mu_n\subset K$, the map
+\[
+ \Gal(E/K)\longrightarrow\mu_n,\qquad
+            \sigma\longmapsto\frac{\sigma(u^{1/n})}{u^{1/n}}
+\]
+is injective. If its image had order $h<n$, then $u^{\frac hn}\in K$ and $u^{\frac1\ell}\in K$ for each prime $\ell\mid\frac nh$, a contradiction. Finally $\Q(\zeta_8)=\Q(i,\sqrt2)$ and $\Q(\zeta_{12})=\Q(i,\sqrt3)$ have the stated real quadratic subfields.
+\end{proof}
+
+Composing the displayed map with arithmetic Frobenius gives a Hecke character $\psi$ satisfying
+\begin{equation}\label{eq:residue-symbol}
+ \psi(\mathfrak p)\equiv u^{(N\mathfrak p-1)/n}\pmod{\mathfrak p}
+\end{equation}
+away from $n$ and the numerator and denominator of $u$. Indeed Frobenius raises $u^{\frac1n}$ to the $N\mathfrak p$ power after reduction, and reduction is injective on $\mu_n$. See \cite[Chap.~VIII, \S5]{Milne}. For $q\equiv1\pmod n$ all $m$ primes of $K$ above $q$ have norm $q$. The cyclic group $\F_q^\times$ shows that \eqref{eq:residue-symbol} is $1$ at these ideals exactly when $u$ is an $n$th power modulo $q$, equivalently when $q$ splits completely in $E$.
+
+\begin{lemma}\label{lem:conductor}
+The conductor ideal $\mathfrak f_{\psi^h}$ satisfies
+\[
+ N\mathfrak f_{\psi^h}\le n^{2m}\operatorname{rad}(nR_n(u))^m
+                  \ll_n R_n(u)^m ,
+\]
+where $\operatorname{rad}$ is the product of the distinct prime divisors. A Dirichlet character of modulus $r$ pulls back to a character with finite conductor dividing $r\mathcal O_K$. The conductor of a product divides the least common multiple of the conductors.
+\end{lemma}
+\begin{proof}
+Remove $n$th powers to put the valuations in $[0,n-1]$. Only primes over $nR_n(u)$ can ramify \cite[Chap.~VII, Proposition~A.5]{Milne}. At such a prime $\mathfrak p$ put $e=v_{\mathfrak p}(n)$. In the completion every unit $x\equiv1\bmod\mathfrak p^{2e+1}$ is an $n$th power. Starting at $y=1$, when $a=v_{\mathfrak p}(x-y^n)>2e$ take
+\[
+   y'=y+\frac{x-y^n}{ny^{n-1}},\qquad
+   v_{\mathfrak p}(x-(y')^n)\ge2(a-e)>a .
+\]
+The linear terms cancel and the corrections converge to zero. The limit is an $n$th root of $x$. A local character of order dividing $n$ is trivial on these units, so the conductor exponent is at most $2e+1$ by \cite[Chap.~V, Remark~3.8]{Milne}. Multiplying the norms gives the bound. Norms of units congruent to one modulo $r\mathcal O_K$ are one modulo $r$, and common kernels are contained in the kernel of a product. These facts give the other two assertions.
+\end{proof}
+
+Under Lemma~\ref{lem:kummer-degree} the principal twists also have an explicit description. Write $\Delta$ for the discriminant of $\Q(\sqrt{d_u})$ and $\chi_\Delta$ for its primitive quadratic character. For $0\le h<n$, the pair $(\psi^h,\rho)$ is principal precisely in the following cases,
+\[
+ \begin{array}{ll}
+ h=0 & \rho\text{ has conductor dividing }n,\\
+ 2\mid n,\quad h=\frac n2 &
+   \rho=(\chi_\Delta\lambda)^{\mathrm{prim}}
+           \text{ for a character }\lambda\bmod n .
+ \end{array}
+\]
+Indeed conjugating ideals by complex conjugation sends $\psi$ to $\psi^{-1}$ by \eqref{eq:residue-symbol} and fixes norm pullbacks. Thus $2h\equiv0\pmod n$. In the first case the pullback must be trivial, so $\rho$ factors through $\Gal(K/\Q)$. In the second, $\psi^{\frac n2}$ corresponds to $K(\sqrt{d_u})/K$ and equals the pullback of $\chi_\Delta$ by Artin compatibility \cite[Chap.~V, Proposition~3.3 and Example~3.11]{Milne}. This also proves sufficiency.
+
+\subsection{A smaller base for powers divisible by eight}\label{sec:descent}
+
+Suppose $u=2$, $n=2d$ and $4\mid d$. Since $\sqrt2\in\Q(\zeta_{2d})$, Lemma~\ref{lem:kummer-degree} does not apply with this $n$. Keep the splitting field of $Z^{2d}-2$ fixed and distinguish two base fields,
+\[
+ K_0=\Q(\zeta_d),\qquad K_1=\Q(\zeta_{2d}),\qquad
+ \alpha=2^{1/(2d)},\qquad E=K_1(\alpha).
+\]
+
+\begin{proposition}\label{prop:descent}
+The extension $E/K_0$ is abelian of degree $2d$. The largest subfield of $E$ abelian over $\Q$ is $K_1$. Among all intermediate fields $F$ for which $E/F$ is abelian, the least possible $[F:\Q]$ is $\varphi(d)$, attained at $K_0$.
+\end{proposition}
+\begin{proof}
+As $\alpha^d=\sqrt2\in K_1$, the group over $K_1$ acts on $\alpha$ by multiplication by $d$th roots of unity. If its order were $h<d$, then $\alpha^h=2^{\frac{h}{2d}}\in K_1$. For every integer $j>2$ the positive root of $Z^j-2$ has degree $j$ by Eisenstein's criterion and generates a nonnormal real field. Thus $h=d$. Write $\tau(\alpha)=\zeta_d\alpha$ for a generator over $K_1$. Every $\sigma$ fixing $K_0$ satisfies
+\[
+ \sigma\tau(\alpha)=\zeta_d\sigma(\alpha)=\tau\sigma(\alpha),
+\]
+since $\frac{\sigma(\alpha)}{\alpha}\in\mu_{2d}\subset K_1$. On $K_1$ the maps agree as well. The central subgroup $\langle\tau\rangle$ has cyclic quotient of order two, so the group over $K_0$ is abelian of order $2d$.
+
+The compositum of $K_1$ with any subfield abelian over $\Q$ is again abelian over $\Q$. If it strictly contained $K_1$, it would contain a prime degree subextension over $K_1$, of degree $\ell\mid d$. By cyclicity this subextension is $K_1(\alpha^{\frac d\ell})$. It contains $2^{\frac1{2\ell}}$, excluded by the real root argument.
+
+Finally let $H=\Gal(E/F)$ be abelian and $j=|H\cap\langle\tau\rangle|$. Each element of $H$ commutes with $\tau^{\frac dj}$ and hence fixes $\zeta_j$, by evaluating on $\alpha$. Its image on $K_1$ therefore has index at least $\varphi(j)$. Taking the index in the full group gives
+\[
+ [F:\Q]=[\Gal(E/\Q):H]\ge\frac dj\,\varphi(j)\ge\varphi(d),
+\]
+where the last inequality follows by comparing the primes dividing $j$ and $d$.
+\end{proof}
+
+At $n=24$ the two fields $K_0,K_1$ have degrees $4,8$, respectively, and $[E:\Q]=4\cdot24$. For $24\mid M$, the intersection $E\cap\Q(\zeta_M)$ contains $K_1$ and is abelian over $\Q$, hence equals $K_1$. Its degree divided by $[E:\Q]$ is $\frac{8}{4\cdot24}=\frac1{12}$. The sieve over $K_0$ uses all $24$ characters of $\Gal(E/K_0)$.

@@ -1,0 +1,41 @@
+\input{../common.tex}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\subrank}{subrank}
+\newcommand{\ATG}{P_{\mathrm{ATG}}}
+\input{companions.tex}
+\begin{document}
+
+\title[Fixed rational restrictions of group tensors]{Fixed rational restrictions of group tensors and counts of Mersenne divisors}
+\subjclass[2020]{Primary 15A69, 11T24. Secondary 11A41, 15A03, 20K01}
+\keywords{Tensor restriction, subrank, finite abelian group, trace form, Mersenne number}
+
+\begin{abstract}
+For a finite abelian group $G$ we consider the tensor $\one_{x+y+z=c}-\frac1{|G|}$ and require the three restriction maps to work for every $c$. We determine the largest diagonal that the $d$th tensor power can produce at $c=0$ while vanishing elsewhere. Write $t$ for this maximum over $\C$. For cyclic $G$ the maximum over $\Q$ is $\lceil \frac t2\rceil$. For $d\ge2$ and $|G|\ge3$, an exact rational restriction can give an output of complex subrank $t$ at zero and vanish elsewhere exactly when $d$ is odd, $|G|$ is even, or $G$ is a $3$-group. For simultaneous limits of rational restrictions we characterize the rational outputs of complex subrank $t$ by the number of real terms in their complex diagonal decomposition. The proof uses the Galois action on ordered tuples of characters and an exact subrank formula for products of trace forms. For sums of such group tensors we determine when the least possible tensor power gives binomial counts of maximal diagonal size and when a matrix rank gives a truncated count. We apply these results to a table of rational labels that records prime divisors of $2^p-1$ in a prescribed range.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{basis}
+\input{spectrum}
+\input{frequency}
+\input{trace}
+\input{threshold}
+\input{powers}
+\input{classification}
+\input{matrices}
+\input{offset}
+\input{limits}
+
+\begin{thebibliography}{99}
+\bibitem{BC}
+R.~C. Bose and S. Chowla, \emph{Theorems in the additive theory of numbers},
+Comment. Math. Helv. \textbf{37} (1962), \href{https://doi.org/10.1007/BF02566968}{141--147}.
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint, December 2026,
+\href{https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Theorems 1.1, 5.8 and 8.1, pp.~2--3, 16 and 27}.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

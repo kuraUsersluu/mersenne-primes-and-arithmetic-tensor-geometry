@@ -1,0 +1,66 @@
+\section{Integer labels}\label{sec:integer}
+
+To bound the moments of $B_q$ we multiply $\nu$ labels. This gives a sum over integers up to $X^{\nu C}$. The second parameter $d$ enters only through the estimate for a row in Theorem~\ref{thm:one}.
+
+\begin{proposition}\label{prop:integer}
+Let the $r_i$ be distinct positive integers at most $X^C$. For fixed integers $\nu\ge1$, $d\ge2$ put
+\[
+ \begin{aligned}
+ E_{\nu,d}=\min\bigg\{&\max\left(\frac94,\nu C\right),\\
+             &\max\left(\nu C,\frac94-\frac9{16d},
+                      \frac98+\frac9{16d}+\frac{\nu C}2\right)\bigg\}.
+ \end{aligned}
+\]
+Then
+\begin{equation}\label{eq:integer-moment}
+           \sum_{q\in\mathcal C_X} B_q^{2\nu}
+                              \le X^{E_{\nu,d}+o(1)}N^{-\nu}.
+\end{equation}
+If $\Delta_{\nu,d}=\frac{\nu+9}8-E_{\nu,d}>0$, then in Theorem~\ref{thm:integer}(i) and (ii) respectively we may take
+\begin{equation}\label{eq:integer-optim}
+       N\le X^{1/8-\Delta_{\nu,d}/(3\nu)+o(1)},\qquad
+       0<\epsilon<\frac{\Delta_{\nu,d}}{2\nu+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose $\chi_q$ attaining $B_q$ and let $a_n$ be the probability that $\nu$ independent uniform choices from the first list have product $n$. Then
+\[
+   \left|\sum_{n\le X^{\nu C}}a_n\chi_q(n)\right|^2=B_q^{2\nu},
+     \qquad \sum_n a_n^2\le\max_n a_n\le N^{-\nu}X^{o(1)}.
+\]
+Indeed, the number of ordered factorizations of $n$ into $\nu$ factors is at most $O_{\nu,\epsilon}(n^\epsilon)$ for every $\epsilon>0$. At a prime power $\ell^a$ the factor $\binom{a+\nu-1}{a}\le\nu^a$ is at most $\ell^{\epsilon a}$ for large $\ell$. At the finitely many other primes the binomial coefficient grows polynomially in $a$, which costs a constant depending on $\nu,\epsilon$.
+
+Put $U=X^{\nu C}$, $Q=(2X)^{9/8}$. The ordinary large sieve \paperref{candidates}{lem:large} gives the factor $Q^2+U$, accounting for the first maximum in $E_{\nu,d}$. For the second, split the candidate range into dyadic intervals $P<q\le2P$ with $\tfrac12 X^{17/16}<P\le Q$. If $U>P^2$, the ordinary bound with modulus cutoff $2P$ gives $4P^2+U\ll U$. Otherwise Theorem~\ref{thm:one} gives, on expanding the last factor in \eqref{eq:one-large}, at most
+\[
+               \big(U+P^{2-1/(2d)}+P^{1+1/(2d)}\sqrt U\big)P^{o(1)}.
+\]
+Replace $P$ by $Q$ and sum over $O(L)$ intervals to get \eqref{eq:integer-moment}.
+
+If $D_q=N$ at $X^{9/8-o(1)}$ primes and $N^2\ge2M$, Lemma~\ref{lem:count} gives
+\[
+ X^{9/8-o(1)}\left(\frac N{2M}\right)^{2\nu}
+      \le X^{E_{\nu,d}+o(1)}N^{-\nu},
+ \qquad
+ N^{3\nu}\le X^{3\nu/8-\Delta_{\nu,d}+o(1)}.
+\]
+When $N^2<2M$ the conclusion follows directly since $\Delta_{\nu,d}\le\frac\nu8$.
+
+Finally take $N=X^{1/8+o(1)}$. Given $\epsilon$ as in \eqref{eq:integer-optim}, choose
+$\epsilon<\epsilon'<\frac{\Delta_{\nu,d}-\epsilon}{2\nu}$. Then \eqref{eq:integer-moment} gives
+\[
+ \#\{q:B_q>X^{-\epsilon'}\}\le
+            X^{9/8-\Delta_{\nu,d}+2\nu\epsilon'+o(1)}
+           =o(X^{9/8-\epsilon}).
+\]
+At the remaining primes \eqref{eq:largeD} proves \eqref{eq:robust}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integer}]
+Take $\nu=9$ and $d=\lceil(1-4C)^{-1}\rceil$. Then $9C\le\frac94(1-\frac1d)$ and
+\[
+ \frac98+\frac9{16d}+\frac{9C}2\le\frac94-\frac9{16d}.
+\]
+Thus $E_{9,d}=\frac94-\frac9{16d}$ and $\Delta_{9,d}=\frac9{16d}$. Substituting in \eqref{eq:integer-optim} gives both exponents. In part (i) the distinctness of the integers follows from Lemma~\ref{lem:count}.
+\end{proof}
+
+For example, at $C=\frac16$ the choice $\nu=13$, $d=27$ gives $\Delta_{13,27}=\frac{25}{48}$. The saving in the exponent of $N$ increases from $\frac1{144}$ to $\frac{25}{1872}$, a gain of $\frac1{156}$. The upper endpoint for $\epsilon$ increases from $\frac3{304}$ to $\frac{25}{1296}$, a gain of $\frac{29}{3078}$.

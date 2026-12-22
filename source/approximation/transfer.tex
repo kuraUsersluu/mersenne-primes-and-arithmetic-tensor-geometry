@@ -1,0 +1,44 @@
+\section{Averaging over pairs}\label{sec:transfer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+\emph{Upper bounds.}
+At a fixed $q\in\mathcal B$ compare queries taking nonzero values $s,t$ there and identical values everywhere else. Their difference is
+\[
+                   D_q(s,t)=\one_{c(q)=s}-\one_{c(q)=t}.
+\]
+When $c(q)\ne0$, exactly $m_q-2$ unordered pairs of distinct nonzero classes contain the target. The other differences vanish, and all differences vanish at $c(q)=0$. It follows that
+\begin{equation}\label{eq:quadratic}
+             b_q=\frac1{2(m_q-2)}
+                       \sum_{s,t\in G_q\setminus\{0\}}D_q(s,t)^2 .
+\end{equation}
+In (b) take $t\in G_q\setminus\mathcal A_q$. This class is nonzero, and
+\begin{equation}\label{eq:linear}
+                        b_q=\sum_{s\in G_q\setminus\{0\}}D_q(s,t).
+\end{equation}
+Substitute \eqref{eq:quadratic} or \eqref{eq:linear} in a best polynomial on the bits. Degrees increase by a factor of at most two or one, respectively.
+
+\smallskip
+\noindent\emph{The lower bound in (a).}
+Fix a bit vector $b$. At each pair put $w_q=1/(m_q-1)$ and $w_{q'}=1/(m_{q'}-1)$. Choose the two classes independently with
+\begin{equation}\label{eq:pairlaw}
+   \Pr(c(q)\ne0)=b_q,\qquad
+   \Pr(c(q')\ne0)=1-b_q\frac{w_q}{w_{q'}} .
+\end{equation}
+The second number lies in $[0,1]$ since $w_q\le w_{q'}$. When nonzero, each class is uniform among all the nonzero choices at its position. Use independent draws for different pairs. Complete the assignment to a vector in $\mathcal V$ by the conditional law from (i) and (ii). Every draw now has the prescribed bits.
+
+For every permitted query, the mean number of matches at this pair is
+\begin{equation}\label{eq:cancel}
+        b_qw_q+\left(1-b_q\frac{w_q}{w_{q'}}\right)w_{q'}=w_{q'}.
+\end{equation}
+For example, if $m_q=5$ and $m_{q'}=3$, a zero first target gives a uniform nonzero second target. A nonzero first target gives a nonzero second target with probability $\frac12$. The expected number of matches is $\frac12$ in both cases.
+
+Take any monomial of degree at most $d$ in the responses. Expand each response as a constant, the sum of the match counts of the pairs, and the sum of the outside indicators. In each expanded term the outside factors involve at most $d$ positions. Their conditional mean is a constant independent of the assignments to the pairs. The remaining mean factors over the distinct pairs. A pair used just once contributes a constant by \eqref{eq:cancel}. A pair used two or more times contributes a function of a single bit, which agrees on $\{0,1\}$ with an affine polynomial. Thus a nonconstant factor costs at least two occurrences. The average has degree at most $\lfloor d/2\rfloor$ in $b$, even if queries or positions repeat.
+
+For each $b$ the average of the polynomial estimates differs from $f(b)$ by at most the original worst-case error, since it is an average over vectors with those bits. This gives the lower bound in (a).
+
+\smallskip
+\noindent\emph{The lower bound in (b).}
+For each $q\in\mathcal B$ choose one allowed nonzero class. Set the target to that class if $b_q=1$ and to zero otherwise. Complete by the conditional law as before. Each local indicator on $\mathcal B$ is now affine in one bit, while outside products of at most $d$ factors again have constant conditional means. The average has degree at most $d$. The same maximum-error argument gives (b).
+\end{proof}
+
+The local difference identities also occur in \paperref{grids}{eq:difference} and \paperref{grids}{prop:exclusions}. In a full product with no auxiliary coordinates a linear statistic of all bits can survive averaging. In fact the mean number of matches of a uniform nonzero query on $\mathcal B$ is $\sum_{q\in\mathcal B} b_q/(m_q-1)$. Equation~\eqref{eq:cancel} compensates for this statistic using the auxiliary positions.

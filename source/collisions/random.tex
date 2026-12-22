@@ -1,0 +1,86 @@
+\section{Fixed exponent vectors and random primes}\label{sec:random}
+
+The preceding arguments use the height of each label to bound the length of a character sum. We now allow heights $\exp(O(L\log L))$ and specify the order in which the labels are chosen. The exponent vectors are fixed first and the primes used in their products are sampled afterwards.
+
+In this model the conclusion is a bound on the number of exceptional primes throughout $\mathcal C_X$. A density statement then follows on any sufficiently large subset.
+
+\begin{theorem}\label{thm:random}
+Fix $C\ge1$ and $A\ge12$. There are $\epsilon,\delta>0$ depending only on $C$ with the following property. Take any two lists of vectors $a_i,b_i\in\Z^H$ with
+\[
+ H\le L^{1+\epsilon},\qquad
+ \|a_i\|_1,\|b_i\|_1\le CL,\qquad
+ 1\le i\le N,\qquad N\ge X^{b-\epsilon}.
+\]
+Independently sample $u_1,\ldots,u_H$ uniformly among primes in $[T,2T]$, with $T=L^A$, and put
+\[
+ r_i=\prod_{\lambda=1}^H u_\lambda^{a_{i,\lambda}},\qquad
+ s_i=\prod_{\lambda=1}^H u_\lambda^{b_{i,\lambda}}.
+\]
+With probability at least $1-X^{-\delta}$,
+\begin{equation}\label{eq:random-limit}
+          \#\{q\in\mathcal C_X:D_q=N\}\le X^{1+b-\delta}.
+\end{equation}
+\end{theorem}
+
+In particular the same samples have exceptional proportion at most $X^{-\delta+o(1)}$ on every subset of size $X^{1+b-o(1)}$. This applies, under the prime pair estimate in \paperref{candidates}{eq:hughes}, to the set $\mathcal Q_0$ of \paperref{diagonal}{thm:diag-Q} defined by
+\[
+ q\in\mathcal C_X,\qquad \frac M3<k\le\frac{1.001 M}3,\qquad
+ 24\mid k,\qquad 2^{(q-1)/24}\not\equiv1\pmod q .
+\]
+Theorem~\ref{thm:random} itself uses no estimate on the frequency of prime pairs.
+
+For a vector $v$ put $Z_q(v)=\sum_\lambda v_\lambda[u_\lambda]_q$. By \eqref{eq:D}, a nonzero vector $a_i+b_j-a_h-b_h$ with image zero forces $D_q>N$. To find one we need many different sums $a_i+b_j$. We will also need many sums after passing to a subset of the indices chosen using part of the projection $Z_q$.
+
+\subsection{Growth under addition}
+\begin{lemma}\label{lem:growth}
+There is $0<\eta<\frac b8$ depending only on $C$ such that for $U,V\subset\Z^H$ of common size $n\ge X^{b/2}$ with every vector of $\ell^1$ norm at most $CL$,
+\begin{equation}\label{eq:random-growth}
+                         |U+V|\ge n X^{4\eta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove $|U+U|\ge n X^{8\eta}$. Fix the coordinates other than the first. Replace each resulting set of $s$ integers in the first coordinate by $0,\ldots,s-1$. This cannot increase the sumset. Indeed, two nonempty sets of $s,t$ integers have at least $s+t-1$ sums, by taking the increasing sums along a path from the smallest pair to the largest. For a fixed sum in the other coordinates the new intervals all start at zero. Their union has length equal to the largest of these lower bounds.
+
+Repeat in each coordinate. Giving the processed coordinates weight $\frac12$ and the others weight one, the sum of weighted absolute values stays at most $CL$. If the allowance in the next coordinate is $R$, its fibre contains at most $2R+1$ integers. If a processed coordinate is decreased, the old fibres in every unprocessed coordinate can only enlarge by inclusion. The new initial intervals therefore retain the same inclusions. The final set $D$ is therefore closed under decreasing coordinates in $\Z_{\ge0}^H$, has size $n$, and satisfies $\|x\|_1\le2CL$ for $x\in D$.
+
+Choose $\lambda>0$ small enough that $2\lambda\log(1+\frac{2C}\lambda)<\frac b4$. If at least half the $x\in D$ have support size at least $\lambda L$, the sets
+\[
+        2x-\{0,1\}^{\supp x}\subseteq D+D
+\]
+are disjoint, with zeros understood off the support. Coordinatewise division by two and rounding upwards recovers $x$. Thus $|D+D|\ge \frac{n2^{\lambda L}}{2}$. Otherwise at least half have support smaller than $\lambda L$. For two of the latter with sum $z$ the number of ordered representations is at most
+\[
+      \prod_{j:z_j>0}(1+z_j)
+        \le\left(1+\frac{2C}\lambda\right)^{2\lambda L}
+        \le X^{b/4},
+\]
+by the arithmetic-geometric mean inequality, since $|\supp z|\le2\lambda L$, $\|z\|_1\le4CL$ and $s\log(1+\frac{4CL}{s})$ is increasing in $s>0$. Hence $|D+D|\ge \frac{n^2 X^{-b/4}}4$. Either case gives the desired bound for $U+U$ with sufficiently small $\eta$.
+
+For two sets take a nonempty $V'\subseteq V$ minimizing $K=\frac{|V'+U|}{|V'|}$. Add the translates $V'+u$, $u\in U$, successively. For each $u$ let $V'_u$ be the preimage in $V'$ of the new points. When $V'+U+u$ is added in the same order, the points of $(V'\setminus V'_u)+U+u$ have already occurred. By minimality at most
+\[
+     |V'+U|-|(V'\setminus V'_u)+U|\le K|V'_u|
+\]
+points are new. Summing gives
+\[
+ |U+U|\le |V'+U+U|\le K|V'+U|\le\frac{|U+V|^2}n ,
+\]
+which proves \eqref{eq:random-growth}.
+\end{proof}
+
+\subsection{A set of indices fixed before sampling}
+If either list contains repeated vectors then $D_q>N$ for every $q$. Otherwise it suffices to use the first $\lceil X^{b-\epsilon}\rceil$ indices, since an off-diagonal collision there persists in the whole table. Take $\epsilon=\frac\eta{10}$, fix $0<\rho<\frac\eta{10}$, and choose $\theta>0$ so small that $3(\lceil\frac{3b}{\rho}\rceil+1)\theta<\eta$.
+
+The need to pass to subsets comes from the small prime factors of $m_q$. Conditioning on the two projections of an index at these factors partitions the list into classes. To keep many sums in a class, we first select indices on which every sufficiently large subset has nearly as many sums as the whole set.
+
+For an index set $I$ let $S(I)=|\{a_i+b_j:i,j\in I\}|$. Start with the truncated list. Whenever there exists $I'\subset I$ with
+\[
+       |I'|\ge\frac{|I|}{2X^{2\theta}},\qquad S(I')<S(I)X^{-\rho},
+\]
+replace $I$ by $I'$. Initially $S(I)<X^{3b}$, and every nonempty set has at least one sum. Hence there are fewer than $\lceil\frac{3b}{\rho}\rceil+1$ replacements. At each step the cardinality drops by a factor at most $X^{3\theta}$ for large $X$. The final $I$ has size at least $X^{b-2\eta}$. By Lemma~\ref{lem:growth} it satisfies
+\begin{equation}\label{eq:random-stable}
+ \begin{gathered}
+ S(I)\ge X^{b+2\eta},\\
+ I'\subseteq I,\quad |I'|\ge\frac{|I|}{2X^{2\theta}}
+            \quad\Longrightarrow\quad S(I')\ge S(I)X^{-\rho}.
+ \end{gathered}
+\end{equation}
+Only the fixed vectors have entered the choice of $I$.

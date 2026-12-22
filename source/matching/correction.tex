@@ -1,0 +1,200 @@
+\section{The multiplicative constant}\label{sec:correction}
+
+We now retain terms of order $\eta$ in the gap. In the two-star example at the threshold $L=2\arcosh(\ee)$, the optimizing endpoint masses are proportional to $1$ and $\exp(-L)$. The following constants express that ratio and the two derivatives that occur in the next estimate.
+\begin{equation}\label{eq:constants}
+ \begin{aligned}
+ T_0&=\tanh(\frac{L}{2}),& b_\pm&=1\pm T_0,& q&=\ee^{-L}=\frac{b_-}{b_+},\\
+ c&=\frac{2T_0}L,&
+ A&=\frac{LT_0}{b_+}=\frac{L(1-q)}2,& K&=\frac{L(c-b_-)}{b_+}=1-q-qL .
+ \end{aligned}
+\end{equation}
+In particular $A>K>0$. For $b>0$ use $\phi_b(m)=m\log(\frac{m}{b})-m+b$, $\phi=\phi_1$, with the continuous value at zero.
+
+\subsection{The limiting optimization}
+For two probability measures $P,Q$ on $[0,\infty)$ with $Q\geq qP$, let $P^{[y]},Q^{[y]}$ be their images when $[0,y)$ is collapsed to a single point and every point of $[y,\infty)$ is left distinct. Write $\overline P(y)=P([y,\infty))$ and similarly for $Q$. Relative entropy is the integral of the logarithm of the density against the first measure, or $+\infty$ in the absence of absolute continuity. Put
+\begin{equation}\label{eq:primal}
+ \begin{aligned}
+ X_P&=\int\ee^{-x}\dd P(x),\\
+ \mathcal C(P,Q)&=\int_0^\infty
+ \big[\KL(Q^{[y]}\Vert P^{[y]})+L(\overline Q(y)-q\overline P(y))\big]\dd y,\\
+ \cJ(P,Q)&=-A\log X_P-\mathcal C(P,Q),\qquad
+ \cJ_*=\sup_{P,Q:\ Q\geq qP}\cJ(P,Q).
+ \end{aligned}
+\end{equation}
+An atom at $x$ represents a group whose label first appears at distance $\frac{x}{2LR}$ from the centre. The collapse in \eqref{eq:primal} describes the labels still indistinguishable at distance $\frac{y}{2LR}$.
+
+\begin{theorem}\label{thm:lower}
+If the loss is linear on $[0,a]$, $G\geq1$ and $R\to\infty$, then
+\begin{equation}\label{eq:constant}
+ \liminf N\ee^{-LR}\geq\mathfrak c,\qquad
+ \mathfrak c=2\exp(\frac{-\cJ_*}{A}).
+\end{equation}
+\end{theorem}
+
+By Proposition~\ref{prop:stability} it suffices to consider $N=\kappa_R\ee^{LR}$ with $\log\kappa_R=O(1)$. We use $\pi,\nu$ as in \eqref{eq:gap}. All expectations without a subscript in this section are under $\pi$.
+
+\subsection{The side carrying more information}
+Represent a prefix quantity at layer $i$ by a step function on $d_{i+1}<d\leq d_i$, where $d$ is the distance from the centre. To keep the factor $2$ in \eqref{eq:constant}, subtract $\log 2$ from each information value before rescaling. Write
+\[
+ C_0=\eta(H-\log2),\qquad
+ U(d)=\eta\log\frac1{2\pi_i(v_i)},\qquad m(d)=\frac{\nu_i(v_i)}{\pi_i(v_i)} .
+\]
+On a fixed side $m$ is a nonnegative martingale from the outside in. The conditional expectation of a later density given an earlier prefix is the ratio of the two masses of that prefix. This statement requires positivity of the prefix probabilities under $\pi$, which holds by Lemma~\ref{lem:linearity}, even when $\nu$ charges additional records.
+
+On the support of $\pi$ the two integrals of $U$ add to $C_0$ by \eqref{eq:direction}. For each such record call the side with smaller integral low and the other high, breaking ties by taking the left side low. Denote the low side by $\omega$, its integral by $X_{\rm l}$, and the length of the high side by $s_{\rm h}$. Corollary~\ref{cor:polar} gives
+\begin{equation}\label{eq:polar-use}
+ \begin{aligned}
+ C_0&=\frac{L}{2}+O(\eta),\quad s_{\rm h}=\frac{1}{2}+O(\eta),\quad
+ \Pr(\omega=\text{left})=\frac{1}{2}+o(1),\\
+ &\E\int_{\rm low}|U|\dd d+\E\int_{\rm high}|U-L|\dd d=o(1).
+ \end{aligned}
+\end{equation}
+Indeed, removing the truncation costs $O(\eta)$ in mean by \eqref{eq:truncation}, and the shift is $\eta\log2$. It follows that $\E s_{\rm h}=\frac{1}{2}+o(\eta)$. For $\widehat U=\min(L,\max(0,U))$, \eqref{eq:independent} also gives
+\begin{equation}\label{eq:tilt}
+ \sum_iw_i\KL\left(\nu_i\,\middle\Vert\,
+        \frac{\pi_i\ee^{-\widehat U_i}}{\E\ee^{-\widehat U_i}}\right)=o(1),
+\end{equation}
+since each original clipped variable changes uniformly by $O(\eta)$.
+
+Writing \eqref{eq:gap} as $G\leq C_0-\E\sum_iw_i(m_iU_i+\phi(m_i))$, expand $\phi$ about $b_+$ on the low side and $b_-$ on the high side. We have $\log b_+=\frac{L}{2}-1$, $\log b_-=\log b_+-L$, and $\E m_i=1$ on every fixed layer. Therefore
+\begin{equation}\label{eq:split-cost}
+ \begin{aligned}
+ G-1\leq C_0-\frac{L}{2}
+ &+\E\int_{\rm high}\big[m(L-U)-\phi_{b_-}(m)\big]\dd d\\
+ &-\E\int_{\rm low}\big[mU+\phi_{b_+}(m)\big]\dd d+o(\eta).
+ \end{aligned}
+\end{equation}
+The mean-one identity here is used before conditioning on $\omega$.
+
+The information of the complete record gives a bound on all its prefixes. Put
+\[
+ I=\eta\log\frac1{2\pi_e}=L+\eta t,\qquad
+ \E\ee^t=\frac{|\supp\pi|}{2\ee^{LR}}\leq\frac{\kappa_R}{2} .
+\]
+For a fixed $M>0$ put $t'=\max(t,-M)$ and $I'=L+\eta t'$. Then $U\leq I\leq I'$, $\E\ee^{t'}\leq\frac{\kappa_R}{2}+\ee^{-M}$ and $\E(t')^2=O_M(1)$.
+
+Two errors from clipping are small enough at the present scale.
+\begin{equation}\label{eq:clips}
+ \E\sum_iw_i(1+m_i)(-U_i)_+=o(\eta),\qquad
+ \E\int_{\rm low}(U-L)_+\dd d=o(\eta).
+\end{equation}
+For the first, a layer with a prefix of mass greater than $\frac12+\epsilon$ has $\frac{\E\widehat U_i}{L}\leq\frac12-\epsilon$. The total weight of such layers tends to zero by \eqref{eq:binary}. Elsewhere $(-U_i)_+\leq\eta\log(1+2\epsilon)$, and everywhere it is at most $\eta\log2$. Use $\E m_i=1$ and let $\epsilon\downarrow0$. For the second, $(U-L)_+\leq\eta t_+$, $\E t_+^2=O(1)$ and the expected length of the low side on which $U>L$ tends to zero by \eqref{eq:polar-use}.
+
+Maximizing the high integrand in \eqref{eq:split-cost} over $m\geq0$ gives $b_+\ee^{-U}-b_-$. On $[0,I']$ the endpoint chord gives
+\[
+ b_+\ee^{-U}-b_-\leq
+ b_+(\ee^{-I'}-\ee^{-L})+\frac{b_+(1-\ee^{-I'})}{I'}(I'-U).
+\]
+The error for negative $U$ integrates to $o(\eta)$ by \eqref{eq:clips}. The first term is $-b_-\eta t'+O_M(\eta^2(t')^2)$. Replace the second coefficient by its value $c$ at $I'=L$. The mean error is bounded by a constant times
+\[
+ \eta\,\E\left[|t'|\int_{\rm high}(I'-U)\dd d\right]=o_M(\eta),
+\]
+since the integral equals $s_{\rm h}I'-C_0+X_{\rm l}$, and $X_{\rm l}$ is bounded and tends to zero in mean. Here boundedness follows from $-\eta\log2\leq U$ and $X_{\rm l}\leq \frac{C_0}{2}$. Applying Cauchy--Schwarz and \eqref{eq:polar-use}, the high contribution is at most
+\begin{equation}\label{eq:high}
+ \E\left[-\frac{b_-\eta t'}2+
+ c\left(s_{\rm h}L+\frac{\eta t'}2-C_0+X_{\rm l}\right)\right]+o_M(\eta).
+\end{equation}
+
+\subsection{A decreasing path on the other side}
+In $X_{\rm l}$ in \eqref{eq:high} replace $U$ by $\widehat U$ using \eqref{eq:clips}. In the last integral in \eqref{eq:split-cost} lowering $U$ raises the bound, and raising negative values costs $o(\eta)$. On the low side set
+\[
+ y=\frac{2Ld}{\eta},\qquad u_y=\frac{\widehat U(d)}L,\qquad
+ r_y=\frac{m(d)}{b_+},\qquad W=\int_0^\infty u_y\dd y .
+\]
+Beyond the endpoint put $u_y=0$, $r_y=1$. From the centre outwards the prefixes become coarser. Thus $u_y$ decreases and is the tail $\mu([y,\infty))$ of a probability measure on $[0,\infty)$, with any unused mass at zero. The measure depends on the record and has mean $W$. Put
+\[
+ J=\frac{2(C_0-s_{\rm h}L)}{\eta},\qquad V=J-t'.
+\]
+The variable $J$ is bounded and depends only on $\omega$. Since $C_0-X_{\rm l}\leq s_{\rm h}I'$ and $\frac{2X_{\rm l}}{\eta}-W=o(1)$ in mean absolute value, we have
+\begin{equation}\label{eq:positivepart}
+ \E(V-W)_+=o_M(1).
+\end{equation}
+Combining \eqref{eq:high} and~\eqref{eq:split-cost}, using $\E J=\frac{2(C_0-\frac{L}{2})}{\eta}+o(1)$ and $\phi_{b_+}(m)=b_+\phi(r)$, gives
+\begin{equation}\label{eq:path}
+ \begin{aligned}
+ \frac{2L(G-1)}{\eta b_+}
+ \leq{}& A\E J-K\E V\\
+ &-\E\int_0^\infty\big[Lr_yu_y+\phi(r_y)-(1-q)u_y\big]\dd y+o_M(1).
+ \end{aligned}
+\end{equation}
+Indeed the terms outside the integral before multiplication by $\frac{L}{b_+}$ are $(1-c)\E J+(c-b_-)\E t'$. The integrand is nonnegative, as minimization over $r_y$ gives $1-\exp(-Lu_y)-(1-q)u_y\geq0$.
+
+The support bound still has to account for the relative numbers of records in the two directions. For $X_\omega=\E(\ee^{-V}\mid\omega)$ we have
+\begin{equation}\label{eq:size}
+ \E J+\E\log X_\omega=\E\log\E(\ee^{t'}\mid\omega)
+ \leq\log(\frac{\kappa_R}{2}+\ee^{-M}).
+\end{equation}
+
+\subsection{Consistency of the densities}
+We reduce \eqref{eq:path} to an inequality about $\mu$ and $V$. For each direction take a bounded nonnegative measurable function $l$, zero outside a bounded interval. Put $z=\ee^l$ and $\bar l(x)=x^{-1}\int_0^x l(y)\dd y$ for $x>0$. We allow either of two choices
+\begin{equation}\label{eq:tests}
+ l_y^*=l(y)
+ \qquad\text{or}\qquad
+ l_y^*=(1-u_y)l(y)+\int_{[y,\infty)}\bar l(x)\dd\mu(x).
+\end{equation}
+Use
+\begin{equation}\label{eq:dual}
+ \begin{aligned}
+ D_z(\mu)&=\int_0^\infty
+ [z(y)-\exp(l_y^*-Lu_y)-(1-q)u_y]\dd y,\\
+ B_z&=\int_0^\infty[z(y)-1-l(y)]\dd y .
+ \end{aligned}
+\end{equation}
+For the first choice we sometimes write $D_z^0$. The second choice uses the martingale property of the densities. We claim that either choice yields
+\begin{equation}\label{eq:path-dual}
+ \frac{2L(G-1)}{\eta b_+}
+ \leq A\E J-\E[K V+D_z(\mu)-B_z]+o_M(1),
+\end{equation}
+uniformly for a common bound on $l$ and a common bounded support interval.
+
+Indeed, pointwise minimization gives
+\[
+ Lru+\phi(r)\geq 1+rl_y^*-\exp(l_y^*-Lu).
+\]
+To obtain \eqref{eq:path-dual}, we must recover $\int l(y)\dd y$ from the integral of $r_y l_y^*$ in expectation. Conditioning directly on the low side would change the martingale. We instead use a prefix event on each fixed side.
+
+On that side choose $d_*\in[\frac{1}{40},\frac{1}{20}]$ in the interior of a layer where the divergence in \eqref{eq:tilt} is $o(1)$ and $\widehat U(d_*)$ differs from $0$ on low records and $L$ on high records by $o(1)$ in mean. Such a point exists by averaging the nonnegative errors in \eqref{eq:polar-use} and~\eqref{eq:tilt}. Write $E_*=\{\widehat U(d_*)\leq \frac{L}{6}\}$ and $y_*=\frac{2Ld_*}{\eta}$, defining $r,u$ on this fixed side as above. Then
+\begin{equation}\label{eq:early}
+ \Pr(E_*)\to\tfrac12,\qquad
+ \E[\one_{E_*}r_{y_*}]\to\tfrac12,\qquad
+ \E[\one_{E_*}r_{y_*}(1-u_{y_*})]\to\tfrac12.
+\end{equation}
+For the last two limits, the law $\nu_i$ differs by $o(1)$ in total variation from the tilted law of \eqref{eq:tilt}, whose normalizer tends to $\frac{1+q}{2}=\frac{1}{b_+}$. The total variation bound follows by merging the coordinates on either side of the likelihood ratio one and using the lower bound four on the second derivative of binary relative entropy in its first argument.
+
+If $E_*$ occurs on the high side, monotonicity gives
+\[
+ \frac{C_0}{2}\leq \int_{\rm high}U\dd d\leq s_{\rm h}\frac{L}{6}+d_* I .
+\]
+For large $R$ this forces $I>2L$. The probability is $O(\exp(\frac{-L}{\eta}))$ by $\E\ee^t=O(1)$. The density $m$ on this exceptional set can be large. To include the set in the low integral as well, use
+\[
+ m(L-U)-\phi_{b_-}(m)=-mU-\phi_{b_+}(m)+b_+-b_- .
+\]
+The upper bound $b_+\ee^{-U}-b_-$ on the high integrand is at least $-b_-$. Thus we can keep this upper bound and also subtract the low integrand, at a cost of at most $b_+$ per exceptional record per unit length in \eqref{eq:split-cost}. Clipping uses \eqref{eq:clips} as before. In \eqref{eq:path} the extra positive term $(1-q)u_y$ in the upper bound is harmless. We may therefore integrate on each fixed side over the union of $E_*$ with the event that the side is low. After the pointwise minimization, $|D_z|+B_z=O(\frac{1}{\eta})$ on every path, so the extra paths can then be dropped at a cost $o(1)$. The definition of $J,V$ continues to use the original direction.
+
+It remains to bound $r_y l_y^*$ from below in expectation on $E_*$. For the second test, drop the contribution of $x\geq y_*$ to the integral in \eqref{eq:tests}. For $0<y<y_*$ this gives
+\[
+ l_y^*\geq(1-u_{y_*})l(y)+
+ \int_{[y,y_*)}\big(\bar l(x)-l(y)\big)\dd\mu(x).
+\]
+The jump mass $\mu(\{x\})$ is known as soon as the layer at $x$ is read. For $0<y<x<y_*$, condition $r_y$ on this prefix. Its conditional mean is the density there, and $\one_{E_*}\mu(\{x\})$ is already measurable. Each jump consequently contributes zero to the expected integral of the second term times $\one_{E_*}r_y$, since $\int_0^x(\bar l(x)-l(y))\dd y=0$. For the first term condition at $y_*$ and apply \eqref{eq:early}. As $y_*\to\infty$ we obtain
+\[
+ \E\left[\one_{E_*}\int_0^{y_*} r_y l_y^*\dd y\right]
+ \geq\left(\tfrac12+o(1)\right)\int_0^\infty l(y)\dd y .
+\]
+The first test follows directly by conditioning at $y_*$. The integrand is nonnegative on the remaining paths. Adding the two sides and recalling their limiting probabilities proves \eqref{eq:path-dual}.
+
+\subsection{The final scalar bound}
+The next section proves the following statement. For a random probability measure $\mu$ of mean $W$ on $[0,\infty)$ and a random variable $v\leq W$ with $\E W<\infty$ and $0<X=\E\ee^{-v}<\infty$, a choice in \eqref{eq:tests} depending on $X$ satisfies
+\begin{equation}\label{eq:scalar}
+ -A\log X-\E[Kv+D_z(\mu)]+B_z\leq\cJ_* .
+\end{equation}
+The bound and support interval of $l$ may be chosen uniformly for $X$ bounded below by a positive constant.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower} assuming \eqref{eq:scalar}]
+Apply \eqref{eq:scalar} separately in the two directions with $v=\min(V,W)$. We have $0\leq\ee^{-v}-\ee^{-V}\leq(V-W)_+$, since a change occurs only for $V>W\geq0$. Also $V=J-t'$ is bounded above for fixed $M$. Thus both conditional means $X_\omega$ are bounded below, and replacing $v$ by $V$ in the estimate costs $o_M(1)$ by \eqref{eq:positivepart}. Equations~\eqref{eq:size} and~\eqref{eq:path-dual} give
+\[
+ 0\leq\frac{2L(G-1)}{\eta b_+}
+ \leq A\log(\frac{\kappa_R}{2}+\ee^{-M})+\cJ_*+o_M(1).
+\]
+First take a lower limit as $R\to\infty$, then let $M\to\infty$.
+\end{proof}

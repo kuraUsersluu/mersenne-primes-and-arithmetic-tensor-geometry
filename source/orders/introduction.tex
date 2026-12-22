@@ -1,0 +1,119 @@
+\section{Small prime divisors of an order}\label{sec:intro}
+
+An odd prime $q$ divides $2^p-1$ for a prime $p$ precisely when the order of $2$ modulo $q$ equals $p$. Thus the distinct prime divisors of all these numbers, taken together, have counting function
+\[
+         M(x)=\#\{2<q\le x:\ q\text{ prime},\ \ord_q(2)\text{ prime}\}.
+\]
+Pomerance \cite[Theorem~4]{P} proved the unconditional estimate
+\[
+                 M(x)\ll\frac{x\log\log\log x}{\log x\log\log x}.
+\]
+Under the generalized Riemann hypothesis, Murata and Pomerance \cite[Theorem~4]{MP} obtained $M(x)\ll\frac{x}{(\log x)^2}$. Pomerance's sieve on p.~365 excludes prime factors of $q-1$ between $\log\log x$ and $(\log x)^{\frac17}$ and estimates separately the cases where such a prime divides the index of the order. A short argument using Sgobba's divisibility theorem already removes the factor $\log\log\log x$ from the unconditional bound. We give it in Section~\ref{sec:short-sieve}. Keeping the smaller primes in a joint distribution gives an explicit leading constant and uniform estimates after conditioning. Throughout, $p,q,\ell$ denote primes, $\gamma$ is Euler's constant and all logarithms are natural.
+
+\begin{theorem}\label{thm:prime}
+Put
+\[
+             C_2=\frac7{12}e^{-\gamma}
+                      \prod_{\ell>2}
+                 \left(1-\frac1{(\ell-1)(\ell^2-1)}\right).
+\]
+Then
+\begin{equation}\label{eq:prime}
+        M(x)\le \left(C_2+O\left(\frac{\log\log\log x}{\log\log x}\right)\right)\frac{x}{\log x\log\log x}.
+\end{equation}
+For prime exponents between $Y$ and $Y^2$ we have
+\begin{equation}\label{eq:divisors}
+       \limsup_{Y\to\infty}(\log\log Y)
+       \sum_{Y<p<Y^2}\ \sum_{\substack{d\mid 2^p-1\\d>1}}\frac1d
+                    \le C_2\log4,
+\end{equation}
+where the inner sum includes all positive divisors greater than one.
+\end{theorem}
+
+We count a larger set of primes by excluding the small prime factors of the order. It is important to keep track of $q-1$ as well. For instance, $73-1=2^3\cdot3^2$ and $\ord_{73}(2)=9$, since $2^9-1=7\cdot73$ and $2^3\not\equiv1\bmod73$. All three factors of two disappear in passing from $q-1$ to the order.
+
+For $n\ge1$ write $v_\ell(n)$ for the exponent of $\ell$ in $n$ and put
+\[
+          \mathbf v_z(n)=(v_\ell(n))_{\ell\le z}
+\]
+with one coordinate for each prime up to $z$. We now describe a pair $(A_\ell,B_\ell)$ modeling the two exponents $v_\ell(q-1)$ and $v_\ell(\ord_q(2))$. The pairs at distinct primes are independent. For every $\ell$ take
+\begin{equation}\label{eq:Alaw}
+ \Pr(A_\ell=a)=\ell^{-a}\quad(a\ge1),\qquad
+ \Pr(A_\ell=0)=1-\frac1{\ell-1}.
+\end{equation}
+For odd $\ell$, conditionally on $A_\ell=a$, choose $B_\ell$ in $\{0,\ldots,a\}$ by
+\begin{equation}\label{eq:Blaw}
+             \Pr(B_\ell\le a-j\mid A_\ell=a)=\ell^{-j}
+                   \quad(0\le j\le a).
+\end{equation}
+For $\ell=2$ the rule depends on the value of $A_2$.
+\[
+ \begin{array}{c|l}
+ A_2 & \text{Conditional distribution of }B_2\\ \hline
+ 1 & 0\text{ and }1\text{ with equal probabilities}\\
+ 2 & 2\text{ with probability one}\\
+ a\ge3 & \Pr(B_2\le a-1-j\mid A_2=a)=2^{-j}\quad(0\le j<a).
+ \end{array}
+\]
+In particular, as we verify in Section~\ref{sec:splitting},
+\begin{equation}\label{eq:prob}
+        \Pr(B_2>0)=\frac{17}{24},\qquad
+        \Pr(B_\ell>0)=\frac{\ell}{\ell^2-1}\quad(\ell>2).
+\end{equation}
+
+Write $\mathbf A_z=(A_\ell)_{\ell\le z}$ and $\mathbf B_z=(B_\ell)_{\ell\le z}$. A set $\mathcal D$ of vectors of nonnegative integers is decreasing if $b\in\mathcal D$ and $0\le b'\le b$ coordinatewise imply $b'\in\mathcal D$. Examples include $\sum b_\ell\le r$, $\#\{\ell:b_\ell>0\}\le r$ and $\prod\ell^{b_\ell}\le y$.
+
+\begin{theorem}\label{thm:distribution}
+Let $z=\log x$. For every nonempty decreasing set $\mathcal D$,
+\begin{equation}\label{eq:relative}
+ \frac1{\pi(x)}\#\{2<q\le x:\mathbf v_z(\ord_q(2))\in\mathcal D\}
+                    =(1+o(1))\Pr(\mathbf B_z\in\mathcal D).
+\end{equation}
+Among these primes, the conditional distribution of
+\[
+          \big(\mathbf v_z(q-1),\mathbf v_z(\ord_q(2))\big)
+\]
+differs in total variation by $o(1)$ from the distribution of $(\mathbf A_z,\mathbf B_z)$ given $\mathbf B_z\in\mathcal D$. Both the relative error in \eqref{eq:relative} and the total variation distance are $O(\frac{\log\log z}{\log z})$ uniformly in $\mathcal D$, which may depend on $x$.
+\end{theorem}
+
+For example $\Pr(\mathbf B_z=0)\sim \frac{C_2}{\log\log x}$. Even under this restriction the theorem determines the relative frequencies of $q\equiv7$ and $q\equiv1\bmod8$. The respective masses in the table with $B_2=0$ are
+\[
+             \frac14,\qquad \sum_{a\ge3}2^{-a}2^{1-a}=\frac1{24},
+\]
+and $A_2=2$ is excluded. An odd order makes $2$ a square modulo $q$, so $A_2=1$ forces $q\equiv7\bmod8$. The two conditional probabilities therefore tend to $\frac67$ and $\frac17$.
+
+The same distribution at odd primes applies to a varying rational base. For $u=\frac ab>0$ in lowest terms put $H(u)=\max(a,b)$. We use $\ord_q(u)$ only at primes $q\nmid ab$.
+
+\begin{theorem}\label{thm:rational}
+Suppose $z=z(x)\to\infty$ and $u\ne1$ is a positive rational number whose nonzero prime valuations have greatest common divisor one in absolute value. Suppose also that
+\begin{equation}\label{eq:height}
+                 z(1+\log H(u))\le C\log x
+\end{equation}
+for a fixed $C>0$. Both conclusions of Theorem~\ref{thm:distribution} hold with $\ord_q(u)$ in place of $\ord_q(2)$, counting only $q\nmid ab$ and using only the odd primes $\ell\le z$ in all four vectors. The errors are uniform in $u$ and $\mathcal D$. For $u=2$ one may include $\ell=2$.
+\end{theorem}
+
+For a fixed list of primes, Sgobba \cite[Theorem~21]{Sgobba} gives an asymptotic with prescribed valuations of the order in the more general setting of a finitely generated torsion-free subgroup of positive rank in the multiplicative group of a number field. For a fixed group of rank one, the error there is
+\[
+            O\left(2^s x\left(\frac{(\log\log x)^2}{\log x}\right)^{\frac43}\right)
+\]
+for a list of $s$ primes, with the fields and group fixed. Taking $s=\pi(\log x)$ already makes this bound exceed $x$ for a single prescribed vector. The comparison here treats arbitrary unions of the relevant patterns and retains the correct scale after conditioning.
+
+Our main estimate compares the two vectors at different cutoffs. We take $q$ uniformly among primes $2<q\le x$ with $q\nmid ab$. Throughout, total variation distance is the supremum of the absolute differences of probabilities over all events.
+
+\begin{theorem}\label{thm:strong}
+Under the assumptions of Theorem~\ref{thm:rational}, put $V=\log z$. For every fixed $N\ge1$ take
+\begin{equation}\label{eq:cutoffs}
+                     y=\frac z{V^2},\qquad
+                     Z=\exp\left(\frac z{V^{8N+30}}\right).
+\end{equation}
+The total variation distance between the distributions of
+\[
+       \big(\mathbf v_Z(q-1),\mathbf v_y(\ord_q(u))\big)
+         \quad\text{and}\quad(\mathbf A_Z,\mathbf B_y)
+\]
+is $O_{C,N}(V^{-N})$. Use only odd primes in these vectors for varying $u$. For $u=2$ one may use all primes.
+\end{theorem}
+
+For instance, at $z=\log x$ we may prescribe any event on the order up to $y$ whose model probability is at least $V^{-3}$. Taking $N=5$ gives relative error $O(V^{-2})$ and the same error in the conditional distribution of the full pair. We use the decreasing property only in passing from $y$ to $z$.
+
+The main step is to count divisors of the index $\frac{q-1}{\ord_q(u)}$. At a prime $\ell$ the probability that the index is divisible by $\ell$ is $O(\ell^{-2})$. This lets us truncate the part of the index supported on primes up to $y$ before applying M\"obius inversion. For each remaining divisor we have one splitting condition and a collection of congruences on $q$. The possible exceptional zero in the splitting estimate may affect many congruences at once. We compare the associated characters in pairs of fields and sum the resulting single character over residue classes with the same valuations. This preserves the accuracy of the estimate for arbitrary events on the two vectors.

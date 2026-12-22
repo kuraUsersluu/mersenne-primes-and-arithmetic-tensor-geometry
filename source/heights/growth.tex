@@ -1,0 +1,129 @@
+\section{Growth in the number of labels}\label{sec:growth}
+
+For sets of a common size $N$, the scale $\frac{\log H}{\log\log H}$ can be larger than $\log N$. The following estimates then give a gain over the elementary lower bound $N$.
+
+\begin{theorem}\label{thm:growth}
+Let $m\ge2$ and let $R_1,\ldots,R_m$ each consist of $N\ge2$ distinct positive rationals of height at most $H$. Put
+\[
+ n=\log N,\qquad A=\frac{\log H}{n\log(2+n)}.
+\]
+There is an absolute constant $c>0$ such that
+\begin{equation}\label{eq:grow}
+ \log|R_1\cdots R_m|\ge n+\frac{cn}{\log(2+A)}.
+\end{equation}
+For each fixed $m\ge2$, as $A\to\infty$ we have the sharper estimate
+\begin{equation}\label{eq:grow-sharp}
+ \log|R_1\cdots R_m|\ge
+      n+(\log m-o_m(1))\frac{n}{\log(2+A)}.
+\end{equation}
+The leading constant in \eqref{eq:grow-sharp} is attained along a sequence with equal sets.
+\end{theorem}
+
+\subsection{An entropy increment for independent variables}
+We use a uniform estimate for the gain from adding two independent variables. For two random variables $U,Z$ write
+\[
+ I(U;Z)=\Ent(U)+\Ent(Z)-\Ent(U,Z)
+       =\Ent(Z)-\Ent(Z\mid U)
+\]
+for their mutual information. It is the total correlation of the pair.
+
+\begin{lemma}\label{lem:increment}
+For independent finitely supported integer variables $U,V$,
+\begin{equation}\label{eq:increment}
+ \Ent(U+V)-\frac{\Ent(U)+\Ent(V)}2
+      \ge c_0\min(1,\Ent(U)+\Ent(V))
+\end{equation}
+with an absolute $c_0>0$.
+\end{lemma}
+\begin{proof}
+Translate the variables so that zero is a largest atom for each. Put $a=\Pr(U\ne0)$, $b=\Pr(V\ne0)$, $t=a+b$, $Z=U+V$. The case $t=0$ is immediate.
+
+Suppose first $a,b\le\frac1{256}$ and put $J=(\one_{\{U\ne0\}},\one_{\{V\ne0\}})$. Since $ab\le\frac{t^2}4$,
+\[
+ \frac{255}{256}t\le t-2ab\le\Pr(Z\ne0)\le t\le\frac1{128}.
+\]
+Given $J$, the indicator of $Z\ne0$ is determined unless both entries are nonzero. Grouping according to this indicator and using concavity of the binary entropy $h$ gives
+\begin{align*}
+ I(Z;J)&\ge h(t-2ab)-ab\log2\\
+       &\ge\frac{255}{256}h(t)-\frac{t\log2}{512}
+        \ge\frac23(h(a)+h(b)).
+\end{align*}
+For the last step use $h(t)\ge t\log\frac1t$ and $h(a)+h(b)\le2h(\frac t2)\le t(1+\log\frac2t)$. The resulting inequality is weakest at $\log\frac1t=\log128$. Also
+\[
+ \Ent(Z\mid J)\ge a(1-b)\Ent(U\mid U\ne0)+b(1-a)\Ent(V\mid V\ne0).
+\]
+Adding gives $\Ent(Z)\ge\frac23(\Ent(U)+\Ent(V))$, since $\Ent(U)=h(a)+a\Ent(U\mid U\ne0)$ and the corresponding identity holds for $V$. Terms with zero prefactor are omitted.
+
+Otherwise set $\eta=\frac1{1024}$. For $W=U,V$ take the least integer $l_W$ with $\Pr(W\le l_W)\ge\eta$ and the greatest integer $u_W$ with $\Pr(W\ge u_W)\ge\eta$. The interval $[l_W,u_W]$ has mass at least $1-2\eta$. Exchange the variables so that $d=u_U-l_U\ge u_V-l_V$. We have $d>0$ since one largest atom is smaller than $1-2\eta$. An independent copy $U'$ satisfies $\Pr(|U-U'|\ge d)\ge2\eta^2$. For each $e\ge d$ the intervals
+\[
+ (l_V-e,l_V],\qquad (u_V-e,u_V]
+\]
+cover $[l_V,u_V]$. Their masses are differences of the distribution functions of $V$ and $V+e$. Thus the total variation distance, defined by the supremum over events, between these two laws is at least $\frac{1-2\eta}{2}$.
+
+Write $P_x$ for the law of $x+V$ and $P$ for the law of $Z$. Averaging \eqref{eq:tv} and applying the triangle inequality gives
+\begin{align*}
+ I(U;Z)&=\E\KL(P_U\Vert P)\ge2\E d_{\rm TV}(P_U,P)^2\\
+ &\ge\frac12\E d_{\rm TV}(P_U,P_{U'})^2
+ \ge \frac{\eta^2(1-2\eta)^2}4 .
+\end{align*}
+By independence $\Ent(Z\mid U)=\Ent(V)$ and $\Ent(Z\mid V)=\Ent(U)$. Hence the left side of \eqref{eq:increment} equals $\frac{I(U;Z)+I(V;Z)}2$. We may take $c_0=\frac{\eta^2(1-2\eta)^2}8$.
+\end{proof}
+
+\subsection{The cost of a valuation prefix}
+To prove \eqref{eq:grow} take independent uniform $U,V$ in $R_1,R_2$. Order the relevant primes increasingly. At prime $\ell$, condition $v_\ell(U)$ on the valuations at all earlier primes. For each prefix write $h_\ell$ for the entropy of the current valuation and $u_\ell$ for its conditional mean absolute value. Put $m_\ell=\min(1,h_\ell)$ and $M=\sum_\ell\E m_\ell$. Then
+\[
+ n=\sum_\ell\E h_\ell,\qquad
+ \sum_\ell(\log\ell)\E u_\ell\le2\log H,\qquad
+ h_\ell\le m_\ell(1+\log2+\log(1+\frac{u_\ell}{m_\ell})).
+\]
+The last inequality is trivial if $0<h_\ell\le1$ and follows from \eqref{eq:moment} otherwise. Use zero for the entire right side if $m_\ell=0$.
+
+Set $L_0=\tfrac12\log(2+M)$. Replacing $u_\ell$ on the right by $\frac{u_\ell\log\ell}{L_0}$ decreases it by at most $\max(0,\log(\frac{L_0}{\log\ell}))$. Only primes below $\sqrt{2+M}$ contribute to the loss, and none do if $M\le2$. Its sum is therefore $O(M)$. Use Jensen's inequality with weights given by the prefix probabilities times $\frac{m_\ell}{M}$. This gives
+\[
+ r=\frac nM\le C+\log\left(1+\frac{2\log H}{M L_0}\right).
+\]
+Since $r\ge1$ and $2+n\le r(2+M)$, the term inside the logarithm is at most $1+O(Ar^2)$. Thus $r\le C'+\log(1+A)+2\log r$. Since $2\log r\le\frac{2r}{e}$, this gives $r\ll\log(2+A)$.
+
+For $\Ent(UV)$ condition the valuation at each prime on both individual prefixes. This can only decrease the entropy compared with conditioning on the previous product valuations. The two conditional variables are independent. Apply Lemma~\ref{lem:increment} and keep just the increment $c_0m_\ell$. Summation gives
+\[
+ \log|R_1R_2|\ge\Ent(UV)\ge n+c_0 M.
+\]
+Fixing one value in every further set proves \eqref{eq:grow}.
+
+\subsection{The leading constant}
+For \eqref{eq:grow-sharp} write $B_0=\log(2+A)$ and $K=B_0+4\log B_0$. Generate $U_j$ by successive valuations as in the proof of Theorem~\ref{thm:transition}. At each prime, condition on the full earlier tuple of valuations. For factor $R_j$, use its conditional law given the earlier valuations of that factor. Each $U_j$ remains uniform. Write $X_j$ for the present valuation and $h_j$ for its conditional entropy at this prefix. We claim they can be coupled to give
+\begin{equation}\label{eq:gain}
+ \Ent\left(\sum_j X_j\right)-\frac1m\sum_j h_j
+ \ge\frac{\log m-o_m(1)}{mK}\sum_{j:\,h_j\le K}h_j .
+\end{equation}
+
+All the following choices are local to the given prefix. Put $h_*=\max_j h_j$. If $h_*\le\sqrt K$, take independence and first add a variable of entropy $h_*$ to any other variable. The entropy of the full sum is at least that of the pair and that of each remaining variable by independence. Give the pair weight $\frac{2}{m}$ and the other variables weight $\frac{1}{m}$. Lemma~\ref{lem:increment} gives an increment of at least $(\frac{2c_0}{m})\min(1,h_*)$, sufficient for \eqref{eq:gain}. For $h_*>\sqrt K$ independence also suffices if $h_*$ exceeds the mean entropy by at least $\log m$. Otherwise $h_j\ge h_*-m\log m$ for every $j$. If the marginal of $X_j$ has an atom of mass $a\ge K^{-1/4}$, condition on whether this atom occurs. Under independence, for $i\ne j$ this gives
+\[
+ \Ent\left(\sum_j X_j\right)\ge h_j-h(a)+a h_i,
+\]
+by retaining the entropy of $X_j$ on the complement and that of $X_i$ on the atom. This exceeds $h_*+\log m$ for large $K$. In the remaining case use \eqref{eq:couple-growth} with $\epsilon=K^{-1/4}$. This proves the claim.
+
+For each factor the primes below $(2+n)^{1/B_0}$ contribute $o(n)$ entropy in total. If such primes occur, then $B_0=O(\log(2+n))$, and necessarily $n\to\infty$. Each valuation has entropy $O(\log(2+n))$ by \eqref{eq:moment}, and there are at most $(2+n)^{1/B_0}$ primes to consider. On the remaining primes the sum of the expected absolute valuations is at most $2AnB_0$. For $h_j>K$, \eqref{eq:moment} implies $h_j\ll Ke^{-K}\E(|X_j|\mid\text{prefix})$, since $h e^{-h}$ decreases for $h>1$. Hence these large entropies contribute $O(Ke^{-K}AnB_0)=o(n)$. The sum of the expected $h_j$ over all primes is $n$ for each factor. Sum \eqref{eq:gain} with the prefix probabilities and use the chain rule as before. Since $K\sim B_0$, this proves \eqref{eq:grow-sharp}.
+
+For equality to first order take $d\to\infty$ and choose $d$ distinct primes at most $d(\log d)^3$. Let all sets consist of the products with valuation between $0$ and $d-1$ at each of these primes and zero elsewhere. Here $N=d^d$ and we may take $H=(d(\log d)^3)^{d(d-1)}$. The product set has size $(m(d-1)+1)^d$, and $\log(2+A)\sim\log d$. Thus the logarithmic gain is $(\log m+o_m(1))d$.
+
+\begin{corollary}\label{cor:ratios}
+Let $(r_i)_{1\le i\le N}$ and $(s_i)_{1\le i\le N}$ be lists of positive rationals of height at most $H$, each without repetitions, where $N\ge2$. Use $n,A$ from Theorem~\ref{thm:growth}. Suppose that for some $\Delta>0$,
+\[
+ \mathcal T=\left\{\frac{r_i s_j}{r_hs_h}:1\le i,j,h\le N\right\},\qquad
+ |\mathcal T|\le N^{1+\Delta}.
+\]
+Then $\log H\ge n\log(2+n)(\exp(\frac{c}{\Delta})-2)$ with the constant in \eqref{eq:grow}. As $\Delta\to0$,
+\[
+ \Delta\log A\ge\log 2-o(1).
+\]
+If the $r_hs_h$ are also distinct, the right side can be replaced by $\log3-o(1)$.
+\end{corollary}
+\begin{proof}
+Fix $h$ and apply \eqref{eq:grow} to the first two sets. Then
+\[
+       (1+\Delta)n\ge\log|\mathcal T|
+               \ge n+\frac{cn}{\log(2+A)}.
+\]
+Solving for $\log H$ gives the first bound. Hence $A\to\infty$ as $\Delta\to0$, and \eqref{eq:grow-sharp} with $m=2$ gives $\Delta\log(2+A)\ge\log2-o(1)$. For the last assertion adjoin the set $\{\frac1{r_hs_h}:1\le h\le N\}$ and use height bound $H^2$. The product set of the three sets is $\mathcal T$ and $\log(2+2A)=\log A+O(1)$.
+\end{proof}

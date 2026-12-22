@@ -1,0 +1,109 @@
+\section{Unit inputs in odd dimension}\label{sec:units}
+
+The polynomials in \eqref{eq:nodal} give all pairs of unit input lists at the odd-dimensional bound. The scalings in the next statement distinguish multiplication of an entire list by a unit of $R$ from multiplication of one column by a scalar of $K$.
+
+\begin{theorem}\label{thm:units}
+Let $R$ be a commutative $K$-algebra with identity, $\dim_K R=2n+1$. For two lists $(x_i),(y_i)$ indexed by $\infty,1,\ldots,n$ the following are equivalent.
+\begin{enumerate}[\rm (i)]
+\item All the $x_i,y_i$ are units and a linear map $D$ satisfies \eqref{eq:columns}.
+\item There are a generator $\theta$ of $R$ over $K$ and distinct $t_1,\ldots,t_n\in K$ such that every $\theta-t_i$ is a unit. With $P_i$ as in \eqref{eq:nodal}, there are units $u,v\in R$ and scalars $a_i,b_i\in K^\times$ such that
+\[
+                    u x_i=a_i P_i(\theta),\qquad
+                    v y_i=b_i P_i(\theta)
+                   \quad(i=\infty,1,\ldots,n).
+\]
+\end{enumerate}
+The output map for fixed inputs is unique. The condition on the nodes is equivalent to $m_\theta(t_i)\ne0$ for all $i$, where $m_\theta$ is the minimal polynomial of $\theta$ over $K$.
+\end{theorem}
+
+\subsection{The kernel of the output map}
+
+Assume first that the two distinguished inputs $x_\infty,y_\infty$ are units and that \eqref{eq:columns} holds. Replace the lists and the output map by
+\[
+ x_i x_\infty^{-1},\qquad y_i y_\infty^{-1},\qquad
+                   w\longmapsto D(x_\infty y_\infty w).
+\]
+These replacements preserve \eqref{eq:columns}. In this subsection we use $x_i,y_i,D$ for the normalized data, so that $x_\infty=y_\infty=1$.
+
+\begin{lemma}\label{lem:kernel}
+The lists $x_1,\ldots,x_n$ and $y_1,\ldots,y_n$ are bases of $W=\ker D$. For each finite index $i$,
+\[
+ D(x_i^2)\in K^\times e_i,\qquad y_i\in K^\times x_i.
+\]
+For distinct finite indices $i,j$,
+\begin{equation}\label{eq:two}
+                  x_i x_j\in K x_i+K x_j.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Putting one index equal to $\infty$ in \eqref{eq:columns} puts each finite column in $W$. Both lists are independent and $\dim_K W=(2n+1)-(n+1)=n$. By the $y$-basis, $D(x_i W)=K e_i$. Thus commutativity gives
+\[
+                   D(x_i x_j)\in K e_i\cap K e_j=0
+                         \qquad(i\ne j).
+\]
+By the $x$-basis only $x_i^2$ can give a nonzero image in $D(x_i W)$, so $D(x_i^2)$ is nonzero. In the expansion of $y_i$ in this basis the coefficient of $x_j$ for $j\ne i$ must vanish, since $D(x_j y_i)=0$.
+
+For $i\ne j$ write $x_i x_j=\sum_{h=1}^n c_{ij,h}x_h$. If $k$ differs from $i$ and $j$, associativity gives
+\[
+ c_{ij,k}D(x_k^2)
+   =D((x_i x_j)x_k)
+   =D((x_i x_k)x_j)
+   =c_{ik,j}D(x_j^2).
+\]
+The two nonzero vectors $D(x_k^2),D(x_j^2)$ lie on different coordinate axes. Hence $c_{ij,k}=0$, proving \eqref{eq:two}.
+\end{proof}
+
+In particular $1,x_1,\ldots,x_n,x_1^2,\ldots,x_n^2$ form a basis. The $x_i$ with finite indices span $W$, and the remaining elements map to a basis of $K^{n+1}$. Each displayed basis element belongs to the span of the products $x_i y_j$. Therefore \eqref{eq:columns} determines $D$ uniquely, even under the weaker assumption that just the distinguished inputs are units. Undoing the normalization also gives $y_i x_\infty\in K^\times x_i y_\infty$.
+
+\subsection{The inverse directions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:units}]
+Suppose \textup{(i)} holds and use the normalization above. For $n=0$ the algebra is $K$, and $\theta=0$ with the empty list of nodes suffices. Suppose $n\ge1$. Write $\theta=x_1^{-1}$. This element is nonscalar by independence of $1,x_1$.
+
+For $i\ne j$ write \eqref{eq:two} as $x_i x_j=a x_i+b x_j$. Both coefficients must be nonzero. For example, $a=0$ would give $x_i=b$ after cancelling the unit $x_j$. Dividing by $x_i x_j$ gives
+\[
+                         1=a x_j^{-1}+b x_i^{-1}.
+\]
+Fixing $j=1$ puts every inverse of a finite column in $K1+K\theta$. Each is nonscalar, so uniquely
+\begin{equation}\label{eq:parameter}
+               x_i^{-1}=\alpha_i(\theta-t_i),
+                  \qquad \alpha_i\in K^\times,\quad t_i\in K .
+\end{equation}
+For $i=1$ take $\alpha_1=1$, $t_1=0$. Equal values of $t_i$ would give proportional inverses and hence proportional columns. The nodes are therefore distinct in $K$.
+
+Each $\theta-t_i$ is a unit of $R$. Its multiplication on the finite-dimensional subalgebra $K[\theta]$ is injective and hence onto. Its inverse already lies in $K[\theta]$. All elements of the basis following Lemma~\ref{lem:kernel} thus belong to $K[\theta]$, proving $R=K[\theta]$. Multiplying the normalized lists by the unit $P_\infty(\theta)$ gives
+\[
+     P_\infty(\theta)x_i=\alpha_i^{-1} P_i(\theta),\qquad
+     P_\infty(\theta)y_i\in K^\times P_i(\theta)
+                       \quad (1\le i\le n).
+\]
+The distinguished columns become $P_\infty(\theta)$. Undoing normalization gives \textup{(ii)}.
+
+Conversely, apply Proposition~\ref{prop:interpolation} to the columns $P_i(\theta)$. If its output is $D^0$, then for the original columns the output coordinates
+\[
+                   D_k(w)=\frac{D^0_k(uv w)}{a_k b_k}
+\]
+satisfy \eqref{eq:columns}. All inputs are units by the factorization in \eqref{eq:nodal}. Finally, in $K[T]/(m_\theta)$ the class of $T-t_i$ is invertible exactly when $T-t_i$ and $m_\theta$ are coprime. This is $m_\theta(t_i)\ne0$.
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+For a field extension $L/K$ of degree $2n+1$,
+\[
+ Q_K(L)=n+1
+ \quad\Longleftrightarrow\quad
+ L/K\text{ is simple and }K\text{ contains }n\text{ distinct elements}.
+\]
+\end{corollary}
+
+\begin{proof}
+Every input of a diagonal on a field is nonzero and hence a unit, so Theorem~\ref{thm:units} gives necessity. Proposition~\ref{prop:interpolation} and the upper bound give sufficiency.
+\end{proof}
+
+\begin{corollary}\label{cor:quotient}
+Under Theorem~\ref{thm:units}\textup{(i)}, every quotient field $L$ of $R$ admits a diagonal of size $m+1$ whenever $2m<[L:K]$.
+\end{corollary}
+
+\begin{proof}
+The image of $\theta$ generates $L$. Since $[L:K]\le 2n+1$, we have $m\le n$. Choose $m$ of the distinct nodes obtained in $R$ and apply Proposition~\ref{prop:interpolation} in $L$.
+\end{proof}

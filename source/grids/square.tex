@@ -1,0 +1,89 @@
+\section{Exact indicators from two copies}\label{sec:square}
+
+The values in \eqref{eq:three} may have different magnitudes at different nonzero targets. Two output coordinates on one factor suffice to normalize them by the same quadratic form for every target.
+
+\begin{theorem}\label{thm:indicator}
+Assume $m_q\ge9$ for every $q$. There is a three-factor grid satisfying \eqref{eq:avoid} with a fixed rational restriction of one copy to
+\begin{equation}\label{eq:pair}
+ \sum_q e_q\otimes e_q\otimes
+        \bigl(u_q(c(q))e_{q,1}+v_q(c(q))e_{q,2}\bigr),
+\quad u_q(t)^2-u_q(t)v_q(t)+v_q(t)^2=\one_{t\ne0},
+\end{equation}
+for every $c$, where both coefficients take values in $\{0,\pm1\}$. A fixed rational restriction of the tensor square gives
+\begin{equation}\label{eq:exact}
+               \sum_q\one_{c(q)\ne0}e_q^{\otimes3}.
+\end{equation}
+No fixed linear map of a single table gives this output for all targets. Under the growth hypothesis of Theorem~\ref{thm:size}, the three sides for \eqref{eq:pair} can have lengths $n+O(n^{0.992}),n+O(n^{0.992}),2n+O(n^{0.992})$. For \eqref{eq:exact} the three sides before taking the square can each have length $\frac43n+O(n^{0.992})$.
+\end{theorem}
+
+\begin{proof}
+\emph{Local weights.}
+Write $u=(1,0)$, $v=(0,1)$ and $w=(-1,-1)$. The six vectors $\pm u,\pm v,\pm w$ have value one under the quadratic form in \eqref{eq:pair}, and $u+v+w=0$.
+
+At one coordinate of order $m$ put
+\[
+       h=\left\lceil\frac{m-1}4\right\rceil,\qquad
+       \delta=4h-(m-1),\qquad a=h,\quad b=2h-\delta.
+\]
+First assume $h\ge2\delta$ and $h-\delta\ge2$. These hold for $m\ge19$ since $0\le\delta\le3$, with $h=5$ requiring only $\delta\le2$. Use the intervals $0,\ldots,a$, $0,\ldots,b$, $1,\ldots,h$. Their sums range from $1$ to $a+b+h=m-1$. Put $1,-1$ on the two endpoints of each of the first two intervals and zero in their interiors.
+
+On the last interval we want vector weights $s_1,\ldots,s_h$ of sum zero. First form a list of $h-\delta$ of the six vectors with sum zero. Use opposite pairs for even length and start with $u,v,w$ for odd length. Split $\delta$ members into two vectors each, using $u=-v-w$ and its permutations and negatives. Place the two parts of split $j$ at positions $j$ and $h-\delta+j$, and place the unsplit members in the middle. Thus every $s_j$ and every $s_j+s_{h-\delta+j}$ for $1\le j\le\delta$ belongs to the six-element set.
+
+The coefficient pair at $t$ is the coefficient of $z^t$ in
+\begin{equation}\label{eq:vectorpoly}
+                 (1-z^a)(1-z^b)\sum_{j=1}^h s_jz^j .
+\end{equation}
+The four translates start at $1,1+h,1+2h-\delta,1+3h-\delta$, with signs $+,-,-,+$. Only the middle translates can overlap. At $t=2h-\delta+j$ for $1\le j\le\delta$ their combined coefficient is $-s_{h-\delta+j}-s_j$, the negative of the original member before splitting. Thus every coefficient from $1$ through $m-1$ is among the six vectors and the constant term is zero.
+
+For $9\le m\le18$ the conditions on $h,\delta$ fail just at the four orders in the following table. Use these values instead, with $h$ the length of the last list and $0$ the zero vector.
+\[
+\begin{array}{r|c|c|l}
+m&a&b&s_1,\ldots,s_h\\ \hline
+10&2&3&u,-u,-v,v\\
+11&3&4&u,v,w\\
+14&2&3&u,-u,0,-v,0,-u,u,v\\
+18&3&8&u,v,-u,-v,-w,w
+\end{array}
+\]
+In each row $a+b+h=m-1$. The entries sum to zero and substitution in $s_t-s_{t-a}-s_{t-b}+s_{t-a-b}$, with $s_i=0$ outside the list, gives a member of the six-element set for $1\le t<m$. All three interval lengths in both constructions are at least $\frac m7$.
+
+Applying \eqref{eq:additive} on each side, using the two components of the vector weights on the last side, proves \eqref{eq:pair}. On the first two factors of the square take $e_q\otimes e_{q'}\mapsto\one_{q=q'}e_q$. On the third take
+\[
+ e_{q,i}\otimes e_{q',j}\longmapsto\one_{q=q'}G_{ij}e_q,
+     \qquad G=\begin{pmatrix}1&-\frac12\\-\frac12&1\end{pmatrix}.
+\]
+This gives \eqref{eq:exact}. For the lower bound on the number of copies, take each target independently and uniformly on its whole group. A single copy has mean zero entrywise by \eqref{eq:query}. Every fixed linear image also has mean zero, whereas the $q$th diagonal entry in \eqref{eq:exact} has mean $1-\frac1{m_q}>0$.
+
+\smallskip
+\noindent\emph{The two components.}
+Use the construction of Section~\ref{sec:size} with $\ell=\lceil\log_2(2\max_qm_q)\rceil$. On the third side replace $\F_2^d$ by $\F_2^d\oplus\F_2$ and $S_q$ by $S_q\oplus\F_2$. Take $(\chi_q,0),(\chi_q,1)$ as the first two basis vectors and extend the other $\ell-1$ original vectors by a zero coordinate. The two distinguished vectors lie outside every other extended subspace. There are $2^{\ell-1}$ words for each of the four sign pairs of the first two characters, and each word has $2^{d-\ell}$ preimages.
+
+For $s_j=(x_j,y_j)$ assign $|x_j+y_j|$ words to position $j$ from the class $++$ or $--$ according to the sign of $x_j+y_j$. Similarly assign $|x_j-y_j|$ words from $+-$ or $-+$ according to the sign of $x_j-y_j$. Since $\sum_j s_j=0$, opposite classes use the same number of words. Each class uses at most $h\le2^{\ell-1}$ words, because $\sum_j|x_j\pm y_j|\le2h$. Pair the remaining opposite words at common positions. Multiplying the two characters by $2^{\ell-d-1}$ gives aggregate weights
+\[
+    \frac{(x_j+y_j)+(x_j-y_j)}2=x_j,\qquad
+    \frac{(x_j+y_j)-(x_j-y_j)}2=y_j .
+\]
+Cancellation on the other coordinates is unchanged. This doubles just the third side length. For \eqref{eq:exact} split the groups as evenly as possible into three lists and let each side be doubled on one list. On the square use the matrix $G$ on the corresponding side for each list. The row groups are disjoint and unused local values can be fixed inside the allowed intervals. Each side then uses $\frac43n+O(n^{0.992})$ points.
+\end{proof}
+
+\begin{proposition}\label{prop:sign}
+Fix $m\ge9$. There exist three finitely supported rational weight functions on $\Z$, each with sum zero, whose supports add into $[1,m-1]$ and whose convolution has absolute value one at $1,\ldots,m-1$, if and only if $4\mid m-1$.
+\end{proposition}
+
+\begin{proof}
+Let $d$ be the convolution. The three Laurent polynomials of the weights vanish at $1$, so their product $\sum_{t=1}^{m-1}d(t)z^t$ is divisible by $(1-z)^3$. Hence both $\sum_t d(t)$ and $\sum_t t\,d(t)$ vanish. If each coefficient is $\pm1$, the first equality forces $m-1$ even, and the second forces $\frac{(m-1)m}2$ even. Thus $4\mid m-1$.
+
+Conversely every multiple of four at least eight is a sum of eights and at most one twelve. Use $1-z$ on each of the first two sides. On the third concatenate the following coefficient lists in the chosen lengths, starting at exponent one and dropping the last two zeros of the whole list.
+\[
+\begin{aligned}
+ &(1,1,0,0,-1,-1,0,0),\\
+ &(1,1,2,2,1,-1,-2,-2,-1,-1,0,0).
+\end{aligned}
+\]
+Each list sums to zero. The two final zeros in each block ensure that multiplication by $(1-z)^2$ creates no cross terms between blocks. The resulting lists are
+\[
+ (1,-1,-1,1,-1,1,1,-1),\qquad
+ (1,-1,1,-1,-1,-1,1,1,1,-1,1,-1),
+\]
+respectively, as seen by taking second differences. The largest total exponent is $m-1$, as required.
+\end{proof}

@@ -1,0 +1,41 @@
+\input{../common.tex}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cJ}{\mathcal J}
+\usepackage{tikz}
+\hypersetup{pdftitle={Entropy of collinear tensors and the cost of detecting a split valuation}}
+\input{companions.tex}
+\begin{document}
+\title[Entropy of collinear tensors]{Entropy of collinear tensors and the cost of detecting a split valuation}
+\subjclass[2020]{Primary 15A69, 94A17. Secondary 11A51, 11B39}
+\keywords{Placed tensors, entropy, relative entropy, local valuations, Mersenne numbers}
+\begin{abstract}
+For tensors on a line with one leg identifying every term, we compute local values by maximizing a weighted sum of prefix entropies. A positive integer coefficient distributes its logarithm among its prime power factors. We require the total loss of the functional to increase by exactly one under every division of this logarithm into at least two shares of relative size at least $\delta$. Put $R=\delta^{-1}-1$ and $L=2\arcosh(\ee)$. As $\delta\downarrow0$, the minimum support size is asymptotic to $\mathfrak c\ee^{LR}$, where $1.92079994<\mathfrak c<1.92080001$. Restricting the positions to three points gives the constant $2$. A single tensor attains the smaller constant asymptotically for $n=o(\ee^{LR})$ simultaneous tests, with arbitrary positive logarithms, a common scale and integer exponents. For almost every vector of $n$ logarithms, a test with $N$ records requires $n\leq 2N-3$. Applied to Mersenne numbers, the construction gives an identity for a prime count. We compute the optimal margin in the associated adelic comparisons and show that every candidate count satisfies the resulting inequalities.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{split}
+\input{stability}
+\input{correction}
+\input{extremum}
+\input{construction}
+\input{records}
+\input{comparison}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{adelic}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{\emph{Adelic comparison for tensors and Hodge filtrations}}, preprint dated December 9, 2026.
+\bibitem{sim}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, preprint dated December 14, 2026.
+\bibitem{Zhou}
+H.~Zhou, \emph{The distribution of Mersenne primes} (Chinese), Acta Sci. Natur. Univ. Sunyatseni \textbf{31} (1992), no.~4, 121--122.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

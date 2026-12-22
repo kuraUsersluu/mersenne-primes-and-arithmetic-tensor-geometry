@@ -1,0 +1,35 @@
+\section{Degrees fifteen through nineteen}\label{sec:table}
+
+Let $L_d=\F_{2^d}$. Write $m(n)$ and $m_{\rm com}(n)$ for the least
+extension degrees admitting $n$ products with two input maps and
+with a common input map, respectively.
+
+\begin{corollary}\label{cor:degree}
+The two subranks agree at the following degrees.
+\[
+\begin{array}{c|rrrr}
+ d &15&16&17&19\\ \hline
+ Q_{\rm com}(L_d)=Q(L_d)&6&7&7&8
+\end{array}
+\]
+In degree eighteen,
+\[
+                7\le Q_{\rm com}(L_{18})\le Q(L_{18})\le8 .
+\]
+In particular,
+\[
+ m(7)=m_{\rm com}(7)=16,\qquad 18\le m(8)\le m_{\rm com}(8)\le19 .
+\]
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:threshold} excludes seven products in degree fifteen,
+eight in degrees sixteen and seventeen, and nine in degrees eighteen
+and nineteen. For the lower bounds in degrees fifteen and sixteen
+use \paperref{even}{prop:binary-table}. Section~\ref{sec:certificate}
+gives common inputs for each of the remaining degrees. All these
+constructions transport along a $K$-isomorphism of fields by applying
+it to the columns and composing the decoder with its inverse. The
+threshold and the constructions in degrees sixteen and nineteen give
+the assertions about the least degrees.
+\end{proof}

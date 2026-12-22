@@ -1,0 +1,65 @@
+\section{Products and the fields of ratios}\label{sec:fields}
+
+\begin{lemma}[Linear Cauchy--Davenport inequality]\label{lem:CD}
+Let $E/B$ be a field extension with no intermediate field $H$ satisfying
+\[
+                  B\subsetneq H\subsetneq E,\qquad [H:B]<\infty .
+\]
+If $A,D\subset E$ are nonzero finite-dimensional $B$-spaces, then either $AD=E$ or
+\begin{equation}\label{eq:CD}
+                     \dim_B AD\ge\dim_B A+\dim_B D-1 .
+\end{equation}
+\end{lemma}
+
+This is a consequence of the linear Olson theorem \cite[Theorem~6.2]{EL}. We give the short argument needed here, adapting the change of spaces in the proof of \cite[Proposition~6.5]{EL}.
+
+\begin{proof}
+Assume $AD\ne E$ and use induction on $\dim_B D$. If $\dim_B D=1$, multiplication by a generator preserves the dimension of $A$. Otherwise take $0\ne a\in A$, $0\ne b\in D$, put $x=\frac ab$, and set
+\[
+                         A'=A+xD,\qquad D'=D\cap x^{-1}A .
+\]
+Then $b\in D'$ and $xD'=A\cap xD$, so
+\[
+            \dim A'+\dim D'=\dim A+\dim D,\qquad
+            A'D'=AD'+D(xD')\subseteq AD .
+\]
+If $D'\ne D$ for some choice, the induction hypothesis gives \eqref{eq:CD}.
+
+In the remaining case fix $b$ and vary $a$. We get $(b^{-1}D)A\subseteq A$. The set
+\[
+                        H=\{z\in E:zA\subseteq A\}
+\]
+is a subfield, since $zA=A$ for every nonzero $z\in H$ by equality of dimensions. Multiplication by a fixed nonzero member of $A$ embeds $H$ into $A$ as a $B$-space. Thus $H/B$ is finite. It contains $b^{-1}D$, of dimension at least two, so $H=E$. This gives $A=E$ and contradicts $AD\ne E$.
+\end{proof}
+
+The joint image $X$ is geometrically integral. On each affine chart its coordinate algebra is a subalgebra of the original function field, and the inclusion remains injective upon extending constants. Write $F=K(X)$. Its elements algebraic over $K$ belong to $K$. Indeed if $K\subsetneq H\subseteq F$ is finite over $K$, multiplication $H\otimes_K H\to H$ has nonzero proper kernel by dimension. Hence the finite-dimensional algebra $H\otimes_K H$ is not a domain. This contradicts its inclusion in $F\otimes_K H$, a domain by geometric integrality.
+
+Divide each list by its first member, so $1\in V,W$ and $F=K(V,W)$. Since $s,t\ge2$, $F/K$ has positive transcendence degree. Applying Lemma~\ref{lem:CD} in $F$ proves $\gamma\ge0$.
+
+\begin{lemma}\label{lem:ratios}
+If $W\not\subset K(V)$, then
+\[
+                          \dim VW\ge 2s+t-2 .
+\]
+Consequently $\gamma\le s-2$ implies $K(V)=F$. Similarly $\gamma\le t-2$ implies $K(W)=F$.
+\end{lemma}
+
+\begin{proof}
+Choose $w\in W\setminus K(V)$. The elements $1,w$ are independent over $K(V)$. Extending them to a basis gives a $K(V)$-linear map $\pi\colon F\to F$ with $\pi(1)=0$ and $\pi(w)=1$. Thus $W\cap\ker\pi$ and $\pi(W)$ are both nonzero. Since $\pi(vz)=v\pi(z)$ for $v\in V$,
+\[
+          V(W\cap\ker\pi)\subseteq VW\cap\ker\pi,\qquad
+          V\pi(W)=\pi(VW).
+\]
+Taking dimensions over $K$ and applying Lemma~\ref{lem:CD} twice gives
+\[
+\begin{aligned}
+    \dim VW
+      &\ge\dim V(W\cap\ker\pi)+\dim V\pi(W)\\
+      &\ge s+\dim(W\cap\ker\pi)-1+s+\dim\pi(W)-1\\
+      &=2s+t-2 .
+\end{aligned}
+\]
+This would give $\gamma\ge s-1$. The conclusion follows since $V,W$ generate $F$ together.
+\end{proof}
+
+Under \eqref{eq:threshold} the lemma proves both birationality statements. In particular the proof will take hyperplane sections only after the function fields of the two projective images have been identified.

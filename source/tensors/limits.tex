@@ -1,0 +1,28 @@
+\section{Information retained by the rank formulas}\label{sec:limits}
+
+\subsection{Dependence on the distinguished vector}
+
+The labels and maps in Theorem~\ref{thm:recovery} are chosen before the target is supplied. If $c=0$, every nonempty block contributes to $H(c)$. If $c(q)\ne0$ for every $q$, no block contributes. Yet the two input tensors have the same rational orbit. The spectral value of the input therefore gives no lower bound on $H(c)$ beyond zero. For the fixed output \eqref{eq:group} with $n_p=1$, equation~\eqref{eq:spectrum-H} gives, for every integer $s\ge1$,
+\[
+      \ATG(Z(c_*))\ge\frac32\log_2 s
+              \quad\Longleftrightarrow\quad H(c_*)\ge s .
+\]
+To obtain such a bound from Lemma~\ref{lem:dyadic}, one would need estimates on the two errors in a comparison with a known diagonal, using the actual output or a restriction of it.
+
+For a single group of order $m$, translating the first evaluation list by the observed $c$ changes $\one_{x+y+z=c}$ into $\one_{x+y+z=0}$. Evaluating on bases then gives a centered tensor equivalent over $\C$ to $D_{m-1}$ for every $c$. This explains why recovering a diagonal by maps depending on $c$ need give no information about the original zero test.
+
+The inequality $r_i s_j\ne r_{R+h}s_{R+h}$ excludes the rational label one. The image of a different rational label can still vanish in some $G_q$. The grids of \paperref{grids}{sec:strict} require nonzero images at every coordinate. Both constructions count only the prime divisors in \eqref{eq:candidates}. In particular, $A_p(c_*)=0$ leaves open the possibility of a factor above $p^{1+b}$.
+
+\subsection{Exact restrictions and limits}
+
+The diagonal bounds over $\C$ persist under simultaneous entrywise limits, since a diagonal of size $s$ has flattening rank $s$ and matrices of rank less than $s$ form a closed set. Over $\Q$, Theorem~\ref{thm:real-limit} gives rational outputs of maximal complex subrank that need not be accessible by an exact rational restriction. Approximation of real matrices by rational ones preserves only the limiting output. Individual approximants may have nonzero values away from $c=0$.
+
+In the exact classification, Theorem~\ref{thm:class} determines the Galois action on the terms of the output. In the limiting classification the real equivalence class is determined by the number of terms fixed by conjugation. The proof uses maximal subrank to identify the limit with a diagonal over $\C$. For smaller subrank the three supports can have larger dimensions than the subrank, and the argument with the $t$ independent diagonal units in Lemma~\ref{lem:real-terms} need no longer apply. For example, a matrix of rank two tensored with a nonzero vector has subrank one and two supports of dimension two. To treat smaller subranks one would need to control the additional directions in those supports.
+
+Even for real diagonal limits the numerical bounds need not coincide. For $A=\R^a\times\C^b$ with $b\ge1$, Theorem~\ref{thm:trace} gives exact real subrank $a+b$, and Corollary~\ref{cor:real-border} bounds the largest limiting diagonal by $a+\lfloor\frac{3b-1}2\rfloor$. The bounds agree for $b=1,2$. At $b=3$ the upper bound allows one further term. The dimension count in Lemma~\ref{lem:real-terms} uses one choice of a representative from each pair. Comparing the limiting subspaces for several choices may impose additional constraints.
+
+\subsection{One copy and an additive constant of one}
+
+For $r\ge3$ singleton blocks, \eqref{eq:wedge} gives $m\ge(r-1)(r-2)+3$ for the unique coordinate varying away from zero. The prime number theorem gives $\pi((1+\epsilon)r)-\pi(r)\sim\frac{\epsilon r}{\log r}$ for each fixed $\epsilon>0$. Hence we may take a prime $\ell=(1+o(1))r$ in \eqref{eq:sidon}, giving a sufficient order $(6+o(1))r^2$. The lower bound counts independent two-row minors. The construction separates three sets of frequencies by putting them in disjoint intervals. At orders divisible by three, separation can sometimes be achieved by cosets alone. A smaller uniform bound could come from separating the actual sets modulo $m$ even when the intervals overlap. For $r=3$, Proposition~\ref{prop:three} determines the threshold for \eqref{eq:outer}. A general matrix $R(x)$ of rank one off zero can have both factors varying with $x$ in every entry. The argument forcing eight distinct frequencies in the upper left block uses the monomials in \eqref{eq:outer}. It leaves the range $5\le m<24$ open for general restrictions.
+
+The construction in \eqref{eq:outer} uses complex coefficients. Its monomials need not give rational matrix entries for each $x$. Pairing conjugate frequencies can raise the rank at a frequency above one if the two contributions have independent column and row directions. To obtain the same constant over $\Q$, the Fourier coefficients would have to satisfy both \eqref{eq:matrix-criterion} and Galois equivariance. For orders at least eight, the pairing of singleton blocks in Proposition~\ref{prop:baseline} gives a rational construction with constant $\lceil\frac r2\rceil$.

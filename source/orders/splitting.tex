@@ -1,0 +1,76 @@
+\section{The index of the order and the local probabilities}\label{sec:splitting}
+
+Throughout we assume \eqref{eq:height} and the valuation hypothesis of Theorem~\ref{thm:rational}. Products over primes in the proof of Theorem~\ref{thm:strong} omit two unless we take the full vectors for $u=2$. For a positive integer $m$ let
+\[
+              K_m=\Q(\zeta_m),\qquad E_m=K_m(u^{\frac1m}),
+              \qquad \zeta_m=\exp(2\pi i/m).
+\]
+The radical is the positive real root. We use integers $m\mid n$ which are odd when two is omitted. At $q\nmid nab$ we have
+\begin{equation}\label{eq:split}
+    q\text{ splits completely in }E_m(\zeta_n)
+      \quad\Longleftrightarrow\quad
+       n\mid q-1,\qquad
+       m\mid\frac{q-1}{\ord_q(u)}.
+\end{equation}
+Indeed, the first divisibility puts the $n$th roots of unity in $\F_q$. The second puts an $m$th root of $u$ there by cyclicity of $\F_q^\times$. All roots of the two defining polynomials are then in $\F_q$ and are distinct within each polynomial. Thus Frobenius fixes every root, and the converse follows by reduction.
+
+\begin{lemma}\label{lem:degree}
+We have
+\[
+ [E_m(\zeta_n):\Q]=
+ \begin{cases}
+     \frac12m\varphi(n),&u=2,\quad 2\mid m,\quad 8\mid n,\\
+     m\varphi(n),&\text{otherwise}.
+ \end{cases}
+\]
+If $(R,n)=1$ and $R$ is odd, adjoining $\zeta_R$ gives a direct product with $(\Z/R\Z)^\times$ on Galois groups over $\Q$ and over $K_m$.
+\end{lemma}
+\begin{proof}
+For a positive integer $d$, let $\alpha=u^{\frac1d}$ and $j=[\Q(\alpha):\Q]$. Taking norms in $\alpha^d=u$ gives $d\mid jv_s(u)$ at every rational prime $s$. Thus $d\mid j$ and $j=d$. If $d>2$, the real field $\Q(\alpha)$ lacks its nonreal conjugates. It cannot lie in an abelian extension of $\Q$.
+
+The group over $\Q(\zeta_n)$ acts on $u^{\frac1m}$ by multiplication by a subgroup of the $m$th roots of unity. If the subgroup has order $h$, then $h\mid m$ and $u^{\frac hm}\in\Q(\zeta_n)$. The preceding argument leaves $h=m$, or $h=\frac m2$ when $m$ is even and $\sqrt u\in\Q(\zeta_n)$. In the latter case the square root already forces $h\le\frac m2$. For $u=2$ we have $\sqrt2=\zeta_8+\zeta_8^{-1}$. If $8\nmid n$, take $v\equiv1\bmod n$ and $v\equiv5\bmod8$. Raising roots of unity of order dividing $\lcm(8,n)$ to the $v$th power fixes $\Q(\zeta_n)$ and negates $\sqrt2$. This proves the degree formula.
+
+Replacing $n$ by $nR$ multiplies the degree by $\varphi(R)$, since the exceptional case is unchanged. The restriction map to the direct product is injective and the two groups have the same order.
+\end{proof}
+
+\subsection{The two local exponents}
+Put $A_\ell(q)=v_\ell(q-1)$ and $B_\ell(q)=v_\ell(\ord_q(u))$. For $k\ge1$ and $0\le j\le k$, the event
+\[
+              A_\ell(q)=k,\qquad B_\ell(q)\le k-j
+\]
+requires splitting in \eqref{eq:split} for $(m,n)=(\ell^j,\ell^k)$ and excludes splitting for $(\ell^j,\ell^{k+1})$. For odd $\ell$ the difference of the reciprocal degrees is
+\[
+       \frac1{\ell^j\varphi(\ell^k)}
+          -\frac1{\ell^j\varphi(\ell^{k+1})}
+             =\ell^{-k-j}.
+\]
+At $\ell=2$, $j=0$ gives $2^{-k}$. For $j\ge1$ the difference is $\frac14$ for $k=1$, zero for $k=2$ and $2^{1-k-j}$ for $k\ge3$. At $k=2$ the second field gains the factor $\frac12$ in Lemma~\ref{lem:degree} just as the cyclotomic degree doubles. These differences give exactly \eqref{eq:Alaw}, \eqref{eq:Blaw} and the table at two. In particular
+\begin{align*}
+       \Pr(B_\ell>0)&=\frac1{\ell-1}-\sum_{k\ge1}\ell^{-2k}
+                      =\frac{\ell}{\ell^2-1}\qquad(\ell>2),\\
+       \Pr(B_2=0)&=\frac14+\sum_{k\ge3}2^{1-2k}=\frac7{24}.
+\end{align*}
+For all primes including two, Mertens' product formula \cite[Theorems~6.10 and 6.12]{Dusart} now gives
+\begin{align}
+    \Pr(\mathbf B_z=0)
+        &=\frac7{12}\prod_{\ell\le z}\left(1-\frac1\ell\right)
+           \prod_{2<\ell\le z}\left(1-\frac1{(\ell-1)(\ell^2-1)}\right)
+          =\frac{C_2}{V}\left(1+O(V^{-2})\right). \label{eq:empty}
+\end{align}
+The second product converges to a positive number since the corrections are $O(\ell^{-3})$. Omitting two divides the probability by $\frac7{24}$.
+
+\subsection{A splitting condition with a prescribed class}
+For a unit $r\bmod n$ consider complete splitting in $E_m$ together with $q\equiv r\bmod n$. The Frobenius element must fix $u^{\frac1m}$ and send $\zeta_n$ to $\zeta_n^r$. Such an element exists exactly when
+\begin{equation}\label{eq:allowed}
+      r\equiv1\bmod m,\qquad
+      r\equiv\pm1\bmod8\quad\text{if }2\mid m,\ 8\mid n .
+\end{equation}
+Both conditions are necessary since the element fixes $\zeta_m$ and, in the exceptional case, $\sqrt2$. There are exactly $[E_m(\zeta_n):E_m]$ allowed classes. Indeed there are $\frac{\varphi(n)}{\varphi(m)}$ classes before the second restriction. This number halves when $m$ is even, $8\mid n$ and $8\nmid m$, and stays the same when $8\mid m$. The degree formula gives the same count. As restriction to $\Q(\zeta_n)$ is injective on the subgroup fixing $E_m$, this proves sufficiency.
+
+For an allowed $r$ denote this element by $g_r$. It is central, since its restrictions to $E_m$ and $\Q(\zeta_n)$ are central and determine it. Define
+\begin{equation}\label{eq:hm}
+     h_m(r)=
+       \frac{\varphi(n)}{[E_m(\zeta_n):\Q]}
+          \one_{\{r\ \text{satisfies }\eqref{eq:allowed}\}}.
+\end{equation}
+For uniform $r$ on the reduced classes, $\E h_m(r)=\frac1{[E_m:\Q]}$. On the support, $h_m$ is $\frac1m$, or $\frac2m$ in the exceptional case. We use this function below to express the joint model law of a divisor of the index and the valuations of $q-1$.

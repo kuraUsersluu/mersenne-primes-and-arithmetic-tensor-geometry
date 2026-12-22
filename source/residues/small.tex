@@ -1,0 +1,57 @@
+\section{Small conductors and the possible real zero}\label{sec:small}
+
+The weight $\mathcal A_r$ has comparable size for all $r\mid D$. We therefore need a bound for the sum of the absolute errors over all the small conductors together. Let $\mathcal H$ consist of the distinct primitive characters $(\eta(\rho\circ N))^{\mathrm{prim}}$, where $\eta$ ranges over the characters of a fixed abelian extension of $K$ and $\rho$ ranges over all primitive Dirichlet characters of conductors $r\le L^A$. In Section~\ref{sec:application} the fixed extension will be $E/K$ or $E(\zeta_M)/K$.
+
+\begin{lemma}\label{lem:small-conductor}
+For each fixed $A>0$,
+\begin{equation}\label{eq:small}
+ \sum_{\chi\in\mathcal H}
+ \left|\Psi(\chi)-\one_{\chi=1}x\widehat f(1)
+           +\one_{\chi=\chi_*}x^\beta\widehat f(\beta)\right|=o(x).
+\end{equation}
+The last term is absent unless a real character $\chi_*\in\mathcal H$ has a simple real zero $\beta\in(\frac12,1)$ in the region specified in the proof.
+\end{lemma}
+
+\begin{proof}
+Recall the parameter from the proof of Lemma~\ref{lem:window-split} for a finite abelian extension $E'/K$,
+\[
+       \mathcal Q(E'/K)=d_K m^m\max_{\chi} N\mathfrak f_\chi ,
+\]
+where $\chi$ runs over its characters as primitive Hecke characters. By \cite[(3.1), Theorem~3.1]{ThornerZaman}, for $T\ge3$ the whole product $\zeta_{E'}(w)=\prod_\chi L(w,\chi)$ has at most one zero in
+\[
+ |\Im w|\le T,\qquad
+ \Re w>1-\frac{c_0}{\log(\mathcal Q(E'/K)(T+3)^m)}
+\]
+for an absolute $c_0>0$. If present, this is a simple real zero of a real character.
+
+Take $T=L^{10A+100}$. For any two members of $\mathcal H$ choose representations with conductors $r_1,r_2$. Adjoin $\zeta_{\lcm(r_1,r_2)}$ to the fixed extension. The resulting extension $E'/K$ is abelian. All its characters are products of characters from the two constituent extensions, since the restrictions embed its group in their direct product and characters of subgroups of finite abelian groups extend. The cyclotomic characters in turn extend to Dirichlet characters modulo $\lcm(r_1,r_2)$. The conductor bound of Lemma~\ref{lem:conductor} gives
+\[
+                  \mathcal Q(E'/K)\ll (r_1r_2)^m\le L^{2Am}.
+\]
+Hence for some fixed $c_1>0$ the strip $\Re w>1-\frac{c_1}{\log L}$ up to height $T$ contains at most one zero for the entire list $\mathcal H$. Indeed any two zeros, including two for the same character, would occur together in one such product. This is the region defining $\chi_*,\beta$.
+
+For completeness, applying Mellin inversion to the logarithmic derivative yields
+\begin{align}
+ \Psi(\chi)&=\frac1{2\pi i}\int_{(2)}-\frac{L'}L(w,\chi)
+                       x^w\widehat f(w)\dd w\notag\\
+ &=\one_{\chi=1}x\widehat f(1)
+       -\sum_{\omega}x^\omega\widehat f(\omega)
+       +O_{f,K}(1+x^{-1/2}L).\label{eq:explicit}
+\end{align}
+Here $\omega$ runs over the nontrivial zeros with multiplicities. On the line $\Re w=-\frac12$ the logarithmic derivative is $O_K(\log(2H)+\log(|\Im w|+3))$, and the same bound holds for the number of zeros within one unit of the given ordinate \cite[Lemmas~2.5--2.6]{ThornerZaman}. The first bound and rapid decay of $\widehat f$ give the new vertical integral. The residue at zero is bounded since its multiplicity is at most $m$.
+
+For the horizontal integrals subtract the Hadamard logarithmic derivatives of the completed function at $w=\sigma+it$ and $2+it$. The zero terms in the difference are
+\[
+             \sum_\omega\left(\frac1{w-\omega}
+                              -\frac1{2+it-\omega}\right).
+\]
+For $|\Im\omega-t|>1$ the difference is $O((t-\Im\omega)^{-2})$, and the unit interval bound sums it to $O_K(\log(2H(|t|+3)))$. In each sufficiently high unit interval in either direction choose $t$ at distance at least a sufficiently small constant times $\frac1{\log(2H(|t|+3))}$ from the nearby ordinates. The remaining terms cost at most the square of that logarithm. Using Stirling's formula and absolute convergence at $2+it$ gives the same bound for $L'/L$ there and along the horizontal segment. Rapid Mellin decay sends the horizontal integrals to zero.
+
+Finally $|\mathcal H|\ll L^{2A}$. Divide the sum of errors in \eqref{eq:explicit} by $x$. Above $T$ the rapid decay and the unit interval bound give $o(1)$. Up to height $T$ every zero except the possible $\beta$ contributes in total at most
+\[
+       O_{f,K}\left(L^{2A+1}(T+1)
+                        \exp\left(-\frac{c_1\log x}{\log L}\right)\right)
+         =o(1).
+\]
+The residue of $-L'/L$ at the surviving simple zero is $-1$. This gives the sign in \eqref{eq:small}.
+\end{proof}

@@ -1,0 +1,69 @@
+\section{Two or three local values per coordinate}\label{sec:small}
+
+When only two or three local values are used on one side, the extra points beyond $n$ can often be counted exactly. The weight of a local value at $q$ means the sum of the coefficients in row $q$ over the points having this value.
+
+\begin{proposition}\label{prop:ternary}
+On one side suppose $t$ coordinates use weights $(1,-2,1)$ up to permutation and the others use $(1,-1)$ up to permutation. Let $r$ be the least nonnegative integer with $\binom{r+1}2\ge t$. There is a list of $n+1+r$ points with an integer matrix realizing the weights at each coordinate and annihilating functions of the other coordinates.
+
+Conversely, suppose a grid and fixed maps satisfy the hypotheses of Theorem~\ref{thm:size}. Assume that at every $q$ either $m_q$ is prime or the local values admit nonnegative representatives with all sums in $[1,m_q-1]$. If at least $t$ coordinates on one side have three or more nonzero weights, this side needs at least $n+1+r$ points.
+\end{proposition}
+
+\begin{proof}
+Use the forms $z_i$, $1\le i\le r$, and $t-r$ distinct forms $z_i+z_j$ for $i<j$ on $\Z^r$. For $t=0$ the list is empty. Use the points $0,\pm e_i$ and $e_i-e_j$ for each selected sum form. Each form takes values in $\{-1,0,1\}$ on this set, corresponding in order to the three weights. Hold the binary coordinates fixed and add one point for each, changing only that binary value from the base point at zero. This gives $1+2r+(t-r)+(n-t)$ points.
+
+Let $\delta_z$ denote evaluation at the indicated point with the binary values fixed. For a selected sum form use
+\[
+ W_{ij}=\delta_{e_i}+\delta_{-e_j}-\delta_{e_i-e_j}-\delta_0 .
+\]
+The four arguments have values $1,-1,0,0$ on that form. Every other form contains at most one of $i,j$ and its contributions cancel in pairs. For a single form $z_i$ use
+\[
+     \delta_{e_i}+\delta_{-e_i}-2\delta_0-
+         \sum_{\{a,b\}\ni i}W_{ab},
+\]
+summing only over selected pairs. This subtracts the extra weights from exactly the sum forms containing $i$. A signed difference of the extra point and the base point realizes each binary weight.
+
+For necessity let the side have $N$ points and matrix $P$. Lemma~\ref{lem:kernel} shows that a function of coordinate $q$ maps to a multiple of $e_q$. Thus $P\mathbf1=0$ by taking two different coordinates. At a coordinate with at least three nonzero weights choose two of them $u,v$ with $u+v\ne0$. Such a pair exists since three nonzero rationals cannot be pairwise opposite. Put $f_q=v,-u$ on those two values respectively and zero elsewhere. Taking products pointwise, we get
+\[
+            P f_q=(uv-vu)e_q=0,\qquad
+            P(f_q^2)=uv(u+v)e_q\ne0 .
+\]
+The symmetric bilinear map $(f,g)\mapsto P(fg)$ on $\ker P$ is unchanged by adding a constant to either argument. It therefore induces a linear map from the symmetric square of $\ker P/\langle\mathbf1\rangle$, whose dimension before taking the square is $N-n-1$. Its image contains $t$ independent vectors by the displayed identities. Thus $t\le\binom{N-n}2$, proving the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:large-orders}
+Under the assumptions of the converse, let $k=2$ for a matrix and $k=3$ for a tensor. Write $N_i$ for the number of points on side $i$. Then
+\[
+              \sum_{i=1}^k\binom{N_i-n}{2}\ge\#\{q:m_q>2^k+1\}.
+\]
+In particular, if all orders exceed $2^k+1$, at least one side has length at least $n+\frac{1+\sqrt{1+\frac{8n}k}}2$.
+\end{corollary}
+
+\begin{proof}
+For each $q$, changing its target from zero to $t\ne0$ gives the local diagonal coefficient by convolution of the $k$ weight lists. The supports must therefore give at least $m_q-1$ distinct sums modulo $m_q$. If every list has at most two nonzero weights, the number of sums is at most $2^k$. Each coordinate on the right therefore contributes to the lower bound of Proposition~\ref{prop:ternary} on at least one side.
+\end{proof}
+
+\subsection{A finite example}
+Take the six exponents in the table below with $X=16^8$, $a=\frac1{16}$ and $b=\frac18$. Each row lists all $k$ for that exponent in the window, followed by the indicators of $q\mid 2^p-1$ in the displayed order.
+\[
+\begin{array}{r|c|c}
+p&k&\text{hit indicators}\\ \hline
+4294967563&10&1\\
+4294968187&10&0\\
+4294968607&10,16&00\\
+4294967983&10,16&10\\
+4295019271&10,16&01\\
+4295120383&10,16&11
+\end{array}
+\]
+For a reproducible check, test $p$ and $q=kp+1$ for primality by trial division up to the square root. It suffices to run over $1\le k\le17$ since $k<p^{1/8}<17$. Keep $q\equiv\pm1\bmod8$ with $q^{16}>p^{17}$ and $q^8\le p^9$. Compute $2^p$ modulo $q$ by successive squaring. The ten orders are six copies of $5$ and four copies of $8$. There are five hits, distributed as $1,0,0,1,1,2$. Thus $r_0=5$, $r_1=3$, and Corollary~\ref{cor:strict-rank} gives $H=6-5+3=4$.
+
+Using the balanced sets of Section~\ref{sec:size} gives two values per side at order $5$ and three at order $8$. Proposition~\ref{prop:ternary} gives a $14$ by $14$ grid. These lengths are minimal for these local sets, since at order $8$ every weight in each list of three must be nonzero to cover seven sums.
+
+For a three-factor grid we can reduce the longest side to $13$. At order $5$ use three binary intervals. At order $8$ use the exponents and coefficients in
+\[
+  (1-z)(1-z^2)(z-2z^2+z^4)
+    = z-3z^2+z^3+4z^4-3z^5-z^6+z^7 .
+\]
+Each factor has coefficient sum zero. Permuting factors, assign the ternary list to the three sides at $3,1,0$ of the order-eight coordinates, respectively. Proposition~\ref{prop:ternary} gives side lengths $13,12,11$.
+
+For the diagonalization \eqref{eq:three} with integer sums in the stated ranges, no smaller maximum side is possible. Indeed each side has weights of sum zero because $P\mathbf1=0$. At order eight, two nonzero weights on each of three sides would yield eight sums covering seven integers. Exactly one pair would be repeated. If its two representations shared a coordinate, changing that coordinate in both would give a second repetition. They must therefore differ on all three sides, where flipping a binary choice changes the sign of the weight. The two contributions cancel, contradicting the required nonzero coefficient. Thus each of the four coordinates of order eight uses at least three nonzero weights on some side. One side has at least two such coordinates and needs at least $13$ points by Proposition~\ref{prop:ternary}.

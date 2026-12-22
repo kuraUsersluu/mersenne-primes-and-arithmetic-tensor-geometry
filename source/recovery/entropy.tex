@@ -1,0 +1,174 @@
+\section{Entropy of the responses}\label{sec:entropy}
+
+All entropies $\Ent$ use natural logarithms. For an integer-valued random variable $Y$ of finite support,
+\begin{equation}\label{eq:entropy}
+ \Ent(Y)\le \frac12\log\left(2\pi e\left(\Var Y+\frac1{12}\right)\right).
+\end{equation}
+Indeed, add an independent uniform variable on $[-\frac12,\frac12]$. The resulting density $f$ is constant on each unit interval centered at an integer, with value equal to the probability of that integer. Its differential entropy equals $\Ent(Y)$ and its variance is $\Var Y+\frac1{12}$. For the Gaussian density $g$ of the same mean and variance, $\int f\log\frac gf\le0$ gives
+\[
+             \Ent(Y)=-\int f\log f\le-\int f\log g
+                =\frac12\log\left(2\pi e\left(\Var Y+\frac1{12}\right)\right).
+\]
+
+\subsection{A fixed initial list}
+Take $c$ uniform on the full product. Its entropy is
+\[
+                      S_X=\sum_q\log m_q=(b+o(1))nL.
+\]
+A fixed query has variance $\sum_q\frac1{m_q}(1-\frac1{m_q})\le F$. Thus \eqref{eq:entropy} bounds its entropy by $(\frac12+o(1))L$. After $K$ fixed queries, any further $o(n)$ responses together carry at most $o(n)\log(n+1)$ units of entropy, since each has at most $n+1$ possible values. For paths of different lengths one can repeat the last query up to the given worst-case length. Exact decoding, the chain rule and subadditivity give
+\[
+                 (b+o(1))nL\le K\left(\frac12+o(1)\right)L+o(nL).
+\]
+This proves the lower bound in Theorem~\ref{thm:strict-list}.
+
+\subsection{Conditional probabilities in a decision tree}
+When every query can use earlier responses, the conditional distribution of the target coordinates may have strong dependencies. We control the sum of the conditional variances by tracking just the marginal distributions at each node.
+
+\begin{lemma}\label{lem:adaptive}
+Let $\mathcal S\subseteq\prod_qG_q$ be nonempty and put $S_X=\sum_q\log m_q$. A deterministic procedure terminates on $\mathcal S$ and returns at most $D$ possible targets, including the true one. Suppose $B\ge0$ and every response along the path of each $c\in\mathcal S$ is at most $B$. For a uniform target on $\mathcal S$ let $\bar K$ be the mean number of queries. If $\bar K>0$, then
+\begin{equation}\label{eq:adaptive}
+ \log\frac{|\mathcal S|}D\le
+ \frac{\bar K}2\log\left(2\pi e\left(
+        \frac{\min\{2B S_X,n^2\}}{\bar K}+\frac1{12}\right)\right).
+\end{equation}
+The same inequality holds with any positive upper bound $K$ on $\bar K$ in its place. If $\bar K=0$, then $|\mathcal S|\le D$.
+\end{lemma}
+
+\begin{proof}
+Omit nodes reached with probability zero. For a node $v$ let $\pi_v$ be its probability and set
+\[
+                    p_{q,v}(u)=\Pr(c(q)=u\mid v),\qquad u\in G_q .
+\]
+At an internal node $v$ the query $x=x(v)$ is fixed. For a child $w$ reached by response $y_w$, conditioning \eqref{eq:response} gives
+\[
+ \begin{aligned}
+ y_w&=\sum_q p_{q,w}(x_q),&
+ \E(Y_c(x)\mid v)&=\sum_q p_{q,v}(x_q),\\
+ y_w-\E(Y_c(x)\mid v)
+      &=\sum_q\big(p_{q,w}(x_q)-p_{q,v}(x_q)\big).
+ \end{aligned}
+\]
+Both sums in the first line are at most $B$. For each $q$ we have
+\[
+       \sum_{w\text{ child of }v}\pi_w p_{q,w}(u)=\pi_v p_{q,v}(u).
+\]
+Thus a symbol of positive probability at a child has positive probability at its parent.
+
+We compare the change in the mean response with the sum of the relative entropies of the new marginal laws. For $s,t\ge0$ with $s=0$ whenever $t=0$, put
+\[
+                  \Phi(s,t)=s\log\frac st-s+t,
+\]
+taking the first term to be zero at $s=0$. For fixed $t>0$ this function and its first derivative in $s$ vanish at $s=t$, and its second derivative is $\frac1s$ for $s>0$. Thus $\Phi$ is nonnegative and Taylor's theorem gives
+\[
+            (s-t)^2\le 2B\Phi(s,t)\qquad(0\le s,t\le B),
+\]
+including $s=0$ by continuity and $s=t=0$ directly. We also have the log-sum inequality
+\[
+          \Phi\left(\sum_q s_q,\sum_q t_q\right)
+                    \le\sum_q\Phi(s_q,t_q).
+\]
+Indeed if both sums are positive and $\lambda=\frac{\sum_q s_q}{\sum_q t_q}$, the right side minus the left side equals $\sum_q\Phi(s_q,\lambda t_q)$. If the first sum is zero there is equality.
+
+Taking $s_q=p_{q,w}(x_q)$ and $t_q=p_{q,v}(x_q)$ gives
+\begin{equation}\label{eq:entropy-edge}
+\begin{aligned}
+  |y_w-\E(Y_c(x)\mid v)|^2
+     &\le 2B\sum_q\Phi\big(p_{q,w}(x_q),p_{q,v}(x_q)\big)\\
+     &\le 2B\sum_q\sum_{u\in G_q}\Phi\big(p_{q,w}(u),p_{q,v}(u)\big).
+\end{aligned}
+\end{equation}
+For each $q$ the conditional mean identity gives
+\[
+ \sum_{w\text{ child of }v}\pi_w
+       \sum_{u\in G_q}\Phi\big(p_{q,w}(u),p_{q,v}(u)\big)
+     =\pi_v\Ent(p_{q,v})-\sum_{w\text{ child of }v}\pi_w\Ent(p_{q,w}).
+\]
+Multiply \eqref{eq:entropy-edge} by $\pi_w$ and sum over parent and child. At each coordinate only the entropy at the root minus the weighted entropies at the leaves survives. As $\Ent(p_{q,\rm root})\le\log m_q$, we obtain
+\begin{equation}\label{eq:variance-entropy}
+               \sum_{v\text{ internal}}\pi_v
+                     \Var(Y_c(x(v))\mid v)\le2BS_X .
+\end{equation}
+
+For a second bound apply ordinary Cauchy--Schwarz to the same difference of responses,
+\[
+        |y_w-\E(Y_c(x)\mid v)|^2
+               \le n\sum_q\|p_{q,w}-p_{q,v}\|_2^2 .
+\]
+Expanding the square and using the same conditional mean identity gives
+\[
+ \sum_{w\text{ child of }v}\pi_w\|p_{q,w}-p_{q,v}\|_2^2
+       =\sum_{w\text{ child of }v}\pi_w\|p_{q,w}\|_2^2
+                            -\pi_v\|p_{q,v}\|_2^2.
+\]
+The squared norm of every probability vector is at most one. Summing over the tree therefore costs at most one per coordinate before the factor $n$, proving the bound $n^2$ for the same sum of variances.
+
+Let $W$ be the terminal leaf. Each leaf reached by targets in $\mathcal S$ accounts for at most $D$ such targets. Expanding the probability of a leaf as the product of transition probabilities along its path gives
+\[
+ \log\frac{|\mathcal S|}D\le\Ent(W)
+      =\sum_{v\text{ internal}}\pi_v\Ent(Y_c(x(v))\mid v),\qquad
+                 \bar K=\sum_{v\text{ internal}}\pi_v .
+\]
+Apply \eqref{eq:entropy} at each internal node. For any $K\ge\bar K$ with $K>0$, assign these terms weights $\frac{\pi_v}K$ and put the remaining weight $1-\frac{\bar K}K$ at variance zero. This adds a nonnegative term since $\frac{2\pi e}{12}>1$. Concavity of the logarithm and the two bounds on the sum of variances prove \eqref{eq:adaptive} with $K$ in place of $\bar K$. With no queries the single leaf accounts for all of $\mathcal S$.
+\end{proof}
+
+\subsection{An elementary entropy bound}
+The leading constants also follow from finite sums alone. For any integer-valued $Y$ of finite support, put $\mu=\E Y$ and $r=\sqrt{\Var Y+1}$. Then
+\begin{equation}\label{eq:elementary-entropy}
+               \Ent(Y)\le\frac12\log\big(144(\Var Y+1)\big).
+\end{equation}
+Indeed for each value $j$ put $x_j=r+|j-\mu|$. On each side of $\mu$, in order of increasing distance, successive $x_j$ are at least one apart. Hence on either side
+\[
+             \sum_j\frac1{x_j(x_j+1)}
+                =\sum_j\left(\frac1{x_j}-\frac1{x_j+1}\right)\le\frac1r .
+\]
+Use $j<\mu$ and $j\ge\mu$ for the two sides. For $p_j=\Pr(Y=j)>0$ we now have
+\[
+    \sum_j p_j\log\frac{r}{2x_j(x_j+1)p_j}
+       \le \sum_j\left(\frac{r}{2x_j(x_j+1)}-p_j\right)\le0.
+\]
+Rearranging and using concavity gives
+\[
+ \Ent(Y)\le\E\log\frac{2x_Y(x_Y+1)}r
+    \le\log\left(\frac2r\,\E\big[x_Y(x_Y+1)\big]\right).
+\]
+Since $2x_j\le x_j^2+1$ and $x_j^2\le2r^2+2(j-\mu)^2$, we have
+\[
+ \E\big[x_Y(x_Y+1)\big]\le3r^2+3\Var Y+1\le6r^2 .
+\]
+This proves \eqref{eq:elementary-entropy} since $\log(12r)=\frac12\log(144r^2)$. Applied at every node, this replaces $2\pi e$ and $\frac1{12}$ in \eqref{eq:adaptive} by $144$ and $1$. The logarithm changes by a bounded amount uniformly in the variance, so for $K=O(n)$ the difference is $O(n)=o(nL)$.
+
+\subsection{Uniform inputs and the probability of success}
+Return to the uniform law on the full product. The number of matches for a fixed query has mean $F$ and satisfies
+\[
+ \E e^{\lambda Y_c(x)}
+    =\prod_q\left(1+\frac{e^\lambda-1}{m_q}\right)
+    \le\exp(F(e^\lambda-1)) .
+\]
+For $B>F$, take $\lambda=\log\frac BF$ and sum over all available queries. This gives
+\begin{equation}\label{eq:all-queries}
+ \Pr\left(\max_{x\in\mathcal T}Y_c(x)>B\right)
+    \le|\mathcal T|\left(\frac{eF}B\right)^B .
+\end{equation}
+We may now condition on the targets for which every response is bounded by $B$. Lemma~\ref{lem:adaptive} applies even after further conditioning on any nonempty subset.
+
+In particular, suppose a procedure makes at most $K\ge1$ queries and lists at most $D$ possible targets. Use as $\mathcal S$ the successful targets outside the exceptional set in \eqref{eq:all-queries}. Dividing the bound on $|\mathcal S|$ by $e^{S_X}$ gives
+\begin{align*}
+ \Pr(\text{the output contains }c)
+ &\le|\mathcal T|\left(\frac{eF}B\right)^B\\
+ &\quad+D\exp\left(\frac K2\log\left(2\pi e
+           \left(\frac{\min\{2BS_X,n^2\}}K+\frac1{12}\right)\right)-S_X\right).
+\end{align*}
+For $\mathcal S=\varnothing$ the first term suffices. With $B=n$ the first term may be omitted. The bound holds also for randomized procedures by conditioning on an independent random seed and averaging, provided the bounds on depth, list size and number of available queries hold for every seed.
+
+For $1\le\gamma<1+b$ and $\log|\mathcal T|\le X^{\gamma+o(1)}$, choose $B=X^{\gamma+\epsilon}$ with $0<\epsilon<1+b-\gamma$. Since $F\ll\frac XL$, the first term is $\exp(-\Omega_\epsilon(BL))$. With $K\le\kappa n$ for fixed $\kappa>0$, the second term is at most
+\[
+                  D\exp\left(-\left(b-\frac{\kappa(\gamma+\epsilon)}2
+                                         +o(1)\right)nL\right),
+\]
+by using $\kappa n$ for the upper bound on mean depth in Lemma~\ref{lem:adaptive} and $\frac{S_X}n=(b+o(1))L$. If $\log|\mathcal T|=O(X)$ we can take $B=X$, giving first term $\exp(-\Omega(X\log L))$ and the same second bound with $\gamma=1$, $\epsilon=0$. At $\gamma=1+b$ use the $n^2$ bound alone, with $B=n$ and $\epsilon=0$. Every query vector is then available since $\log\prod_q r_q\le S_X\le X^{1+b+o(1)}$.
+
+Consequently for $\log D\le(\alpha+o(1))nL$ with $0\le\alpha<b$, success has probability $o(1)$ whenever $\kappa<\frac{2(b-\alpha)}{\gamma}$. In particular $\alpha=0$ proves the lower bound in Theorem~\ref{thm:catalog}. For a procedure of variable depth with success probability at least $1-\delta$, truncate after $\lfloor\kappa n\rfloor$ queries, returning an empty list if unfinished. Success before truncation has probability $o(1)$, so the original procedure must continue beyond this depth with probability at least $1-\delta-o(1)$. Taking $\kappa$ arbitrarily close to the threshold gives mean depth at least
+\[
+                   \left((1-\delta)\frac{2(b-\alpha)}\gamma-o(1)\right)n .
+\]
+In particular the leading lower bound for exact recovery persists for mean depth under uniform targets and error probability $o(1)$.

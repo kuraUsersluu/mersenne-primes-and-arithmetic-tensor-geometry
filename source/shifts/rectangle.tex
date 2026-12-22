@@ -1,0 +1,116 @@
+\section{A mean square on rectangles}\label{sec:rectangle}
+Fourier completion in the integer variable introduces unit factors at each prime. We allow these factors to vary independently. For $C\mid\Pi$ choose units $\lambda_q,\mu_q\bmod q$ at $q\mid C$. Write
+\[
+ K_C(m,h)=\prod_{q\mid C}K_q(\lambda_q m,\mu_q h),\qquad
+ \mathcal M(C;U,V)=\frac1{UV}\sum_{1\le m\le U,\ 1\le h\le V}K_C(m,h)
+\]
+for real $U,V\ge1$. For a fixed integer $t$ prime to $C$ write $K_{C,t}$ and $\mathcal M_t(C;U,V)$ for the same product and mean with $K_{q,t}$ in place of $K_q$. The Chinese remainder theorem permits different nonzero first shifts at the different primes. The normalization is by $UV$ even for nonintegral side lengths.
+
+\begin{proposition}\label{prop:rectangle}
+Let $\max_{q\mid\Pi}\log q=o(\log\Pi)$ and write $P=\max(1,\frac C{UV})$, $H=\min(U,V)$. Uniformly in the units and the indicated shifts,
+\begin{align}
+ \mathcal M(C;U,V)&\le\Pi^{o(1)}P^{2/9}
+                 &&(d_q\ge q^{-1/9}),\label{eq:area}\\
+ \mathcal M_t(C;U,V)&\le\Pi^{o(1)}
+      (P^{3/7}+d_C^{-2}H^{-4/7}P^{3/14})
+                 &&(d_q\ge q^{-3/28}).\label{eq:twoarea}
+\end{align}
+The conditions on $d_q$ concern $q\mid C$.
+\end{proposition}
+
+\begin{proof}
+We prove the two estimates together. When the rectangle has area much larger than $C$, the transform \eqref{eq:duality} reduces the area of the rectangle to be estimated. Terms on the two axes require separate estimates. We handle small rectangles at the end by first passing to a divisor of $C$.
+
+\subsection*{A majorant with zero value at the origin}
+Use the Fourier transform with phase $\exp(-2\pi i xy)$. Take an even nonnegative Schwartz function $\Phi$ such that $\Phi(0)=0$, $\Phi(x)\ge1$ on $\frac12\le|x|\le1$, and $\supp\widehat\Phi\subset(-\frac12,\frac12)$. For example, let $\phi$ be the inverse transform of a nonzero even nonnegative smooth function supported on $(-\frac1{16},\frac1{16})$. Positivity of the cosine gives $\phi>0$ on $[-1,1]$. A large constant times $x^2\phi(x)^2$ works.
+
+Partition the rectangle into pieces $\frac{U_1}2<m\le U_1$, $\frac{V_1}2<h\le V_1$ with $U_1=2^{-i}U\ge1$, $V_1=2^{-j}V\ge1$. Majorize their sums by the sums over all integers weighted by $\Phi(\frac{m}{U_1})\Phi(\frac{h}{V_1})$. Divide each by $U_1V_1$ first. In the complete Fourier expansion modulo $C$, group the two frequencies by their least common denominator $S\mid C$. For a frequency $\frac iS$ the weighted sum in the first variable is
+\[
+  \frac1{U_1}\sum_{m\in\Z}\Phi(m/U_1)e_S(-mi)
+       =\sum_{a\in\Z}\widehat\Phi\big(U_1(i/S+a)\big)
+\]
+by the Fourier series of the periodized weight, where $e_S(x)=\exp(\frac{2\pi i x}S)$. The second variable gives the same expression with $V_1,j$. Summing over residue classes of $i,j$ and absorbing the two integer translates, \eqref{eq:duality} gives for $S>1$
+\begin{equation}\label{eq:dualrect}
+ \frac1S\left(\prod_{q\mid C/S}\frac{K_q(0,0)}q\right)
+ \sum_{\substack{i,j\in\Z\\(i,j,S)=1}}
+ \widehat\Phi(U_1 i/S)\widehat\Phi(V_1 j/S)\widetilde K_S(j,i),
+\end{equation}
+and the same formula with $K_{q,t}$ and $\widetilde K_{S,t}$ in the two-shift case. Here $\widetilde K$ allows new unit multipliers coming from the Chinese remainder theorem and the signs in Fourier inversion. These depend on $S$ but not on $i,j$. Indeed a local zero frequency pair contributes $\frac{K_q(0,0)}q$, and the local nonzero pairs occur precisely at $q\mid S$. The product in parentheses is $\Pi^{o(1)}$ in both cases. The support condition gives $|i|<\frac S{2U_1}$, $|j|<\frac S{2V_1}$. The term $S=1$ is $O(\Pi^{o(1)})$.
+
+\subsection*{The axes}
+When $j=0$ the remaining $i$ is a unit modulo $S$. For any Dirichlet character $\chi\bmod S$, extended by zero on nonunits,
+\[
+ \left|\sum_i\chi(i)\widehat\Phi(U_1i/S)\right|\ll 2^{\omega(S)}\sqrt S .
+\]
+In fact take the inducing primitive character $\chi^*$ of conductor $r\mid S$. As $S$ is squarefree,
+\[
+  \chi(i)=\chi^*(i)\sum_{\substack{e\mid S/r\\ e\mid i}}\mu(e).
+\]
+Write $i=en$. Since $\gcd(e,r)=1$, the factor $\chi^*(e)$ has modulus one. With $Z=\frac S{U_1 e}$, the remaining sum is
+\[
+ \sum_n\chi^*(n)\widehat\Phi(n/Z)
+ =\frac Zr\sum_{k\in\Z}\Phi(kZ/r)
+                           \sum_{a\bmod r}\chi^*(a)e_r(ka)
+\]
+by periodization and evenness. The $k=0$ term vanishes even for $r=1$ because $\Phi(0)=0$. The remaining complete sums have modulus at most $\sqrt r$ by the Gauss sum formula. Indeed,
+\[
+ \frac Zr\sum_{k\ne0}|\Phi(kZ/r)|
+       \ll\frac Zr\sum_{k\ge1}(1+kZ/r)^{-2}\ll1,
+\]
+so the right side is $O(\sqrt r)$. Applying the multiplicative expansions from Section~\ref{sec:local} to $\widetilde K_S$ bounds this axis in \eqref{eq:dualrect} by $\Pi^{o(1)}S^{\frac{2}{9}-\frac{1}{2}}$. Interchanging $U_1,V_1$ handles the other axis.
+
+For $K_{q,t}$ denote either axis function by $A_q(i)$, allowing the unit multiplier. For $1\le I\le S$, take $Y\mid S$ with $Y\le I\le Y\Pi^{o(1)}$. On $\frac SY$ use \eqref{eq:twopoint} at units, and on $Y$ drop coprimality and complete the interval to full periods using \eqref{eq:axes}. This gives
+\begin{equation}\label{eq:shortaxis}
+ \sum_{\substack{1\le|i|\le I\\(i,S)=1}}\prod_{q\mid S}A_q(i)
+ \le\Pi^{o(1)}I d_Y^{-2}d_{S/Y}^{-4}
+ \le\Pi^{o(1)}I d_S^{-2}(S/I)^{3/14}.
+\end{equation}
+Insert $I=\frac S{2U_1}$ in \eqref{eq:dualrect} if $I\ge1$. The result is at most $\Pi^{o(1)}d_S^{-2}U_1^{-\frac{11}{14}}$. The other axis uses $V_1$. Multiplying back by $\frac{U_1V_1}{UV}$ and summing geometric series gives $\Pi^{o(1)}d_C^{-2}H^{-\frac{11}{14}}$.
+
+\subsection*{Both frequencies nonzero}
+Use $\alpha=\frac29$ in the first case and $\alpha=\frac37$ in the second. Fix $0<\xi<\frac17$ and $\rho=\frac47-\xi$. Let $\mathcal N$ be the supremum of the mean divided by
+\[
+ P^\alpha\quad\text{in the first case},\qquad
+ P^\alpha+d_C^{-2}H^{-\rho}P^{\alpha/2}
+       \quad\text{in the second}.
+\]
+The supremum is taken separately for the two kernels, over the allowed divisors, unit multipliers, shifts and sizes with $\Pi$ fixed. It is finite by the pointwise bounds. Terms involving $d_C^{-2}$ in the rest of the proof are included only in the second case.
+
+Suppose $Z=\frac{UV}C\ge1$. In \eqref{eq:dualrect} take absolute values of the smooth factors, drop coprimality by positivity of the kernel, and split by signs. Apply the bound defining $\mathcal N$ to a rectangle of sides $\frac S{2U_1},\frac S{2V_1}$, discarding empty cases. For this new rectangle the parameters replacing $P$ and $H$ satisfy
+\[
+ \max\left(1,\frac{4U_1V_1}S\right)\le\frac{4UV}S,\qquad
+ \frac S{2\max(U_1,V_1)}\ge\frac{HS}{2UV}.
+\]
+The factor $\frac1S$ in \eqref{eq:dualrect} times the area of this rectangle, after restoring the weight $\frac{U_1V_1}{UV}$, equals $\frac S{4UV}$. For each $S$ at most $O(\log^2(2S))$ pieces have both frequencies present. Since $\frac{UV}S\ge Z$, the resulting bound for the mean is
+\begin{equation}\label{eq:bigrect}
+ \Pi^{o(1)}\left[1+d_C^{-2}H^{-11/14}
+    +\mathcal N\big(Z^{-1+\alpha}
+              +d_C^{-2}H^{-\rho}Z^{-1+\rho+\alpha/2}\big)\right].
+\end{equation}
+For the constant and axis terms we used the weighted sums of the pieces already bounded above.
+
+\subsection*{Passage to general rectangles}
+Group by $\ell=(m,h,C)$ and replace the sides by $U'=\frac U\ell,V'=\frac V\ell$, both at least one. Fix $\eta>0$. From $\frac C\ell$ take a divisor $Y$ just below $\min(\frac C\ell,U'V'\Pi^{-\eta})$, or $Y=1$ when the threshold is below one. With $D'=\frac C{\ell Y}$ we have
+\[
+ D'\le \Pi^{\eta+o(1)}P\ell .
+\]
+At primes in $\ell$ use the origin bound $O(q)$, and on $D'$ use the nonorigin bound. Remove the remaining coprimality restrictions. After the factor $\ell^{-2}$ for normalization, this contribution is at most the mean on $Y,U',V'$ times
+\[
+ \Pi^{o(1)}\ell^{-1}(D')^\alpha
+ \le\Pi^{\alpha\eta+o(1)}P^\alpha\ell^{-1+\alpha}.
+\]
+In the second case one may retain $\ell^{-1}d_{D'}^{-4}$ in place of $\ell^{-1}(D')^\alpha$. Thus for terms in \eqref{eq:bigrect} involving $d_Y^{-2}$ we use
+\begin{align*}
+ \ell^{-1}d_{D'}^{-4}d_Y^{-2}(H/\ell)^{-\rho}
+ &=\ell^{-1+\rho}d_\ell^2d_{D'}^{-2}d_C^{-2}H^{-\rho}\\
+ &\le\Pi^{\alpha\eta/2+o(1)}
+       P^{\alpha/2}d_C^{-2}H^{-\rho}\ell^{-1+\rho+\alpha/2}.
+\end{align*}
+Both powers of $\ell$ are negative. For $Y=1$ the remaining mean is at most one. Otherwise \eqref{eq:bigrect} applies with $Z'\ge\Pi^\eta$. Divide by the defining denominator of $\mathcal N$, sum over $\ell$ and take the supremum. We obtain
+\[
+ \mathcal N\le\Pi^{\alpha\eta+o(1)}
+  +\Pi^{o(1)}\big(\Pi^{-(1-2\alpha)\eta}
+            +\Pi^{-(1-\rho-\alpha)\eta}\big)\mathcal N
+\]
+with the second term in parentheses needed only for $\alpha=\frac37$. Both exponents save a fixed power. Absorb that part and take $\eta$ arbitrarily small. In the second case, if $H\le\Pi$, replacing $\rho$ by $\frac47$ costs at most $\Pi^\xi$. If $H>\Pi$, complete both intervals to whole periods. Their complete mean equals $\prod_{q\mid C}\frac{K_{q,t}(0,0)}q\le\Pi^{o(1)}$ by \eqref{eq:duality}. Taking $\xi$ arbitrarily small proves both assertions.
+\end{proof}

@@ -1,0 +1,112 @@
+\section{Known nonzero coordinates and divisor counts}\label{sec:known}
+
+The output \eqref{eq:exact} gives the nonzero indicator for each target coordinate. To turn it into $A_p(c)$ by fixed linear maps we need a constant contribution for each block. Known nonzero coordinates can supply these contributions even if they belong to different blocks.
+
+\begin{theorem}\label{thm:counts}
+Assume $m_q\ge9$. Fix $\mathcal E\subseteq\mathcal C$ and require $c(q)\ne0$ for $q\in\mathcal E$. Leave the other coordinates unrestricted. Write $s'_p=|\mathcal C(p)\setminus\mathcal E|$. If $|\mathcal E|\ge\#\{p:s'_p>0\}$, the tensor square in Theorem~\ref{thm:indicator} has a fixed rational restriction, valid for every allowed $c$, to
+\begin{equation}\label{eq:actual}
+                    \sum_{p:s'_p>0}A_p(c)e_p^{\otimes3}.
+\end{equation}
+If at least two coordinates are unrestricted and the orders are distinct within each block, no linear map of one table of responses satisfying \eqref{eq:avoid} can give this output for all allowed $c$. The same holds for simultaneous pointwise limits of such maps.
+\end{theorem}
+
+\begin{proof}
+Choose different $q_p\in\mathcal E$ for the blocks with $s'_p>0$. Map the corresponding basis vector on each side of \eqref{eq:exact} to $e_p$, multiplying by $s'_p$ on the first side. Map each $q\in\mathcal C(p)\setminus\mathcal E$ to the same direction with multiplier $-1$ on the first side. Discard the rest. The coefficient at $p$ becomes
+\[
+     s'_p\one_{c(q_p)\ne0}
+        -\sum_{q\in\mathcal C(p)\setminus\mathcal E}\one_{c(q)\ne0}
+      =s'_p-(s'_p-A_p(c))=A_p(c).
+\]
+
+For necessity suppose a linear map $P$ works with one table. Fix all targets except an unrestricted $q\in\mathcal C(p)$. Subtract the average over $c(q)$ from the value at $c(q)=0$. In the input each entry changes by $-\frac1{m_q}$ because no query uses zero at $q$. For the all-ones array $\mathbf J$ this implies
+\[
+           -\frac1{m_q}P(\mathbf J)=
+                    \left(1-\frac1{m_q}\right)e_p^{\otimes3}.
+\]
+Two unrestricted coordinates would force $P(\mathbf J)$ to have different directions or, in the same block, different coefficients $-(m_q-1)$. The same comparison holds in the limit since these averages are finite.
+\end{proof}
+
+We now compare the full grid with this fixed output. Place the three factors at the vertices of a unit equilateral triangle. We write $P_{\mathrm{ATG}}$ for the pointwise supremum over the compatible systems of ordinary complex spectral functionals on the whole plane in \cite[Theorem~1.1]{ATG}, normalized so that the value on a binary wire is its length, as in \paperref{tensors}{sec:spectrum}. We use only the following consequence. If a complex tensor $T$ has subrank at least $r$ and rank at most $R$, then
+\begin{equation}\label{eq:spectral}
+  \frac32\log_2 r\le P_{\mathrm{ATG}}(T)\le\frac32\log_2 R,
+  \qquad \log_2 0=-\infty .
+\end{equation}
+Indeed $T$ is a restriction of $D_R$ and has $D_r$ as a restriction. Each functional is monotone under restrictions and takes the value $\frac32\log_2 t$ on $D_t$, since the half-perimeter of the triangle is $\frac32$.
+
+\begin{corollary}\label{cor:dense}
+Assume the prime estimate in \textup{\paperref{candidates}{eq:hughes}}. For the arithmetic family in Section~\ref{sec:strict} take $a=\frac1{16},b=\frac18$ and $L=\log X$. Let $\mathcal E$ consist of the candidates with
+\begin{equation}\label{eq:known-set}
+     \frac{X^b}2<k\le\frac{3X^b}4,\qquad 24\mid k,\qquad
+             2^{(q-1)/24}\not\equiv1\pmod q.
+\end{equation}
+For large $X$ we have $c_*(q)\notin12G_q$ at every $q\in\mathcal E$. There exists a single three-factor grid satisfying \eqref{eq:avoid} and the height bound of Theorem~\ref{thm:height} such that a fixed rational restriction of its square gives \eqref{eq:actual} for every $c$ with $c(q)\notin12G_q$ on $\mathcal E$. For every such $c$, with $R=\sum_q(m_q-1)$,
+\[
+ \operatorname{subrank}_{\Q} T(c)\gg R,\qquad
+ \frac32\log_2R-O(1)\le P_{\mathrm{ATG}}(T(c))\le\frac32\log_2R.
+\]
+The value of $P_{\mathrm{ATG}}$ on \eqref{eq:actual} is $\frac32\log_2 H(c)$.
+\end{corollary}
+
+\begin{proof}
+Apply \paperref{residues}{thm:anchors} with $\lambda_1=\frac12$ and $\lambda_2=\frac34$. This gives $|\mathcal E|\gg\frac{X^{1+b}}{L^2}$, so for large $X$ there are more than $2X$ known nonzero coordinates, enough for all exponents. Indeed $12\mid m_q$ there, and in the cyclic group $\F_q^\times$ we have
+\[
+ c_*(q)\in12G_q\quad\Longleftrightarrow\quad
+ (\alpha_q^{-1})^{(q-1)/12}=2^{-(q-1)/24}=1\bmod q .
+\]
+Also $m_q\asymp X^b$ on $\mathcal E$, and $\min_q m_q\to\infty$ over the whole family.
+
+For $q\notin\mathcal E$ keep the intervals and weights of Theorem~\ref{thm:indicator}. For $q\in\mathcal E$ work first in $G_q/12G_q$, of order twelve. Take the intervals $[0,3]$, $[0,5]$, $[1,3]$ and the two endpoint differences and vector list $u,v,w$ in \eqref{eq:vectorpoly}. This list has sum zero and $u+w=-v$, as required in the one overlap. Lift each interval to its full inverse image in $G_q$ and keep each weight constant on each fibre. The sums in the quotient cover $1,\ldots,11$ and avoid zero. Put $\ell=\frac{m_q}{12}$. A triple whose sum agrees with $c(q)$ in the quotient has $\ell^2$ lifts summing to $c(q)$, since the first two lifts determine the last. Divide the weights on one side by $\ell^2$. The lifted weights still have sum zero on each side, so the centered term drops out. The resulting coefficient pair is exactly the pair at order twelve for the image of $c(q)$. Thus the quadratic form gives one on every allowed target at $q$. The proof of Theorem~\ref{thm:counts} applies unchanged.
+
+To see the height assertion, recall that each lifted interval indicator has mean at least $\frac14$ and at most twelve nonzero Fourier coefficients, since it factors through the quotient. Translates and reflections have the same bounds. In \eqref{eq:product} one may replace $2^n$ by $12^n$ and increase $B_*$. These local factors require no expansion in $j$. The estimates for the one- and two-coordinate probabilities and the independent row selection thus still apply. Here $\log q\asymp L$ and $W\ge L^2$ by \paperref{candidates}{thm:weights}.
+
+For the subrank bound fix $c$ and $q\in\mathcal E$. Select one quotient triple with the prescribed sum and lifts $x_0,y_0,z_0$. Write $c(q)=x_0+y_0+z_0+12d$. On the three fibres, parametrized by $x_0+12i,y_0+12j,z_0+12h$, the uncentered indicator is $\one_{i+j+h=d}$ on $\Z/\ell\Z$. In each factor all coefficient lists on this fibre of sum zero can be applied by \eqref{eq:additive}. They remove the centering term and all the other coordinates. Thus the three quotients by the constant lines leave the nonprincipal terms of
+\[
+        \one_{i+j+h=d}
+          =\frac1\ell\sum_\chi\overline{\chi(d)}\chi(i)\chi(j)\chi(h).
+\]
+Translate one index to remove $d$ and rescale one factor by $\ell$. Both operations are rational. To see the rational decomposition directly, identify a list of rational weights of sum zero with a polynomial $f$ of degree less than $\ell$ with $f(1)=0$. By factorization into cyclotomic polynomials the map
+\[
+        f\longmapsto (f(\zeta_s))_{s\mid\ell,\,s>1}
+                   \ \in\prod_{s\mid\ell,\,s>1}\Q(\zeta_s)
+\]
+is a rational isomorphism, where $\zeta_s$ is a primitive $s$th root of unity. The sum over characters of order $s$ on three such lists $f,g,h$ is
+\[
+    \operatorname{Tr}_{\Q(\zeta_s)/\Q}
+                 \big(f(\zeta_s)g(\zeta_s)h(\zeta_s)\big).
+\]
+By \paperref{tensors}{thm:trace} over $\Q$, the subrank of the direct sum of these trace forms is $\sum_{s\mid\ell,\,s>1}\lceil\frac{\varphi(s)}2\rceil\ge\frac{\ell-1}2$.
+
+Take these maps simultaneously at every $q\in\mathcal E$. The mixed terms vanish because each coordinate is annihilated on all other blocks. This gives
+\[
+   \operatorname{subrank}_{\Q}T(c)\ge\frac12\sum_{q\in\mathcal E}
+                     \left(\frac{m_q}{12}-1\right)
+          \gg\frac{X^{1+2b}}{L^2}\gg R,
+\]
+where the last inequality follows from the total number of candidates and $m_q\ll X^b$. The character expansion of the centered indicator at each prime gives complex rank at most $R$ on the entire grid. Any rational restriction is also a complex restriction. Equation~\eqref{eq:spectral} now gives the bounds. The nonzero coefficients in \eqref{eq:actual} can be scaled to one at each fixed $c$, giving the stated value.
+\end{proof}
+
+\subsection{Two exponents with five candidates}
+Use $a=\frac1{16}$ and $b=\frac18$. Let $X=48^8$, $p_1=28179280443901$ and $p_2=28179289715881$. Use just these two exponents. The following table lists all their candidates, with a representative $g$ generating each quotient and the direct divisibility test for comparison.
+\[
+\begin{array}{c|r|r|r|r}
+p&k&q&g&2^p\bmod q\\ \hline
+p_1&40&1127171217756041&3 &1111293424811301\\
+p_1&48&1352605461307249&11&275769010091636\\
+p_2&40&1127171588635241&3 &1\\
+p_2&46&1296247326930527&2 &870324959319843\\
+p_2&48&1352605906362289&13&752366717280010
+\end{array}
+\]
+To reproduce the enumeration, one has $(49p_i+1)^8>p_i^9$, so run over even $2\le k\le48$ and use the integer tests of Section~\ref{sec:small}. For the primality tests use the factorizations
+\[
+ p_1-1=2^2\cdot3\cdot5^2\cdot157\cdot598286209,\qquad
+ p_2-1=2^3\cdot3\cdot5\cdot234827414299 .
+\]
+Verify the factors of $p_i-1$ by trial division. For a candidate use $q-1=kp_i$. An integer $s\ge2$ is prime if a witness $a$ satisfies $a^{s-1}=1\bmod s$ and $a^{(s-1)/\ell}\ne1\bmod s$ at all prime divisors $\ell\mid s-1$, since $a$ then has order $s-1$. Witnesses for $p_1,p_2$ are $2,7$ and for the five $q$ in order they are $3,11,3,5,13$. Every other $q$ surviving the size and congruence tests fails $2^{q-1}=1\bmod q$. The quotient generators are checked by distinctness of the $m_q$ powers $g^{2pj}$ for $0\le j<m_q$.
+
+Use the two rows with $k=48$ as the known nonzero coordinates, without restricting $k$ to the asymptotic subinterval of Corollary~\ref{cor:dense}. The residues of $2^{(q-1)/24}$ there are $72567185366343$ and $5260194503259$. Use the intervals of Theorem~\ref{thm:indicator} with their first points as base points, and also form a second grid using the lifts from order twelve at these two coordinates. The side lengths from \eqref{eq:additive} are $29,51,24$ and $31,51,24$, respectively. Represent each local class $j$ by $g^j$. When $z_h(q)=j$ in the third list, impose $r_hs_h\equiv g^{-j}\pmod q$. Require the simultaneous lifts to be odd. On either grid sum the local terms as
+\[
+        2760 U_{c_*}(t)=
+            \sum_q\left(2760\one_{(2t^2)^p=1\bmod q}-\frac{2760}{m_q}\right).
+\]
+Apply the rows of weights to these sums and divide by $2760$. The quadratic form of \eqref{eq:pair} gives the same five entries $(1,1,0,1,1)$ on either grid. In the table order write them as $b_1,\dots,b_5$. Cross-assigning the two known entries yields $A_{p_1}=b_5-b_1=0$ and $A_{p_2}=2b_2-b_3-b_4=1$. The second grid also has rational subrank at least two by using the two fibres of size two, one at each known coordinate. The output \eqref{eq:actual} has just one nonzero entry and hence subrank one.

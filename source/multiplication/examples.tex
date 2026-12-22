@@ -1,0 +1,50 @@
+\section{Examples over finite and imperfect fields}\label{sec:examples}
+
+\subsection{The first loss over a finite field}
+
+\begin{proposition}\label{prop:small}
+Let $K=\F_q$. For an extension $L/K$ of degree $d\le 2q+3$,
+\[
+                     Q_K(L)=\min\left\{\left\lceil\frac d2\right\rceil,q+1\right\}.
+\]
+If a product has one field of degree $2q+3$ and all other degrees are at most $2q+2$, its subrank is $c(M)-1$.
+\end{proposition}
+
+\begin{proof}
+A generator of the cyclic group $L^\times$ generates $L$ over $K$. For $d\le 2q+2$, Theorem~\ref{thm:upper} gives $\lceil\frac d2\rceil$. For $d=2q+3$ the bound is $q+2$. Equality would require $q+1$ distinct elements in $K$ by Corollary~\ref{cor:odd}. Taking $n=q$ in Proposition~\ref{prop:interpolation} gives $q+1$. For the product these diagonals give $c(M)-1$, while Theorem~\ref{thm:parts} excludes $c(M)$.
+\end{proof}
+
+For example, in degrees five and seven over $\F_2$ the nodes $0,1,\infty$ correspond to
+\[
+                        T-1,\qquad T,\qquad T(T-1).
+\]
+Their products have degree at most four. Equations~\eqref{eq:nodal} and \eqref{eq:read} give three independent scalar products in either field. In degree seven a fourth would require a third finite node. Thus
+\[
+             Q_{\F_2}(\F_{32})=Q_{\F_2}(\F_{128})=3,\qquad
+             Q_{\F_2}(\F_{32}\times\F_{128})=6.
+\]
+
+\subsection{A diagonal that mixes fields}
+
+Take $A=\F_2\times\F_4$, with $\alpha^2+\alpha+1=0$ in $\F_4$. Use the two columns $(1,1)$ and $(1,\alpha)$ in each of the three lists and apply the functional
+\[
+       \lambda(a,b)=a+\Tr_{\F_4/\F_2}(b)
+\]
+to the product of the three arguments. If the second column occurs $k$ times, the entry is $1+\Tr_{\F_4/\F_2}(\alpha^k)$. Since $\Tr(1)=0$ and $\Tr(\alpha)=\Tr(\alpha^2)=1$, the four values for $k=0,1,2,3$ are $1,0,0,1$. This is a diagonal of size two, equal to $c(M)$, and all its columns are units. Corollary~\ref{cor:allodd} describes the original columns when all degrees are odd. Here the two factors admit separate diagonals even though the given columns use both.
+
+\subsection{Two extensions of degree nine}
+
+Let $s,t$ be algebraically independent over $\F_3$ and $K=\F_3(s,t)$. Then
+\begin{equation}\label{eq:nine}
+     Q_K\bigl(K(s^{\frac19})\bigr)=5,\qquad
+     Q_K\bigl(K(s^{\frac13},t^{\frac13})\bigr)=4 .
+\end{equation}
+Both extensions have degree nine. For the first, write $v=s^{\frac19}$. A $K$-linear relation among $1,v,\ldots,v^8$ would, after clearing denominators, give a polynomial relation in $v,t$ in which the nine groups of monomials have distinct exponents of $v$ modulo nine. Each coefficient must vanish. For the second, write $a=s^{\frac13}, b=t^{\frac13}$. The same argument with the exponents of $a,b$ separately modulo three gives a basis $a^i b^j$ for $0\le i,j<3$. In both cases the indicated spans contain the generators and are fields, since multiplication by a nonzero element on a finite-dimensional domain is bijective.
+
+Corollary~\ref{cor:odd} gives five for the simple extension. In the second extension every cube belongs to $K$, so each element generates a field of degree at most three. Thus the bound five is excluded. For a diagonal of size four take the first input list $1,a,b,ab$ and the same list in the second slot. The four diagonal products are
+\[
+                         1,\quad a^2,\quad b^2,\quad a^2b^2.
+\]
+Every off-diagonal product has exponent one in at least one variable. Reading the four indicated basis coefficients proves the second equality in \eqref{eq:nine}.
+
+Both field traces vanish identically. In the displayed monomial bases multiplication by a nonconstant basis monomial has zero diagonal, since it shifts an exponent by a nonzero residue. The trace of the identity is nine, zero in $K$. The nonzero functionals used in Section~\ref{sec:rank} still give nondegenerate pairings.

@@ -1,0 +1,80 @@
+\section{Two coincident spans}\label{sec:coincident}
+
+Assume two of $U,V,W$ in \eqref{eq:spans} coincide. Permuting the lists, take $V=W$. By \eqref{eq:coordinates} we may take $y_i=z_i$ for every $i$. In particular $V$ is totally isotropic. In $B$ it is a hyperplane of $U^\perp$. Choose $t\in U^\perp\setminus V$. Subtracting
+\[
+                      \sum_{k\in J}\frac{\lambda(t y_k x_k)}{w_k}y_k
+\]
+from it, we may assume $\lambda(t y_k x_k)=0$ for all $k$.
+
+For distinct finite indices $i,j$ the product $y_i y_j$ belongs to $U^\perp$. Indeed $\lambda(y_i y_j)=0$ and $\lambda(y_i y_j x_k)=0$ for all $k$. Write
+\begin{equation}\label{eq:hyperplane}
+               y_i y_j=\sum_{\ell\in J} c_{ij,\ell} y_\ell+h_{ij}t .
+\end{equation}
+Thus $h_{ij}=h_{ji}$, and $h_{ij}$ is needed only for distinct indices.
+
+\begin{lemma}\label{lem:coefficients}
+There are scalars $b_k$ such that for any three distinct indices,
+\begin{equation}\label{eq:coefficient}
+                          w_k c_{ij,k}=b_k h_{ik}h_{jk}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $k$ put $f_j=\lambda(t y_j x_k)$. Expand \eqref{eq:hyperplane} first at $i,j$ and then at $i,k$. By the choice of $t$, and since $j\ne k$,
+\[
+       w_k c_{ij,k}
+            =\lambda((y_i y_j)y_k x_k)
+            =\lambda((y_i y_k)y_j x_k)
+            =h_{ik} f_j.
+\]
+Interchanging $i,j$ gives $h_{ik}f_j=h_{jk}f_i$. If some $h_{ik}$ is nonzero take $b_k=\frac{f_i}{h_{ik}}$. Then $f_j=b_k h_{jk}$ for all $j\ne k$. If all $h_{ik}$ vanish take $b_k=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+Join two distinct indices $i,j$ by an edge if $h_{ij}\ne0$. If there is no isolated vertex then either all edges meet one vertex or
+\[
+               h_{ij}=\kappa s_i s_j\quad (i\ne j)
+                  \qquad\text{with }\kappa,s_i\in K^\times .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $v_i=\lambda(t y_i)$. Since $V$ is totally isotropic, for distinct indices we have
+\[
+             h_{ij}v_k=\lambda(y_i y_j y_k)=h_{ik}v_j .
+\]
+If exactly one $v_k$ is nonzero then every edge meets $k$. If at least two are nonzero, choose for each $i$ some $k\ne i$ with $v_k\ne0$. The displayed identity gives $h_{ij}=a_i v_j$ for all $j\ne i$, with $a_i=\frac{h_{ik}}{v_k}$. Symmetry gives $a_i v_j=a_j v_i$. If any $v_i$ vanished the vertex $i$ would be isolated. Hence $a_i=\kappa v_i$ with a common nonzero $\kappa$.
+
+Suppose now that all $v_i$ vanish. Since $V^\perp=V+Kt$ and $B$ is nondegenerate, $\lambda(t^2)\ne0$. Otherwise $V+Kt$ would be a totally isotropic space of dimension $m+1$. For four distinct indices \eqref{eq:hyperplane} gives
+\[
+       \lambda(y_i y_j y_k y_\ell)
+                 =h_{ij}h_{k\ell}\lambda(t^2).
+\]
+Fix an edge $a,b$. For distinct $i,j$ outside $\{a,b\}$ we obtain
+\begin{equation}\label{eq:minors}
+              h_{ab}h_{ij}=h_{ai}h_{bj}=h_{aj}h_{bi}.
+\end{equation}
+Each pair $(h_{ai},h_{bi})$ is nonzero, since otherwise $i$ would be isolated by \eqref{eq:minors}. All pairs are proportional. Write them as $s_i(p,q)$ with $s_i\ne0$. If $pq=0$, all edges meet one of $a,b$. Otherwise take
+\[
+                \kappa=\frac{pq}{h_{ab}},\qquad
+                s_a=\frac{h_{ab}}q,\qquad s_b=\frac{h_{ab}}p.
+\]
+Then \eqref{eq:minors} yields the claimed factorization, including the edge $a,b$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:alternatives} for coincident spans]
+If $i$ is isolated, \eqref{eq:hyperplane} and \eqref{eq:coefficient} give $y_i y_j\in K y_i+K y_j$ for every $j\ne i$. This is \textup{(i)} with the full list.
+
+In the factorized case of Lemma~\ref{lem:star} rescale $y_i=z_i$ by $s_i^{-1}$. Now all $h_{ij}$ equal $\kappa$. Recompute the weights and the coefficients in Lemma~\ref{lem:coefficients} for the rescaled columns. The choice of $t$ still satisfies the same vanishing conditions. The vector
+\[
+                      T=\kappa t+\sum_{k\in J}
+                                         \frac{b_k\kappa^2}{w_k}y_k
+\]
+satisfies $y_i y_j-T\in K y_i+K y_j$ by \eqref{eq:coefficient}. This gives \textup{(ii)} with the full list.
+
+Finally suppose every edge meets $s$. As there are no isolated vertices, $h_{is}\ne0$ for all $i\ne s$. Rescale $y_i=z_i$ for $i\ne s$ so that $h_{is}=1$. For distinct $i,j$ outside $\{s\}$ we have $h_{ij}=0$, and \eqref{eq:coefficient} leaves only one possible coefficient outside $i,j$,
+\[
+                       y_i y_j\in K y_i+K y_j+\frac{b_s}{w_s}y_s .
+\]
+If $b_s\ne0$ this gives \textup{(ii)} with one additional column. If $b_s=0$ this gives \textup{(i)} with the $r-2$ columns outside $\{s\}$, which occur in both coincident lists.
+\end{proof}

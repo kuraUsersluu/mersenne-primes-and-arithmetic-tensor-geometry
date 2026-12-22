@@ -1,0 +1,141 @@
+\section{Rational labels with different denominators}\label{sec:rational}
+
+For $r_i=\frac{n_i}{d_i}$ in lowest terms, keep the product of the numerators and the product of the denominators separately. This preserves the bound on the number of representations. The dual matrix now has entries $|\langle \xi_f,\xi_g\rangle_U|^2$ when the two moduli are coprime. We first bound one row of this matrix, then treat moduli having common factors.
+
+\subsection{A squared row sum}
+\begin{lemma}\label{lem:squared}
+Let $A>1$ be fixed. Suppose $R<f,g\le AR$, where $f$ is fixed, the $g$ are distinct integers prime to $f$, and $\xi_f,\xi_g$ are primitive characters of the indicated moduli. For $V>0$ we have
+\begin{equation}\label{eq:fraction-row}
+                \sum_g|\langle \xi_f,\xi_g\rangle_V|^2
+                  \ll_{A,w}(R^{8/3}+V^2)R^{o(1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $V<1$ the defining sum has $O_w(1)$ terms. For $V\ge R^2$ use \eqref{eq:one-dual} and rapid decay to get
+\[
+ |\langle \xi_f,\xi_g\rangle_V|\ll_{A,w}\frac VR
+        \sum_{n\ge1}\left(1+\frac{nV}{A^2R^2}\right)^{-2}
+               \ll_{A,w}\frac{R^3}V.
+\]
+There are $O_A(R)$ moduli, so the sum of squares is $O_{A,w}(\frac{R^7}{V^2})=O_{A,w}(V^2)$.
+
+For $1\le V\le R^2$ put $B=\frac{R^2}V$. As in the proof of Theorem~\ref{thm:one}, the weight in \eqref{eq:one-dual} has parameter $\frac{R^2}{fg}\in[A^{-2},1]$. Apply \eqref{eq:one-mo} with $P=R$, interval constant $A^2$ and $d=3$. By H\"older's inequality the sum of squares is at most a constant times
+\[
+ R^{2/3}\left(\frac VR\right)^2B^2
+      \left(1+\frac{R^2}{B^3}\right)^{1/3}R^{o(1)}
+ \ll\big(R^{8/3}+R^{4/3}V\big)R^{o(1)}.
+\]
+The second term is bounded by the arithmetic mean of $R^{8/3}$ and $V^2$.
+\end{proof}
+
+\subsection{Products of distinct primes}
+Let $t=1$ or let $t$ be a fixed positive even integer. Take a set $\mathcal P$ of primes in $(P,2P]$ with one primitive character $\chi_q$ at each prime. Partition the set into $t$ disjoint parts and let $\mathcal F$ consist of tuples $\mathbf q=(q_1,\ldots,q_t)$ taking their $j$th prime from part $j$. Put $\psi_q=\chi_q$ for $t=1$ and, for even $t$, put
+\[
+             \psi_{\mathbf q}=
+               \prod_{j=1}^{t/2}\chi_{q_j}
+               \prod_{j=t/2+1}^t\overline{\chi_{q_j}} .
+\]
+The partition ensures that the product $\prod_j q_j$ determines the tuple. If two moduli share a prime, its character occurs at the same position and with the same conjugation in both.
+
+\begin{proposition}\label{prop:fraction-sieve}
+For $U\ge1$ and any complex coefficients $a_{n,d}$,
+\begin{equation}\label{eq:fraction-sieve}
+ \sum_{\mathbf q\in\mathcal F}
+ \left|\sum_{1\le n,d\le U}a_{n,d}\psi_{\mathbf q}(n)
+                        \overline{\psi_{\mathbf q}(d)}\right|^2
+ \ll_t (U^2+P^{8t/3})P^{o(1)}
+                      \sum_{1\le n,d\le U}|a_{n,d}|^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the dual form majorize the two intervals separately by $w\big(\frac nU\big)$ and $w\big(\frac dU\big)$. The matrix entry for $\mathbf q,\mathbf q'$ is
+\[
+ \left|\sum_{n\in\Z}w\big(\frac nU\big)\psi_{\mathbf q}(n)
+                         \overline{\psi_{\mathbf q'}(n)}\right|^2.
+\]
+Diagonal entries are $O(U^2)$. In a fixed row group the other tuples by the positions at which they differ from $\mathbf q$. If $k\ge1$ positions differ, the common prime factors have a fixed product $D$. The remaining factors give coprime moduli $f,g\in(P^k,2^k P^k]$ and primitive characters $\xi_f,\xi_g$. In this group $f$ is fixed and the $g$ are distinct. The product of characters is
+\[
+             \one_{(n,D)=1}\xi_f(n)\overline{\xi_g(n)} .
+\]
+Use $\one_{(n,D)=1}=\sum_{e\mid(n,D)}\mu(e)$ and set $n=em$. Since $(e,fg)=1$, each inner sum is $\langle \xi_f,\xi_g\rangle_{U/e}$ times a factor of modulus one. There are at most $2^t$ divisors of $D$. Cauchy's inequality followed by Lemma~\ref{lem:squared} with $R=P^k$ and $V=\frac Ue$ bounds the sum of the entries in this group by
+\[
+                     O_t\big((P^{8k/3}+U^2)P^{o(1)}\big).
+\]
+There are fewer than $2^t$ groups in the row. The row sum bound and duality give \eqref{eq:fraction-sieve}.
+\end{proof}
+
+\subsection{Large coefficients at many primes}
+For a character $\psi$ of a product of candidate primes put
+\[
+           R(\psi)=\sum_i\psi(n_i)\overline{\psi(d_i)} .
+\]
+For one prime this is $R_q(\chi_q)$. Suppose $B_q\ge\lambda>0$ throughout $\mathcal P$ and $|\mathcal P|^{-1}=o(\lambda^t)$. Choose the characters attaining $B_q$. For some partition as above and any fixed positive integer $\nu$ we have
+\begin{equation}\label{eq:fraction-lower}
+           \sum_{\mathbf q\in\mathcal F}
+                 \left|\frac{R(\psi_{\mathbf q})}N\right|^{2\nu}
+                 \gg_{t,\nu}|\mathcal P|^t\lambda^{2\nu t}.
+\end{equation}
+For $t=1$ this holds immediately. For even $t$ choose unit complex numbers $z_q$ such that $z_q R(\chi_q)=|R(\chi_q)|$. Then
+\[
+       F_i=\frac1{|\mathcal P|}\sum_{q\in\mathcal P}
+          z_q\chi_q(n_i)\overline{\chi_q(d_i)}
+           \quad\text{satisfies}\quad \frac1N\sum_i F_i\ge\lambda .
+\]
+Expanding $|F_i|^t$ with half its factors conjugated gives
+\[
+  \frac1{|\mathcal P|^t}\sum_{\mathbf q\in\mathcal P^t}
+           \left|\frac{R(\psi_{\mathbf q})}N\right|
+   \ge\frac1N\sum_i |F_i|^t\ge\lambda^t .
+\]
+In this expansion use the product formula for $\psi_{\mathbf q}$ even for repeated primes. Tuples with a repetition contribute $O_t(|\mathcal P|^{-1})$. Assign each prime independently and uniformly to one of $t$ parts. Each tuple of distinct primes belongs to $\mathcal F$ with probability $t^{-t}$. Choose a partition attaining at least the expected sum. H\"older's inequality with $|\mathcal F|\le|\mathcal P|^t$ proves \eqref{eq:fraction-lower}.
+
+Assume the $r_i$ are distinct and of height at most $X^C$. Sample $\nu$ of them independently and uniformly. Let $a_{n,d}$ be the probability of obtaining the ordered pair of products $(n,d)$ of the numerators and denominators, \emph{without reducing the resulting fraction}. Then $n,d\le X^{\nu C}$. There are at most $\tau_\nu(n)\tau_\nu(d)$ representations of this pair, since each chosen numerator and denominator together determine its index. The divisor bound in Section~\ref{sec:integer} gives
+\[
+    \sum_{n,d}a_{n,d}^2\le N^{-\nu}X^{o(1)},\qquad
+    \sum_{n,d}a_{n,d}\psi(n)\overline{\psi(d)}
+                    =\left(\frac{R(\psi)}N\right)^\nu .
+\]
+Since $P\le(2X)^{9/8}$, \eqref{eq:fraction-sieve} and \eqref{eq:fraction-lower} give
+\begin{equation}\label{eq:many}
+      |\mathcal P|^t\lambda^{2\nu t}
+             \le X^{\max(3t,2\nu C)+o(1)}N^{-\nu}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+Take $t=1$ or $t$ even, and choose an integer $\nu>15t$ with
+\[
+                  \Delta=\frac{\nu+9t}{8}-\max(3t,2\nu C)>0 .
+\]
+For $C<\frac1{10}$ the choice $\nu=15t+1$ works for all sufficiently large even $t$, since $2(15t+1)C<3t+\frac18$ eventually. The exponents we obtain are
+\begin{equation}\label{eq:fraction-optim}
+           \delta_C=\frac{\Delta}{\nu(1+2t)},\qquad
+                 0<\epsilon<\frac{\Delta}{t(1+2\nu)}.
+\end{equation}
+
+We first check that repetitions in the expansion leading to \eqref{eq:fraction-lower} are negligible at both thresholds. Since $\Delta\le\frac{\nu-15t}8<\frac\nu8$, we have
+\[
+       t\delta_C<\frac{t}{8(1+2t)}<\frac1{16},
+       \qquad t\epsilon<\frac{\nu}{8(1+2\nu)}<\frac1{16}.
+\]
+For the bound on $N$, assume $N>X^{1/8-\delta_C}$. Then $N^2\ge2M$ for large $X$. By Lemma~\ref{lem:count} the $r_i$ are distinct and $B_q\ge\frac N{2M}$ at all primes with $D_q=N$. One interval $(P,2P]$ contains $X^{9/8-o(1)}$ such primes. On this set $\mathcal P$ we may take $\lambda=\frac N{2M}$, since
+\[
+    |\mathcal P|^{-1}\lambda^{-t}
+       \ll X^{-9/8+t\delta_C+o(1)}=o(1).
+\] Therefore \eqref{eq:many} yields
+\[
+ X^{9t/8-o(1)}\left(\frac N{2M}\right)^{2\nu t}
+      \le X^{\max(3t,2\nu C)+o(1)}N^{-\nu},
+ \qquad
+ N^{\nu(1+2t)}\le X^{\nu(1+2t)/8-\Delta+o(1)}.
+\]
+This gives the asserted upper bound.
+
+For the count \eqref{eq:robust}, take $N=X^{1/8+o(1)}$ and $\epsilon$ as in \eqref{eq:fraction-optim}. Choose $\epsilon'>\epsilon$ close enough that $t\epsilon+2\nu t\epsilon'<\Delta$ and $t\epsilon'<\frac18$. If $B_q>X^{-\epsilon'}$ at $X^{9/8-\epsilon}$ or more primes, some interval $(P,2P]$ contains at least $X^{9/8-\epsilon-o(1)}$ of them. Now take $\lambda=X^{-\epsilon'}$. Since $|\mathcal P|^{-1}\lambda^{-t}\le X^{-9/8+\epsilon+t\epsilon'+o(1)}=o(1)$, \eqref{eq:many} would give
+\[
+     X^{(9/8-\epsilon)t-2\nu t\epsilon'-o(1)}
+            \le X^{\max(3t,2\nu C)-\nu/8+o(1)} .
+\]
+This contradicts the choice of $\epsilon'$. Apply \eqref{eq:largeD} at all remaining primes.
+\end{proof}
+
+For fixed $t$, $\delta_C$ in \eqref{eq:fraction-optim} increases up to $\nu=\frac{3t}{2C}$ and then decreases. Indeed, $(1+2t)\delta_C$ equals $\frac18-\frac{15t}{8\nu}$ up to that point and $\frac18-2C+\frac{9t}{8\nu}$ afterwards. It suffices to test the adjacent admissible integers. At $C=\frac9{100}$, the choice $t=2$, $\nu=31$ gives $\delta_C=\frac1{1240}$. With $t=1$, $\nu=17$ the saving is $\frac{19}{5100}$, larger by $\frac{923}{316200}$, and the range for $\epsilon$ extends to $\frac{19}{3500}$.

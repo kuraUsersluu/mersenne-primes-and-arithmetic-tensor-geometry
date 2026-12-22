@@ -1,0 +1,77 @@
+\section{Products and three normalized lists}\label{sec:normalization}
+
+We give a common argument for a single even-degree extension and for the even-degree factors in Theorem~\ref{thm:product}. Write
+\[
+                     A=\prod_{j\in M}L_j,\qquad
+                     c(S)=\sum_{j\in S}\left\lceil\frac{d_j}2\right\rceil .
+\]
+By \paperref{multiplication}{thm:parts} an attaining product gives an attaining product of its even-degree fields and attainment in each odd-degree field. Thus we now take all $d_j$ even and assume $Q_K(A)=c(M)=r$. In particular $\dim_K A=2r$. Fix one factor $L$ of degree $2n$. To prove it attains its bound, choose a smallest attaining subproduct containing it. Throughout the reduction we use $M,A,r$ for this chosen product, with $n\le r$.
+
+\subsection{Projection to the chosen field}
+
+On each field take a nonzero linear functional and let $\lambda$ be their sum. The pairing $\lambda(uv)$ is nondegenerate. Indeed multiplication by any nonzero component of $u$ is invertible in its field. Thus the output functionals have unique representatives $z_k$ and we have
+\[
+                    \lambda(x_i y_j z_k)=\one_{i=j=k}.
+\]
+The three lists are independent, by fixing the other two indices equal in the identity. Let $p_X(S)$ be the dimension of the span of the first columns projected to $\prod_{j\in S}L_j$, and similarly for the other lists.
+
+\begin{lemma}\label{lem:projection}
+Every column in every list is a unit of $A$. If $M$ has more than one member, each list spans a space of dimension at least $n+1$ after projection to $L$.
+\end{lemma}
+
+\begin{proof}
+The projection bound \paperref{multiplication}{prop:support} gives $p_X(S)\ge c(S)$ and its two analogues. Equality in one of these bounds on a nonempty proper subset would split the product into two attaining products by \paperref{multiplication}{thm:split}. The part containing $L$ would contradict minimality. Thus all three ranks exceed $c(S)$ for each nonempty proper subset $S$. This gives the projected dimension assertion.
+
+If the support $S$ of a first column is proper, it is nonempty and \paperref{multiplication}{lem:pairing} yields
+\[
+          2c(S)+2\le p_Y(S)+p_Z(S)\le 2c(S)+1 .
+\]
+Each column therefore has full support, including when there is only one factor.
+\end{proof}
+
+Divide each list by its own distinguished column, indexed from now on by $\infty$, and absorb the product of those three columns into $\lambda$. These operations preserve the projection ranks and nondegeneracy. We also allow rescaling individual columns at finite indices by nonzero scalars. With $J$ the set of $r-1$ finite indices, the normalized identities are
+\begin{equation}\label{eq:normalized}
+ \begin{gathered}
+      x_\infty=y_\infty=z_\infty=1,\qquad \lambda(1)=1,\\
+      \lambda(x_i y_j z_k)=w_i\one_{i=j=k},\qquad
+                 w_i\in K^\times,\quad w_\infty=1 .
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:generate}
+If $r\ge3$, the projection of each complete normalized list generates $L$ as a field over $K$.
+\end{lemma}
+
+\begin{proof}
+If there is more than one factor, the projected span has dimension at least $n+1$ by Lemma~\ref{lem:projection}. A proper intermediate field of an extension of degree $2n$ has degree at most $n$.
+
+For a single field $A=L$, suppose the first list belongs to a proper subfield $F$ containing $K$. Independence gives $n\le[F:K]\le n$, so this list spans $F$. Its orthogonal complement for $\lambda(uv)$ is stable under multiplication by $F$ and has dimension $n$ over $K$. Thus $F^\perp$ is an $F$-line. By \eqref{eq:normalized}, $y_j z_k\in F^\perp$ for $j\ne k$. For $k\ne\ell$, choose $j$ different from both. Taking the ratio of $y_jz_k$ and $y_jz_\ell$ gives $z_k/z_\ell\in F$. This puts $y_jz_j$ in $F^\perp$ as well, contradicting \eqref{eq:normalized}. Permute the lists for the other assertions.
+\end{proof}
+
+\subsection{The three spans}
+
+Put $m=r-1$. In the space $B=\ker\lambda$ consider
+\begin{equation}\label{eq:spans}
+ U=\langle x_i:i\in J\rangle,\qquad
+ V=\langle y_i:i\in J\rangle,\qquad
+ W=\langle z_i:i\in J\rangle .
+\end{equation}
+Since $B$ is the orthogonal complement of $1$ and $\lambda(1)=1$, the pairing on $B$ is nondegenerate. It has dimension $2m+1$. Taking one index equal to $\infty$ in \eqref{eq:normalized} shows that $U,V,W$ are pairwise orthogonal $m$-dimensional spaces. In the rest of the proof orthogonal complements of these spaces are taken in $B$.
+
+\begin{lemma}\label{lem:spans}
+The intersection $E=U\cap V\cap W$ has dimension at least $m-1$. If $U,V,W$ are pairwise distinct, then
+\[
+     U^\perp=V+W,\qquad V^\perp=U+W,\qquad W^\perp=U+V,
+\]
+and each pairwise intersection and the radical of each space equal $E$.
+\end{lemma}
+
+\begin{proof}
+The sum of two spaces lies in the orthogonal complement of the third, of dimension $m+1$. Thus each pair intersects in dimension at least $m-1$. This suffices when two coincide. If all are distinct, every sum has dimension $m+1$, giving the three displayed equalities. If $U$ were totally isotropic then $U\subseteq V+W$ and $U+W\subseteq V+W$. The two spaces of dimension $m+1$ would agree, giving $V^\perp=U^\perp$ and $V=U$. Thus $U\cap U^\perp$ has dimension at most $m-1$. It contains both $U\cap V$ and $U\cap W$, each of dimension $m-1$. They coincide, and cycling the argument proves the lemma.
+\end{proof}
+
+For $e\in U$ write $e_i^X$ for its coordinate on $x_i$, and similarly for the other lists. If $e,f\in U\cap V$, then
+\begin{equation}\label{eq:coordinates}
+          w_i e_i^X f_i^Y=\lambda(efz_i)=w_i f_i^X e_i^Y .
+\end{equation}
+Thus the two coordinate functionals restricted to the intersection are proportional whenever both are nonzero. In particular, if $U=V$ we may rescale the columns so that $x_i=y_i$ for all $i$.

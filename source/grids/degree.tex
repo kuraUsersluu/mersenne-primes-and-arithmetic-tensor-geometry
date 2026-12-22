@@ -1,0 +1,197 @@
+\section{The degree of a polynomial in the responses}\label{sec:degree}
+
+We now fix a finite list of queries and allow a rational polynomial in the responses, including a constant term. Its cost is its total degree before evaluation. We minimize over all lists fixed independently of $c$ and satisfying \eqref{eq:avoid}, and over all polynomials agreeing with the required answer on every allowed target. A tensor restriction of $d$ copies gives such a polynomial at each output position. The rank operation used in Corollary~\ref{cor:strict-rank} is a separate way of reading the matrix.
+
+Keep the set $\mathcal E$ of coordinates known to be nonzero, possibly empty. Relabel the remaining $N$ coordinates as $1,\ldots,N$. For $\mathbf b=(b_1,\ldots,b_N)$ and $S\subseteq\{1,\ldots,N\}$ use
+\[
+  b_i=\one_{c(i)\ne0},\qquad b_S=\prod_{i\in S}b_i,\qquad
+  w_i=\frac1{m_i-1},\qquad \ell(\mathbf b)=\sum_{i=1}^N w_i b_i.
+\]
+Here $b_\varnothing=1$. The linear function $\ell$ is the mean number of matches on the free coordinates when each queried class is uniform among the nonzero classes. All $2^N$ vectors of bits occur, and the nonzero targets can vary freely within the nonzero classes.
+
+\begin{theorem}\label{thm:degree}
+Let $d\ge0$ be an integer. For any fixed list of queries satisfying \eqref{eq:avoid}, every function of $\mathbf b$ given by a polynomial of degree at most $d$ in the responses lies in
+\begin{equation}\label{eq:filtration}
+       \mathcal P_d=\operatorname{span}_{\Q}
+          \{\ell(\mathbf b)^a b_S:a\ge0,\ a+2|S|\le d\}.
+\end{equation}
+One grid, built with the evaluation bases of Theorem~\ref{thm:strict}, realizes every member of $\mathcal P_d$ at degree at most $d$, simultaneously for all $d$. With $\mathcal P_{-1}=0$ we have
+\begin{equation}\label{eq:dimension}
+ \dim\mathcal P_d-\dim\mathcal P_{d-1}
+          =\binom N{\lfloor \frac d2\rfloor}\quad(0\le d\le N),
+      \qquad \dim\mathcal P_N=2^N .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.}
+Fix the targets on $\mathcal E$. Independently choose uniform nonzero classes $t_i$ and set $c(i)=t_i$ for $b_i=1$, $c(i)=0$ for $b_i=0$. Write $Z_i(t_i)$ for the vector of indicators $\one_{[s]_i=t_i}$ over the queried labels $s$. Because all queried classes are nonzero, its mean vector is $\frac{\mathbf1}{m_i-1}$. Thus the vector of responses is
+\[
+           C+\ell(\mathbf b)\mathbf1+\sum_i b_i\bigl(Z_i(t_i)-\E Z_i(t_i)\bigr)
+\]
+for a constant vector $C$. Average the polynomial after substituting this expression. A centered vector appearing just once makes that term vanish by independence. In any surviving term each such coordinate therefore uses at least two factors, and positive powers of $b_i$ equal $b_i$. A term using $a$ copies of $\ell(\mathbf b)$ and centered coordinates in $S$ thus satisfies $a+2|S|\le d$. Since the answer depends only on $\mathbf b$, averaging preserves it.
+
+\smallskip
+\noindent\emph{Sufficiency.}
+The full evaluation grid permits linear interpolation of a response at any vector of nonzero classes. Indeed at each coordinate choose a representation by a sum in $I_q+J_q$, and then interpolate first one side and then the other using \eqref{eq:additive}. For a grid with three factors the same argument works whenever the three local sets together cover all nonzero classes. Averaging the interpolated responses over independent uniform nonzero queries gives
+\[
+           -\sum_q\frac1{m_q}+\sum_{q\in\mathcal E}\frac1{m_q-1}+\ell(\mathbf b).
+\]
+This supplies $\ell$ by an affine expression. At coordinate $i$ the difference between two queries differing only at $i$, with nonzero choices $t,r$, gives
+\begin{equation}\label{eq:difference}
+ D_i(t,r)=\one_{c(i)=t}-\one_{c(i)=r},\qquad
+ b_i=\frac1{m_i-2}\sum_{1\le r<t\le m_i-1}D_i(t,r)^2 .
+\end{equation}
+For a nonzero target exactly $m_i-2$ pairs involve it, and a zero target contributes nothing. Multiplication now realizes \eqref{eq:filtration} with the stated degrees.
+
+\smallskip
+\noindent\emph{Dimensions.}
+The squarefree monomials $b_S$ form a basis of functions on the Boolean cube. Evaluating on subsets ordered by inclusion gives a triangular matrix with diagonal entries one. Let $V_s$ be the span of those with $|S|=s$, with $V_{-1}=0$. Multiplication by $\ell$ has the form
+\begin{equation}\label{eq:raise}
+       \ell b_S=U b_S+\left(\sum_{i\in S}w_i\right)b_S,\qquad
+                 U b_S=\sum_{i\notin S}w_i b_{S\cup\{i\}}.
+\end{equation}
+Give the monomials $e_S=(\prod_{i\in S}w_i)b_S$ the inner product making them orthonormal. Then $Ue_S=\sum_{i\notin S}e_{S\cup\{i\}}$, and its adjoint $D$ deletes one index in all possible ways. In $DU-UD$ the terms replacing one index cancel, leaving $(N-2s)I$ on $V_s$. Consequently
+\[
+     \|Uf\|^2=\|Df\|^2+(N-2s)\|f\|^2\qquad(f\in V_s).
+\]
+In particular $U$ is injective for $s<\frac N2$. Put $H_s=\ker(D|_{V_s})$. For $s\le \frac N2$ we have
+\[
+ V_s=UV_{s-1}\oplus H_s,\qquad
+           \dim H_s=\binom Ns-\binom N{s-1},
+\]
+with the last binomial zero for $s=0$.
+
+Commuting $D$ past $U$ successively gives, for $h\in H_s$ and $a\ge1$,
+\[
+ D U^a h=\sum_{j=0}^{a-1}(N-2s-2j)U^{a-1}h
+             =a(N-2s-a+1)U^{a-1}h .
+\]
+Thus $U^a$ is injective on $H_s$ up to $a=N-2s$. The spaces $U^{r-s}H_s$, $0\le s\le\min(r,N-r)$, are mutually orthogonal in $V_r$. Indeed for $s<t$ the adjoint calculation gives $D^{r-s}U^{r-t}H_t=0$. Their dimensions sum to $\binom Nr$, so they span $V_r$.
+
+Choose a rational basis of each $H_s$. The functions $\ell^a h$ for these basis vectors and $0\le a\le N-2s$ have highest homogeneous parts $U^a h$, which form bases degree by degree. Thus the functions themselves form a basis. For $a+2s\le d\le N$, splitting $V_s$ into $H_s$ and $UV_{s-1}$ and using \eqref{eq:raise} gives
+\[
+          \ell^a UV_{s-1}\subseteq
+              \ell^{a+1}V_{s-1}+\ell^a V_{s-1}.
+\]
+Both terms on the right have smaller cost, respectively $a+2s-1$ and $a+2s-2$. Induction on $s$ therefore reduces the generators in \eqref{eq:filtration} to the $\ell^a h$ with $a+2s\le d$. Since these are already independent, passing from $d-1$ to $d$ adds
+\[
+       \sum_{s=0}^{\lfloor d/2\rfloor}\dim H_s
+       =\sum_{s=0}^{\lfloor d/2\rfloor}
+          \left(\binom Ns-\binom N{s-1}\right)
+       =\binom N{\lfloor d/2\rfloor}
+\]
+dimensions. At $d=N$ the full basis is present.
+\end{proof}
+
+For $N=4$ the successive increments in dimension are $1,1,4,4,6$, giving all $16$ dimensions. A single specified $b_i$ needs degree two if $N\ge2$, since the only nonconstant linear direction is $\ell$.
+
+\begin{theorem}\label{thm:block-degree}
+Fix a block with free index set $I=\mathcal C(p)\setminus\mathcal E$ and $s=|I|>0$. Let $M$ be the largest multiplicity of a single order in $I$. For $f\colon\{0,\ldots,s\}\to\Q$, let $j$ be the degree of its unique interpolating polynomial of degree at most $s$, taking $j=0$ for constants. Over all lists of queries satisfying \eqref{eq:avoid}, the minimum degree for $f(A_p(c))$ is
+\[
+                       j+\min(j,N-j,N-M).
+\]
+For distinct orders in $I$ this equals $\min(2j,N)$.
+\end{theorem}
+
+\begin{proof}
+Since $A_p=s-\sum_{i\in I}b_i$, the bounds $2j$ and $N$ follow from \eqref{eq:difference} and \eqref{eq:dimension}. To get the third bound, choose a set $I_0\subseteq I$ of $M$ indices of the same order, with common weight $w$. Then
+\[
+          A_p=s-\frac{\ell(\mathbf b)}w+
+               \sum_{i\notin I_0}\left(\frac{w_i}w-\one_{i\in I}\right)b_i .
+\]
+In the expansion of $f(A_p)$ each term $\ell^a b_S$ has $a+|S|\le j$ and $|S|\le N-M$, by $b_i^2=b_i$. This gives the third bound $j+N-M$.
+
+The same argument gives a short direct proof of the bound $N$ without the dimension calculation. For any set $S$ of free coordinates, expand
+\[
+    \left(\ell-\sum_{i\notin S}w_i b_i\right)^{|S|}
+                   =\left(\sum_{i\in S}w_i b_i\right)^{|S|}.
+\]
+The left side costs at most $|S|+(N-|S|)=N$. On the right, after reducing $b_i^2=b_i$, the coefficient of $b_S$ is $|S|!\prod_{i\in S}w_i\ne0$. All other terms are supported on proper subsets. Induction on $|S|$ now gives $b_S$ at degree at most $N$.
+
+For the reverse bound take $j>0$ and put $k=\min(j,N-j,N-M)$. List the $N$ free coordinates with $I$ first, in nondecreasing order of $m_i$ within $I$. Use the first $j$ positions. Pair position $a$ with position $N-k+a$ for $1\le a\le k$, leaving the other $j-k$ positions single. The two lists are disjoint since $j+k\le N$. If both members of a pair are in $I$ and have equal orders, all $N-k+1$ positions from one to the other have that order. This contradicts $N-k\ge M$. Fix all unused free coordinates at zero and all targets on $\mathcal E$ at arbitrary nonzero classes.
+
+On a pair $i,r$, with $i\in I$, let $\E_0$ set both targets to zero. Let $\E_i$ instead average the $i$th target over nonzero classes, leaving the other at zero, and define $\E_r$ in the same way. Use the operator
+\[
+                 (m_i-1)(\E_i-\E_0)-(m_r-1)(\E_r-\E_0).
+\]
+It kills constants and every single response. Indeed the respective changes of a response are $\frac1{m_i-1}$ and $\frac1{m_r-1}$ by \eqref{eq:avoid}. On each unpaired coordinate use just $\E_i-\E_0$. Multiplying this operator by $m_i-1$ makes all coefficients integral and leaves the nonvanishing argument unchanged. Expand a product of responses by grouping their summands according to the disjoint pairs and singletons. Each factor contributes to at most one group. The product of the operators therefore kills every polynomial of degree less than $2k+j-k=j+k$.
+
+On $f(A_p)$ each singleton acts by $f(t-1)-f(t)$. A pair gives this same difference times $m_i-m_r$ if $r\in I$ and times $m_i-1$ otherwise. All multipliers are nonzero. The resulting multiple of
+\[
+        \sum_{h=0}^j(-1)^{j-h}\binom jh f(s-h)
+              =(-1)^j j!\,[t^j]f(t)
+\]
+is nonzero, where on the right $f$ denotes the interpolating polynomial. This proves the lower bound $j+k$.
+\end{proof}
+
+For $1\le j\le s$, the function $\binom{A_p}j$ has interpolating degree $j$, hence costs $\min(2j,N)$ when the orders in the block are distinct.
+
+\begin{corollary}\label{cor:one-threshold}
+For $1\le j\le s$, the minimum degree for $\one_{A_p\ge j}$ is $\min(2s,N)$ for every choice of the orders.
+\end{corollary}
+
+\begin{proof}
+The difference of order $s$ of the threshold function is
+\[
+     \sum_{r=j}^s (-1)^{s-r}\binom sr=(-1)^{s-j}\binom{s-1}{j-1}\ne0
+\]
+by Pascal's identity. The interpolating degree is therefore $s$. Since $M\le s$, the formula in Theorem~\ref{thm:block-degree} gives
+\[
+            s+\min(s,N-s,N-M)=s+\min(s,N-s)=\min(2s,N).
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:binomial}
+Assume $m_q\ge9$ for all $q$, and impose only $c(q)\ne0$ on $\mathcal E$. For an integer $j\ge1$ with $\binom{|\mathcal E|}{j}\ge\#\{p:s'_p\ge j\}>0$, the grid of Theorem~\ref{thm:indicator} admits a fixed rational restriction
+\[
+    T(c)^{\otimes 2j}\longmapsto
+       \bigoplus_{p:s'_p\ge j}\binom{A_p(c)}j D_{j!}.
+\]
+If $N\ge2j$ and at least one block with $s'_p\ge j$ has no order of multiplicity greater than $N-j$ among its free coordinates, the power is minimal.
+\end{corollary}
+
+\begin{proof}
+For a block of free size $s$ expand the products of hit indicators $1-b_i$ to get
+\[
+       \binom{A_p}j=\sum_{\substack{S\subseteq I\\|S|\le j}}
+                       (-1)^{|S|}\binom{s-|S|}{j-|S|}b_S .
+\]
+Assign each such block a distinct $j$-element subset of $\mathcal E$, ordered in advance. Pad $S$ with the first $j-|S|$ elements of this subset. In the $j$th power of \eqref{eq:exact} all $j!$ orderings of the padded set have coefficient $b_S$. The padded sets are distinct. Their free part determines the block unless empty, and in that case the whole assigned subset determines it. Send the orderings to the corresponding diagonal entries for $p$, with the displayed multiplier on the first factor. This gives the required restriction. Each output entry is a homogeneous polynomial in the original responses of degree equal to the number of copies used. For the block with $M\le N-j$, Theorem~\ref{thm:block-degree} gives the lower bound $j+\min(j,N-j,N-M)=2j$ on any such representation.
+\end{proof}
+
+\begin{proposition}\label{prop:combined-thresholds}
+Suppose $N\ge1$. For a partition of the free coordinates into blocks of sizes $s'_p$ put $s_*=\max_p s'_p$. For every $1\le j\le s_*$ the minimum degree for $\#\{p:A_p(c)\ge j\}$ equals $\min(2s_*,N)$ except in the following cases.
+\begin{enumerate}[(i)]
+\item If $s_*=1$ and all the orders coincide, the degree is one.
+\item If there are exactly two nonempty free blocks $I,J$, both of the same odd size $s_*\ge3$, with $\prod_{i\in I}(m_i-1)=\prod_{i\in J}(m_i-1)$, the degree is $N-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $s_*=1$ compare $N-\sum_i b_i$ with $\mathcal P_1=\operatorname{span}\{1,\ell\}$. Suppose $s_*\ge2$. The upper bound follows from \eqref{eq:difference} and \eqref{eq:dimension}. Choose a largest block $I$. When $N<2s_*$ pair all outside indices with different members of $I$ and take the remaining $2s_*-N$ members singly. Each singleton difference kills the contribution of every other block, leaving a nonzero highest difference on $I$. The cost is $N$. When $N\ge2s_*$ and at least two other blocks occur, pair all of $I$ with $s_*$ outside indices from at least two different blocks. Every other block then misses a whole pair. The cost is $2s_*$.
+
+It remains to treat two equal blocks of size $s_*$. Put $W_I=\prod_{i\in I}w_i$ and define $W_J$ similarly. Pairing their members gives the common nonzero highest difference multiplied by
+\[
+                    W_I^{-1}+(-1)^{s_*}W_J^{-1}.
+\]
+This vanishes precisely in case \textup{(ii)}. There, take $s_*-1$ pairs, a singleton difference in $I$, and the remaining index of $J$ fixed at zero. The singleton kills the contribution from $J$, giving the lower bound $N-1$.
+
+For the corresponding upper bound, work in the algebra $\Q[x_1,\ldots,x_N]/(x_i^2:1\le i\le N)$, where multiplication by $\sum_iw_ix_i$ corresponds in the squarefree basis to $U$ in \eqref{eq:raise}. In the further quotient by this linear form, with $x_I=\prod_{i\in I}x_i$, we have
+\[
+      s_*!W_I x_I=\left(\sum_{i\in I} w_i x_i\right)^{s_*}
+        =\left(-\sum_{i\in J}w_i x_i\right)^{s_*}
+        =(-1)^{s_*}s_*!W_J x_J .
+\]
+Thus $x_I+x_J=0$ in the further quotient, so $b_I+b_J$ lies in $UV_{s_*-1}$. Both threshold functions have the same nonzero coefficient of their top squarefree monomial by the alternating sum above. Their sum therefore has highest part proportional to $b_I+b_J$. For $g\in V_{s_*-1}$ with $Ug=b_I+b_J$, equation~\eqref{eq:raise} gives $\ell g-(b_I+b_J)\in V_{s_*-1}$. This realizes the highest part at degree at most $1+2(s_*-1)=N-1$. All lower parts cost at most $N-2$.
+\end{proof}
+
+For example, blocks of orders $(19,41,51)$ and $(21,31,61)$ have $18\cdot40\cdot50=20\cdot30\cdot60=36000$. Their common threshold counts have degree five at every threshold from one to three.
+
+\begin{corollary}\label{cor:H}
+Assume the prime estimate in \textup{\paperref{candidates}{eq:hughes}}. Take $a=\frac1{16}$ and $b=\frac18$. For the arithmetic family with $\mathcal E$ given by \eqref{eq:known-set}, impose only the promise $c(q)\ne0$ there and let the other targets be free. Write $s_*=\max_p s'_p$. For large $X$ the least polynomial degree for $H(c)$ is $2s_*$, and the least degree for $\one_{H(c)=0}$ is $N$.
+\end{corollary}
+
+\begin{proof}
+Apply \paperref{candidates}{thm:rectangle} with $K=\frac{X^b}3$, the full range of $p$, $K<k\le\frac{5X^b}{12}$ and $q\equiv\pm1\bmod8$. This interval lies inside the candidate range and is disjoint from \eqref{eq:known-set}. It supplies $\gg\frac{X^{1+b}}{L^2}$ free coordinates. The number of exponents is $O(\frac XL)$ and $s'_p\ll X^b$. Thus $\frac{X^b}L\ll s_*\ll X^b$ and $s_*=o(N)$. Proposition~\ref{prop:combined-thresholds} at $j=1$ therefore gives the value $2s_*$. The indicator of $H=0$ is $\prod_{i=1}^N b_i$, of squarefree degree $N$. No term in \eqref{eq:filtration} of cost below $N$ can have this degree. Equation~\eqref{eq:dimension} gives attainment.
+\end{proof}

@@ -1,0 +1,134 @@
+\section{A code on the triple intersection}\label{sec:code}
+
+We prove Proposition~\ref{prop:code}. Assume that two input ratios
+differ. Fix a nonzero $K$-linear functional $f$ on $L$. Since $uL=L$ for
+$u\ne0$, the pairing $f(uv)$ is nondegenerate. Each coordinate of
+$D$ has the form $v\mapsto f(v z_k)$ for a unique $z_k\in L$. Thus
+\begin{equation}\label{eq:triple}
+                   f(x_i y_j z_k)=\one_{i=j=k}.
+\end{equation}
+In particular the $z_k$ are independent as well. We may permute
+the three lists.
+
+\subsection{A choice of two ratios}
+Write $X,Y,Z$ for the spans of the lists. For each index $h$ put
+\[
+           \delta_{xy}(h)=n-\dim(x_h^{-1}X\cap y_h^{-1}Y)
+\]
+and define $\delta_{yz}(h),\delta_{zx}(h)$ by cyclic permutation.
+We claim that, after ordering the lists, some $h$ satisfies
+\begin{equation}\label{eq:choice}
+                 2\delta_{yz}(h)+\delta_{xy}(h)\ge\frac n2 .
+\end{equation}
+Indeed choose $h,h'$ at which the input ratios differ.
+Since the product of the three cyclic ratios is one at each index,
+a second ratio differs as well. Order the lists so that the two
+varying ratios correspond to $xy$ and $yz$. By \paperref{seven}{lem:ratios},
+\[
+ \delta_{xy}(h)+\delta_{xy}(h')\ge\frac n3,\qquad
+ \delta_{yz}(h)+\delta_{yz}(h')\ge\frac n3 .
+\]
+Adding the first inequality to twice the second proves
+\eqref{eq:choice} at one of the two indices. The cited lemma uses
+only \eqref{eq:triple} and the binary field. In particular it applies
+to every $c$ in \eqref{eq:excess}.
+
+\subsection{The code}
+Fix such an $h$ and suppress it in the codimensions. Divide the
+columns of each list by its own column at $h$ and replace $f$ by
+$\lambda(v)=f(x_hy_hz_hv)$. The normalized columns, still denoted
+by $x_i,y_i,z_i$, satisfy \eqref{eq:triple} with $\lambda$ in place
+of $f$, and the three columns at $h$ are $1$. Put
+$J=\{1,\ldots,n\}\setminus\{h\}$ and $m=n-1$.
+In $B=\ker\lambda$ let $U,V,W$ be the spans of the respective
+columns indexed by $J$. They have dimension $m$ and are pairwise
+orthogonal for $\lambda(uv)$ by \eqref{eq:triple}. The pairing on
+$B$ is nondegenerate since $B=1^\perp$ and $\lambda(1)=1$.
+
+The full normalized spans split as $K\cdot1$ plus $U,V,W$,
+respectively. Thus $\dim(V\cap W)=m-\delta_{yz}$ and
+$\dim(V+W)=m+\delta_{yz}$. Orthogonal complements in $B$ give
+\[
+   U\subseteq(V+W)^\perp,\qquad
+   \dim(V+W)^\perp=m+c-\delta_{yz},
+\]
+since $\dim B=2m+c$. In particular $\delta_{yz}\le c$, and the same
+holds for the other pairs. The intersection $V\cap W$ also lies in
+$(V+W)^\perp$. With $E=U\cap V\cap W$ we obtain
+\[
+  2m-\delta_{yz}-\dim E=\dim\bigl(U+(V\cap W)\bigr)
+                   \le m+c-\delta_{yz},\qquad \dim E\ge m-c .
+\]
+
+Write $[e]^x_i,[e]^y_i,[e]^z_i$ for the three coordinates of $e\in E$
+at $i\in J$. For $e,e'\in E$ we have
+\[
+       [e]^x_i[e']^y_i=\lambda(ee'z_i)=[e']^x_i [e]^y_i .
+\]
+If both coordinate functionals are nonzero on $E$, they are
+proportional and hence equal over $K$. Apply this to all three
+pairs. At each position take the common nonzero functional if one
+exists, and otherwise take zero. The resulting linear map $E\to K^J$
+is injective because it detects every nonzero $x$-coordinate.
+Its image $C$ has codimension at most $c$. The support $S$ of the
+word corresponding to $e$ is exactly the union of the supports of
+the three expansions of $e$.
+
+\subsection{Counting coordinates outside the support}
+If $E=0$, \eqref{eq:central} holds vacuously. Otherwise choose
+$0\ne e\in E$ and set $s=|S|$. For $i\in J\setminus S$,
+orthogonality gives $\lambda(e x_i)=0$. Moreover for every $j\in J$,
+\[
+    \lambda(e x_i y_j)=\one_{i=j} [e]^z_i=0,\qquad
+    \lambda(e x_i z_j)=\one_{i=j} [e]^y_i=0 .
+\]
+Thus $e x_i\in(V+W)^\perp$. Interchanging the first and third
+lists gives $e z_i\in(U+V)^\perp$. For $u\in K^J$ write
+$x(u)=\sum_{i\in J}u_i x_i$ and similarly for $z$. To use the
+coordinates of these products in $U$ and $W$, restrict the inputs to
+\[
+\begin{aligned}
+ P&=\{u\in K^J:u|_S=0,\ e x(u)\in U\},\\
+ R&=\{w\in K^J:w|_S=0,\ e z(w)\in W\}.
+\end{aligned}
+\]
+Thus $P$ is the kernel of $u\mapsto e x(u)+U$ on the $(m-s)$-space
+of vectors vanishing on $S$. The target $(V+W)^\perp/U$ has dimension
+$c-\delta_{yz}$. For $R$ the target $(U+V)^\perp/W$ has dimension
+$c-\delta_{xy}$. Hence
+\begin{equation}\label{eq:dimensions}
+ \dim P\ge m-s-c+\delta_{yz},\qquad
+ \dim R\ge m-s-c+\delta_{xy}.
+\end{equation}
+
+Write $e x(u)=x(b(u))$ and $e z(w)=z(b'(w))$ on these two spaces.
+Commuting the factors gives
+\[
+             b_i(u)w_i=\lambda(e x(u)y_i z(w))=u_i b'_i(w)
+                       \qquad(u\in P,\ w\in R).
+\]
+Consider the positions $i$ where some $w\in R$ has $w_i=1$. They
+all lie outside $S$, and their number is at least $\dim R$.
+For each such $i$ fix a word with $w_i=1$. Since $b'_i(w)$ is a
+binary scalar, either
+\[
+      b_i(u)=0\quad\text{for every }u\in P,\qquad\text{or}\qquad
+      b_i(u)=u_i\quad\text{for every }u\in P .
+\]
+In the first case the $i$-th coordinate in $U$ vanishes on
+$e x(P)$ and on $e$. Since $1\notin U$, the element $e$ lies
+outside $e x(P)$. Hence there are at most $m-\dim P-1$ such positions.
+In the second case the $i$-th coordinate vanishes on
+$(1+e)x(P)$. This space has dimension $\dim P$, since $e\in B$
+implies $e\ne1$. These positions number at most $m-\dim P$.
+It follows from \eqref{eq:dimensions} that
+\[
+\begin{aligned}
+ m-s-c+\delta_{xy}
+       &\le\dim R\le 2m-2\dim P-1\le 2s+2c-2\delta_{yz}-1,\\
+ n+2\delta_{yz}+\delta_{xy}&\le3s+3c .
+\end{aligned}
+\]
+By \eqref{eq:choice} the left side of the last inequality is at
+least $\frac32n$. Thus $n\le2s+2c$, proving
+Proposition~\ref{prop:code}.

@@ -1,0 +1,94 @@
+\section{A finite estimate from a Hamming sphere}\label{sec:elias}
+
+The argument of Elias and Bassalygo compares distances among many
+words of a fixed weight in a translate of a code
+\cite[pp.~157, 159, (1.2) and (2.7)--(2.8)]{MRRW}. We retain the
+size of that family in the calculation. This gives a bound for every
+length, including the rounding of the weight.
+
+\begin{lemma}\label{lem:sphere}
+Let $m\ge1$ and let $C\subseteq K^m$ have codimension at most $c$.
+Suppose $m+1\le2\operatorname{wt}(v)+2c$ for all $0\ne v\in C$.
+For any integer $0\le k\le m$ satisfying
+\begin{equation}\label{eq:gap}
+                2cm+4k(m-k)+m\le m(m+1),
+\end{equation}
+one has $\binom{m}{k}\le2^c(m+1)$.
+\end{lemma}
+
+\begin{proof}
+Some coset contains $M\ge2^{-c}\binom{m}{k}$ words of weight $k$.
+Identify them with their supports, and let $b_i$ count the supports
+containing position $i$. For two such supports $A,B$, the distance
+is $2k-2|A\cap B|$. The difference of distinct words lies in
+$C\setminus\{0\}$. Including the diagonal pairs gives
+\[
+             m+1+4|A\cap B|\le4k+2c+(m+1)\one_{A=B}.
+\]
+Sum over all $M^2$ ordered pairs. Each position contributes $b_i^2$
+to the sum of intersection sizes. Since $\sum_i b_i=Mk$,
+\[
+ (m+1)M^2+4\sum_i b_i^2\le(4k+2c)M^2+(m+1)M,\qquad
+             \sum_i b_i^2\ge\frac{M^2 k^2}{m}.
+\]
+Multiplying by $\frac mM$ yields
+\begin{equation}\label{eq:average}
+          m(m+1)M\le\bigl(2cm+4k(m-k)\bigr)M+m(m+1).
+\end{equation}
+By \eqref{eq:gap}, $mM\le m(m+1)$, so $M\le m+1$.
+This and the lower bound for $M$ prove the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:entropy}
+Under the hypotheses on $C$ in Lemma~\ref{lem:sphere},
+\begin{equation}\label{eq:entropy}
+                     \alpha m\le c+2\log_2(m+1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The conclusion holds if $\alpha m\le c+2$, since $m\ge1$.
+Otherwise set $k=\lceil\rho m\rceil$ and $p=\frac km$.
+Equation~\eqref{eq:root} gives $\alpha=(1-2\rho)(\frac12-\rho)\le\frac12-\rho$,
+so $(\frac12-\rho)m>2$ and $1\le k<\frac m2$.
+Since $\rho m\le k<\rho m+1$, we obtain
+\[
+\begin{aligned}
+ 4k(m-k)&\le4\rho(1-\rho)m^2+4m\\
+         &=(1-2\alpha)m^2+4m<m^2-2cm .
+\end{aligned}
+\]
+Here the first line bounds $4km$ from above and $4k^2$ from below.
+This is sufficient for \eqref{eq:gap}.
+
+For a lower bound on $\binom{m}{k}$, consider the expansion of
+$(p+(1-p))^m$. The ratio of term $i+1$ to term $i$ is
+\[
+                   \frac{(m-i)k}{(i+1)(m-k)} .
+\]
+It exceeds one for $i<k$ and is less than one for $i\ge k$.
+The largest term is therefore at least $\frac1{m+1}$, which gives
+\[
+ \binom{m}{k}\ge\frac{p^{-k}(1-p)^{-(m-k)}}{m+1}
+       =\frac{2^{mH_2(p)}}{m+1}\ge\frac{2^{\alpha m}}{m+1}.
+\]
+The last inequality uses $\rho\le p\le\frac12$.
+Combine this with Lemma~\ref{lem:sphere} and take logarithms.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:finite} and the upper limit in Theorem~\ref{thm:rate}]
+For $n\ge3$ apply Lemma~\ref{lem:shorten} and Proposition~\ref{prop:code}.
+The code has length $n-2$ and codimension at most $c+2$.
+Proposition~\ref{prop:entropy} gives
+\[
+          \alpha(n-2)\le c+2+2\log_2(n-1)
+                       =d-2n+3+2\log_2(n-1),
+\]
+which is \eqref{eq:finite}. Since $Q_d\le d$, we obtain
+\[
+          (2+\alpha)Q_d\le d+2\log_2 d+3+2\alpha .
+\]
+For $Q_d\le2$ this last inequality holds directly since $d\ge1$.
+Divide by $d$ and let $d$ tend to infinity. The numerical enclosure
+is proved in Section~\ref{sec:numbers}.
+\end{proof}

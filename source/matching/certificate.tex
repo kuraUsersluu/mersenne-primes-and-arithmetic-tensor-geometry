@@ -1,0 +1,75 @@
+\subsection{Rational bounds for the constant}\label{sub:numeric}
+We give the details needed to reproduce the numerical part of Theorem~\ref{thm:scalar}. Endpoints of intervals are multiples of $10^{-28}$, rounded outwards at every operation. Integer square roots bound square roots in both directions. For $\exp x$, $|x|\leq4$, expand $\exp(\frac{x}{8})$ through degree $30$, add an error of $10^{-28}$ in both directions, and square three times. The Taylor error is at most $\frac{2}{31!}$. For logarithms put $v=\frac{x-1}{x+1}$ and check $|v|\leq0.7$ before using
+\[
+ \log x=2\sum_{j=0}^{103}\frac{v^{2j+1}}{2j+1}+\mathcal R,\qquad
+ |\mathcal R|\leq\frac{2|v|^{209}}{209(1-v^2)}<10^{-28}.
+\]
+Starting from $L=2\log(\ee+\sqrt{\ee^2-1})$ gives
+\[
+ 3.3149<L<3.3150,\quad 0.03633<q<0.03634,\quad
+ 1.597<A<1.598,\quad K>0.84.
+\]
+The same bounds verify the scalar inequalities used in Lemma~\ref{lem:z} and in the proof of \eqref{eq:all-paths}.
+
+For \eqref{eq:outer}, $\psi$ is convex on $[K,2.25]$ and $\psi(K)=0$. Thus $\frac{\psi(t)}{t}$ is nondecreasing there. At $k=1.8,2.25$ put $\Delta=\frac{k-K}{1024}$ and bound the integral by the right sum
+\[
+ \Delta\sum_{i=1}^{1024}\frac{\psi(K+i\Delta)}{K+i\Delta}.
+\]
+The resulting bounds on $U$ are $0.059041,0.059948$ respectively, with derivatives in $(0.100,0.101)$ and $(-0.094,-0.093)$. For the feasible example use $x_0=0$, $x_1=0.3$, $x_2=0.6$, $x_3=0.8$ and $(p_1,p_2,p_3)=(0.5,0.3,0.15)$. Directly from \eqref{eq:primal},
+\[
+ \begin{aligned}
+ X_P&=1-\sum_{i=1}^3 p_i(\ee^{-x_{i-1}}-\ee^{-x_i}),\\
+ \cJ(P,Q)&=-A\log X_P-
+ \sum_{i=1}^3(x_i-x_{i-1})
+ \left[-Lqp_i+(1-qp_i)\log\frac{1-qp_i}{1-p_i}\right]>0.060574 .
+ \end{aligned}
+\]
+
+For the sharper bound take
+\[
+ k=2.01801073105,\qquad b_0=0.868287227105,\qquad
+ n=8192,\qquad \Delta=\frac{b_0}{n}.
+\]
+Use a piecewise linear function $\widetilde l$ on this mesh, zero from $b_0$ onwards. The following recursion proposes rational knot values. Start at $l_0=\log(\frac{k+qL}{1-q})$. At knot $j=1,\ldots,n-1$, start with $t=\max(0,l_{j-1}-\Delta)$ and perform four Newton steps for
+\[
+ \mathcal B(t,m)=k\ee^{-j\Delta},\qquad
+ m=\frac{\frac{l_0}{2}+l_1+\cdots+l_{j-1}+\frac{t}{2}}{j}.
+\]
+Here the intermediate sum is empty at $j=1$. The derivative in the iteration is $\ee^t-q\ee^m+\frac{q\ee^m(m-t)}{2j}$. Use the result as $l_j$ and set $l_n=0$. For instance, calculate the proposals with 34 decimal digits and round each final knot to 22 decimal places after all iterations. Only the following interval checks on the rounded values enter the proof.
+
+Write $\widetilde z=\exp(\widetilde l)$, $m=\overline{\widetilde l}$, $\widetilde r=q\exp(m)$ and $\widetilde M=m-\widetilde l$. At knots the displayed trapezoid average for $m$ is exact for the interpolant. The knot and slope checks give $0\leq\widetilde l\leq0.91$, $-1\leq\widetilde l'\leq0$, $\widetilde z<2.461$ and $\widetilde r<0.09$. For the residual
+\[
+ E(x)=\widetilde z-\widetilde r-qL+\widetilde r\widetilde M-k\ee^{-x}
+\]
+the largest absolute knot value $E_*$ is below $2.27\cdot10^{-12}$. In each open cell $|m'|\leq\frac{1}{2}$, $|\widetilde M|\leq \frac{x}{2}$ and $|m''|\leq\frac{2}{x}$. Hence
+\[
+ E''=\widetilde z(\widetilde l')^2-2\widetilde r\widetilde l'm'
+ +\widetilde r(1+\widetilde M)(m')^2+\widetilde r\widetilde M m''-k\ee^{-x},
+ \qquad |E''|\leq5 .
+\]
+The interpolation error is at most $\frac{5\Delta^2}{8}$. On $[b_0,1]$ we have $E'=k\ee^{-x}-\frac{\widetilde r\widetilde M^2}{x}>0$ and only the negative part of $E$ matters there. Beyond one the fixed point map outputs zero. By the inverse slope and contraction bounds of Lemma~\ref{lem:z},
+\[
+ \|l-\widetilde l\|_\infty\leq
+ e_l:=\frac{E_*+\frac{5\Delta^2}{8}}{0.909(1-0.1)}<8.59\cdot10^{-9}.
+\]
+
+Use the trapezoid rule for $\int_0^{b_0}(\widetilde z-1-\widetilde l)\dd x$. On each cell the second derivative is bounded by $2.461$. Since $\ee^l-1<1.5$, the total error in $B_z$ is at most $1.5e_l+0.21\Delta^2$. This gives
+\[
+ 0.0645366121104<\mathcal U(k)<0.0645366425851.
+\]
+To bound $X(k)$ use $\log\Pi(x)=\int_x^1 l'(y)D(M(y))\dd y$ as in Proposition~\ref{prop:k}. Both for the true solution and for the interpolant,
+\[
+ D\leq1.1,\qquad |D'|\leq0.11,\qquad |(D\circ M)'|\leq0.17.
+\]
+Integration by parts bounds the integral of $(l'-\widetilde l')D(M)$ by $(1.1+0.17)e_l$ in absolute value. The integral of $\widetilde l'(D(M)-D(\widetilde M))$ costs at most $0.22e_l$ since $\|M-\widetilde M\|_\infty\leq2e_l$. Thus the error in $\log\Pi$ from replacing $l$ is at most $1.5e_l$.
+
+For the interpolant integrate backwards from $b_0$ by multiplying each change in $\widetilde l$ by the mean of $D(\widetilde M)$ at the two ends of the cell. The error in the mean is at most $\frac{0.17\Delta}{2}$. Summing against the absolute changes in $\widetilde l$ gives a knot error below $0.09\Delta$ in the logarithm and hence also in the distribution function. Finally apply the trapezoid rule to $\ee^{-x}\widetilde\Pi(x)$ and add the tail $\ee^{-b_0}$. Since $0\leq-\widetilde l'D(\widetilde M)\leq1.1$, the absolute derivative of this integrand is at most one. The total error in $X(k)$ is bounded by $1.5e_l+0.59\Delta$. This gives
+\[
+ -0.000126223<A-kX(k)<0.000126224 .
+\]
+Keeping the full interval endpoints in \eqref{eq:optimal} gives
+\[
+ 0.0645366121104<\cJ_*<0.0645366625004,\qquad
+ 1.92079994<2\exp(\frac{-\cJ_*}{A})<1.92080001 .
+\]
+This completes the proof of Theorem~\ref{thm:scalar}.

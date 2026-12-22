@@ -1,0 +1,65 @@
+\section{A direct obstruction over the binary field}\label{sec:binary}
+
+For $K=\F_2$ the exclusion at $n\ge6$ follows already from Proposition~\ref{prop:alternatives}. The following lemma replaces the point count by a calculation on four columns.
+
+\begin{lemma}\label{lem:four}
+Let $1,u_1,u_2,u_3,u_4$ be linearly independent over $\F_2$ in a field of characteristic two. There is no element $T$ such that
+\[
+                 u_i u_j\in T+\F_2 u_i+\F_2 u_j
+                               \qquad(i\ne j).
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose such $T$ exists. Fix $i$ and write
+\[
+                       u_i u_j=a u_i+b u_j+T,\qquad a,b\in\F_2
+\]
+for each of the three indices $j\ne i$. At most one has $b=0$, since two such equations would give $u_j-u_k\in\F_2$ after division by $u_i$. At most one has $b=a=1$, since then $(u_i+1)u_j=u_i+T$ and $u_i\ne1$. There must be a unique $j\ne i$ with
+\begin{equation}\label{eq:arrow}
+                              (u_i+1)u_j=T.
+\end{equation}
+Draw the arrow $i\to j$. Two arrows ending at $j$ have the same initial vertex by cancellation of $u_j$. Thus the arrows form a permutation. A cycle of length two would give $(u_i+1)u_j=(u_j+1)u_i$, so $u_i=u_j$. As there is no fixed point, the four arrows form a single cycle.
+
+Write $x,y,z$ for the elements at three consecutive vertices. Then
+\[
+             Tz+(x+1)z=(x+1)(y+1)z=(x+1)T ,
+      \qquad (x+1)z=(x+z+1)T .
+\]
+The opposite half of the cycle gives $(z+1)x=(z+x+1)T$. Cancelling $xz$ yields $x=z$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:binary}
+For every $n\ge6$, multiplication in $\F_{2^{2n}}$ has subrank at most $n-1$ over $\F_2$, including diagonals whose two input lists are chosen independently. At $n=6$ its subrank is five.
+\end{corollary}
+
+\begin{proof}
+Suppose there is a diagonal of size $n$. Normalize in the field and apply Proposition~\ref{prop:alternatives}, which was proved for the two independent input lists. In \textup{(i)} the independent columns give at least $n-1$ distinct directions on the binary projective line as in Lemma~\ref{lem:line}, which has only three points. In \textup{(ii)} we have $|I|\ge n-2\ge4$. Choose four indices of $I$ and apply Lemma~\ref{lem:four}. This proves the exclusion. For $n=6$ use the lower bound of Corollary~\ref{cor:first-loss} with $N_2=5$.
+\end{proof}
+
+For the last case of Section~\ref{sec:distinct} there is an even shorter exclusion over $\F_2$. Fix $j$. In \eqref{eq:cross}, substitute $y_i=x_i+d$ to obtain
+\[
+             (y_j-A_j-B_{ij})x_i=B_{ij}d+D_{ij}y_j
+                          \qquad(i\ne j).
+\]
+Since $1,y_j$ are independent, the coefficient of $x_i$ is nonzero. Also $(B_{ij},D_{ij})\ne(0,0)$ since $x_i\ne0$. Each of the three possible pairs determines one $x_i$. This gives $n-2\le3$.
+
+\begin{corollary}\label{cor:minimum}
+For $k\ge1$ let $m_{\min,q}(k)$ be the least degree of a finite field extension admitting a diagonal of size $k$ with the two input lists equal. Then
+\[
+\begin{array}{rll}
+          m_{\min,q}(k)&=2k-1 & (1\le k\le q+1),\\
+          m_{\min,q}(k)&=2k & (q+2\le k\le N_q),\\
+          m_{\min,q}(k)&\ge2k+1 & (k>N_q).
+\end{array}
+\]
+The same three statements hold if independent input lists are allowed.
+\end{corollary}
+
+\begin{proof}
+The minimum exists for every $k$. In an extension of degree $2^k+1$ with generator $\theta$, take the same columns $\theta^{2^i}$, $0\le i<k$, in both lists. The sums $2^i+2^j$ with $i\le j$ are distinct by binary expansion and are at most $2^k$. Thus the unordered products belong to a power basis. Reading the coefficients of the squares gives $k$ outputs.
+
+The dimension bound excludes all degrees below $2k-1$. The odd-degree criterion \paperref{multiplication}{cor:odd} tests degree $2k-1$, with a common input construction in the affirmative case. Theorem~\ref{thm:field} tests degree $2k$ and also supplies a common input map.
+\end{proof}
+
+For instance $m_{\min,3}(7)=14$, and $m_{\min,2}(k)\ge2k+1$ for all $k\ge6$. The binary inequality includes the degrees twelve and fourteen treated by the finite searches in \cite[Theorem~2]{Pullagurla}.

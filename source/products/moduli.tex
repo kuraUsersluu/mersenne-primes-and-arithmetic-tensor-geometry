@@ -1,0 +1,129 @@
+\section{The largest odd modulus for the count congruence}\label{sec:moduli}
+The count in \eqref{eq:countmod} is read modulo $36$. To look for a longer period, allow both the multiplier and the modulus to vary. For a nonempty set $S$ of prime exponents at least five, consider
+\begin{equation}\label{eq:multiplier}
+                 cM_p^2\equiv 2^p\pmod m \qquad(p\in S),
+\end{equation}
+where $m>1$ is odd and $c$ is a single integer. Every factor on the left is then a unit. Multiplication over a finite subset of size $t$ gives a power $c^t$, so it is the order of $c$ that governs the count.
+
+\subsection{The modulus determined by a set of exponents}
+For positive integers $i,j$, the Euclidean algorithm gives
+\[
+                 \gcd(M_i,M_j)=M_{\gcd(i,j)}.
+\]
+Indeed, for $i\ge j$, subtracting $2^{i-j}M_j$ from $M_i$ gives $M_{i-j}$, with $M_0=0$.
+
+\begin{proposition}\label{prop:moduli}
+Suppose $S$ has at least two elements and $p=\min S$. There is an integer $c$ satisfying \eqref{eq:multiplier} exactly when
+\[
+              m\mid \gcd_{\substack{q\in S\\ q>p}} M_{q-p}M_{q+p}.
+\]
+For every such modulus the multiplier is unique modulo $m$, with
+$c\equiv2^p M_p^{-2}\pmod m$.
+\end{proposition}
+
+\begin{proof}
+Eliminating the multiplier gives
+\begin{align*}
+   2^pM_q^2-2^qM_p^2
+     &=(2^q-2^p)(2^{q+p}-1)\\
+     &=2^p M_{q-p}M_{q+p}.
+\end{align*}
+This proves necessity. Conversely, since $p,q$ are distinct primes, both $q-p$ and $q+p$ are coprime to $p$. Thus $M_p$ is coprime to each product on the right, and hence to $m$. The congruence at $p$ determines $c$. The displayed identity then gives every congruence at $q$ after division by $M_p^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:three}
+For the set of exponents giving Mersenne primes in the interval for $Z_4$, condition \eqref{eq:multiplier} is equivalent to
+\[
+                        c\equiv2\pmod m,\qquad m\mid945 .
+\]
+The same conclusion holds for any $S$ containing $86\,243$, $110\,503$ and $132\,049$. Three is the least number of distinct prime exponents at least five that can force this conclusion. The largest count period is $36$, and the least modulus attaining it is $135$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:initial} the three exponents occur in the interval. Take them in increasing order as $p,q,r$. Proposition~\ref{prop:moduli} applied to these three alone gives the largest possible modulus as the gcd of the two products with index pairs
+\[
+        (q-p,q+p)=(24\,260,196\,746),\qquad
+        (r-p,r+p)=(45\,806,218\,292).
+\]
+Within each pair the gcd is two. Thus $M_iM_j=3\lcm(M_i,M_j)$ for either pair $(i,j)$. Between the pairs the gcds are
+\[
+ \begin{pmatrix}
+ \gcd(q-p,r-p) & \gcd(q-p,r+p)\\
+ \gcd(q+p,r-p) & \gcd(q+p,r+p)
+ \end{pmatrix}
+ =\begin{pmatrix}2&4\\2&6\end{pmatrix}.
+\]
+Taking the gcd of two least common multiples amounts to taking the least common multiple of the four pairwise gcds. At each prime this is distributivity of minimum over maximum. The largest modulus is therefore
+\[
+     3\lcm(M_2,M_4,M_2,M_6)=3\lcm(3,15,63)=945 .
+\]
+By \eqref{eq:factor}, $c=2$ works for every prime exponent at least five. Uniqueness for the three exponents gives the asserted condition, which persists on adding any further exponents.
+
+For two primes $5\le p<q$ the largest modulus is
+$M_{q-p}M_{q+p}\ge M_2M_{12}=12\,285$. A single exponent permits every odd modulus coprime to $M_p$. This proves minimality.
+
+Finally, the orders of two modulo $27,5,7$ are $18,4,3$. For $27$ use $2^9\equiv-1$ and $2^6\not\equiv1$. Hence the order modulo $945$ is $36$. Among its divisors, a factor of four in the order requires $5\mid m$, and a factor of nine requires $27\mid m$ since $2^6\equiv1\pmod9$. Thus the order is $36$ precisely for $135\mid m$.
+\end{proof}
+
+\subsection{A common divisor over all sufficiently large primes}
+There is a related statement when the congruence is required beyond an arbitrary cutoff. Its proof applies to every integer base $a\ge2$. In this subsection put
+\[
+     M_i(a)=a^i-1,\qquad F(n)=M_{n-1}(a)M_{n+1}(a)\quad(n\ge1).
+\]
+We use $\gcd(M_i(a),M_j(a))=M_{\gcd(i,j)}(a)$ as above.
+
+\begin{theorem}\label{thm:tail}
+For every integer $N\ge3$,
+\[
+   \gcd_{\substack{p>N\\p\ \mathrm{prime}}} F(p)
+            =F(5)=(a^4-1)(a^6-1).
+\]
+\end{theorem}
+
+\begin{proof}
+For odd $n>1$, $\gcd(n-1,n+1)=2$, so
+\begin{equation}\label{eq:lcm}
+ F(n)=M_2(a)\lcm\big(M_{n-1}(a),M_{n+1}(a)\big).
+\end{equation}
+For a prime $p>3$, one of $p\pm1$ is divisible by four and one by six. Since $i\mid j$ implies $M_i(a)\mid M_j(a)$, formula \eqref{eq:lcm} gives $F(5)\mid F(p)$.
+
+For the reverse divisibility let $m$ divide every $F(p)$ in the theorem. We first extend this property from primes to integers having no small prime divisor. Expansion gives, for positive integers $u,v$,
+\[
+   F(uv)=a^{u(v-1)}F(u)+M_{u(v-1)}(a)M_{u(v+1)}(a).
+\]
+The last product is divisible by $F(v)$. Thus $m\mid F(n)$ whenever all prime divisors of $n$ exceed $N$.
+
+Fix a prime $p>N$. We will choose such an $n$ for which the two exponents $n-1,n+1$ have the same gcds with $p\pm1$ as $4,6$ do. Remove all powers of five from $N!(p^2-1)$ to obtain $T$ and put
+\[
+                         n=5+2T^4.
+\]
+Then $n\equiv5\pmod T$ and $n\equiv2\pmod5$. In particular, $n$ is odd and none of the primes up to $N$ divides it. For $i=p-1,p+1$,
+\[
+          \gcd(i,n-1)=\gcd(i,4),\qquad
+          \gcd(i,n+1)=\gcd(i,6).
+\]
+Indeed, neither side has a factor of five, and the part of $i$ coprime to five divides $T$. Apply \eqref{eq:lcm} and distribute gcd over lcm as in Theorem~\ref{thm:three}. These four gcds give
+\[
+      m\mid\gcd(F(p),F(n))=\gcd(F(p),F(5))=F(5).
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:maximal}
+Let $m>1$ be coprime to $a$. For an integer $c$, the congruence
+$c(a^p-1)^2\equiv a^p\pmod m$ holds for all sufficiently large primes $p$ exactly when
+\[
+             c(a-1)^2\equiv a\pmod m,\qquad
+             m\mid(a^4-1)(a^6-1).
+\]
+In base two these conditions reduce to $c\equiv2\pmod m$ and $m\mid945$.
+\end{proposition}
+
+\begin{proof}
+There are arbitrarily large primes $p\equiv1\pmod{\ord_m(a)}$. For order one this is immediate. For order $h>1$, choose a large integer $b$ divisible by $h$ and by all primes up to a given bound. The cyclotomic polynomial $\Phi_h$ has constant term one, so a prime $p\mid\Phi_h(b)$ exceeds the bound and is coprime to $h$. The roots of $X^h-1$ modulo $p$ are simple. Its distinct cyclotomic factors therefore have disjoint root sets, and $b$ has order $h$ modulo $p$. Such a prime exists since $\Phi_h(b)>1$ for large $b$.
+
+At these primes $a^p\equiv a\pmod m$, giving the first condition. It makes $a-1$ a unit. Multiplying the proposed congruence by $(a-1)^2$ now reduces it to $m\mid F(p)$, since
+\[
+    a(a^p-1)^2-a^p(a-1)^2=aF(p).
+\]
+Theorem~\ref{thm:tail} gives the second condition and its converse.
+\end{proof}

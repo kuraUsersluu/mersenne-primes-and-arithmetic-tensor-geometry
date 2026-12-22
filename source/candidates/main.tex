@@ -1,0 +1,34 @@
+\input{../common.tex}
+\newcommand{\sm}[1]{#1_{\le z}}
+\newcommand{\li}{\operatorname{Li}}
+\input{companions.tex}
+\begin{document}
+\title[Small prime factors of multipliers]{Small prime factors of the multipliers in prime pairs of the form \texorpdfstring{$p,kp+1$}{p, kp+1}}
+\subjclass[2020]{Primary 11N37, 11N36. Secondary 11A07, 11N25}
+\keywords{Shifted primes, prime pairs, small prime factors, Mersenne numbers, Dickman distribution}
+\begin{abstract}
+Let $p$ and $q=kp+1$ be primes with $X<p\le 2X$ and $X^a<k\le X^b$ for fixed $0<a<b<1$. Assuming the second estimate of Hughes's Theorem~12, we determine the joint distribution of the valuations of $k$ at primes up to $\exp((\log X)^\eta)$ for fixed $0<\eta<\frac12$. After allowing a relative error in each main term, we sum the excess absolute errors over $p$, the reduced class of $q$ modulo $D$, and the vector of valuations. The modulus $D$ may grow as a fixed power of $\log X$. The interval of summation for $k$ may depend on all three indices. This gives asymptotics for events of inverse logarithmic probability and for the number and weight of candidates for Mersenne divisors. Independently of the prime estimate, we give a positive lower bound for the error in the product law when the prime factors range up to a fixed power of $X$.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{model}
+\input{comparison}
+\input{counts}
+\input{distribution}
+\input{bounds}
+\input{range}
+
+\begin{thebibliography}{99}
+\bibitem{Dusart}
+P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, \href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1} (2010).
+\bibitem{Hughes}
+S.~D.~Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1} (2026).
+\bibitem{Xylouris}
+T.~Xylouris, \emph{\"Uber die Linniksche Konstante}, \href{https://arxiv.org/abs/0906.2749v1}{arXiv:0906.2749v1} (2009).
+\bibitem{Zhou}
+H.~Zhou, \emph{The distribution of Mersenne primes} (Chinese), Acta Sci. Natur. Univ. Sunyatseni \textbf{31} (1992), no.~4, 121--122.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

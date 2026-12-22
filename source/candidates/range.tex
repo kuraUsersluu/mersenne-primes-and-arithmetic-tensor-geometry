@@ -1,0 +1,33 @@
+\section{Range of the product law and the fixed residue condition}\label{sec:range}
+
+Two restrictions on the argument have different sources. We quantify the first independently of the comparison theorem. In the second we specify the extra information on prime pairs which would change the conclusion.
+
+\begin{proposition}\label{prop:wall}
+Fix $\rho>0$ and put $z=X^\rho$. Let $\nu_X$ be the distribution of the vector $(\one_{\ell\mid k})_{2<\ell\le z}$ under any probability on $1\le k\le4X^b$. Let $\nu_z^{\mathrm{ind}}$ be the law in which the same coordinates are independent, with probabilities $\frac1{\ell-1}$ of taking the value one. Then
+\[
+       \liminf_{X\to\infty}\|\nu_X-\nu_z^{\mathrm{ind}}\|_{\rm TV}
+                     \ge 1-G\!\left(\frac b\rho\right)>0 ,
+\]
+where total variation is the supremum of the absolute differences of event probabilities.
+\end{proposition}
+\begin{proof}
+The event $R_z(k)>4X^b$ has probability zero under the first law. The calculation of \eqref{eq:dickman} for independent variables applies for all $z\to\infty$. The threshold on the logarithmic scale tends to $\frac b\rho$, and $G$ is continuous. Apply Corollary~\ref{cor:tail}.
+\end{proof}
+
+In the proof of Theorem~\ref{thm:rectangle}, the intervals \eqref{eq:bands} must lie above $z$ for the test of every valuation to be a function of $h$ alone. Their available reciprocal mass is $\beta\log L+O(1)$. If \eqref{eq:hughes} held with a larger upper exponent $\vartheta_0<1$ and the same freedom to choose bands, the proof would apply for $\eta<\vartheta_0$ and $\delta<\vartheta_0-\eta$. More precisely, one needs $\eta<\eta'<\vartheta<\vartheta_0$, the cofactor estimate for the retained intervals, and an admissible model cutoff at least $\exp((3L)^\vartheta)$ and at most $y_*$. The elementary sieve permits this whole range. Proposition~\ref{prop:wall} shows that even such a comparison would require a change of probability law to reach $z=X^\rho$.
+
+There is a second issue even for fixed $z$. The valuation vector supplies exponents for power residue tests. Their outcomes involve the particular class $c_*(q)$ in \eqref{eq:class}. With $A_p=\#\{q\in\mathcal C(p):q\mid 2^p-1\}$, character orthogonality gives
+\begin{equation}\label{eq:fixed}
+   \sum_{X<p\le2X}A_p
+       = F+\sum_{q\in\mathcal C_X}\frac1{m_q}
+             \sum_{\substack{\chi\in\widehat G_q\\\chi\ne1}}
+                        \overline{\chi(c_*(q))}.
+\end{equation}
+Indeed the sum over all characters, divided by $m_q$, is $\one_{c_*(q)=0}$ by \eqref{eq:class}. To isolate the role of this particular class, replace $c_*(q)$ by a freely chosen $c(q)\in G_q$. All counts and weights from Section~\ref{sec:counts} are then unchanged. Taking $c(q)=0$ at every prime makes the second term $n_X-F$. Taking $c(q)\ne0$ everywhere makes it $-F$, a choice available for large $X$ since $m_q\gg X^a$. The candidate statistics alone therefore allow both extremes in the problem with free classes. For Mersenne divisors the missing information is the position of $[\alpha_q^{-1}]_q$ in each quotient.
+
+The power residue estimates of \paperref{residues}{thm:exclusion} treat the fixed class by using necessary splitting conditions. A complementary lower bound for \eqref{eq:fixed} would follow from a lower bound $-(1-\epsilon)F$ for its second term with fixed $\epsilon>0$. A further estimate $\sum_p A_p^2\ll P_X$ would then give
+\[
+           \#\{p:A_p>0\}\ge\frac{(\sum_p A_p)^2}{\sum_p A_p^2}
+                               \gg P_X .
+\]
+These are different estimates. The first concerns cancellation at a single prime $q$ averaged over the candidates, the second also counts pairs of divisors of one Mersenne number. Even their conjunction leaves the divisors outside the prescribed range of $k$ to be counted for an exact formula on Zhou's intervals.

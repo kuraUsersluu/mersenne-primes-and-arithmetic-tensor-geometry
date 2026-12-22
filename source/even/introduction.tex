@@ -1,0 +1,67 @@
+\section{Introduction}\label{sec:intro}
+
+A diagonal of size $r$ for multiplication in a $K$-algebra $A$ consists of two lists $x_i,y_i\in A$ and a $K$-linear map $D\colon A\to K^r$ satisfying
+\begin{equation}\label{eq:diag}
+                   D(x_i y_j)=\one_{i=j}e_i
+                          \qquad(1\le i,j\le r).
+\end{equation}
+The largest such $r$ is the ordinary tensor subrank $Q_K(A)$. The lists can be chosen independently. If $K=\F_q$, $A=\F_{q^d}$ and $x_i=y_i$ for all $i$, the maps
+\[
+                  a\longmapsto\sum_i a_i x_i,\qquad D
+\]
+form an $(r,d)_q$ reverse multiplication-friendly embedding. They allow one multiplication in the extension to produce $r$ prescribed scalar products over the ground field.
+
+For a single field of degree $d$, \eqref{eq:diag} implies $2r-1\le d$. Indeed $D$ is onto and the independent products $x_1 y_j$ for $j\ne1$ lie in its kernel. The independence follows from the independence of the $y_j$ and $x_1\ne0$. This argument gives the bound of Cramer, Xing and Yuan \cite[Lemma~5]{CXY} also for independent lists. In degree $2r-1$ the indicated products span the kernel. In degree $2r$ they leave one more dimension. This paper studies the effect of that dimension.
+
+\begin{theorem}\label{thm:field}
+Let $[L:K]=2n$, $n\ge1$.
+\begin{enumerate}[\rm (i)]
+\item For $K=\F_q$, let $N_q$ be the maximum number of $\F_q$-points of an elliptic curve over $\F_q$. Then
+\[
+                          Q_K(L)=n \quad\Longleftrightarrow\quad n\le N_q.
+\]
+Whenever equality holds, the two input lists may be taken equal.
+\item For infinite $K$ and $n\ge3$, we have $Q_K(L)=n$ if and only if $L/K$ is simple. For $n=1,2$ every extension attains the bound.
+\end{enumerate}
+\end{theorem}
+
+For $q=p^a$ and $m=\lfloor 2\sqrt q\rfloor$, the point count is
+\begin{equation}\label{eq:N}
+             N_q=q+1+m-
+               \begin{cases}
+                1 & a\ge3\text{ odd and }p\mid m,\\
+                0 & \text{otherwise}.
+               \end{cases}
+\end{equation}
+In particular $N_2=5$ and $N_3=7$. Thus one multiplication in $\F_{2^{2n}}$ can realize $n$ binary products exactly for $1\le n\le5$. For example, degree ten suffices for five products and degree twelve fails for six, even for independent inputs.
+
+\begin{theorem}\label{thm:product}
+Let $A=\prod_{j\in M}L_j$ be a finite product of finite field extensions of $K$ of degrees $d_j$. Then
+\[
+ Q_K(A)=\sum_{j\in M}\left\lceil\frac{d_j}2\right\rceil
+ \quad\Longleftrightarrow\quad
+ Q_K(L_j)=\left\lceil\frac{d_j}2\right\rceil\quad\text{for every }j\in M .
+\]
+\end{theorem}
+
+For odd $d_j=2n+1$ the condition is simplicity and the existence of $n$ distinct elements of $K$ by \paperref{multiplication}{cor:odd}. Together the two theorems give the following explicit criterion.
+
+\begin{corollary}\label{cor:finite}
+Over $\F_q$, a product attains the bound precisely when every odd degree is at most $2q+1$ and every even degree is at most $2N_q$. A common input map then suffices for the product.
+\end{corollary}
+
+\begin{proof}
+Finite field extensions are simple. Combine the one-field criteria using Theorem~\ref{thm:product}. The interpolation in \paperref{multiplication}{prop:interpolation} uses equal lists for every odd degree in the stated range. Combine these and the common lists of Theorem~\ref{thm:field} by extending each column by zero outside its field.
+\end{proof}
+
+\subsection{Related results}
+
+The projective line gives $(r,2r-1)_q$ embeddings for $r\le q+1$ \cite[Lemma~4]{CCXY}. Pullagurla \cite[Proposition~6 and Corollary~7]{Pullagurla} proved necessity for equal input maps in odd degree. In even degree the same preprint gives binary embeddings at $r=4,5$ and computer-assisted exclusions at $r=6,7$ for a common input map. Theorem~\ref{thm:field} gives the general exclusion at $r\ge6$ posed in \cite[Section~7, item~2]{Pullagurla}. Section~\ref{sec:binary} gives a proof of this exclusion that uses only linear algebra and arithmetic in characteristic two.
+
+The sufficiency argument on a curve uses interpolation as in \cite[Proposition~2.4]{Ran}. The divisor choice is related to the proof of \cite[Proposition~4.3]{Ran}. Here the input values are specified at several rational points. We include the argument for the exact degree $2n$ and for a single common input space. The necessity proof begins with arbitrary columns in \eqref{eq:diag}. No points on a curve are prescribed.
+
+\subsection{Plan of the proof}
+
+Section~\ref{sec:curves} supplies the finite-field constructions. We then put a diagonal on a product in a form in which the three lists play the same role. A projection argument from \paperref{multiplication}{thm:split} reduces the problem to columns that are units. After division by a distinguished column in each list the remaining three spans are pairwise orthogonal, with each pair intersecting in codimension at most one.
+
+Sections~\ref{sec:products}--\ref{sec:distinct} use these intersections to control products of distinct columns in one list. The main case gives a common element $T$ such that each product $u_i u_j$ lies in $T+K u_i+K u_j$. In Section~\ref{sec:cubic} associativity of three such columns gives a plane cubic together with rational points indexed by the columns. The same calculation in a single field projection handles products, where some columns may have become dependent.

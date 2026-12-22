@@ -1,0 +1,25 @@
+\section{Information retained by the records}\label{sec:limits}
+
+\subsection{Forced hits at the original integer}
+The interval of Corollary~\ref{cor:box} is determined by the allowed sets. Their description gives an explicit test for a forced hit in the second record,
+\[
+ \mathcal A_q=\{0\}\quad\Longleftrightarrow\quad
+ c_*(q)=0\quad\text{and}\quad
+ \big(0\in U_q\ \text{or}\ (l_qG_q)\setminus\{0\}\subseteq U_q\big).
+\]
+Indeed $c_*(q)$ is always allowed. If it is zero and untested, every other class in its coset must have been excluded. For the first record the corresponding condition is $c_*(q)=0$ and $l_q=m_q$. In particular, on $\mathcal B$ a hit can never be forced by either record.
+
+A positive lower bound for $H_-$ gives the same lower bound for $H(1)$. Proving one requires control of the intersection of actual divisibility with the local coverage condition above. Merely refining the relative error for compatible integers leaves the support unchanged. For example, in the initial interval of positive odd integers the point $1$ is compatible. The event $Z=0$ has exponentially small probability there and is nevertheless attained. To exclude that event at $1$ one needs an estimate that distinguishes $1$ from the other compatible integers. Moreover $H(1)$ counts exponents for which a divisor occurs in the prescribed window. A composite $2^p-1$ may have all its prime factors outside that window.
+
+\subsection{Specifying counts and specifying classes}
+To realize all allowed class vectors on $\mathcal B$ one interval must have
+\[
+          \log R\ge\sum_{q\in\mathcal B}\log|\mathcal A_q|
+                         \asymp W/L^\kappa,
+\]
+because each integer supplies only one vector and $|\mathcal A_q|\asymp M$ there. Requiring only the hit indicators gives the smaller counting bound $\log R\ge|\mathcal B|\log2$. Theorem~\ref{thm:comparison} with $\rho=\kappa$ gives $\log R=O(W/\log L)$ for complete vectors. The gap in these bounds arises before applying the probability weights. The character sum estimate \eqref{eq:cosets} has to beat the probability of one full assignment. A direct estimate for unions of classes could shorten the interval for indicators without imposing that requirement on a single assignment.
+
+For an exponent count the first hit suffices, so $\rho$ can be increased to $1-\kappa$. In our argument the further increase of $\rho$ is limited by \eqref{eq:indices}. A stronger bound on $\sum_q\log l_q$, or an estimate directly conditional on the character observations, would change this restriction. The unconditional estimate of Theorem~\ref{thm:support} avoids the cost of the character observations by imposing only the off-diagonal tests. Neither its choice of classes nor the sizes of its exceptional sets imply that the observed characters are preserved.
+
+\subsection{Aggregated observations}
+The identity \eqref{eq:tensor} uses diagonal entries as well as the observed entries. Projecting the complete tensor cannot supply its missing diagonal. Additional responses that sum over candidates and avoid class zero lead to a separate problem. The two records give different polynomial degrees for estimating even a single hit in that problem, as shown in \paperref{approximation}{thm:arithmetic}. The conditional probabilities of Corollary~\ref{cor:condition} are useful there because they give identities for polynomials regardless of the size of their coefficients.

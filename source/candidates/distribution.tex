@@ -1,0 +1,88 @@
+\section{The product of the small factors}\label{sec:distribution}
+
+We next pass from divisibility by individual primes to the size of their product. Put
+\[
+          R_z(k)=\prod_{\substack{2<\ell\le z\\ \ell\mid k}}\ell .
+\]
+The odd radical $R_z(k)$ retains each odd prime factor up to $z$ once. We first obtain the Dickman distribution for $\frac{\log R_z(k)}{\log z}$. The factor at two and the repeated odd prime factors contribute a bounded mean to the logarithm under the product law.
+
+\begin{proposition}\label{prop:dickman}
+Assume \eqref{eq:hughes}. Let $z\to\infty$ with $z\le\exp(L^\eta)$, $0<\eta<\frac12$. Use the probability on $\mathcal C_X$ that assigns mass $\frac1{F m_q}=\frac2{Fk}$ to $q$. For every fixed $v\ge0$,
+\begin{align}
+ \lim_{X\to\infty}\Pr\{R_z(k)\le z^v\}
+   &=G(v),\label{eq:law}\\
+ G(v)&=e^{-\gamma}\sum_{j=0}^{\lfloor v\rfloor}
+       \frac{(-1)^j}{j!}
+       \int_{[1,v]^j}\left(v-\sum_{i=1}^j x_i\right)_+
+                                     \prod_{i=1}^j\frac{\dd x_i}{x_i}.
+                  \label{eq:dickman}
+\end{align}
+The zero-dimensional integral is $v$. The same limit holds for $\sm{k}$ and for the weights and the range of $z$ in Corollary~\ref{cor:weighted-window}. In particular
+\[
+              e^\gamma G(v)=
+      \begin{cases}
+          v,&0\le v\le1,\\
+          2v-1-v\log v,&1\le v\le2.
+      \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:weighted-window} it suffices to work with independent valuations. Let $f$ be supported on odd squarefree integers, with $f(d)=\prod_{\ell\mid d}\frac1{\ell-2}$ there. In the product law, for each $d\mid P(z)$ we have
+\[
+ \Pr\{R_z=d\}=\prod_{\ell\mid d}\frac1{\ell-1}
+        \prod_{\substack{2<\ell\le z\\\ell\nmid d}}
+                   \left(1-\frac1{\ell-1}\right)
+              = V(z)f(d).
+\]
+Here $R_z$ denotes the product of the selected odd primes. The factor $V(z)$ is the probability of selecting none. Write
+\[
+   f(d)=\sum_{r\mid d}\frac{a(r)}{d/r}.
+\]
+The multiplicative coefficients are $a(2)=-\frac12$, $a(2^i)=0$ for $i>1$ and
+\[
+  a(\ell)=\frac{2}{\ell(\ell-2)},\qquad
+  a(\ell^2)=-\frac1{\ell(\ell-2)},\qquad a(\ell^i)=0\quad(i>2)
+\]
+at odd primes. Hence $\sum_r|a(r)|r^{\frac13}<\infty$. Multiplying the local sums gives $\sum_r a(r)=\frac1{2C_{\mathrm{twin}}}$. Summing the harmonic series first, we obtain
+\[
+              \sum_{d\le t} f(d)=\frac{\log t}{2C_{\mathrm{twin}}}+O(1)\quad(t\ge1).
+\]
+
+In this sum at $t=z^v$ exclude prime divisors greater than $z$ by inclusion and exclusion. For a product $h\le z^v$ of $j$ distinct primes greater than $z$ the contribution before its sign is
+\[
+ f(h)\sum_{\substack{n\le z^v/h\\(n,h)=1}}f(n)
+          =f(h)\left(\frac{\log(z^v/h)}{2C_{\mathrm{twin}}}+O_v(1)\right).
+\]
+Indeed the terms removed by coprimality in the inner sum are at most $\sum_{\ell\mid h} f(\ell)\sum_{n\le z^v} f(n)\ll_v \frac{1+\log z}{z}$. We have $j\le v$ and $\sum_{z<\ell\le z^v}\frac1{\ell-2}=O_v(1)$. Thus the errors vanish after multiplication by $V(z)$. Passing to ordered tuples introduces $\frac1{j!}$, and tuples with a repeated prime have total weight $o(1)$. For $v>1$ Mertens's estimate gives weak convergence on $[1,v]$,
+\[
+       \sum_{z<\ell\le z^v}\frac{\delta_{\log\ell/\log z}}{\ell-2}
+                           \ \longrightarrow\ \frac{\dd x}{x}.
+\]
+Use the continuous positive part in \eqref{eq:dickman} to enforce $h\le z^v$. Formula \eqref{eq:twin} now gives the asserted limit. For $1\le v\le2$ the only nonzero integral beyond $j=0$ is $\int_1^v(v-x)\frac{\dd x}{x}=v\log v-v+1$. In general each new integral is zero at its first endpoint, so $G$ is continuous.
+
+The expected extra logarithm of $\sm{k}$ over $R_z(k)$ in the product law is bounded, since
+\[
+       \sum_{\ell>2}\log\ell\sum_{j\ge2}\frac1{\varphi(\ell^j)}
+             =\sum_{\ell>2}\frac{\log\ell}{(\ell-1)^2}<\infty
+\]
+and the expected two-adic valuation in either class is bounded. Dividing by $\log z$ and applying Markov's inequality proves the remaining assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+The function $G$ tends to one at infinity and satisfies $G(v)<1$ for every finite $v$.
+\end{corollary}
+\begin{proof}
+This conclusion concerns the independent valuations alone. Under their law,
+\[
+ \E\frac{\log R_z}{\log z}
+    =\frac1{\log z}\sum_{2<\ell\le z}\frac{\log\ell}{\ell-1}
+    =1+O\left(\frac1{\log z}\right).
+\]
+Markov's inequality gives $1-G(v)\le\frac1v$ for $v>0$. In the same law the number of selected primes between $\sqrt z$ and $z$ has probability generating function
+\[
+         \prod_{\sqrt z<\ell\le z}\left(1+\frac{s-1}{\ell-1}\right)
+                       \longrightarrow\exp((s-1)\log2)
+\]
+locally uniformly in $s$, by summing the first two orders of the logarithm. This is the Poisson law of mean $\log2$. More than $2v$ such primes already give $R_z>z^v$.
+\end{proof}

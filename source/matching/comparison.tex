@@ -1,0 +1,255 @@
+\section{Optimal comparison with polynomial specializations}\label{sec:comparison}
+
+We compute the infimum of the right side minus the left side in the comparison of \cite[Theorem~2.11]{sim}. We allow polynomial coefficients, since the class of specializations then has a simple description in terms of the lowest weight parts of the original polynomials. The constant-coefficient case used for counting is stated separately in Section~\ref{sec:scope}.
+
+\subsection{The comparison and its parameters}
+Let $\mathbb K$ be a number field, with absolute values extending the usual ones on $\Q$ and weights $n_v=\frac{[\mathbb K_v:\Q_{v_0}]}{[\mathbb K:\Q]}$ for $v\mid v_0$. At a finite place use the maximum entry norm and at infinity the Frobenius norm under one embedding for each place. We now use the geometric functional and finite local laws of \cite[Theorem~1.3]{sim}. For a fixed sample over $v$ the local functional $P_{v,\gamma}$ at scale $\gamma>0$ is obtained from the same sample at scale one by dividing distances by $\gamma$ and multiplying the value by $\gamma$. By \cite[(2.5)]{sim}, every nonzero constant tensor $Z$ over $\mathbb K$ satisfies
+\begin{equation}\label{eq:norm}
+ P_{v,\gamma}(Z)\leq H(Z)+\gamma\log\|Z\|_v
+\end{equation}
+on the support of that law, including tensors with denominators.
+
+Let $X$ be a finite tuple of variables with real weights $t$. The Gauss extension of a valuation gives a polynomial the minimum of $\operatorname{val}(a_\alpha)+t\cdot\alpha$ over its nonzero terms $a_\alpha X^\alpha$. For $\Pi=H$ or $P_{v,\gamma}$, the Gauss extension in \cite[Proposition~2.5, (2.4)]{sim} satisfies
+\begin{equation}\label{eq:gauss}
+ \Pi_t(Y)=\frac1n\max_\alpha
+ \big(\Pi([X^\alpha]Y^{\otimes n})-t\cdot\alpha\big)
+ +O\left(\frac{\log(n+1)}n\right)
+\end{equation}
+for fixed polynomial tensor $Y\ne0$, with the same variables in all copies. The error is controlled by the width, degree and number of variables.
+
+Use \eqref{eq:tensor} with nonzero coefficients $P_e(X)=\sum_\alpha c_{e\alpha}X^\alpha$ in $\mathcal O_{\mathbb K}[X]$. The case of no variables is included. Write
+\[
+ C=H_t(T),\qquad
+ \mathcal L_v(\gamma)=C-(P_{v,\gamma})_t(T) .
+\]
+Fix a scale $\lambda>0$ and a finite set $\mathcal B$ of places including all infinite places. At each $v\in\mathcal B$ make independent choices as follows, as in \cite[Definition~2.8]{sim}.
+\begin{enumerate}
+\item Choose a polynomial tensor $Y(X,U)$ of the same format over $\mathbb K$, with a finite ordered list of extra variables $U$, and $d\in\mathbb K^{|U|}$ such that $Y(X,d)=T(X)$.
+\item Use finitely many states. In state $i$ retain a prefix of $U$, evaluating all other coordinates at $d$, to obtain $Y_i$. Choose mass $m_i\geq0$ and added weights $u_i$ on $(X,U)$, zero on the evaluated coordinates. Extend $t$ by zero and write $C_i=H_{t+u_i}(Y_i)$. Empty and full prefixes and the empty list are allowed.
+\item Choose log radii $\rho$ satisfying, coordinatewise,
+\[
+ \rho\geq (0,\log|d|_v)+\lambda^{-1}\sum_i m_i u_i
+\]
+with $\log0=-\infty$. At a finite place require $\|[(X,U)^\xi]Y\|_v\leq\exp(M-\rho\cdot\xi)$ for all $\xi$. At infinity require $\|Y\|_F\leq\exp M$ on the complex torus of radii $\exp\rho$.
+\end{enumerate}
+Write
+\[
+ G_v=\lambda M+\sum_i m_i(C_i-C),\qquad c=\lambda^{-1}\sum_i m_i .
+\]
+The parameter $c$ may differ from place to place. The comparison \cite[(2.9)]{sim} is
+\begin{equation}\label{eq:newton}
+ \sum_{v\notin\mathcal B}n_v\E_v\mathcal L_v(\lambda)
+ \leq\sum_{v\in\mathcal B}n_vG_v ,
+\end{equation}
+where the expectation is conditional on the place induced on $\mathbb K$. Denote the right side minus the left by $\Delta_\lambda(T)$ for these data. The specializations may lack every record structure of the original tensor.
+
+\subsection{Lowest weight terms}
+In extrema over monomials omit zero coefficients. Put
+\[
+ h_e=\min_\alpha t\cdot\alpha,\qquad
+ Q_e(X)=\sum_{\alpha:\ t\cdot\alpha=h_e}c_{e\alpha}X^\alpha .
+\]
+Apply Theorem~\ref{thm:local} with the two Gauss valuations. Its proof uses only the scalar values and local rules, so
+\begin{equation}\label{eq:poly}
+ \begin{aligned}
+ C&=\max_\pi\left(S(\pi)-\sum_e\pi_e h_e\right),\\
+ (P_{v,\gamma})_t(T)
+ &=\max_\pi\left(S(\pi)+\sum_e\pi_e
+        \max_\alpha(\gamma\log|c_{e\alpha}|_v-t\cdot\alpha)\right).
+ \end{aligned}
+\end{equation}
+In particular $\mathcal L_v$ is independent of the sample above $v$. It is nonnegative and concave, vanishes at zero and is identically zero outside finitely many places.
+
+Let $\cM$ be the set of maximizing laws in the first line of \eqref{eq:poly}. At a finite place let $\|Q_e\|_v$ denote the largest absolute value of its coefficients. Then
+\begin{equation}\label{eq:first-order}
+ D_v:=\lim_{\gamma\downarrow0}\frac{\mathcal L_v(\gamma)}\gamma
+ =\min_{\pi\in\cM}\sum_e \pi_e(-\log\|Q_e\|_v).
+\end{equation}
+Indeed, for small positive $\gamma$ the inner maxima in \eqref{eq:poly} equal $-h_e+\gamma\log\|Q_e\|_v$. Substitution of a minimizing law of \eqref{eq:first-order} bounds the ratio above by the displayed minimum. In the opposite direction, for a maximizing law $\pi_\gamma$ of the second line the ratio is at least $\sum_e(\pi_\gamma)_e(-\log\|Q_e\|_v)$, and every limit point of these laws lies in $\cM$.
+
+At an infinite place put
+\[
+ F_{v,\infty}=\max_{\pi\in\cM,\,\theta}
+ \left(\tfrac12\Ent(\pi)+\sum_e\pi_e\log|Q_e(\ee^{\mathrm i\theta})|_v\right).
+\]
+The phase vector $\theta$ ranges over the full torus and is common to all records. Zero mass contributes zero even at a root, and a positive mass times $\log0$ contributes $-\infty$. With this convention the expression is upper semicontinuous. The product of finitely many nonzero polynomials does not vanish identically on a torus of positive radii, so the maximum is finite.
+
+\begin{theorem}\label{thm:optimal}
+For every $\lambda>0$, allowing the preceding choices anew at each tensor power,
+\begin{equation}\label{eq:remainder}
+ \begin{aligned}
+ \inf_{n\geq1,\ \mathcal B,\ \mathrm{specializations}}
+      \frac{\Delta_\lambda(T^{\otimes n})}{n\lambda}
+ &=\sum_{v\mid\infty}n_vF_{v,\infty}-\sum_{v\nmid\infty}n_vD_v\\
+ &\geq\frac12\max_{\pi\in\cM}\Ent(\pi).
+ \end{aligned}
+\end{equation}
+The last inequality is an equality precisely under both of the following conditions.
+\begin{enumerate}
+\item For each record $e$ of positive mass under some law in $\cM$, the polynomial $Q_e$ is a monomial $a_e X^{\alpha_e}$.
+\item At every place $v$, the linear function $\sum_e\pi_e\log|a_e|_v$ is constant on $\cM$, with the sum restricted to those records.
+\end{enumerate}
+For constant coefficients the infimum is unchanged when restricted to $n=1$.
+\end{theorem}
+
+\subsection{A common decomposition at finite and infinite places}
+Fix a specialization and a power $n$. For each $\alpha$ write
+\[
+ A_\alpha=[X^\alpha]T^{\otimes n}=\sum_\beta Z_{\alpha,\beta},
+ \qquad
+ Z_{\alpha,\beta}=d^\beta[X^\alpha U^\beta]Y^{\otimes n}.
+\]
+In a finite box containing all possible exponents $\xi=(\alpha,\beta)$ set
+\[
+ b(\xi)=\max\left(\{0\}\cup
+ \{C-C_i-\frac{u_i\cdot\xi}{n}:\ i\text{ a state}\}\right),\qquad
+ A_{\alpha,b}=\sum_{\beta:\ b(\xi)=b} Z_{\alpha,\beta}.
+\]
+The number of indices and the number of distinct levels $b$ grow at most polynomially in $n$. Put $\omega_n=\frac{\log(n+1)}{n}$. We claim, uniformly in $\alpha,b$ for these fixed data,
+\begin{equation}\label{eq:levels}
+ \frac{H(A_{\alpha,b})-t\cdot\alpha}{n}\leq C-b+O(\omega_n),
+ \qquad
+ \frac1n\log\|A_{\alpha,b}\|_v\leq\frac{G_v}\lambda+cb+O(\omega_n).
+\end{equation}
+
+For $b>0$ the set $b(\xi)\geq b$ is the union over states of the conditions $C_i+\frac{u_i\cdot\xi}{n}\leq C-b$. In a state retaining $U'$ the condition depends only on the prefix $\beta'$ of $\beta$. For each fixed value $\beta'=\zeta$ the group sum is
+\[
+ (d')^\zeta[X^\alpha(U')^\zeta]Y_i^{\otimes n}.
+\]
+By \eqref{eq:gauss} its geometric value is at most $t\cdot\alpha+n C_i+u_i\cdot\xi+O(\log(n+1))$. Any two prefix groups are disjoint or nested. Take the maximal selected groups and apply \eqref{eq:ordinary}. This bounds the geometric value of the sum over $b(\xi)\geq b$ by $t\cdot\alpha+n(C-b)+O(\log(n+1))$. The same estimate holds for the strict inequality, including when $b=0$. Subtract the two tensors and apply \eqref{eq:ordinary} again. At level zero start from $A_\alpha$ itself, using \eqref{eq:gauss}. This proves the first bound.
+
+For the second bound use the ultrametric inequality at finite places and the vector-valued Cauchy coefficient formula at infinity. The local norm is multiplicative on tensor products. In either case $\|[(X,U)^\xi]Y^{\otimes n}\|_v\leq\exp(nM-\rho\cdot\xi)$. For nonzero $Z_{\alpha,\beta}$,
+\[
+ \begin{aligned}
+ \frac1n\log\|Z_{\alpha,\beta}\|_v
+ &\leq M+\frac{\log|d^\beta|_v-\rho\cdot\xi}n\\
+ &\leq M-\lambda^{-1}\sum_i m_i\,\frac{u_i\cdot\xi}{n}\\
+ &\leq M+\lambda^{-1}\sum_i m_i(C_i-C+b(\xi))
+   =\frac{G_v}{\lambda}+c\,b(\xi).
+ \end{aligned}
+\]
+Only coordinates with $\beta_j>0$ require a logarithm of $|d_j|_v$, and these are nonzero here. Summing over a level proves \eqref{eq:levels}.
+
+\subsection{The finite minimum}
+If $c>0$, apply \eqref{eq:norm} at scale $\frac{1}{c}$ to each level. The terms in $b$ cancel, giving
+\[
+ \frac{P_{v,\frac{1}{c}}(A_{\alpha,b})-t\cdot\alpha}{n}
+ \leq C-b+\frac1c\left(\frac{G_v}\lambda+cb\right)+O_c(\omega_n).
+\]
+Reassemble the levels by \eqref{eq:ordinary}, maximize over $\alpha$ and use \eqref{eq:gauss}. Letting $n\to\infty$ yields
+\begin{equation}\label{eq:finite-min}
+ \frac{G_v}{\lambda}\geq-c\mathcal L_v(\frac{1}{c})\geq-D_v .
+\end{equation}
+For $c=0$ the same proof at any scale $\gamma>0$ gives $\frac{G_v}{\lambda}\geq\frac{-\mathcal L_v(\gamma)}{\gamma}\geq-D_v$.
+
+For fixed $c>0$ the first inequality in \eqref{eq:finite-min} is sharp. Replace each nonzero coefficient $c_{e\alpha}$ by a distinct variable $U_{e\alpha}$ with specialization $d_{e\alpha}=c_{e\alpha}$. Use one state retaining every variable, of mass $c\lambda$, with added weights zero on $X$ and $\frac{-\log|c_{e\alpha}|_v}{c}$ on the new variables. The radius condition permits $\rho=0$ and $M=0$. By \eqref{eq:poly}, $C_1=(P_{v,\frac{1}{c}})_t(T)$. Thus the infimum over $c$ equals $-D_v$, approached as $c\to\infty$.
+
+\subsection{The infinite minimum}
+Fix $v\mid\infty$ and define
+\begin{equation}\label{eq:arch-F}
+ F_v(c)=\max_{\pi,\theta}
+ \left\{c(S(\pi)-C)+\tfrac12\Ent(\pi)
+       +\sum_e\pi_e\log|P_e(\exp(-ct+\mathrm i\theta))|_v\right\}.
+\end{equation}
+We prove that for fixed $c\geq0$ and a power $n$,
+\begin{equation}\label{eq:regularized}
+ F_v(c)\leq\inf_{\sum_i m_i=c\lambda}\frac{G_v(T^{\otimes n})}{n\lambda}
+ \leq F_v(c)+O_T\big((1+c)\omega_n\big).
+\end{equation}
+
+First consider a specialization of $T$ itself. Fix a rational law $\pi$ and let $n$ vary through multiples of its denominator. After centre projection to this type, $T^{\otimes n}$ is $B_{n,\pi}$ times $\prod_e P_e^{n\pi_e}$. Choose a coefficient $b_\alpha$ of this scalar polynomial maximizing $|b_\alpha|_v\exp(-ct\cdot\alpha)$. There are at most polynomially many coefficients. Hence at every phase $\theta$,
+\begin{equation}\label{eq:phase}
+ \frac1n\log|b_\alpha|_v
+ \geq\sum_e\pi_e\log|P_e(\exp(-ct+\mathrm i\theta))|_v
+              +c\,\frac{t\cdot\alpha}{n}-O(\omega_n).
+\end{equation}
+Since $b_\alpha\ne0$, $\frac{t\cdot\alpha}{n}\geq\sum_e\pi_e h_e$. For $\epsilon>0$ the threshold
+\[
+ b_*=C-S(\pi)+\frac{t\cdot\alpha}{n}+\epsilon
+\]
+is at least $\epsilon$ by \eqref{eq:poly}. In $A_\alpha$ project the levels with $b\geq b_*$ and the remaining levels separately to this type. Call their sums $L_n,R_n$. Thus $L_n+R_n=b_\alpha B_{n,\pi}$. The projection increases neither geometric value nor Frobenius norm. By \eqref{eq:levels},
+\[
+ \frac{H(L_n)}{n}\leq S(\pi)-\epsilon+O(\omega_n),\qquad
+ \frac{\log\|R_n\|_F}{n}\leq \frac{G_v}{\lambda}+cb_*+O(\omega_n).
+\]
+Using \eqref{eq:phase} and the norm of the type gives
+\[
+ \begin{aligned}
+ \frac1n\log\frac{\|R_n\|_F}{|b_\alpha|_v\|B_{n,\pi}\|_F}
+ \leq{}& \frac{G_v}{\lambda}+c\epsilon-c(S(\pi)-C)-\tfrac12\Ent(\pi)\\
+ &-\sum_e\pi_e\log|P_e(\exp(-ct+\mathrm i\theta))|_v+O(\omega_n).
+ \end{aligned}
+\]
+If $\frac{G_v}{\lambda}$ were smaller than the objective in \eqref{eq:arch-F} at these $\pi,\theta$, the upper limit would be negative for small enough $\epsilon$. Lemma~\ref{lem:robust} applied to $\frac{L_n}{b_\alpha}$ contradicts the bound on $H(L_n)$. Approximate any law with finite objective by rational laws on its support. This proves the lower bound for one copy. For $T^{\otimes n}$ the expression in \eqref{eq:arch-F} multiplies by $n$. Joint prefix and record entropies are at most the sums of their marginal entropies, and the product law of one optimizer with the same phase in every copy attains equality. This proves the first half of \eqref{eq:regularized}.
+
+For the reverse bound introduce one variable $U_\pi$ per type and specialize each to one. Take
+\[
+ Y(X,U)=\sum_\pi U_\pi B_{n,\pi}\prod_e P_e(X)^{n\pi_e}.
+\]
+Use one state of mass $c\lambda$ retaining all variables, with added weights $u_X=-t$, $u_\pi=H(B_{n,\pi})-nC$, and take $\rho=cu$. At the geometric place each scalar polynomial now has value zero before multiplication by its type variable. Each individual block has value $nC$ after this multiplication. Centre projection and \eqref{eq:ordinary} give $nC\leq C_1\leq nC+\log J_n$ for $J_n\leq(n+1)^N$ types. At the prescribed radii,
+\[
+ \|Y\|_F^2=\sum_\pi
+ \ee^{2c(H(B_{n,\pi})-nC)}
+ \frac{n!}{\prod_e(n\pi_e)!}
+ \prod_e |P_e(\exp(-ct+\mathrm i\theta))|_v^{2n\pi_e}.
+\]
+The centre coordinates are disjoint. The multinomial coefficient is at most $\exp(n\Ent(\pi))$ by the probability of the type under its product law. Applying the same bound to every prefix gives $H(B_{n,\pi})\leq nS(\pi)$. Each term is therefore at most $\exp(2nF_v(c))$. Taking $M=nF_v(c)+\frac12\log J_n$ proves \eqref{eq:regularized}.
+
+For constant coefficients we can attain $F_v(c)$ on one copy. Write $b_e=\log|c_e|_v$ and choose $\pi$ attaining the maximum in \eqref{eq:arch-F}. Every record has positive probability by the term $\frac12\Ent(\pi)$. The first variation gives
+\[
+ \pi_e=\frac{\exp(2b_e+2c Q_\pi(e))}
+              {\sum_f\exp(2b_f+2c Q_\pi(f))}.
+\]
+Here $Q_\pi(e)$ is the weighted information from Section~\ref{sec:split}. Multiply each record by a separate variable, specialize it to one, and use a single full state of mass $c\lambda$ with added weights $Q_\pi(e)$ and log radii $c Q_\pi(e)$. By \eqref{eq:expansion} the state value is $\max_\nu(S(\nu)-\E_\nu Q_\pi)=0$. The resulting contribution is
+\[
+ \frac{G_v}{\lambda}=\tfrac12\log\sum_e\exp(2b_e+2c Q_\pi(e))-cC=F_v(c).
+\]
+
+\subsection{Passage to the infimum}
+The function $F_v(c)$ decreases weakly in $c$. For $c'>c$ add a state of mass $(c'-c)\lambda$ retaining no new variables and using zero added weights. Its value is $nC$ for $T^{\otimes n}$ and it changes neither radii nor contribution. Apply \eqref{eq:regularized} and let $n\to\infty$ for fixed $c,c'$.
+
+We also have $\lim_{c\to\infty}F_v(c)=F_{v,\infty}$. Indeed the functions
+\[
+ R_{e,c}(\theta)=\ee^{ch_e}P_e(\exp(-ct+\mathrm i\theta))
+ =\sum_\alpha c_{e\alpha}\ee^{-c(t\cdot\alpha-h_e)}\ee^{\mathrm i\theta\cdot\alpha}
+\]
+converge uniformly to $Q_e(\ee^{\mathrm i\theta})$. The objective becomes
+\[
+ -c\left(C-S(\pi)+\sum_e\pi_e h_e\right)
+ +\tfrac12\Ent(\pi)+\sum_e\pi_e\log|R_{e,c}(\theta)|_v.
+\]
+Substitute a maximizing pair for $F_{v,\infty}$ to get the lower limit. The last two terms are uniformly bounded above. Every limit point of optimizing laws therefore lies in $\cM$. For a convergent subsequence of optimizing pairs use upper semicontinuity at positive masses and the uniform upper bound on the logarithms at vanishing masses. This gives the upper limit.
+
+The bounds $\frac{\mathcal L_v(\lambda)}{\lambda}\leq D_v$, \eqref{eq:finite-min} and \eqref{eq:regularized} now give the lower bound on the infimum in \eqref{eq:remainder}. Both $D_v$ and $F_v(c)$ multiply by $n$ under the power with shared variables. Conversely, include all places with $D_v\ne0$ and all infinite places in $\mathcal B$. The left side of \eqref{eq:newton} vanishes. At finite places use the one-state construction of \eqref{eq:finite-min} and at infinity the upper bound of \eqref{eq:regularized}. First let $n\to\infty$ at fixed $c>0$ and then let $c\to\infty$. This proves the equality in the first line of \eqref{eq:remainder}, with $n=1$ sufficient for constant coefficients.
+
+\subsection{The entropy remaining in the comparison}
+Choose an integer vector $k$ so that the exponents $k\cdot\alpha$ in each $Q_e$ are distinct. For instance $k=(1,N',N'^2,\ldots)$ works outside a finite set of integers $N'$. Write $a_e$ for the coefficient of the term with smallest projected exponent $k\cdot\alpha_e$. At each infinite place factor the resulting Laurent polynomial as
+\[
+ Q_e(z^k)=a_e z^{k\cdot\alpha_e}\prod_j(1-\frac{z}{\xi_{v,e,j}}),\qquad \xi_{v,e,j}\ne0.
+\]
+For no variables use the empty product. On averaging the logarithm on the unit circle,
+\begin{equation}\label{eq:circle}
+ \frac1{2\pi}\int_0^{2\pi}\log|Q_e(\ee^{\mathrm i k\varphi})|_v\dd\varphi
+ =\log|a_e|_v+\sum_j\max(0,-\log|\xi_{v,e,j}|).
+\end{equation}
+Indeed the average of $\log|1-r\ee^{\mathrm i\varphi}|$ is zero for $r<1$ by the power series, and $\log r$ for $r>1$ by factoring out $r$. At $r=1$ use $|1-\ee^{\mathrm i\varphi}|=2\sin(\frac{\varphi}{2})$ and $\int_0^\pi\log\sin x\dd x=-\pi\log2$, obtained by adding the equal sine and cosine integrals on $[0,\frac{\pi}{2}]$ and doubling the angle.
+
+The compact convex set $\cM$ has a unique maximizer $\pi^*$ of $\Ent$. Substitute it into every $F_{v,\infty}$ and replace the phase maximum by the circle average. Dropping the nonnegative root terms and applying the scalar product formula gives
+\[
+ \begin{aligned}
+ \sum_{v\mid\infty}n_vF_{v,\infty}
+ &\geq\tfrac12\Ent(\pi^*)+\sum_e\pi_e^*\sum_{v\mid\infty}n_v\log|a_e|_v\\
+ &=\tfrac12\Ent(\pi^*)+\sum_{v\nmid\infty}n_v\sum_e\pi_e^*(-\log|a_e|_v)\\
+ &\geq\tfrac12\Ent(\pi^*)+\sum_{v\nmid\infty}n_vD_v .
+ \end{aligned}
+\]
+The last step uses $|a_e|_v\leq\|Q_e\|_v$ and \eqref{eq:first-order}.
+
+Every record positive under some law in $\cM$ has $\pi_e^*>0$, since otherwise mixing a small amount of that law into $\pi^*$ would raise entropy. If any such $Q_e$ has more than one term, use the preceding argument with both $k$ and $-k$ and average. The two lists of roots are reciprocal. Hence the right side can be increased by
+\[
+ \tfrac12\sum_{v\mid\infty}n_v\sum_e\pi_e^*
+                            \sum_j|\log|\xi_{v,e,j}|| .
+\]
+If this term vanishes, a nonmonomial on the support still has a root on the circle. Near it the sum $\sum_e\pi_e^*\log|Q_e(\ee^{\mathrm i k\varphi})|_v$ is unbounded below, since all other summands are bounded above. This integrable function is not constant almost everywhere, and its maximum strictly exceeds the average. Thus equality requires the first condition in Theorem~\ref{thm:optimal}.
+
+Assume now the first condition. All laws in $\cM$ have the same prefix marginals by strict concavity of entropy in every positive-weight marginal. They also have the same value of $\sum_e\pi_e h_e$. These linear conditions characterize $\cM$ among probability laws. Since $\pi^*$ is positive on the union of the supports, each line from another law in $\cM$ to $\pi^*$ extends a short distance beyond $\pi^*$ within $\cM$. At equality $\pi^*$ minimizes the finite-place linear functions in \eqref{eq:first-order}, so they are constant on every such line. At infinity it maximizes both $\Ent(\pi)$ and $\tfrac12\Ent(\pi)+\sum_e\pi_e\log|a_e|_v$. Their directional derivatives vanish on these lines, so the linear term is constant as well. Conversely, under both conditions one may use the same law $\pi^*$ at every place. The scalar product formula then gives equality. This completes the proof of Theorem~\ref{thm:optimal}.

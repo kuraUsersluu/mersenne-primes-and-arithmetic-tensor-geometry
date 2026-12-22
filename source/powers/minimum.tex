@@ -1,0 +1,32 @@
+\section{The least total number of digits}\label{sec:minimum}
+We charge $b_i$ base-$q$ digits for the residue of $C_i$ modulo $q^{b_i}$. Let $T_r=\frac{r(r+1)}2$, so the sum of the $r$ largest orders among $1,\ldots,m$ is $T_m-T_{m-r}$. If $h>T_m$, even all $m$ exact sums fail to determine $z$ modulo $q^h$ by Corollary~\ref{cor:exact}.
+
+\begin{theorem}\label{thm:minimum}
+Suppose $1\le h\le T_m$. The least total cost $\sum_{i=1}^m b_i$ of determining $z$ modulo $q^h$ for every multiset is
+\begin{equation}\label{eq:minimum}
+                   h+2\sum_{r=1}^{m-1}\max\{0,h-T_m+T_{m-r}\}.
+\end{equation}
+To attain it, take the largest unused order while that order is smaller than the remaining target, subtracting it from the target each time. Finish with the order equal to the remaining target. At every chosen order $i$ read
+\begin{equation}\label{eq:pay}
+                    h-\sum_{\substack{j>i\\j\ \mathrm{chosen}}}(j-i)
+\end{equation}
+digits, and read none at the other orders. For $h\ge m$ the minimizing allocation is unique. For $h<m$ all minima use $h$ digits at one order $i\ge h$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:criterion} to a successful allocation. List the retained orders as $j_1>\cdots>j_k$, stopping when their sum first reaches $h$. Write $s_0=0$ and $s_r=j_1+\cdots+j_r$. At the $r$th retained order the target is $h-s_{r-1}>0$. Each of the $r-1$ earlier retentions has cost it $j_r$ digits. Hence
+\[
+         b_{j_r}\ge h-s_{r-1}+(r-1)j_r
+                    =r(h-s_{r-1})-(r-1)(h-s_r).
+\]
+On summing, the interior residual targets each have coefficient two, giving
+\begin{equation}\label{eq:excess}
+           \sum_{i=1}^m b_i\ge
+           h+2\sum_{r=1}^{k-1}(h-s_r)+(k-1)(s_k-h).
+\end{equation}
+For $r<k$, $h-s_r\ge\max\{0,h-T_m+T_{m-r}\}$. For $r\ge k$ the maximum is zero since the $k$ largest orders already sum to at least $h$. This proves the lower bound.
+
+The stated rule takes the largest orders up to the last step and ends with $s_k=h$. Formula~\eqref{eq:pay} gives equality at every inspection and therefore in \eqref{eq:excess} and \eqref{eq:minimum}. Conversely, equality leaves no cost at discarded orders. When $k\ge2$, it requires $s_k=h$ and $s_r=T_m-T_{m-r}$ for every $r<k$ since $h-s_r>0$. These conditions fix all orders and their precisions. When $k=1$, any order at least $h$ suffices with $h$ digits, so only $m$ is possible if $h=m$.
+\end{proof}
+
+For example, the target $h=6$ with $m=4$ uses orders $4$ and $2$. Their costs are $6$ and $4$ digits. Using $4$ and $3$ instead costs one extra digit, accounted for by $s_2-h=1$ in \eqref{eq:excess}.

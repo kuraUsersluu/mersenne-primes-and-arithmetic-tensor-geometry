@@ -1,0 +1,163 @@
+\section{The large Dirichlet conductors}\label{sec:analytic}
+
+For a primitive finite order Hecke character $\chi$ of $K$ let
+\[
+ \Psi(\chi)=\sum_{\mathfrak a}\Lambda_K(\mathfrak a)\chi(\mathfrak a)
+                      f(N\mathfrak a/x).
+\]
+Here $\Lambda_K(\mathfrak p^j)=\log N\mathfrak p$ for $j\ge1$ and is zero otherwise. We sum over nonzero integral ideals and extend characters by zero off the ideals coprime to their conductors. The test function $f$ is as in Theorem~\ref{thm:main}. For any smooth $g$ of compact support in $(0,\infty)$ we use the Mellin transform
+\[
+                  \widehat g(w)=\int_0^\infty g(t)t^{w-1}\dd t.
+\]
+Thus $\widehat f(1)=I_f$. In the sieve $\chi$ varies through products
+\[
+              \chi=(\eta(\rho\circ N))^{\mathrm{prim}},
+\]
+where $\rho$ is primitive modulo $r$ and $\eta$ is a Hecke character fixed during the summation. The integer $r$ and the norm $H=N\mathfrak f_\chi$ of the Hecke conductor play different roles. The large sieve sums over $r$ and the functional equation uses $H$. By Lemma~\ref{lem:conductor},
+\[
+                         H\le (N\mathfrak f_\eta)r^m.
+\]
+
+\begin{lemma}\label{lem:large-conductor}
+Fix $B_1>0$. Suppose $0<\theta<\frac12$ and $m\theta+\delta_1<2$ with $\delta_1\ge0$. There exists $A=A(m,B_1)$ such that, uniformly for primitive finite order $\eta$ with $N\mathfrak f_\eta\le x^{\delta_1}$,
+\begin{equation}\label{eq:large-conductor}
+ \sum_{L^A<r\le x^\theta}\frac{\tau(r)^5}{\varphi(r)}
+     \sum_{\rho\bmod r}^*
+         |\Psi((\eta(\rho\circ N))^{\mathrm{prim}})|
+                         \ll xL^{-B_1}.
+\end{equation}
+The star means that $\rho$ is primitive. For fixed $\eta$ one can take $\delta_1$ arbitrarily small and positive.
+\end{lemma}
+
+\begin{proof}
+We first bound a smooth ideal sum without the von Mangoldt factor. The functional equation gives the shorter sum required for the estimate when $r$ is too small for a direct application of the large sieve to save a power of $x$.
+
+\smallskip
+\noindent\emph{The dual sum.}
+Write $d_K$ for the absolute discriminant. By \cite[(2.14)--(2.15)]{ThornerZaman}, for nonprincipal $\chi$,
+\[
+ \Xi(w,\chi)=(d_KH)^{w/2}\Gamma_\chi(w)L(w,\chi)
+           =\epsilon_\chi\Xi(1-w,\overline\chi),
+                  \qquad |\epsilon_\chi|=1 .
+\]
+Here $\Xi$ is entire of order one and $\Gamma_\chi(w)$ is a product of $m$ factors $\pi^{-\frac{w+j}2}\Gamma(\frac{w+j}2)$ with $j=0$ or $1$. For the principal character the completion includes the factor $w(1-w)$. For nonprincipal $\chi$ and $P>0$, Mellin inversion gives
+\begin{align}
+ \sum_{\mathfrak a}\chi(\mathfrak a)g(N\mathfrak a/P)
+  &=\frac{\epsilon_\chi P}{\sqrt{d_KH}}
+    \sum_{\mathfrak a}\overline{\chi(\mathfrak a)}
+     G_\chi\left(\frac{PN\mathfrak a}{d_KH}\right),\label{eq:dual}\\
+ G_\chi(v)&=\frac1{2\pi i}\int_{(2)}\widehat g(1-w)
+        \frac{\Gamma_{\overline\chi}(w)}{\Gamma_\chi(1-w)}v^{-w}\dd w .
+   \notag
+\end{align}
+Indeed, move the integral of $L(w,\chi)\widehat g(w)P^w$ from $\Re w=2$ to $-1$, apply the functional equation and replace $w$ by $1-w$. The series now converges absolutely. The strip bound needed to move the line follows from Stirling's formula on the left, absolute convergence on the right and the Phragm\'en--Lindel\"of principle applied after division by a sufficiently high power of $3+w$.
+
+There are only finitely many possible gamma factors. For $v>1$ move the contour to any fixed real part greater than two. For $v\le1$ move it to $-\frac12$, passing only a possible pole at zero of order at most $m$. Differentiation under the integral inserts $-w$ for $vG'_\chi$. Hence for each $C>0$
+\begin{equation}\label{eq:G-decay}
+ |G_\chi(v)|+|vG_\chi'(v)|
+     \ll_{g,C,m}(1+v)^{-C}\bigl(1+\max(0,\log(1/v))^m\bigr).
+\end{equation}
+
+\smallskip
+\noindent\emph{Primes at which the conductor can drop.}
+Put $M_0=d_K N\mathfrak f_\eta$. To have common coefficients as $\rho$ varies we use
+\[
+ \chi_0(\mathfrak a)=\one_{(N\mathfrak a,M_0)=1}
+                 \eta(\mathfrak a)\rho(N\mathfrak a).
+\]
+This is $\chi$ with the primes above $M_0$ removed. To verify equality elsewhere, consider $\ell\mid r$ with $\ell\nmid M_0$. The local extension at each $\mathfrak p\mid\ell$ is unramified. The norm maps its units onto the rational local units. Modulo $\ell$ this follows from the finite field norm. The successive lifts use
+\[
+ N(1+\ell^j y)\equiv1+\ell^j\operatorname{Tr}(y)
+                  \pmod{\ell^{j+1}}\qquad(j\ge1)
+\]
+and surjectivity of the residue field trace. Thus $\rho\circ N$ is ramified at every such $\mathfrak p$ and $\eta$ is unramified there. Both $\chi$ and $\chi_0$ vanish on these prime factors. In particular
+\begin{equation}\label{eq:delete}
+ \chi_0(\mathfrak a)=\chi(\mathfrak a)
+ \sum_{\substack{\mathfrak b\mid M_0\mathcal O_K\\\mathfrak b\mid\mathfrak a}}
+                        \mu_K(\mathfrak b),
+\end{equation}
+where $\mu_K$ is the ideal M\"obius function. The change in a von Mangoldt sum costs $O(L^2)$ per character, since at most $O(L)$ prime ideals are removed. Its total weighted cost is $x^{\theta+o(1)}$.
+
+At most $m$ primitive $\rho$ give the principal character for fixed $\eta$. The quotient of any two pulls back trivially, so Lemma~\ref{lem:principal} with $E=K$ applies. Their contribution to \eqref{eq:large-conductor} is $O(xL^{-\frac A2})$, since $\frac{\tau(r)^5}{\varphi(r)}\ll r^{-\frac12}$ and $\sum_{N\mathfrak a\le3x}\Lambda_K(\mathfrak a)\ll_m x$. For the latter bound each rational prime power has total coefficient at most $m$ times its rational von Mangoldt weight.
+
+\smallskip
+\noindent\emph{Averaging the dual sum.}
+Take $L^A\le R<x^\theta$, truncating the last interval at $x^\theta$. For $1\le P\le x$ we claim
+\begin{equation}\label{eq:type-one}
+ \sum_{R<r\le2R}\frac{\tau(r)^5}{\varphi(r)}
+ \sum_{\substack{\rho\bmod r\ {\rm primitive}\\\chi\ne1}}
+ \left|\sum_{\mathfrak a}\chi_0(\mathfrak a)g(N\mathfrak a/P)\right|
+ \ll x^{o(1)}\left(R\sqrt P+x^{\delta_1/2}R^{m/2}\right).
+\end{equation}
+By \eqref{eq:delete} there are at most $2^{m\omega(M_0)}=x^{o(1)}$ sums with $\chi$ in place of $\chi_0$ and $P'=\frac{P}{N\mathfrak b}$ in place of $P$. Discard empty sums, so $P'\gg_g1$. Group characters by $H_0\le H<2H_0$ with $H_0$ a power of two, and put $T=\frac{d_KH_0}{P'}$. In \eqref{eq:dual} separate the part $\mathfrak c$ of the dual ideal supported over primes dividing $M_0$. For each $\mathfrak c$ the inner sum, apart from $\overline{\chi(\mathfrak c)}$, is
+\[
+ \sum_{j\ge1} a_j\overline{\rho(j)}
+      G_\chi\left(\frac{jN\mathfrak c}{T}\frac{H_0}H\right),
+ \qquad
+ a_j=\one_{(j,M_0)=1}\sum_{N\mathfrak a=j}\overline{\eta(\mathfrak a)} .
+\]
+The coefficients are independent of $r,\rho$. The number of ideals of norm $j$ is at most $\tau_m(j)$, the number of ordered factorizations into $m$ positive integers. Indeed at each prime the ideal counting series is bounded coefficientwise by $(1-t)^{-m}$. By \paperref{candidates}{lem:energy},
+\[
+                 \sum_{j\le V}|a_j|^2\le V(1+\log V)^{m^2-1}.
+\]
+
+For $V\le y\le2V$ let $S_\rho(y)=\sum_{V\le j<y}a_j\overline{\rho(j)}$. There are $O(R^2)$ characters and the weight is at most $R^{-1+o(1)}$. The large sieve \paperref{candidates}{lem:large} and Cauchy's inequality give
+\[
+ \sum_{R<r\le2R}\frac{\tau(r)^5}{\varphi(r)}
+     \sum_{\rho\bmod r}^* |S_\rho(y)|
+ \ll x^{o(1)}(1+\log(2V))^{m^2}(R\sqrt V+V).
+\]
+To remove the varying $H$ use partial summation on $[V,2V)$. By \eqref{eq:G-decay} the part of the inner sum on that interval is bounded by a constant times
+\[
+ L^m\left(1+\frac{VN\mathfrak c}{T}\right)^{-3}
+ \left(|S_\rho(2V)|+\frac1V\int_V^{2V}|S_\rho(y)|\dd y\right).
+\]
+Summing the preceding mean bound over $V=1,2,4,\ldots$ gives
+\[
+ x^{o(1)}\left(R\sqrt{\frac T{N\mathfrak c}}+\frac T{N\mathfrak c}\right).
+\]
+Indeed the geometric sums split at $\frac T{N\mathfrak c}$, with only the decreasing part needed when this ratio is below one. The sum over $\mathfrak c$ costs at most
+\[
+ \sum_{\mathfrak c}(N\mathfrak c)^{-1/2}
+ \le \prod_{\ell\mid M_0}(1-\ell^{-1/2})^{-m}
+ \le\exp(O_m(\sqrt L)).
+\]
+For the last inequality the $j$th distinct prime divisor is at least $j+1$. Restoring the factor in \eqref{eq:dual} gives
+\[
+ \frac{P'}{\sqrt{H_0}}(R\sqrt T+T)
+       \ll_K R\sqrt{P'}+\sqrt{H_0}
+       \ll_K R\sqrt P+x^{\delta_1/2}R^{m/2}.
+\]
+Summation over $\mathfrak b$ and the $O(L)$ conductor intervals proves \eqref{eq:type-one}. An extra factor $\log N\mathfrak a$ is allowed by writing it as $\log P+\log(\frac{N\mathfrak a}{P})$ and using $g(t)\log t$.
+
+\smallskip
+\noindent\emph{The von Mangoldt factor.}
+Take $Z=x^\alpha$ with $0<\alpha<\frac1{10}$ so small that
+\[
+ \frac12+\theta+\alpha<1,\qquad \frac{m\theta+\delta_1}2+2\alpha<1 .
+\]
+Subscripts on ideal functions below restrict their norms. Using ideal convolution, $\mu_K*1$ is the unit for convolution and $1*\Lambda_K=\log N$. Splitting both $\mu_K$ and $\Lambda_K$ at $Z$ gives
+\begin{align*}
+ \Lambda_K={}&(\Lambda_K)_{\le Z}+(\mu_K)_{\le Z}*\log N\\
+       &-(\mu_K)_{\le Z}*1*(\Lambda_K)_{\le Z}
+          +\big((\mu_K)_{>Z}*1\big)*(\Lambda_K)_{>Z}.
+\end{align*}
+The first term misses the support of $f$. In the middle terms combine the short factors of product norm $j\le Z^2$. Their total absolute coefficient at each $j$ is $O(L\tau_{2m}(j))$. Complete multiplicativity of $\chi_0$ and \eqref{eq:type-one} with $P=\frac xj$ bound their contribution by
+\begin{align*}
+ &x^{o(1)}\sum_{j\le Z^2}\tau_{2m}(j)
+       \left(R\sqrt{x/j}+x^{\delta_1/2}R^{m/2}\right)\\
+ &\hspace{15mm}\ll x^{o(1)}\left(x^{1/2+\theta+\alpha}
+                    +x^{(m\theta+\delta_1)/2+2\alpha}\right).
+\end{align*}
+Both powers are strictly less than one.
+
+For the last term split the norms of the two factors into $P_i<j_i\le2P_i$ with $P_i\ge Z$ and $\frac x8\le P_1P_2\le3x$. Fourier inversion of $y\mapsto f(e^y)$ separates $f(\frac{j_1j_2}x)$ into factors of modulus one integrated against an absolutely integrable transform. After grouping ideals by norm the two coefficient sequences are bounded by $\tau_{2m}(j_1)$ and $O(L\tau_m(j_2))$. They include $\eta$ and the coprimality restriction from $\chi_0$, so only $\rho(j_i)$ varies with the character. Applying Cauchy's inequality and the same large sieve to each factor gives, for $\epsilon'>0$,
+\begin{align*}
+ &\ll R^{-1+\epsilon'}L^{4m^2+4}
+       \prod_{i=1}^2\big((P_i+R^2)P_i\big)^{1/2}\\
+ &\ll xL^{4m^2+4}R^{\epsilon'}
+       \left(\frac1R+\frac1{\sqrt{P_1}}+\frac1{\sqrt{P_2}}
+                         +\frac R{\sqrt x}\right).
+\end{align*}
+For $\epsilon'\le\min(\frac12,\frac\alpha2,\frac{1-2\theta}{4\theta})$ the last three terms save a power of $x$, while $R^{-1+\epsilon'}\le L^{-\frac A2}$. There are $O(L^3)$ triples of intervals. Taking $A=2(B_1+4m^2+20)$ suffices, including the principal characters and the removed prime ideals.
+\end{proof}

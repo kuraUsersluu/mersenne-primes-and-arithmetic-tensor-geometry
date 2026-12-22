@@ -1,0 +1,50 @@
+\section{The square of a subspace}\label{sec:intro}
+
+Let $K=\F_2$ and let $L$ be a field containing $K$. For subspaces $V,W$ of $L$ we write
+\[
+             VW=\langle vw:v\in V,\ w\in W\rangle_K .
+\]
+All dimensions will be taken over $K$. Choose $x_1,\ldots,x_n\in L$ and put
+\[
+ X=\langle x_1,\ldots,x_n\rangle_K,\qquad
+ U=\langle x_i x_j:1\le i<j\le n\rangle_K .
+\]
+We assume that
+\begin{equation}\label{eq:squares}
+              x_1^2+U,\ldots,x_n^2+U
+              \quad\text{are linearly independent in }X^2/U .
+\end{equation}
+Here $X^2=XX$ includes the mixed products. Since squaring is additive, \eqref{eq:squares} implies independence of the $x_i$. In particular $\dim X=n$ and $\dim X^2=n+\dim U$.
+
+\begin{theorem}\label{thm:square}
+Under \eqref{eq:squares} one has
+\begin{align}
+ \dim X^2 &\ge \left\lceil\frac{7n}{3}\right\rceil-2
+                                  &&(n\ge2),\label{eq:asym}\\
+ \dim X^2 &\ge 2n+2                &&(n\ge7).\label{eq:square}
+\end{align}
+\end{theorem}
+
+The first bound already gives the second for $n\ge10$. At $n=7,8,9$ it gives $15,17,19$, respectively. The proof of \eqref{eq:square} excludes precisely these three values.
+
+\subsection{Coordinate products}
+
+Write $v=\sum_i v_i x_i$ for elements of $X$. By \eqref{eq:squares}, the coefficient of $x_i^2$ modulo $U$ defines a linear functional $D_i$ on $X^2$. Thus
+\begin{equation}\label{eq:decode}
+                      D_i(vw)=v_iw_i\qquad(v,w\in X).
+\end{equation}
+Conversely, applying \eqref{eq:decode} on the basis gives \eqref{eq:squares}. To recover the $n$ coordinate products from a single multiplication in $L$, one may extend each $D_i$ linearly to $L$. This is the common input convention for a reverse multiplication-friendly embedding.
+
+For example, the $n-1$ products $x_1x_j$ with $j\ne1$ are independent in $U$. Together with the $n$ squares this gives the dimension bound $2n-1$ underlying \cite[Lemma~5]{CXY}. Theorem~\ref{thm:square} compares two multiples of $X$ at a time. Their intersection has dimension at most $\lfloor\frac{2n}{3}\rfloor$. In the three cases of equality left by this estimate, the products incident to any two indices span $U$. Factoring out one of these two rows leaves a plane. We then compare $XU$ with the spaces $x_i\ker D_i$. Equality leads to a bilinear form on the plane, while strict inclusion gives linear functionals on $U$ with prescribed values on the mixed products.
+
+\begin{corollary}\label{cor:rate}
+Let $Q_{\rm com}(L)$ be the largest number of coordinate products recoverable with one common input map when $d=[L:K]$ is finite. Then
+\[
+        Q_{\rm com}(L)\le\left\lfloor\frac{3(d+2)}7\right\rfloor .
+\]
+In particular the upper limit of $\frac{Q_{\rm com}(\F_{2^d})}{d}$ as $d\to\infty$ is at most $\frac37$.
+\end{corollary}
+
+\begin{proof}
+The assertion is immediate for one product. Otherwise apply \eqref{eq:asym} with $n=Q_{\rm com}(L)$ and use $\dim X^2\le d$.
+\end{proof}

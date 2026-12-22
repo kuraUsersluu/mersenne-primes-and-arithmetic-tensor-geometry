@@ -1,0 +1,30 @@
+\input{../common.tex}
+\input{companions.tex}
+\begin{document}
+\title[Power sums on a geometric progression]{Recovering the multiplicity of one from power sums on a geometric progression}
+\subjclass[2020]{Primary 11B83, 11A07. Secondary 11A41, 11B65}
+\keywords{Power sums, geometric progression, congruences, polynomial interpolation, Mersenne primes}
+\begin{abstract}
+Let $z$ be the number of ones in a finite multiset of powers of an integer $q\ge2$. We give a criterion for its power sums at specified precisions to determine $z$ modulo $q^h$ and a formula for the least total number of base-$q$ digits required. For $q=2$, with $z\bmod36$ given and under explicit size bounds, we construct one multiset on which every correct adaptive test of a prescribed multiplicity attains at least this cost. We apply the criterion to the number of Mersenne primes with exponents between $2^{16}$ and $2^{32}$. Given this count modulo $36$, five power sums of coprime factorization counts test whether the count equals $31$. A separate calculation of proper divisors reduces the required precision from $105$ to $96$ bits.
+\end{abstract}
+\maketitle
+
+\input{criterion}
+\input{minimum}
+\input{consecutive}
+\input{digits}
+\input{application}
+\input{five}
+\input{precision}
+\input{limits}
+
+\begin{thebibliography}{99}
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/17.2.E35}{\emph{The $q$-binomial theorem}, Eq.~(17.2.35)}.
+\bibitem{Zhou}
+H.~Zhou, \emph{The distribution of Mersenne primes} (Chinese), Acta Sci. Natur. Univ. Sunyatseni \textbf{31} (1992), no.~4, 121--122.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

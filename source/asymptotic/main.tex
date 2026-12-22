@@ -1,0 +1,41 @@
+\input{../common.tex}
+\input{companions.tex}
+\begin{document}
+
+\title[Ordinary binary subrank]{A coding bound for ordinary binary subrank}
+\subjclass[2020]{Primary 15A69, 94B05. Secondary 12E20, 11T06}
+\keywords{Tensor subrank, finite fields, binary linear codes, minimum distance}
+
+\begin{abstract}
+Let $Q_d$ be the ordinary subrank of multiplication in $\F_{2^d}$
+over $\F_2$. From a diagonal of size $n$ in degree $2n-1+c$ with
+nonconstant input ratios we construct a binary linear code of length
+$n-1$ and codimension at most $c$. Every nonzero word has weight at
+least $\frac n2-c$. For $n\ge3$ we delete one index and, if necessary, add its first
+input column to a surviving one. This gives a code of length $n-2$
+for arbitrary inputs. We obtain $7Q_d\le3d+6$ and an explicit
+logarithmic error term in a bound of slope $\frac{1}{2+\alpha}$,
+where $\alpha=H_2(\rho)=\frac12(1-2\rho)^2$ and $0<\rho<\frac12$.
+The resulting slope is less than $0.42219460668320$. The second
+linear programming bound of McEliece, Rodemich, Rumsey and Welch
+further gives $\limsup_{d\to\infty}\frac{Q_d}{d}<0.42141749$.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{code}
+\input{bound}
+\input{elias}
+\input{linear}
+\input{scope}
+
+\begin{thebibliography}{99}
+\bibitem{MRRW}
+R. J. McEliece, E. R. Rodemich, H. Rumsey, Jr., and L. R. Welch,
+\emph{New upper bounds on the rate of a code via the Delsarte--MacWilliams
+inequalities}, IEEE Trans. Inform. Theory \textbf{23} (1977), no.~2,
+\href{https://doi.org/10.1109/TIT.1977.1055688}{157--166}.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

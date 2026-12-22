@@ -1,0 +1,62 @@
+\section{The exact error for disjoint blocks}\label{sec:blocks}
+
+Write the partition as $\mathcal B=\bigsqcup_{i=1}^N\mathcal B_i$, with $D_i=|\mathcal B_i|\ge1$. We count
+\[
+         H(b)=\sum_{i=1}^N\one_{A_i>0},
+                       \qquad A_i=\sum_{q\in\mathcal B_i}(1-b_q).
+\]
+Let $e_r(D)$ be the least uniform error in approximating $\one_{x>0}$ on the integer set $\{0,\ldots,D\}$ by a real polynomial of degree at most $r$.
+
+\begin{theorem}\label{thm:blocks}
+For every integer $r\ge0$,
+\begin{equation}\label{eq:add}
+                     E_r(H)=\sum_{i=1}^N e_r(D_i).
+\end{equation}
+The summand is zero for $r\ge D$. For $0\le r<D$ it is given by
+\begin{equation}\label{eq:nodes}
+ e_r(D)=\frac1{1+M_r(D)},\qquad
+ M_r(D)=
+ \min_{\substack{T\subseteq\{1,\ldots,D\}\\ |T|=r+1}}
+        \sum_{t\in T}\ \prod_{u\in T\setminus\{t\}}\frac{u}{|u-t|}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{A single block.}
+Interpolation gives zero error for $r\ge D$. Otherwise take a minimizing set $T$ in \eqref{eq:nodes}. Let $L_t$ be the Lagrange basis polynomial for $t$ on $T$ and put
+\[
+               \lambda_t=L_t(0)=\prod_{u\in T\setminus\{t\}}\frac{u}{u-t}.
+\]
+The signed measure $\sum_{t\in T}\lambda_t\delta_t-\delta_0$ annihilates all polynomials of degree at most $r$. Its integral against $\one_{x>0}$ is one, since $\sum_t\lambda_t=1$. Its total variation norm is $1+M_r(D)$. Hence every approximant has error at least $1/(1+M_r(D))$.
+
+Let $P=\sum_{t\in T}(\operatorname{sgn}\lambda_t)L_t$. Then $P(0)=M_r(D)$. We show that $|P(x)|\le1$ at every positive integer $x\le D$. Suppose $|P(x)|>1$ for an $x\notin T$. For real $\alpha$ the formula
+\[
+       \alpha\delta_x+\sum_{t\in T}(\lambda_t-\alpha L_t(x))\delta_t
+\]
+still evaluates each polynomial of degree at most $r$ at zero. Let $\alpha$ start at zero and move in the direction of $\operatorname{sgn}P(x)$ until one original coefficient first vanishes. This occurs at a finite distance because at least one term $(\operatorname{sgn}\lambda_t)L_t(x)$ has the sign of $P(x)$. Up to and including that point the norm of the formula is
+\[
+          M_r(D)+|\alpha|-\alpha P(x)<M_r(D)\qquad(\alpha\ne0).
+\]
+The new formula has at most $r+1$ positive nodes. Fewer nodes cannot suffice, since the product of the linear factors vanishing there would have degree at most $r$ and be nonzero at zero. On exactly $r+1$ nodes the coefficients are uniquely determined by interpolation. This contradicts the choice of $T$.
+
+Consequently $1-P/(1+M_r(D))$ attains the lower bound. The same calculation proves the extremal identity
+\begin{equation}\label{eq:max}
+ M_r(D)=\max\left\{|P(0)|:\deg P\le r,\quad
+                                 |P(x)|\le1\ (1\le x\le D,\ x\in\Z)\right\}.
+\end{equation}
+Indeed interpolation on $T$ gives the upper bound and the sign polynomial attains it.
+
+\smallskip
+\noindent\emph{All the blocks.}
+In each block split the annihilating measure into its positive and negative parts. Both have mass $(1+M_r(D))/2$. Normalize them separately to get two probabilities with identical moments through order $r$ and with means of $\one_{x>0}$ differing by $2e_r(D)$, the positive part giving the larger mean. If $D\le r$ use the same probability twice.
+
+Given $x$ choose uniformly a set of $x$ hits among the $D$ positions. The probability of hits at $j$ specified positions, $j\le\min(r,D)$, is
+\[
+                 \frac{\binom xj}{\binom Dj}.
+\]
+This is a degree-$j$ polynomial in $x$. Hence the two laws on the bits have identical expectations on all monomials of degree at most $r$, since repeated indicators reduce to a single indicator and $b_q=1-(1-b_q)$.
+
+Take the product of all the positive laws and the product of all the negative laws. Each mixed monomial of total degree at most $r$ has equal means under the products, by factoring it into its parts in the separate blocks. Yet the means of $H$ differ by $2\sum_i e_r(D_i)$. A polynomial within error $E$ of $H$ under both laws must therefore satisfy $2E\ge2\sum_i e_r(D_i)$. Conversely, add the best polynomials in the individual $A_i$. Their sum still has degree at most $r$ and achieves the claimed error.
+\end{proof}
+
+For example $e_0(D)=\frac12$ and $e_1(D)=\frac{D-1}{2D}$. For the latter formula, two nodes $s<t$ give $(t+s)/(t-s)$ in \eqref{eq:nodes}, minimized at $s=1,t=D$ when $D>1$. With block sizes $2,3,3$, the degree-one error is $\frac14+\frac13+\frac13=\frac{11}{12}$. At degree two the two blocks of size three each contribute $\frac18$, and the block of size two contributes zero. Thus the exact minimum degree for rounding is two in model (b) of Theorem~\ref{thm:transfer} and four in model (a), provided its hypotheses hold through these degrees.

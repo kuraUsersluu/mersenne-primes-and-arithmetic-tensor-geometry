@@ -1,0 +1,57 @@
+\section{A single greatest common divisor over unrestricted indices}\label{sec:interval}
+For $d\geq3$ put
+\[
+    v_d=\frac{s_{d-2}}2,\qquad v_3=7,\qquad v_{d+1}=2v_d^2-1.
+\]
+All $v_d$ are odd, and they are pairwise coprime by the proof of Proposition~\ref{prop:quotient}. This allows a direct formula for any finite set.
+
+\begin{theorem}\label{thm:sum}
+For every finite set $D$ of integers at least three,
+\[
+    G(D)=\gcd\left(\prod_{d\in D}v_d,\
+            \sum_{d\in D} M_d\prod_{c\in D\setminus\{d\}}v_c\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Modulo $v_d$ the only surviving term in the sum is $M_d\prod_{c\neq d}v_c$, whose second factor is a unit modulo $v_d$. Hence the common divisor with $v_d$ is $\gcd(M_d,v_d)$. Multiply over $d$ by pairwise coprimality and use Lemma~\ref{lem:batch} for each singleton. The empty set gives $\gcd(1,0)=1$.
+\end{proof}
+
+The two integers can be computed together. Start with pairs $(v_d,M_d)$ and combine two disjoint sets by the rule $(a,b),(c,e)\mapsto(ac,ae+bc)$, which is the product rule for formal derivatives. Equivalently the pair consists of the constant and linear coefficients of $\prod_{d\in D}(v_d+M_dT)$.
+
+For consecutive indices we can incorporate $M_d$ into the greatest common divisor as we go. We now use $[A,B)$, so the step from $d$ to $d+1$ should include the exponent $d$. Fix $3\leq A\leq B$, put $w_A=1$ and define
+\begin{equation}\label{eq:w}
+    w_{d+1}=v_d^2w_d+(v_d^2-1)M_d \qquad(A\leq d<B).
+\end{equation}
+We suppress $A$ in $w_d$ when the initial index is fixed.
+
+\begin{theorem}\label{thm:interval}
+For arbitrary integers $3\leq A\leq B$,
+\begin{equation}\label{eq:interval}
+    G([A,B)\cap\Z)=\gcd(w_B,v_B^2-1).
+\end{equation}
+If $G([A,B)\cap\Z)$ divides a known positive integer $m$, the same product equals
+\[
+    \gcd\big(m,\ w_B\bmod m,\ (v_B^2-1)\bmod m\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Each $w_d$ is odd and
+\[
+    v_{d+1}^2-1=4v_d^2(v_d^2-1),\qquad \gcd(v_d^2,v_d^2-1)=1.
+\]
+The two coprime factors give, respectively,
+\begin{equation}\label{eq:crt}
+    w_{d+1}\equiv-M_d\pmod{v_d^2},\qquad
+    w_{d+1}\equiv w_d\pmod{v_d^2-1}.
+\end{equation}
+As $w_{d+1}$ is odd, the factor $4$ contributes nothing. The two congruences give
+\[
+ \gcd(w_{d+1},v_{d+1}^2-1)
+ =\gcd(w_d,v_d^2-1)\gcd(M_d,v_d^2).
+\]
+By Lemma~\ref{lem:batch} for the singleton $\{d\}$, the last factor is one if $M_d$ is composite and $M_d$ if $M_d$ is prime. Initially $\gcd(w_A,v_A^2-1)=1$. This proves \eqref{eq:interval}. The expression using residues is simply the common divisor of $m$ with the right hand side of \eqref{eq:interval}.
+\end{proof}
+
+One choice of $m$ is the product of the $M_p$ over the prime indices $p\in[A,B)$ remaining after any certified composite values are deleted. All recurrences may then be taken modulo $m$, including $M_{d+1}=2M_d+1$. For $A=65\,537$ and $B=2^{32}$ the number of steps of \eqref{eq:w} is $4\,294\,901\,759$.

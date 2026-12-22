@@ -1,0 +1,57 @@
+\section{Products of columns}\label{sec:products}
+
+We treat $n\ge4$ and $r\ge5$. These ranges include a single field for $n\ge5$ and a proper factor for $n\ge4$. The set $J$ in \eqref{eq:spans} has at least four members. A \emph{list} in this section is one of the three normalized lists. Its finite columns may be rescaled independently by elements of $K^\times$.
+
+The next proposition gives the two forms of the calculation that we need. In the first form all inverses in a large part of a list lie on a projective line. In the second a single element $T$ accounts for the terms in products outside the span of their two factors.
+
+\begin{proposition}\label{prop:alternatives}
+For some list one of the following holds.
+\begin{enumerate}[\rm (i)]
+\item The list has a subset of finite columns $(u_i)_{i\in I}$ with $|I|\ge r-2$ and an index $a\in I$ such that
+\begin{equation}\label{eq:line}
+               u_a u_j\in K u_a+K u_j\qquad(j\in I,\ j\ne a).
+\end{equation}
+Either $I=J$ or the selected columns coincide with the corresponding columns of a second list after rescaling.
+\item The list consists of $1$, finite columns $(u_i)_{i\in I}$ and at most one further column. For some $T\in A$ and $A_{ij}\in K$,
+\begin{equation}\label{eq:remainder}
+                u_i u_j=A_{ij}u_i+A_{ji}u_j+T
+                            \qquad(i,j\in I,\ i\ne j).
+\end{equation}
+If a further column occurs, it is a nonzero scalar multiple of $T$.
+\end{enumerate}
+\end{proposition}
+
+We prove this in Sections~\ref{sec:coincident} and \ref{sec:distinct}. The first alternative already settles both conditions we seek on the chosen field. From now on, when discussing this field we write $\pi\colon A\to L$ for its projection.
+
+\begin{lemma}\label{lem:line}
+Under Proposition~\ref{prop:alternatives}\textup{(i)}, $L/K$ is simple. If $K=\F_q$, then $n\le q+2$.
+\end{lemma}
+
+\begin{proof}
+Write $u_a u_j=b_j u_a+c_j u_j$. Neither coefficient vanishes because the columns are units and $1,u_a,u_j$ are independent. Dividing by $u_a u_j$ gives
+\[
+                    1=b_j u_j^{-1}+c_j u_a^{-1}.
+\]
+The vectors $1,u_i^{-1}$ for $i\in I$ are pairwise nonproportional in $K1+K u_a^{-1}$. Proportional units would have proportional inverses. In the finite case we therefore have $r-1\le |I|+1\le q+1$, whence $n\le q+2$.
+
+The projected $u_i$ all belong to $K(\pi(u_a))$. If $I=J$, apply Lemma~\ref{lem:generate}. Otherwise the selected columns occur in two lists. In $A$ the vectors
+\[
+                      1,\qquad u_i,\qquad u_i^2
+                               \quad(i\in I)
+\]
+are independent. Indeed the representatives of the third list at $\infty$ and on $I$ annihilate the $u_i$ and distinguish $1$ and the squares by \eqref{eq:normalized}. The $u_i$ themselves are independent. Their displayed span has dimension at least $2r-3$. Its projection has dimension at least
+\[
+                      2r-3-\dim_K\ker\pi=2n-3>n .
+\]
+As this projected span lies in $K(\pi(u_a))$, it proves generation.
+\end{proof}
+
+A simple observation will be used twice. Suppose $(v_i)$ are independent and $T$ lies outside their span. If $b_k-b_i\in K v_i+K v_k+K T$ for all distinct $i,k$ in a set of at least three indices, then
+\begin{equation}\label{eq:differences}
+                        b_i=R+\alpha_i v_i+\beta_i T
+\end{equation}
+for some common $R$ and scalars $\alpha_i,\beta_i$. Indeed in
+\[
+             b_k-b_i=(b_k-b_j)+(b_j-b_i)
+\]
+comparison of the $v_k$ coefficient shows that this coefficient depends only on $k$. Subtract those multiples of the $v_k$. The resulting elements have pairwise differences in $K T$, as required. With $K T$ omitted from the hypothesis the same calculation gives $b_i=R+\alpha_i v_i$.

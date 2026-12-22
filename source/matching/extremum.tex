@@ -1,0 +1,300 @@
+\section{The one-dimensional extremum}\label{sec:extremum}
+
+The same test function will solve two problems. For the measures $P,Q$ of \eqref{eq:primal} it gives a lower bound on the cost $\mathcal C(P,Q)$ and identifies the equality case. For the random path of Section~\ref{sec:correction} it gives the bound \eqref{eq:scalar}. The second problem allows arbitrary decreasing paths, so verifying the bound on point masses alone would leave a gap.
+
+\begin{theorem}\label{thm:scalar}
+The assertion \eqref{eq:scalar} holds. The supremum $\cJ_*$ in \eqref{eq:primal} is attained by two measures supported in $[0,1]$, each with an atom at zero. Probability measures of finite support satisfying the same probability and domination conditions approximate this value arbitrarily closely. Moreover
+\[
+ 1.92079994<2\exp(\frac{-\cJ_*}{A})<1.92080001 .
+\]
+\end{theorem}
+
+\subsection{A test for the cost}
+For $l,z,\bar l$ as in \eqref{eq:tests} put
+\begin{equation}\label{eq:F}
+ r(x)=q\exp(\bar l(x)),\qquad
+ F_z(x)=\int_0^x z(y)\dd y-x(qL+r(x)),\qquad F_z(0)=0 .
+\end{equation}
+The new density $r(x)$ is a candidate for $\frac{\mathrm dQ}{\mathrm dP}$ on the positive half-line. For the second test in \eqref{eq:tests}, a point mass satisfies $D_z(\delta_x)=F_z(x)-Kx$.
+
+\begin{lemma}\label{lem:cost}
+For every admissible $P,Q$,
+\[
+ \mathcal C(P,Q)\geq\int F_z(x)\dd P(x)-B_z .
+\]
+Equality holds if $Q([0,y))=z(y)P([0,y))$ for almost every $y>0$ and $\dd Q=r\,\dd P$ on $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+For finite cost the restriction of $Q$ to $(0,\infty)$ is absolutely continuous with respect to $P$, since a singular part of positive mass on some $[y,\infty)$ would give infinite divergence at every smaller threshold. Write $h=\frac{\mathrm dQ}{\mathrm dP}$ there. At the collapsed atom apply $\phi(t)\geq t l(y)+1-z(y)$ to the density, and expand the remaining divergence. This gives
+\[
+ \begin{aligned}
+ &\KL(Q^{[y]}\Vert P^{[y]})+L(\overline Q(y)-q\overline P(y))\\
+ &\quad\geq 1-z(y)+l(y)\\
+ &\qquad+\int_{[y,\infty)}
+   [\phi(h(x))+L(h(x)-q)-h(x)l(y)+z(y)-1]\dd P(x).
+ \end{aligned}
+\]
+The negative part is integrable, since $l$ is bounded with bounded support and $h\geq q$. Integrate in $y$ first at each $x>0$. The derivative of the integrated bracket with respect to $h(x)$ is $x(\log h(x)+L-\bar l(x))$. Its minimum is attained at $h(x)=r(x)$ and equals $F_z(x)$. This proves the bound and the equality assertion. In particular $z=1$ gives $\mathcal C(P,Q)\geq K\int x\dd P(x)$.
+\end{proof}
+
+To separate the logarithm from the measures we use
+\begin{equation}\label{eq:k}
+ -A\log X=\max_{k>0}\{A(1+\log(\frac{k}{A}))-kX\},\qquad k=\frac{A}{X}
+ \quad\text{at equality}.
+\end{equation}
+A function $z$ satisfying
+\begin{equation}\label{eq:point}
+ F_z(x)\geq k(1-\ee^{-x})\qquad(x\geq0)
+\end{equation}
+therefore gives, for fixed $k$,
+\begin{equation}\label{eq:exact-U}
+ A(1+\log(\frac{k}{A}))-kX_P-\mathcal C(P,Q)
+ \leq\mathcal U(k):=A(1+\log(\frac{k}{A}))-k+B_z .
+\end{equation}
+We shall first locate the relevant interval of $k$, then choose $z$ so that both \eqref{eq:point} and Lemma~\ref{lem:cost} hold with equality on the desired support.
+
+\subsection{Reduction to two points}
+Both expressions for $l_y^*$ in \eqref{eq:tests} are affine in $\mu$. Thus $D_z(\mu)$ is concave for either test. A lower bound depending only on the mean $W$ follows if it holds for all laws with at most two atoms. Indeed, retain the mass at $W$ and put
+\[
+ D=\int_{a<W}(W-a)\dd\mu(a)=\int_{b>W}(b-W)\dd\mu(b).
+\]
+If $D>0$, mix the laws of mean $W$ on $\{a,b\}$ with weights $\frac{b-a}{D}\dd\mu(a)\dd\mu(b)$ on $a<W<b$. Integrating the two masses recovers the restrictions of $\mu$ to the two sides of $W$. Concavity applies before integration in $y$. Outside the support interval of $l$ the integrand in \eqref{eq:dual} is bounded in absolute value by a constant times $u_y$, which has finite integral $W$.
+
+For a two-point law $(1-p)\delta_a+p\delta_b$, $0\leq a<b$, put $d=b-a$. The tail is $p$ on $(a,b)$ and the mean is $a+pd$. We shall use the convexity remainder
+\[
+ \Delta(p,x)=1-p+p\ee^{-x}-\ee^{-px}\qquad(0\leq p\leq1,\ x\geq0).
+\]
+
+\subsection{Excluding the outer ranges of the parameter}
+For \eqref{eq:scalar} with $X\geq1$, take $z=1$. Then $D_1^0\geq0$ and $\E v\geq-\log X$, so the left side is at most $(K-A)\log X\leq0$. For $X<1$ we have $k=\frac{A}{X}>A$. In the optimization for $P,Q$ we can always restrict to $k\geq A$ since $X_P\leq1$.
+
+Use the first test in \eqref{eq:tests}, with
+\[
+ \rho=L-1+q,\qquad h(y)=\min\{(k\ee^{-y}-K)_+,\rho\},\qquad
+ z(y)=1+\frac{h(y)}{1-q}.
+\]
+Here $K+\rho=2A$. Substitution gives
+\[
+ D_z^0(\mu)=\int_0^\infty[h(y)u_y+z(y)\Delta(u_y,L)]\dd y .
+\]
+
+\begin{lemma}\label{lem:outer}
+For every path, $D_z^0(\mu)\geq\int_0^W h(y)\dd y$.
+\end{lemma}
+\begin{proof}
+We first prove that for $0\leq p\leq1$, $0\leq H'\leq\rho$,
+\begin{equation}\label{eq:outer-chord}
+ \left(1+\frac{H'}{1-q}\right)\Delta(p,L)
+ \geq(1-p)\min(p\rho,H').
+\end{equation}
+Both sides are piecewise affine in $H'$. The assertion holds at zero, and beyond $p\rho$ the left side increases while the right side is constant. At $p\rho$ the inequality reduces to
+\[
+ (1+\frac{\rho p}{1-q})(1-\ee^{-Lp})\geq Lp .
+\]
+This is the chord bound for $\frac{x}{1-\ee^{-x}}$ on $[0,L]$, extended by one at zero. Its second derivative has the sign of $(x-2)\ee^x+x+2$, a function vanishing at zero with its first derivative and having second derivative $x\ee^x\geq0$.
+
+By the preceding reduction take two atoms. With $\bar h$ the average of $h$ on $(a,b)$, the amount missing from the linear term is at most
+\[
+ \int_a^W h(y)\dd y-p\int_a^b h(y)\dd y
+ \leq(1-p)d\min(p\rho,\bar h).
+\]
+The two bounds follow by using $h\leq\rho$ on $(a,W)$ or by extending that integral to $(a,b)$. By \eqref{eq:outer-chord} this is at most $d(1+\frac{\bar h}{1-q})\Delta(p,L)$, which is precisely the other term on $(a,b)$.
+\end{proof}
+
+For $0\leq v\leq W$, integrate $k\ee^{-y}-K$ from zero to $v$. For $v<0$ the resulting expression is nonpositive. Hence
+\[
+ k(1-\ee^{-v})-Kv-D_z^0(\mu)
+ \leq\int_0^\infty(k\ee^{-y}-2A)_+\dd y .
+\]
+Put
+\[
+ Z(t)=1+\frac{\min((t-K)_+,\rho)}{1-q},\qquad
+ \psi(t)=Z(t)-1-\log Z(t)+(t-2A)_+ .
+\]
+Add $B_z$ and change variables to $t=k\ee^{-y}$. Taking expectations and using \eqref{eq:k}, the left side of \eqref{eq:scalar} is bounded above by
+\begin{equation}\label{eq:outer}
+ U(k)=A(1+\log(\frac{k}{A}))-k+\int_0^k\frac{\psi(t)}t\dd t .
+\end{equation}
+The left side of \eqref{eq:exact-U} also satisfies this bound for every $k\geq A$. Indeed, in the proof of Lemma~\ref{lem:cost}, minimize the bracket in the density at each $y$ separately. The minimizing density is $qz(y)$, with minimum $(1-q)z(y)-qL=K+h(y)$. Consequently
+\[
+ \mathcal C(P,Q)\geq
+ \int\left(Kx+\int_0^x h(y)\dd y\right)\dd P(x)-B_z .
+\]
+The same integral estimate applies with $v=W=x$.
+
+The derivative of $U$ with respect to $\log k$ is $A-k+\psi(k)$. For $K<t<2A$ we have $Z(t)\leq \frac{L}{1-q}<\frac{1}{q}$ and $\psi'(t)=\frac{1-\frac{1}{Z(t)}}{1-q}\leq1$. On the other intervals also $\psi'\leq1$. Thus this derivative is nonincreasing. The rational bounds justified in Section~\ref{sub:numeric} are
+\[
+ \begin{array}{c|cc}
+ k&\text{upper bound on }U(k)& A-k+\psi(k)\\ \hline
+ 1.8&0.059041&>0.100\\
+ 2.25&0.059948&<-0.093 .
+ \end{array}
+\]
+A feasible pair with $\cJ>0.060574$ is given by $Q=qP+(1-q)\delta_0$ and $\overline P=0.5,0.3,0.15$ on successive intervals of lengths $0.3,0.3,0.2$, then zero. Hence \eqref{eq:scalar} holds in the outer ranges and the maximum for \eqref{eq:primal} can be sought in
+\begin{equation}\label{eq:range}
+ 1.8\leq k\leq2.25 .
+\end{equation}
+
+\subsection{A test attaining the bound}
+Fix $k$ in \eqref{eq:range} and use the second choice of \eqref{eq:tests}. To obtain equality in \eqref{eq:point} throughout an interval, differentiate \eqref{eq:F}. With $M(x)=\bar l(x)-l(x)$, we have $r'=\frac{-rM}{x}$ and
+\[
+ F_z'=z-r-qL+rM .
+\]
+We impose $F_z'=k\ee^{-x}$ until $z$ reaches one.
+
+\begin{lemma}\label{lem:z}
+There is a unique continuous $l:[0,\infty)\to[0,0.91]$ satisfying
+\begin{equation}\label{eq:implicit}
+ z-r-qL+r\log\frac r{qz}\geq k\ee^{-x},
+ \qquad z>1\ \Longrightarrow\ \text{equality},
+ \qquad z=\ee^l,\quad r=q\ee^{\bar l}.
+\end{equation}
+The function decreases strictly to zero on $[0,b]$, where $0<b\leq\log(\frac{k}{K})<0.983$, and vanishes thereafter. It is Lipschitz and satisfies
+\begin{equation}\label{eq:z-bounds}
+ \begin{gathered}
+ -1\leq l'\leq0\ \text{a.e.},\qquad z(0)=\frac{k+qL}{1-q}<2.461,\\
+ q\leq r(x)\leq qz(0)<0.09,\qquad
+ \int_0^\infty l(x)\dd x<0.45 .
+ \end{gathered}
+\end{equation}
+The function $F_z$ satisfies \eqref{eq:point} with equality on $[0,b]$, and $F_z(x)-Kx$ is nondecreasing.
+\end{lemma}
+
+\begin{proof}
+Extend averages continuously at zero. For $0\leq t,m\leq0.91$ write
+\[
+ \mathcal B(t,m)=\ee^t-q\ee^m-qL+q\ee^m(m-t).
+\]
+Then $\partial_t\mathcal B=\ee^t-q\ee^m\geq0.909$ and $|\partial_m\mathcal B|=q\ee^m|m-t|\leq0.091\cdot0.91$. Given a continuous input, let $m$ be its average up to $x$. Output zero if $\mathcal B(0,m)\geq k\ee^{-x}$ and otherwise output the positive root of $\mathcal B(t,m)=k\ee^{-x}$. The minimum in $m$ occurs at $m=t$, so $\mathcal B(t,m)\geq(1-q)\ee^t-qL$. Thus the output is at most $\log(\frac{k+qL}{1-q})<0.91$ and vanishes for $x\geq\log(\frac{k}{K})$. The map is a contraction in the uniform norm with constant at most $\frac{0.091\cdot0.91}{0.909}<0.1$. Inputs with Lipschitz constant three have averages with Lipschitz constant at most $\frac{3}{2}$, and their outputs have Lipschitz constant at most $\frac{2.25}{0.909}+0.1\cdot1.5<3$. Iteration from zero gives a unique fixed point with this bound.
+
+Where $x>0$ and $l(x)>0$ differentiation gives
+\begin{equation}\label{eq:ode}
+ r'=\frac{-rM}{x},\qquad l'=\frac{-k\ee^{-x}+\frac{rM^2}{x}}{z-r}.
+\end{equation}
+Here $|M|\leq1.5x$, $x<1$, $r<0.091$ and $k\ee^{-x}\geq K>0.84$, so $l'<0$. At zero $\bar l=l$, giving the asserted initial value. The region of positivity is therefore $[0,b)$. There $M\geq0$ and $rM<qL$, hence $k\ee^{-x}\leq z-r$ and $-l'\leq1$. On $[0,\log(\frac{k}{K})]$ the function $l(x)$ is bounded above by the convex function $\log(\frac{k\ee^{-x}+qL}{1-q})$. Integrating its endpoint chord gives
+\[
+ \int_0^\infty l(x)\dd x\leq
+ \frac12\log\frac{k+qL}{1-q}\log\frac kK<0.45 .
+\]
+Finally $F_z'=\mathcal B(l,\bar l)\geq k\ee^{-x}$ with equality up to $b$, and $F_z'\geq(1-q)z-qL\geq K$ everywhere.
+\end{proof}
+
+For $0<x<b$ set
+\begin{equation}\label{eq:cdf}
+ \Pi(x)=\exp\left(\int_x^b\frac{z'(y)}{z(y)-r(y)}\dd y\right),
+ \qquad \Sigma(x)=z(x)\Pi(x).
+\end{equation}
+Extend both functions by one for $x\geq b$ and by their right limits at zero. Direct differentiation gives $\Pi'=\frac{-z'\Pi}{z-r}>0$ and $\Sigma'=r\Pi'$. They are distribution functions of laws $P_k,Q_k$ with atoms $\Pi(0),\Sigma(0)$ at zero. We have $Q_k\geq qP_k$ and both equality conditions of Lemma~\ref{lem:cost} hold. By Lemma~\ref{lem:z}, \eqref{eq:point} is also an equality on their support. Thus $\mathcal U(k)$ in \eqref{eq:exact-U} is the exact optimum at fixed $k$. We shall use
+\begin{equation}\label{eq:X}
+ X(k)=X_{P_k}=\int_0^\infty\ee^{-x}\Pi(x)\dd x,
+\end{equation}
+where the final expression follows by interchanging nonnegative integrals.
+
+\subsection{The unique scalar optimum}
+
+\begin{proposition}\label{prop:k}
+There is a unique $k_*$ in \eqref{eq:range} with $k_*X(k_*)=A$. The measures $P_{k_*},Q_{k_*}$ attain $\cJ_*$ and
+\begin{equation}\label{eq:optimal}
+ \cJ_*=\mathcal U(k_*),\qquad
+ 0\leq\cJ_*-\mathcal U(k)\leq\frac{(A-kX(k))^2}{0.8}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $k_2>k_1$ let $h=\log(\frac{k_2}{k_1})$ and denote their fixed points by $l_2,l_1$. First, $0\leq l_2-l_1\leq h$. To see this, assume the two inputs in the fixed point iteration satisfy these bounds. Interpolate linearly in $\log k$ and the input average $m$, using a parameter $\theta\in[0,1]$. With $0\leq\Delta m=m_2-m_1\leq h$, the output $t$ is absolutely continuous in $\theta$. Where positive it satisfies
+\[
+ \frac{\partial t}{\partial\theta}
+ =\frac{k\ee^{-x}h-q\ee^m(m-t)\Delta m}{\ee^t-q\ee^m}
+ =h-\frac{qLh-q\ee^m(m-t)(h-\Delta m)}{\ee^t-q\ee^m}.
+\]
+The first expression is nonnegative and the second is at most $h$, since $k\ee^{-x}\geq K>0.84$ and $q\ee^m|m-t|\leq0.091\cdot0.91<qL$. Where clipped at zero the derivative vanishes almost everywhere. Iterate from two zero inputs.
+
+Now interpolate the fixed points themselves. Write $f=l_2-l_1$, $l_\theta=l_1+\theta f$, $M_\theta=\bar l_\theta-l_\theta$ and $D(M)=\frac{1}{1-q\ee^M}$. For $0\leq x\leq1$ put
+\[
+ \log\Pi_\theta(x)=\int_x^1 l_\theta'(y)D(M_\theta(y))\dd y .
+\]
+At the two ends this gives \eqref{eq:cdf}. Differentiating in $\theta$ and integrating the term in $f'$ by parts, with $M_\theta'=\frac{-M_\theta}{y}-l_\theta'$, yields
+\[
+ \begin{aligned}
+ \partial_\theta\log\Pi_\theta(x)
+ ={}&-f(x)D(M_\theta(x))\\
+ &+\int_x^1 D'(M_\theta(y))
+       \left[f(y)\frac{M_\theta(y)}y+l_\theta'(y)\bar f(y)\right]\dd y .
+ \end{aligned}
+\]
+The integrands are bounded since $0\leq M_\theta(y)\leq \frac{y}{2}$ and $-1\leq l_\theta'\leq0$. Also $q\ee^{M_\theta}\leq0.09$, so the derivative is bounded below by
+\[
+ -\left(\frac1{0.91}+\frac{0.09}{0.91^2}\right)h>-1.21h.
+\]
+The same formula gives continuity of $X(k)$. Integrate the lower bound in $\theta$. Since $\Pi_\theta=1$ on $[1,\infty)$ and $\Pi_0\leq1$ on $[0,1]$, \eqref{eq:X} gives
+\begin{equation}\label{eq:slope}
+ \begin{aligned}
+ k_2X(k_2)-k_1X(k_1)
+ &\geq k_1\big[(\ee^h-1)\ee^{-1}
+          +(\ee^{-0.21h}-1)(1-\ee^{-1})\big]\\
+ &\geq1.8h\big[\ee^{-1}-0.21(1-\ee^{-1})\big]>0.4h .
+ \end{aligned}
+\end{equation}
+
+Substitute the optimizer at $k_1$ into the objective at $k_2$ and conversely. This gives
+\[
+ Ah-(k_2-k_1)X(k_1)\leq\mathcal U(k_2)-\mathcal U(k_1)
+ \leq Ah-(k_2-k_1)X(k_2).
+\]
+The derivative in $\log k$ is therefore $A-kX(k)$. The endpoint values are below the feasible value already exhibited, so the maximum lies in the interior. By \eqref{eq:slope} the derivative has exactly one zero. At that point \eqref{eq:k} also holds with equality. Integrating the derivative bound gives
+\[
+ \mathcal U(k\ee^t)\leq\mathcal U(k)+(A-kX(k))t-0.2t^2
+\]
+whenever $k\ee^t$ is in \eqref{eq:range}. Maximizing the quadratic proves \eqref{eq:optimal}.
+\end{proof}
+
+For finite approximations push both maximizing laws forward by $x\mapsto\delta\lfloor \frac{x}{\delta}\rfloor$. The order $Q\geq qP$ is preserved. For each $y>0$ the rounded observation at threshold $y$ is a function of the original observation at that threshold, so relative entropy decreases by the log-sum inequality. The tail of the positive measure $Q-qP$ also decreases, while $X_P$ converges to its original value. This proves the approximation assertion in Theorem~\ref{thm:scalar}.
+
+\subsection{The same test on every decreasing path}
+We still have to show that for $k$ in \eqref{eq:range} the second test of Lemma~\ref{lem:z} satisfies
+\begin{equation}\label{eq:all-paths}
+ D_z(\mu)\geq k(1-\ee^{-v})-Kv\qquad(v\leq W).
+\end{equation}
+Let $F(x)=\max_{v\leq x}[k(1-\ee^{-v})-Kv]$. Until $x=\log(\frac{k}{K})$ the maximizer is $x$ and afterwards $F$ is constant. Since $D_z(\delta_x)=F_z(x)-Kx$ is nondecreasing and satisfies \eqref{eq:point} after adding $Kx$, we have $D_z(\delta_x)\geq F(x)$.
+
+By the two-point reduction it suffices to take $\mu=(1-p)\delta_a+p\delta_b$ with $0<p<1$ and $d=b-a>0$. Convexity of $F(x)+k\ee^{-x}$ gives
+\[
+ F(a+pd)-(1-p)F(a)-pF(b)\leq k\ee^{-a}\Delta(p,d).
+\]
+The concavity gain in $D_z$ is nonnegative at every $y$. On $(a,b)$ the exponential terms of the single atoms in \eqref{eq:dual} are $z(y)$ and $q\ee^{\bar l(b)}=r(b)$. Thus
+\[
+ D_z(\mu)-(1-p)D_z(\delta_a)-pD_z(\delta_b)
+ \geq\int_a^b z(y)\Delta(p,h_y)\dd y,\qquad
+ h_y=\log\frac{z(y)}{r(b)}.
+\]
+Here $b$ denotes the larger atom and may exceed the support endpoint of $l$. Since $z\geq1$, it suffices to show $d\,\Delta(p,h_y)\geq k\Delta(p,d)$.
+
+For $x>0$ we have $\Delta(p,x)=p\int_0^x(\ee^{-pu}-\ee^{-u})\dd u$. For $0<p_1<p_2<1$ the ratio
+\[
+ \frac{\ee^{-p_2u}-\ee^{-u}}{\ee^{-p_1u}-\ee^{-u}}
+ =\frac{\ee^{(1-p_2)u}-1}{\ee^{(1-p_1)u}-1}
+\]
+decreases in $u$, by taking the logarithmic derivative and using monotonicity of $\frac{x}{1-\ee^{-x}}$. Comparing weighted averages over nested intervals shows that $\frac{\Delta(p,h)}{\Delta(p,d)}$ decreases in $p$ for $h\geq d$ and increases in $p$ for $h\leq d$. The limits at one and zero give
+\[
+ \frac{\Delta(p,h)}{\Delta(p,d)}
+ \geq
+ \begin{cases}
+ \dfrac{1-(1+h)\ee^{-h}}{1-(1+d)\ee^{-d}}, & h\geq d,\\[5pt]
+ \dfrac{h-1+\ee^{-h}}{d-1+\ee^{-d}}, & h\leq d.
+ \end{cases}
+\]
+
+If $d\leq2.4$, then $h_y\geq-\log0.09>2.4$ by \eqref{eq:z-bounds}. The first numerator exceeds $1-3.4\ee^{-2.4}>0.69$, while
+\[
+ \frac{1-(1+d)\ee^{-d}}d<0.30\qquad(d>0).
+\]
+Indeed the positive maximizer $d_*$ solves $\ee^{d_*}=1+d_*+d_*^2$. The difference of the two sides and its derivative vanish at zero, and its second derivative changes sign once. The positive root is unique and exceeds $1.78$ by substitution. The maximum $\frac{d_*}{1+d_*+d_*^2}$ is consequently less than $0.30$. Now $0.69>2.25\cdot0.30$ proves the claim.
+
+If $d>2.4$ and $h_y\geq d$, monotonicity in $x$ of $\Delta(p,x)$ suffices. In the remaining case \eqref{eq:z-bounds} gives $h_y=L+l(y)-\bar l(b)\geq L-\frac{0.45}{d}$. Thus
+\[
+ d(h_y-1+\ee^{-h_y})\geq d(L-1)-0.45>k(d-1+\ee^{-d}),
+\]
+since $L-1>2.25$ and $k(1-\ee^{-d})>1.8(1-\ee^{-2.4})>0.45$. The second ratio bound finishes the proof of \eqref{eq:all-paths}.
+
+Take $k=\frac{A}{X}$ in \eqref{eq:all-paths} and use \eqref{eq:k}. The left side of \eqref{eq:scalar} is at most $\mathcal U(k)\leq\cJ_*$. The outer ranges were settled by \eqref{eq:outer} and the case $X\geq1$. For $X$ bounded below, $k$ is bounded above. In the first test $l$ vanishes beyond $(\log(\frac{k}{K}))_+$ and in the second we have \eqref{eq:z-bounds}. This proves the asserted uniformity and completes the proof of Theorem~\ref{thm:lower}.
+
+\input{certificate}

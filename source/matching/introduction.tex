@@ -1,0 +1,92 @@
+\section{Splitting a valuation}\label{sec:intro}
+
+Let $M>1$ be an integer. Its distinct prime divisors $\ell$ give a partition of one,
+\[
+ x_\ell=\frac{v_\ell(M)\log\ell}{\log M},\qquad
+ \sum_{\ell\mid M}x_\ell=1.
+\]
+A linear function of $x_\ell$ has the same sum over every partition. A concave function $f$ with $f(0)=0$ can distinguish between one prime divisor and several. In fact, given $0<\delta\leq\frac13$, it suffices to have
+\begin{equation}\label{eq:test}
+ f(x)=\alpha x\quad(0\leq x\leq 1-\delta),\qquad f(1)=\alpha-1.
+\end{equation}
+Whenever every share is at least $\delta$, the sum of the losses $f(x_\ell)$ is then $\alpha$ for a split and $\alpha-1$ for a single share. We study the minimum support of a tensor whose local losses have this property.
+
+\subsection{Records on a segment}
+Let $\cE$ be a finite nonempty set of records. At $s\in[0,1]$ place a basis indexed by $\cE$. At each of finitely many other points $x_i\in[0,1]$ place a basis indexed by the values of a function $g_i$ on $\cE$. With nonzero coefficients $c_e$ this gives the tensor
+\begin{equation}\label{eq:tensor}
+ T=\sum_{e\in\cE} c_e\,\mathbf e^{(s)}_e\bigotimes_i\mathbf e^{(x_i)}_{g_i(e)},
+ \qquad N=|\cE|.
+\end{equation}
+Thus $N$ is the number of nonzero entries. We call $s$ the centre. We combine labels at the same point into tuples and insert a constant label at either endpoint if necessary.
+
+On each side of the centre order the points from the outside in. Write
+\[
+ d_1>d_2>\cdots>d_m>d_{m+1}=0,\qquad
+ d_i=|x_i-s|,\quad w_i=d_i-d_{i+1}.
+\]
+The first distance on a nonempty side is its length, $s$ or $1-s$. A side of length zero contributes no terms. A sum over $i$ includes both sides unless restricted to one. In particular $\sum_i w_i=1$.
+
+For a law $\pi$ on $\cE$, let $\pi_i$ be the law of the prefix $v_i(e)=(g_1(e),\ldots,g_i(e))$ on its own side. Put
+\begin{equation}\label{eq:entropy}
+ \Ent(\pi)=-\sum_e\pi_e\log\pi_e,\qquad
+ S(\pi)=\sum_i w_i\Ent(\pi_i),\qquad H=\max_\pi S(\pi).
+\end{equation}
+We use natural logarithms and $0\log 0=0$. Cutting the segment at a uniformly chosen point leaves the centre on one side. The expected joint entropy of all labels on the other side is $S(\pi)$. The same law $\pi$ is used at every cut.
+
+For rational coefficients $c_e\ne0$, a prime $\ell$ and a scale $\lambda>0$ put
+\begin{equation}\label{eq:finite}
+ P_{\ell,\lambda}(T)=\max_\pi
+ \left(S(\pi)-\lambda\log\ell\sum_e\pi_e v_\ell(c_e)\right).
+\end{equation}
+We first work entirely with these entropy formulas. Section~\ref{sec:records} derives them from the local rules of arithmetic tensor geometry in \cite{sim,adelic}, including a formula at infinity.
+
+\subsection{Uniformity in the shares}
+Consider a finite index set $\cP$ of size $n\geq1$ and positive numbers $L_p$ for $p\in\cP$. A test uses nonnegative integers $b_{pe}$ and a single $\lambda>0$. Its losses are
+\begin{equation}\label{eq:loss}
+ f_p(x)=H-\max_\pi\left(S(\pi)-x\lambda L_p\sum_e b_{pe}\pi_e\right).
+\end{equation}
+For pairwise coprime integers $M_p>1$, take $L_p=\log M_p$ and $c_e=\prod_p M_p^{b_{pe}}$. At $\ell\mid M_p$ the loss $H-P_{\ell,\lambda}(T)$ equals $f_p(x_{p,\ell})$, where $x_{p,\ell}=\frac{v_\ell(M_p)\log\ell}{L_p}$.
+
+Fix $0<\delta_p\leq\frac13$. A partition of one into positive real shares is admissible for $p$ if every share is at least $\delta_p$. We require
+\begin{equation}\label{eq:all}
+ \sum_{i=1}^k f_p(x_i)=f_p(1)+1
+ \qquad(k\geq 2,\ \text{every admissible partition for }p).
+\end{equation}
+This condition is equivalent to \eqref{eq:test} by Lemma~\ref{lem:linearity}. Set
+\[
+ a_p=1-\delta_p,\qquad R_p=\frac{a_p}{\delta_p},
+ \qquad R=\max_{p\in\cP} R_p,\qquad L=2\arcosh(\ee).
+\]
+Let $N_{\min}$ be the least number of records satisfying \eqref{eq:all}, allowing arbitrary finite label sets, positions on the segment, exponents $b_{pe}$ and common scale.
+
+\begin{theorem}\label{thm:main}
+Along any sequence of these data with $R\to\infty$ and $n=o(\ee^{LR})$,
+\begin{equation}\label{eq:main}
+ N_{\min}=(\mathfrak c+o(1))\ee^{LR},\qquad
+ 1.92079994<\mathfrak c<1.92080001.
+\end{equation}
+The constant is given by \eqref{eq:constant}. The asymptotic lower bound holds for any number of indices, even with arbitrary nonnegative real prices in place of $\lambda L_pb_{pe}$. For a single index and positions restricted to $0,s,1$, the minimum lies between $2\ee^{LR}+1$ and $2\lceil\ee^{LR}\rceil+1$.
+
+With integer exponents, $N_{\min}\leq 2\ee^{LR}+12n$ for all $n$. For each $n$, outside a Lebesgue null set of vectors $(L_p)_{p\in\cP}\in(0,\infty)^n$,
+\begin{equation}\label{eq:dimension}
+ n\leq 2N_{\min}-3
+\end{equation}
+simultaneously for all choices of the $\delta_p$.
+\end{theorem}
+
+The gain from the additional positions is about $3.96\%$ in support size. The exponent $LR$ is forced by concentration of the information on opposite sides of the centre. The constant measures the additional information that can be placed within distance $O(\frac{1}{R})$ of the centre. We give the three-point calculation in Section~\ref{sec:split}, derive the limiting optimization in Sections~\ref{sec:stability} and~\ref{sec:correction}, solve it in Section~\ref{sec:extremum}, and realize it by integer exponents in Section~\ref{sec:construction}. To accommodate all $n$ tests we subdivide just one of the bridges in the construction of Section~\ref{sec:construction}. The proof of \eqref{eq:dimension} counts the distances that can affect a loss.
+
+\subsection{Mersenne numbers}
+For an odd prime $p$ put $M_p=2^p-1$. Every prime factor $\ell$ satisfies $\ord_\ell(2)=p$, so $2p\mid\ell-1$. Distinct prime exponents give coprime numbers. Also $M_p\equiv7\bmod8$ excludes even powers. If $M_p=y^k$ with $k>1$ odd, then $\frac{y^k+1}{y+1}$ is an odd divisor of $2^p$ greater than one. Hence $M_p$ has a single distinct prime factor exactly when it is prime.
+
+For an integer $j\geq0$ let $Y_j=2^{2^j}$, take $\cP$ to be the set of primes in $(Y_j,Y_j^2)$ and write $Z_j$ for the number of these $p$ for which $M_p$ is prime. Take
+\[
+ L_p=\log M_p,\qquad \delta_p=\frac{\log(2p+1)}{L_p}.
+\]
+Every actual partition is admissible. For large $j$ we have $\max_p\delta_p\leq\frac13$ and $n=o(\ee^{LR})$. Indeed the largest prime $p_*$ in the interval satisfies $n\leq p_*$ and gives $R\gg\frac{p_*}{\log p_*}$. The construction in Theorem~\ref{thm:main} gives positive integers $k_p$ and $z=\prod_pM_p^{k_p}$ with
+\begin{equation}\label{eq:identity}
+ \sum_{\ell\ {\rm prime}}\big(H-P_{\ell,\lambda}(T)\big)=\lambda\log z-Z_j .
+\end{equation}
+Indeed the slopes in \eqref{eq:test} are $\lambda L_pk_p$, and the loss vanishes outside the prime divisors of the $M_p$.
+
+Zhou's prediction is $Z_j=2^{j+1}-1$ \cite[p.~122]{Zhou}. Section~\ref{sec:comparison} computes the strongest bound on \eqref{eq:identity} obtained by optimizing the comparison with Newton cuts of \cite[Theorem~2.11]{sim} for tensors \eqref{eq:tensor}. Section~\ref{sec:scope} identifies the arithmetic information still needed. Those sections use the entropy formulas independently of the numerical evaluation of $\mathfrak c$.

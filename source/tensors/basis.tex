@@ -1,0 +1,92 @@
+\section{Simultaneous character bases}\label{sec:basis}
+
+Write $\widehat G$ for the group of complex characters of $G$, using additive notation. Thus $(u+v)(x)=u(x)v(x)$. Denote by $\mathcal X$ the union of the nonprincipal characters of the $G_q$, each extended to $G$ by projection. The cardinality of $\mathcal X$ is $R$. For a label $r$, the notation $\chi(r)$ means $\chi(([r]_q)_q)$. A character $\chi\in\mathcal X$ determines one coordinate, denoted by $q(\chi)$.
+
+\begin{theorem}\label{thm:basis}
+Under the hypotheses of Theorem~\ref{thm:recovery} one can choose its $2R$ pairs of labels so that $r_i s_j\ne r_hs_h$ unless $i=j=h$. For each of the two blocks of $R$ consecutive indices the matrices
+\begin{equation}\label{eq:bases}
+       (\chi(r_i))_{i,\chi},\qquad
+       (\chi(s_i))_{i,\chi},\qquad
+       (\overline{\chi(r_i s_i)})_{i,\chi},\qquad \chi\in\mathcal X,
+\end{equation}
+are all invertible.
+\end{theorem}
+
+\begin{proof}
+We first choose one block in the group $G$ itself. For large $X$ we have $m_q=\frac{q-1}{2p}>\frac12(p^a-\frac1p)\ge5$ uniformly in $q$. The character span is the space of functions
+\begin{equation}\label{eq:V}
+ f(x)=\sum_q f_q(x_q),\qquad \sum_{v\in G_q}f_q(v)=0 .
+\end{equation}
+Indeed, averaging over all coordinates but $q$ recovers $f_q$, and the nonprincipal characters at $q$ span its mean-zero functions. Each square matrix in \eqref{eq:bases} is invertible exactly when vanishing at its evaluation points forces every $f_q$ to vanish. Complex conjugation of all entries of a matrix preserves invertibility.
+
+Identify each $G_q$ with $\Z/m_q\Z$. Assign $m_q-1$ rows to coordinate $q$. In each of these rows the two elements $(r,s)$ are initially zero at all other coordinates. If $m=m_q$ is odd use $(i,i)$ for $1\le i<m$. The entries in each of $r,s,r+s$ run through all nonzero classes. For $m=2n$ use
+\[
+ r=i+1,\qquad
+ s=\begin{cases}
+        i-n,&0\le i<n,\\
+        i+1-n,&n\le i\le 2n-2 .
+    \end{cases}
+\]
+Both $r$ and $s$ run through all nonzero classes. After subtracting $1-n$ from $r+s$, the first range gives all even classes, the second gives all odd classes except $2n-1$. Thus $r+s$ omits $n$ and takes the value zero once.
+
+List the coordinates of even order as $q_1,\ldots,q_\ell$. In the row with zero sum in the $q_i$ block, $1\le i<\ell$, change the $q_{i+1}$ component of $s$ to $\frac{m_{q_{i+1}}}2$. The sum in this row now supplies the missing value in the next block. The last zero row stays unchanged.
+
+To check the three lists use the increments $g_q(v)=f_q(v)-f_q(0)$. If $f$ vanishes in the first list, $g_q(v)=-f(0)$ for $v\ne0$, hence $f_q(0)=(1-\frac1{m_q})f(0)$. Summing over $q$ gives $f(0)=0$. Indeed for one coordinate the coefficient sum is less than one, and for two or more it is greater than one since every $m_q\ge5$. In the second list work backwards through the even blocks. In an altered row, with $v$ the value of $s$ at $q_i$, the equation $0=f(0)+g_{q_i}(v)+g_{q_{i+1}}(\frac{m_{q_{i+1}}}2)$ gives
+\[
+        g_{q_i}(v)=-f(0)-g_{q_{i+1}}(\frac{m_{q_{i+1}}}2)\in\{0,-f(0)\}.
+\]
+All unaltered values of $s$ still give $g_q(v)=-f(0)$. Since $m_q f_q(0)=-\sum_vg_q(v)$, we find that $f_q(0)$ is either $(1-\frac1{m_q})f(0)$ or $(1-\frac2{m_q})f(0)$. For two or more coordinates the sum of the coefficients is now at least $2(1-\frac25)>1$. With one coordinate it is less than one. Thus $f(0)=0$ and every $f_q$ vanishes. The sum list with $\ell=0$ works as the first list. If $\ell>0$ the last zero row gives $f(0)=0$. Every nonzero point on a single coordinate is present except $\frac{m_{q_1}}2$ in the first even block. The other components of $f$ vanish by their zero means. Thus $f_{q_1}(0)=0$, and its zero mean gives the one remaining value.
+
+Repeat the block and replace the $4R$ group elements by integers one at a time. As a function of the element being replaced, the product of the six determinants has the form
+\[
+                 f=\sum_{\chi,\psi\in\mathcal X} b_{\chi,\psi}\chi\overline\psi .
+\]
+Indeed the variable occurs in just two rows in different matrices. The current value of the product is nonzero. Combine equal characters, then extend each character to the integers by zero at the primes at which it has a nonprincipal component. Each term involves at most two such primes. The additive Fourier expansion of this periodic function has the form
+\[
+ f(n)=\sum_\alpha a_\alpha \exp(2\pi \mathrm i n\alpha),
+ \qquad S=\sum_\alpha |a_\alpha|^2>0 ,
+\]
+where $\alpha$ runs over distinct fractions modulo one of reduced denominator at most $Q^2$. Positivity follows by lifting the current group element to a unit by the Chinese remainder theorem. Here the active primes of a character are those with a nonprincipal component. Each nonzero Fourier coefficient of this character has frequency of reduced denominator equal to the product of those primes. Indeed, the Chinese remainder theorem factors the additive transform into local transforms, and each nonprincipal local component has mean zero.
+
+For any integer $v$ prime to these denominators, a progression of length $H$ satisfies
+\begin{equation}\label{eq:progression}
+ \sum_{j=1}^H|f(u+vj)|^2
+       =HS+O(Q^4\log(2Q)S).
+\end{equation}
+In fact the $v\alpha$ are separated on the circle by at least $Q^{-4}$. For a fixed frequency the sum of the reciprocal distances to the others is $O(Q^4\log(2Q))$, by ordering the points on either side. Expand the square, bound the off-diagonal geometric sums by reciprocal distances and use $2|a_\alpha a_\beta|\le |a_\alpha|^2+|a_\beta|^2$.
+
+First sum over the odd integers up to $Q^5$. On the odd multiples of $q$ all characters with active prime $q$ vanish. The remaining energy is at most $S$ by the denominator property, and we can use \eqref{eq:progression} with $v=2q$. The elementary bounds in \paperref{candidates}{lem:sieve} give, with $L=\log X$,
+\[
+ |\mathcal C_X|\ll \frac Q{L^2},\qquad
+ \sum_q\frac1q\ll\frac1L,\qquad R\ll \frac{X^{1+2b}}{L^2} .
+\]
+Summing the progression bound over these primes shows that the loss from nonunits is at most
+\[
+    O\left(Q^5S\sum_q\frac1q+|\mathcal C_X|Q^4\log(2Q)S\right)
+    =O\left(\frac{Q^5S}L\right).
+\]
+
+The distinct multiplicative characters after combination are orthogonal on a full period of length $\Pi$. Each has squared norm at least $(1-\frac1{\min q})^2$ for uniform measure, by the chosen extension. By Parseval the mean square on this period is $S$. Thus the sum of the squared absolute values of the combined multiplicative coefficients is $O(S)$. There are at most $R^2$ such coefficients, so Cauchy's inequality gives $|f(n)|^2\ll R^2 S$ everywhere. Exclude all previously used labels. For every forbidden equality $r_i s_j=r_hs_h$, first cancel common variables. When its last remaining variable is being chosen, at most one value is excluded. There are $O(R^2)$ equalities involving the current variable. The extra loss is at most
+\[
+               O(R^4 S)=o(Q^5 S),\qquad 4+8b<5+5b .
+\]
+Thus the remaining sum of squares is positive. We can make each replacement without losing invertibility and complete the construction.
+\end{proof}
+
+Take the first two matrices in \eqref{eq:bases} from the first block and the third matrix from the second block. Write their columns as $v_\chi^{(i)}$, $i=1,2,3$. Character orthogonality gives
+\begin{equation}\label{eq:expansion}
+ B(c)=\sum_{\chi\in\mathcal X}
+       \frac{\overline{\chi(c)}}{m_{q(\chi)}}\,
+       v_\chi^{(1)}\otimes v_\chi^{(2)}\otimes v_\chi^{(3)} .
+\end{equation}
+All coefficients are nonzero. The three bases therefore identify $B(c)$ with $D_R$ over $\C$. In \eqref{eq:V} the functions $\one_{x_q=u}-\one_{x_q=0}$ for $u\ne0$ give a rational basis. Let $E_1$ be the first evaluation map in this rational basis and let $\tau_v f(x)=f(x+v)$. Translation preserves \eqref{eq:V} and is rational in the chosen basis. The map $E_1\tau_{c-c'}E_1^{-1}$ on the first factor multiplies $v_\chi^{(1)}$ by $\chi(c-c')$. Since $\overline{\chi(c)}\chi(c-c')=\overline{\chi(c')}$, it sends $B(c)$ to $B(c')$. This proves Theorem~\ref{thm:recovery}(i).
+
+\subsection{The family for arbitrary groups}\label{sec:family}
+In the rest of the paper we also use $B(c)$ for a finite product $G=\prod_q G_q$ of nontrivial finite abelian groups, with any partition of the coordinates into blocks $\mathcal C(p)$. Keep $m_q=|G_q|$, $R=\sum_q(m_q-1)$ and the definitions of $\mathcal X$, $A_p(c)$ and $H(c)$. For each variable choose $R$ evaluation points in $G$ at which evaluation is invertible on \eqref{eq:V}. Such choices exist since all point evaluations span its dual. With the three lists denoted by $x_i,y_j,z_h$, set
+\[
+ B(c)_{ijh}=U_c(x_i+y_j+z_h)
+   =\sum_q\left(\one_{x_i(q)+y_j(q)+z_h(q)=c(q)}-\frac1{m_q}\right).
+\]
+For the arithmetic table, $x_i$ and $y_j$ come from $r_i$ and $s_j$, and $z_h$ comes from the reciprocal of $r_{R+h}s_{R+h}$. In general we may take the lists independently. For a single group we can use all but one group element in each list.
+
+In every case \eqref{eq:expansion} holds with the three bases of character values. Automorphisms of the field generated by the character values permute these bases according to the character indices. Changing any evaluation list acts by an invertible rational matrix independent of $c$, so the possible fixed restrictions depend only on the groups.

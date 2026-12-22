@@ -1,0 +1,98 @@
+\section{An integral comparison for all subsets}\label{sec:balance}
+
+The restriction in Proposition~\ref{thm:perturb} drops one diagonal entry to remove the constant tensor. We can keep all $N$ entries in a comparison modulo two. For this purpose we choose the primes in the sum so that the coefficient $F_{\mathcal A}$ in \eqref{eq:diag-tensor} is divisible by a higher power of two than any possible nonzero $|S|$. For a rational number we use $v_2$ of the numerator minus $v_2$ of the denominator.
+
+\begin{lemma}\label{lem:balance}
+Fix $0<\theta<1$. Suppose $\mathcal A\subseteq\mathcal C_X$ satisfies
+\[
+     |\mathcal A|\ge XM^\theta,\qquad
+                   \frac M6<m_q\le M \quad(q\in\mathcal A).
+\]
+There is $\mathcal A'\subseteq\mathcal A$ such that
+\begin{equation}\label{eq:linear-loss}
+ |\mathcal A\setminus\mathcal A'|\ll_\theta M,\qquad
+            v_2(F_{\mathcal A'})>\log_2|\mathcal A'| .
+\end{equation}
+If $|\mathcal A|\gg\frac{XM}{L^2}$ we can instead attain $v_2(F_{\mathcal A'})\ge M^\eta$ for some fixed $\eta>0$, with at most $3M^2$ deletions.
+\end{lemma}
+\begin{proof}
+\emph{Choosing the denominators.}
+Group the primes by $m_q=m$ and write $n_m$ for the group size. Put $\mathcal M=\{m:n_m>M\}$. There are at most $M^2$ primes outside these groups. Each $m$ determines $k=2m$, so $n_m\le2X$ and $|\mathcal M|\gg M^\theta$. Start a list $m_1,\ldots,m_s$ in $\mathcal M$ with the denominator of a largest group. Thus $n_{m_1}\ge\frac{XM^\theta-M^2}M>(M+1)M$.
+
+For \eqref{eq:linear-loss} we choose $s=O_\theta(1)$ denominators with least common multiple $D\ge X^2$. Suppose the current least common multiple is $D_0<X^2$. The number of positive integers $m$ with
+\[
+                \frac{m}{\gcd(m,D_0)}\le M^{\frac\theta2}
+\]
+is at most $\tau(D_0)M^{\frac\theta2}$, by specifying the greatest common divisor and the quotient. Here $\tau$ counts divisors, and $\tau(D_0)\ll_\epsilon D_0^\epsilon$ for every $\epsilon>0$. Indeed $j+1\le\ell^{\epsilon j}$ for all $j\ge0$ at primes $\ell\ge2^{\frac1\epsilon}$, and at each smaller prime $\sup_{j\ge0}(j+1)\ell^{-\epsilon j}$ is finite. Hence $\tau(D_0)M^{\frac\theta2}=o(M^\theta)$ by taking $\epsilon<\frac{\theta}{32}$. We can append a denominator in $\mathcal M$ increasing the least common multiple by a factor greater than $M^{\frac\theta2}$. This reaches $X^2=M^{16}$ after at most $\lceil\frac{32}\theta\rceil$ additions.
+
+When $|\mathcal A|\gg\frac{XM}{L^2}$ take all of $\mathcal M$ as the list and let $D$ be its least common multiple. The fixed multiplier sieve in \paperref{candidates}{lem:sieve} gives
+\[
+          n_m\ll\frac m{\varphi(m)}\frac X{L^2}.
+\]
+Expanding the square over squarefree divisors of $m$ gives
+\[
+ \sum_{m\le M}\left(\frac m{\varphi(m)}\right)^2
+  \le M\prod_{\ell\ {\rm prime}}
+    \left(1+\frac{(1-\frac1\ell)^{-2}-1}{\ell}\right)\ll M.
+\]
+Cauchy's inequality now gives $\frac{XM}{L^2}\ll\sum_{m\in\mathcal M}n_m\ll \frac{X\sqrt{Ms}}{L^2}$, so $s\gg M$. For $w\ge2$ count the multiples of each prime power dividing $D$. We obtain
+\[
+ M\log M\ll\sum_{m\in\mathcal M}\log m
+ \le M\sum_{\ell^j\mid D,\ j\ge1}\frac{\log\ell}{\ell^j}
+ \le M\left(\log w+O(1)+\frac{\log D}w\right).
+\]
+For primes $\ell\le w$ this uses $\sum_{\ell\le w}\frac{\log\ell}{\ell}=\log w+O(1)$ from \cite[Theorems~6.10--6.12]{Dusart} and the convergent sum over higher powers. For $\ell>w$ use $\sum_{\ell^j\mid D,\ j\ge1}\log\ell=\log D$. Taking $w=M^{3\eta}$ with $\eta>0$ sufficiently small gives $\log D\ge M^{2\eta}$.
+
+\emph{Deleting a specified numerator.}
+For either choice of list, we claim that every integer $z$ in $[sD,(s+1)D]$ can be written with integer coefficients as
+\begin{equation}\label{eq:balance-z}
+        z=\sum_{i=1}^s e_i\frac D{m_i},\qquad
+                     0\le e_1\le(s+1)M,\quad 0\le e_i<m_i\quad (2\le i\le s).
+\end{equation}
+Let $D_i=\lcm(m_1,\ldots,m_i)$, so $D_s=D$. Start with $z_s=z$. At step $i=s,\ldots,2$ the remainder $z_i$ is a multiple of $\frac D{D_i}$. Since
+\[
+                \gcd\left(\frac{D_i}{m_i},\frac{D_i}{D_{i-1}}\right)=1,
+\]
+choose $0\le e_i<\frac{D_i}{D_{i-1}}\le m_i$ so that
+\[
+     e_i\frac{D_i}{m_i}\equiv\frac{z_iD_i}D\pmod {\frac{D_i}{D_{i-1}}}.
+\]
+Then $z_{i-1}=z_i-e_i\frac D{m_i}$ is a multiple of $\frac D{D_{i-1}}$. Each step subtracts less than $D$, so $z_1>0$ and $e_1=\frac{z_1m_1}D\le(s+1)M$. This proves \eqref{eq:balance-z}.
+
+\emph{The other denominators.}
+We retain all but at most $M$ of the primes with $m_q$ outside the chosen list, so that their weight has odd denominator. Let $U$ be the least common multiple of these other denominators, with $U=1$ for an empty set, and put $P=2^{v_2(U)}\le M$. For any $P$ such primes consider the $P+1$ partial sums of the integers $\frac{U}{m_q}$, starting with zero. Two agree modulo $P$. Retain the intervening nonempty block, whose sum of reciprocals has odd denominator. Repeat on the remaining terms and discard the final fewer than $P$ terms. Write the retained sum as $\frac AB$ with $B$ odd.
+
+\emph{The retained sum.}
+Put $R=\lfloor\log_2D\rfloor$. Since $B$ is odd and the interval $[sD,(s+1)D]$ has length at least $2^R$, we can choose an integer $z$ there with
+\[
+                 Bz\equiv AD+B\sum_i n_{m_i}\frac D{m_i}\pmod{2^R}.
+\]
+Use \eqref{eq:balance-z} and delete $e_i$ primes in group $i$. For $i>1$ we have $e_i<m_i\le M<n_{m_i}$ and $e_1\le(M+1)M<n_{m_1}$. The total loss, including the discarded terms outside the list, is at most
+\[
+              M+(s-1)M+(s+1)M=(2s+1)M .
+\]
+The remaining primes form $\mathcal A'$, with
+\[
+ F_{\mathcal A'}=\frac AB+\frac1D\left(\sum_i n_{m_i}\frac D{m_i}-z\right),
+ \qquad v_2(F_{\mathcal A'})\ge R-v_2(D)\ge R-\log_2 M .
+\]
+For the first choice $s\ll_\theta 1$ and $D\ge X^2$, so $R-\log_2M>\log_2(2XM)\ge\log_2|\mathcal A'|$. For the second, $s\le M$ and $\log D\ge M^{2\eta}$ give the stronger valuation.
+\end{proof}
+
+\begin{theorem}\label{thm:balanced}
+Under the hypotheses of Theorem~\ref{thm:diag-Q-realization} one may fix $\mathcal G'\subseteq\mathcal G$ with $|\mathcal G\setminus\mathcal G'|\ll M$ such that the same labels give
+\begin{equation}\label{eq:atg-full}
+ \frac32\log_2N\le\ATG(T_{\mathcal G'}(c_v))
+                \le\frac32\log_2(N+1)
+       \qquad(\varnothing\ne S\subseteq\mathcal G').
+\end{equation}
+For $S=\varnothing$ the spectral value is zero.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{thm:diag-Q}, $|\mathcal G|\asymp\frac{XM}{L^2}$ and $\frac M6<m_q\le M$ on $\mathcal G$. Apply Lemma~\ref{lem:balance} with $\theta=\frac12$ before choosing $S$. In lowest terms $F_{\mathcal G'}=\frac AB$ has $B$ odd and $v_2(A)>\log_2|\mathcal G'|$. For $S\ne\varnothing$ put $j=v_2(|S|)$. The tensor
+\[
+             Z=\frac{BJX}{2^jL}T_{\mathcal G'}(c_v)
+               =\frac{B|S|}{2^j}D_N-\frac A{2^j}\mathbf u^{\otimes3}
+\]
+has integral entries, the first coefficient odd and the second even. Thus $Z\equiv D_N\bmod2$ entrywise. In \paperref{tensors}{lem:dyadic} take denominator exponent zero, modulus two, congruence correction $D_N-Z$, and norm error zero. Both error parameters and the entropy in that lemma are zero. It follows that $\ATG(Z)\ge\frac32\log_2N$. This is the comparison for the supremum over $\phi$. The upper bound follows from the $N+1$ simple terms, and the empty subset gives a nonzero rank-one tensor.
+\end{proof}

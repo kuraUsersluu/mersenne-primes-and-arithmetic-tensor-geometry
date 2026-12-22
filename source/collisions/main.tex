@@ -1,0 +1,28 @@
+\input{../common.tex}
+\input{companions.tex}
+\begin{document}
+\title[Collisions in residue tables]{Collisions in residue tables with small integer or rational labels}
+\subjclass[2020]{Primary 11N36, 11T24. Secondary 11B30, 11A41}
+\keywords{Multiplicative large sieve, character sum, rational height, sumset, residue class}
+\begin{abstract}
+For primes $X<p\le2X$ and $q\equiv1\bmod 2p$ with $p^{17/16}<q\le p^{9/8}$ and $q\equiv\pm1\bmod8$, consider the congruence
+\[
+                       \left(\frac{r_i s_j}{r_h s_h}\right)^{2p}\equiv1\pmod q .
+\]
+It always holds when $i=j=h$. We bound the side length of a table in which these are the only solutions at $X^{9/8-o(1)}$ such primes $q$. If the first list consists of integers at most $X^C$, with $C<\frac14$, the exponent of the side length is strictly less than $\frac18$. For rational labels of height at most $X^C$ this holds when $C<\frac1{10}$. For distinct $r_i$ at side length $X^{1/8+o(1)}$ we give a lower bound for the number of off-diagonal solutions. The proofs estimate one character chosen separately at each prime. For fixed short exponent vectors evaluated at independently sampled primes, we show that a table of side at least $X^{1/8-\epsilon}$ has an off-diagonal solution at all but $O(X^{9/8-\delta})$ such primes $q$ with probability at least $1-X^{-\delta}$, for suitable $\epsilon,\delta>0$.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{large}
+\input{integer}
+\input{rational}
+\input{random}
+\input{pairs}
+\input{scope}
+
+\begin{thebibliography}{99}
+
+\companionrefs
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,83 @@
+\section{Lists of hits and exact joint distributions}\label{sec:lists}
+
+Partition $\mathcal C_X$ into groups $\mathcal D_i$. Fix an order in each group and an integer $j_i\ge0$. In group $i$ record the positions of the first $j_i$ hits, or all hits if there are fewer. For $j_i=0$ the list is empty regardless of the group. Let $\tau$ denote the collection of these lists.
+
+\begin{theorem}\label{thm:lists}
+Assume the hypotheses of Theorem~\ref{thm:comparison} for either record. Fix $C_1,C_2>0$ and take
+\[
+              \sum_i j_i\le C_1 n_X/L^\rho,\qquad
+              d\le C_2 n_X/L^\rho ,
+\]
+where $d\ge0$ is an integer. Choose $C_0$ sufficiently large and $c>0$ sufficiently small in \eqref{eq:length}. For every set $\mathcal S$ of at most $d$ positions the law under $\nu$ of
+\begin{equation}\label{eq:joint}
+                        \big(\tau,(c_v(q))_{q\in\mathcal S}\big)
+\end{equation}
+agrees on each event with its law under $\mu$ up to a relative error $O(\epsilon_X)$. There are positive rational weights $w(v)=1+O(\epsilon_X)$ with $\E_\nu w=1$ such that under $w\nu$ these laws agree exactly, simultaneously for all such $\mathcal S$. The partition, orders and limits $j_i$ are fixed before choosing the weights.
+\end{theorem}
+
+\begin{proof}
+A possible list value $t$ specifies at most $\sum_i j_i$ zero classes. It requires misses at the other positions up to the last recorded hit in each completed list, and up to the end of the group for an incomplete list. A group with $j_i=0$ imposes no condition. Thus $\{\tau=t\}$ is a product event. Adding class requirements at $\mathcal S$ still gives an event covered by Theorem~\ref{thm:comparison}(i) with a larger fixed $C$. Distinct values of \eqref{eq:joint} are disjoint, so summation proves the first assertion.
+
+Fix a list value $t$ of positive $\mu$-probability. Restrict each alphabet to the choices allowed by $t$. The conditional law $\mu_t$ of $\mu$ given $\tau=t$ is a product with full support on the remaining alphabets. On this product use the measure
+\[
+       \lambda_t(x)=\frac{\nu(\tau=t,c_v=x)}{\mu(\tau=t)}.
+\]
+Dividing by the prescribed mass of the list lets us correct that mass and the class probabilities in a single step. Indeed Theorem~\ref{thm:comparison}(i), with $C>C_1+2C_2$, gives
+\[
+    |\lambda_t(x_S)-\mu_t(x_S)|\le\epsilon\mu_t(x_S),\qquad
+             |S|\le2d,\qquad \epsilon=O(\epsilon_X)
+\]
+uniformly for every $t$ and every assignment $x_S$. This includes $S=\varnothing$.
+
+Put $H_d=\sum_{s=0}^{\min(d,n_X)}2^s\binom{n_X}s$. The binomial bound $\binom{n_X}s\le(en_X/s)^s$ for $s>0$ gives
+\[
+     \log H_d\ll_{C_2}\frac{n_X\log L}{L^\rho}
+               =o\left(\frac W{L^{\rho+1/2}}\right).
+\]
+Thus $\epsilon H_d<\frac12$ for large $X$. By \paperref{shifts}{lem:design-inverse}, a positive rational multiplier $w_t$ makes all marginals of $\lambda_t$ on at most $d$ positions equal to those of $\mu_t$, with
+\[
+        \|w_t-1\|_\infty\le\frac{\epsilon H_d}{1-\epsilon H_d}.
+\]
+This bound is $O(\epsilon_X)$ after decreasing $c$ in the conclusion.
+
+Give each integer $v$ with list $t$ the factor $w(v)=w_t(c_v)$. For $|S|\le d$ this gives
+\begin{equation}\label{eq:glue}
+ \sum_{\substack{v:\,\tau=t\\ c_v|_S=x_S}}\nu(v)w(v)
+     =\mu(\tau=t)\sum_{x:\,x|_S=x_S}\lambda_t(x)w_t(x)
+     =\mu(\tau=t)\mu_t(x_S).
+\end{equation}
+Every list attained by an integer has positive $\mu$-probability, since all its classes are allowed. Taking the empty assignment and summing over $t$ gives total mass one.
+\end{proof}
+
+\begin{corollary}\label{cor:condition}
+Under the hypotheses of Theorem~\ref{thm:lists}, fix integers $s,d\ge0$ with $s+d=O(n_X/L^\rho)$ and take $C_0$ large enough for degree $s+d$. A single choice of weights on the compatible integers makes all assignments of up to $s$ allowed classes have their exact product probabilities. Conditional on any such assignment, the remaining classes have the product law on every set of at most $d$ further positions.
+\end{corollary}
+\begin{proof}
+Take empty lists and use Theorem~\ref{thm:lists} with degree $s+d$. In the conditional probability the numerator specifies at most $s+d$ classes and the denominator at most $s$.
+\end{proof}
+
+\subsection{All attainable counts}
+Let
+\[
+      f_i=\#\{q\in\mathcal D_i:\mathcal A_q=\{0\}\},\qquad
+      g_i=\#\{q\in\mathcal D_i:0\in\mathcal A_q\}.
+\]
+The first number counts forced hits. The second counts all possible hits, including the forced ones.
+
+\begin{corollary}\label{cor:box}
+Under the hypotheses of Theorem~\ref{thm:lists} the vectors
+$\big(\min(j_i,\sum_{q\in\mathcal D_i}Y_v(q))\big)_i$ attained in the interval form exactly
+\[
+                  \prod_i\{\min(j_i,f_i),\ldots,\min(j_i,g_i)\}.
+\]
+For the groups $\mathcal C(p)$ and $j_p=1$ one may take $\rho=1-\kappa$. In particular
+\[
+   H(v)=\#\{p:\text{some }q\in\mathcal C(p)\text{ has }Y_v(q)=1\}
+\]
+takes every integer value from $H_-=\#\{p:f_p>0\}$ to $H_+=\#\{p:g_p>0\}$. Among constant estimates on this compatible set the least worst-case absolute error is $\frac12(H_+-H_-)$.
+\end{corollary}
+\begin{proof}
+Under $\mu$ each position counted by $g_i-f_i$ can independently give either outcome. The displayed counts are the lengths of the recorded lists, so Theorem~\ref{thm:lists} transfers the entire support to the interval. We have $P_X\asymp X/L=o(n_X/L^{1-\kappa})$. Thus we may use one place in each list and choose independently which groups with $f_p=0<g_p$ have a hit. Both endpoints occur, and their midpoint minimizes the maximum distance.
+\end{proof}
+
+For example, suppose three ordered positions have allowed sets $\{0,u\},\{u\},\{0\}$ with $u\ne0$, using separate copies of the alphabet. With limit one the count is forced to be one. The list still distinguishes a first hit at position one from a first hit at position three. In the latter event both earlier positions must miss.

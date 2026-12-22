@@ -1,0 +1,68 @@
+\section{Genus and complete linear systems}\label{sec:genus}
+
+We give the form of Clifford's inequality needed for the possibly singular curves $X,X_V,X_W$. Throughout this section $h^i(\mathcal A)$ refers to the curve carrying $\mathcal A$.
+
+\begin{lemma}\label{lem:clifford}
+Let $\mathcal A$ be a line bundle of degree $d$ on a geometrically integral projective curve $C$. If $h^0(\mathcal A)>0$ and $h^1(\mathcal A)>0$, then
+\[
+                            2h^0(\mathcal A)\le d+2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $g=p_a(C)$. The dualizing sheaf $\omega_C$ is torsion free of rank one. Indeed an integral curve is Cohen--Macaulay, and its dualizing sheaf is Cohen--Macaulay and generically of rank one. Duality gives
+\[
+             h^0(\omega_C)=g,\qquad
+             h^0(\omega_C\otimes\mathcal A^{-1})=h^1(\mathcal A)
+\]
+by \cite[Tag 0BS3 and the proof of Tag 0E3A]{Stacks}. Both spaces in the multiplication
+\[
+  H^0(\mathcal A)\cdot H^0(\omega_C\otimes\mathcal A^{-1})
+                  \subseteq H^0(\omega_C)
+\]
+are nonzero. Rational trivializations identify their sections with subspaces of $K(C)$, so Lemma~\ref{lem:CD} gives
+\[
+                     h^0(\mathcal A)+h^1(\mathcal A)-1\le g .
+\]
+Adding $h^0(\mathcal A)-h^1(\mathcal A)=d+1-g$, the degree formula \cite[Tag 0AYR]{Stacks}, proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For either bundle, write $u$ for the dimension of the chosen system and $d$ for its degree. Then
+\[
+              d\le u-1+\gamma\le2u-3,\qquad h^0(\mathcal A)\ge u .
+\]
+If $h^1(\mathcal A)>0$, Lemma~\ref{lem:clifford} would give $2u\le d+2\le2u-1$. Thus $h^1(\mathcal A)=0$. On $X$ the degree formula gives
+\[
+              0\le h^0(\mathcal A)-u=d+1-p_a(X)-u\le\gamma-p_a(X).
+\]
+This proves \eqref{eq:codim} and $p_a(X)\le\gamma$. The argument for the hyperplane bundle on each image curve uses the same $u$ and $d$, giving the two other genus bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:complete}
+The bounds \eqref{eq:degree} and \eqref{eq:codim} hold on any geometrically integral projective curve $C$ with generating systems that give the joint image $X$ birationally, using $g=p_a(C)$ and the pulled back bundles. On each such curve,
+\begin{align}
+ h^0(\mathcal L\otimes\mathcal M)-\dim VW
+    ={}&\big(h^0(\mathcal L)-s\big)+\big(h^0(\mathcal M)-t\big)
+                      -(\gamma-g).\label{eq:product-codim}
+\end{align}
+This codimension is at most each of the two individual codimensions. If one system is complete, their products span the complete system of $\mathcal L\otimes\mathcal M$. If $g=\gamma$, both systems are complete and both maps are closed immersions.
+\end{corollary}
+
+\begin{proof}
+The two degrees are unchanged under birational pullback \cite[Tag 0AYZ]{Stacks}, so the preceding argument applies on $C$. It gives
+\[
+       d_V\ge s+g-1\ge2g+1,\qquad d_W\ge t+g-1\ge2g+1 ,
+\]
+since $s,t\ge\gamma+2\ge g+2$. Thus $h^0(\mathcal L\otimes\mathcal M)=d_V+d_W+1-g$ by high-degree vanishing \cite[Tag 0E3B]{Stacks}. Subtracting $s+t-1+\gamma$ gives \eqref{eq:product-codim}. Each summand in parentheses is at most $\gamma-g$ by \eqref{eq:codim}. This proves the codimension assertion. If $g=\gamma$ both summands vanish, and a complete system of degree at least $2g+1$ is very ample \cite[Tag 0H2V]{Stacks}.
+\end{proof}
+
+\begin{corollary}\label{cor:integers}
+Let $A,B$ be finite sets of integers of sizes $s,t\ge2$. Write $|A+B|=s+t-1+\gamma$ and assume $\gamma\le\min(s,t)-2$, with the stronger condition $\gamma\le\min(s,t)-3$ when $A,B$ are translates. Then $A,B$ are contained in arithmetic progressions of the same difference, with at most $s+\gamma$ and $t+\gamma$ terms respectively.
+\end{corollary}
+
+\begin{proof}
+Translate both minima to zero and divide all elements by their common greatest common divisor. The corresponding monomial systems on $\mathbb P^1$ jointly generate $K(x)$, by B\'ezout's identity. The sets of possible orders at zero of their nonzero members are exactly the two normalized exponent sets. Proportionality translates one set of orders to the other, so with minima zero it is equivalent to equality. The product dimension is the size of the sumset. Its two input systems have degrees $\max A,\max B$ in the normalized coordinates. Apply \eqref{eq:degree} on $\mathbb P^1$ and undo the normalization.
+\end{proof}
+
+These are the two containing progressions in \cite[Theorem~A]{G}, where the parameter $r$ equals $\gamma-1$. That theorem also supplies a long progression inside the sumset.

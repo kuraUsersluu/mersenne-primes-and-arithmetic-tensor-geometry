@@ -1,0 +1,41 @@
+\section{Partial tables with two factors}\label{sec:graph}
+Theorem~\ref{thm:growth} has a counterpart for a positive proportion of pairs. Its dependence on the proportion also yields an energy bound.
+
+\begin{theorem}\label{thm:graph}
+Let $R,S$ each consist of $N\ge2$ distinct positive rationals of height at most $H$. Set
+\[
+ n=\log N,\qquad A=\frac{\log H}{n\log(2+n)}.
+\]
+For some absolute $c_1>0$ and $\delta=\frac{c_1}{\log(2+A)}$, every $G\subseteq R\times S$ of density $\eta=\frac{|G|}{N^2}$ satisfies
+\[
+ |\mathcal P(G)|\gg\eta^{3/2}N^{1+\delta},\qquad
+ \sum_w|\{(r,s)\in R\times S:rs=w\}|^2\ll N^{3-\delta}.
+\]
+\end{theorem}
+\begin{proof}
+Assume $\eta>0$. Regard $G$ as a bipartite graph and call an ordered pair of vertices in $R$ deficient if they have fewer than $\frac{\eta^2 N}{32}$ common neighbors. Choose a vertex of $S$ uniformly, let $U$ be its neighborhood and let $D(U)$ count deficient ordered pairs in $U^2$. Then
+\[
+ \E|U|=\eta N,\qquad \E D(U)\le\frac{\eta^2N^2}{32} .
+\]
+Choose $U$ so that $|U|-\frac{8D(U)}{\eta N}\ge\frac{3\eta N}4$. Remove from $U$ every point deficient with more than $\frac{\eta N}4$ points of $U$. There are at most $\frac{4D(U)}{\eta N}\le\frac{|U|}2$ such points. The remaining set $U'$ therefore has size at least $\frac{|U|}2\ge\frac{3\eta N}8$. For $a,a'\in U'$ at least $\frac{\eta N}4$ choices of $x\in U$ make both pairs with $x$ nondeficient. For each such $x$ there are at least $\frac{\eta^2N}{32}$ choices of a common neighbor $b$ of $a,x$, and independently at least as many choices of a common neighbor $b'$ of $x,a'$. Thus each pair of endpoints has at least
+\[
+       \frac{\eta N}4\left(\frac{\eta^2N}{32}\right)^2
+         =\frac{\eta^5N^3}{4096}
+\]
+walks $a,b,x,b',a'$. For fixed endpoints, their four products $(ab,xb,xb',a'b')$ recover $b,x,b'$ successively. Even without the endpoints these products determine the ratio
+\[
+                   \frac{ab\cdot xb'}{xb\cdot a'b'}=\frac a{a'}.
+\]
+Selecting one pair of endpoints for each distinct ratio gives disjoint sets of four products in $\mathcal P(G)^4$, so
+\[
+ |\mathcal P(G)|^4\ge\frac{\eta^5N^3|U'/U'|}{4096} .
+\]
+If $\eta\ge N^{-1/2}$ and $N$ is large then $\log|U'|\gg n$. The parameter $A$ for $U'$ increases by at most a constant factor. Apply \eqref{eq:grow} to $U'$ and its reciprocal set to get $|U'/U'|\ge|U'|N^{4\delta}$ for sufficiently small absolute $c_1$. Substitution gives $|\mathcal P(G)|^4\gg\eta^6N^{4+4\delta}$. For $\eta<N^{-1/2}$ choose $c_1$ small enough that $\delta\le\frac14$. Each product occurs at most $N$ times, so $|\mathcal P(G)|\ge\eta N\ge\eta^{3/2}N^{1+\delta}$. The same estimate suffices for bounded $N$ with an absolute implied constant.
+
+For the energy estimate, order the probabilities of the distinct products of a uniform pair in $R\times S$ as $p_1\ge p_2\ge\cdots$. Apply the first assertion to all positions occupied by the first $j$ products, with $M=N^{1+\delta}$. This gives
+\[
+ jp_j\le\sum_{i\le j}p_i\ll\left(\frac jM\right)^{2/3},\qquad
+ \sum_{j\le M}p_j^2\ll M^{-4/3}\sum_{j\le M}j^{-2/3}\ll M^{-1}.
+\]
+For $j>M$, use $p_j\le\frac1j$. Multiplying by $N^4$ gives the energy bound.
+\end{proof}

@@ -1,0 +1,83 @@
+\section{Three common replies}\label{sec:common}
+
+Suppose orders $5,6,7$ have been queried. List the inputs consistent with the three replies, the size and the given residue. Group them by their values at $16$. If within every group the decision is constant, we use order four and read off the decision in the indicated group. Otherwise fix a group containing a pair $F,G$ with $F(0)=t$ and $G(0)\ne t$. We will use the position $d$ from Lemma~\ref{lem:shape} to select another order.
+
+It is essential to compare \emph{all} inputs compatible with the three replies. A last order distinguishing $F$ from $G$ alone need not determine the decision. We first describe every input $P$ with $P(0)=t$ still consistent with the replies. We then compare $P$ with any other consistent input $Q$ for which $Q(0)\ne t$.
+
+Throughout this section let $\Delta\le t<3\Delta$, $0\le M=N-t\le360\,753$. Assume that
+\begin{equation}\label{eq:F}
+             F=t+h_dX^d+232X^{d+2}+W,\qquad h_d\ge346\,000,\quad d\ge3,
+\end{equation}
+where $W(0)=0$ and the coefficients of $W$ are nonnegative. We write $f_j=[X^j]F$ and $p_j=[X^j]P$.
+
+\begin{lemma}\label{lem:transfer}
+There is an integer $m\ge1$ with
+\begin{equation}\label{eq:transfer}
+              P-F=(X^m-X^d)T(X).
+\end{equation}
+If $M-h_d<14\,335$, then $m=d$ or $m=d-1$. In these two cases $p_j=f_j$ for $1\le j<m$.
+\end{lemma}
+
+\begin{proof}
+Write $P-F=TB$. Then $B(0)=B(1)=0$. Applying the norm estimate of \eqref{eq:norm} to the three factors of $T$ gives
+\[
+             248\,031\|B\|_1\le\|P-F\|_1\le2M<4\cdot248\,031 .
+\]
+Since $B$ has integer coefficients and $B(1)=0$, either $B=0$ or $B=X^m-X^k$ for distinct positive $m,k$. In the first case take $m=d$. In the second, nonnegativity of $p_k$ requires $f_k\ge262\,144-224$. Only $k=d$ is possible. Moreover if $m+1\ne d$, then
+\[
+                    p_{m+1}\le f_{m+1}-14\,336+1 .
+\]
+Thus $M-h_d<14\,335$ forces $m+1=d$ in the second case. Equation~\eqref{eq:transfer} gives the last assertion.
+\end{proof}
+
+Suppose now that $P,Q$ still agree at one further argument $y=2$ or $8$. Write
+\begin{equation}\label{eq:A}
+             P-Q=TA,\qquad A(1)=A(y)=0 ,
+\end{equation}
+and put $a_j=[X^j]A$ and $b_j=[X^j](P-Q)$. In particular
+\begin{equation}\label{eq:b}
+      b_j=262\,144a_j-14\,336a_{j-1}+224a_{j-2}-a_{j-3}\le p_j .
+\end{equation}
+
+\begin{lemma}\label{lem:A}
+We have $9y\mid a_0$, $0<a_0\le414$ and $|a_j|\le460$ for every $j$. If $t<2\Delta$ we have $a_0\le270$ and $|a_j|\le306$. Moreover
+\begin{equation}\label{eq:leading}
+       m\ge2,\quad \deg A=m,\quad a_m=1,\quad
+       a_j\le0\ \ (2\le j<m),\quad (y-1)a_0\le y^m-y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The common residue gives $9\mid a_0$ since $t-Q(0)=2^{18}a_0$. Also $y\mid a_0$ by $A(y)=0$. These divisors are coprime. As $-M\le t-Q(0)\le t$ and $M<18\cdot2^{18}$, we get $0<a_0<432$, hence $a_0\le414$. For $t<2\Delta$ the bound $a_0<288$ gives $a_0\le270$.
+
+To estimate all the other coefficients at once, put
+\[
+                R=A-(X^m-X^d),\qquad TR=F-Q .
+\]
+Both $A$ and $R$ vanish at one and have constant term $a_0$. Thus for $V=A,R$,
+\[
+  2\cdot248\,031\,|[X^j]V|\le248\,031\|V\|_1
+                  \le2(2^{18}a_0+M).
+\]
+This gives the stated bounds for $A$ and the same bounds for $R$. Put $r_j=[X^j]R$. We use $F$ here because all its positive degrees other than $d$ together account for at most $14\,753$ entries. We have
+\[
+    262\,144r_j\le f_j+14\,336r_{j-1}-224r_{j-2}+r_{j-3}.
+\]
+For $j=1,2$, eliminating $r_1$ gives
+\begin{align*}
+ 262\,144 r_1 &\le f_1+14\,336 a_0,\\
+ 262\,144 r_2 &\le f_2+\tfrac{7}{128} f_1+560 a_0
+                    \le \tfrac{135}{128}\cdot14\,753+560\cdot414<262\,144 .
+\end{align*}
+Thus $r_2\le0$. Inductively, for $j\ge3$,
+\[
+      262\,144 r_j\le f_j+14\,336+225\cdot460 .
+\]
+This is less than $262\,144$ off degree $d$, and less than twice that value at $d$. It follows that $r_j\le\one_{j=d}$ and hence $a_j\le\one_{j=m}$ for $j\ge2$.
+
+Finally, subtracting $yA(1)$ from $A(y)$ gives
+\begin{equation}\label{eq:weight}
+              (y-1)a_0=\sum_{j\ge2}(y^j-y)a_j .
+\end{equation}
+The left side is positive, forcing $m\ge2$ and $a_m=1$. A single negative coefficient above $m$ would outweigh that positive term. This proves \eqref{eq:leading}.
+\end{proof}

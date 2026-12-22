@@ -1,0 +1,247 @@
+\section{The threshold for few deletions and the gap in the energy bound}\label{sec:profiles}
+
+The function $F_m$ gives the coefficient when the proportion deleted is $e^{-\sigma B}$. Section~\ref{sec:density} gives $\log m$ for $\sigma\ge\log m$. We show that this coefficient persists for an interval of smaller exponents. On the other side, by \eqref{eq:energy-dense}, the loss divided by $B$ at retained proportion $\exp(-\lambda B+o(B))$ is at most $2\lambda+\log(2m-1)+o(1)$. Theorem~\ref{thm:transition} gives the exact limiting value $\lambda+G_m(\lambda)$. The next theorem also determines the order of this difference.
+
+\begin{theorem}\label{thm:profiles}
+For each fixed $m\ge2$ there exists $0<\sigma_m<\log m$ such that $F_m$ is convex and strictly decreasing from $C_m$ to $\log m$ on $[0,\sigma_m]$, with $F_m(\sigma)=\log m$ for all $\sigma\ge\sigma_m$.
+
+The function $G_m(\lambda)-\lambda$ is concave and strictly increasing from $C_m$ to $\log(2m-1)$. More precisely,
+\begin{equation}\label{eq:tail}
+    \log(2m-1)-G_m(\lambda)+\lambda
+         \asymp_m \exp\left(-\frac{2(2m-1)}{m-1}\lambda\right)
+       \qquad (\lambda\geq0).
+\end{equation}
+\end{theorem}
+
+\subsection{The threshold for the full-table coefficient}
+
+For \emph{fixed} marginals $p_1,\ldots,p_m$ of finite support and $t>0$, write
+\begin{equation}\label{eq:least-information}
+  s(p_1,\ldots,p_m)
+    =\min_{\substack{X_j\sim p_j\\
+          \Ent(S)\ge\sum_j\Ent(p_j)-t\log m}}\frac{I(X)}t ,
+  \qquad \sigma_m=\sup_{p_1,\ldots,p_m}s(p_1,\ldots,p_m).
+\end{equation}
+The minimum exists by compactness and Lemma~\ref{lem:coupling}. By \eqref{eq:DI}, every feasible coupling satisfies $I\le D+I\le t\log m$, so $\sigma_m\le\log m$. By \eqref{eq:F}, $F_m(\sigma)=\log m$ exactly when $\sigma\ge\sigma_m$. Indeed, a smaller $\sigma$ excludes every feasible coupling in \eqref{eq:least-information} for some family of marginals. The minimum in \eqref{eq:F} for that family is then strictly above $\log m$. Since $F_m(0)=C_m>\log m$, we have $\sigma_m>0$.
+
+\begin{proof}[Proof that $\sigma_m<\log m$]
+Suppose a sequence of marginals has $s=s(p_1,\ldots,p_m)\to\log m$. Eventually $s>0$, so independence fails the entropy constraint in \eqref{eq:least-information}. Under independence we therefore have $D>t\log m$. By \eqref{eq:moment}, $t$ is bounded. Pass to a subsequence on which $t\to t_0$.
+
+\smallskip
+\noindent\emph{Positive limiting moment.}
+Suppose $t_0>0$. The maximal sum entropy over all couplings is at most $\sum_j\Ent(p_j)-st$, since a maximizing coupling is feasible and $D+I\ge st$. Use the regularized maximizer from the proof of Lemma~\ref{lem:coupling}, with $\tau\to0$. In \eqref{eq:duality-gap} we get
+\[
+  0\le\sum_j\KL(p_j\Vert v_j)-\sum_j\log Z_j
+       \le(\log m-s)t+\tau\sum_j\Ent(p_j)\to0.
+\]
+Hence $\prod_j Z_j\to1$ and $d_{\rm TV}(p_j,v_j)\to0$ by \eqref{eq:tv}. Pass to a subsequence with marginal limits $p_j^*$ in total variation. At least one limit is nondegenerate, since the sum of the marginal entropies is at least $t\log m$ and entropy is continuous under the moment bound.
+
+The factors $Z_j$ need only converge in product. For each fixed $(i_1,\ldots,i_m)$,
+\[
+ \prod_j u_j(i_j)=\left(\prod_j Z_j\right)\prod_j m^{|i_j|}v_j(i_j)
+      \longrightarrow \prod_j u_j^*(i_j),\qquad
+ u_j^*(i)=m^{|i|}p_j^*(i).
+\] Passing to the lower limit in the bound on the sum of maxima following \eqref{eq:variation} gives
+\[
+   \sum_k\sup_{\sum i_j=k}\prod_j u_j^*(i_j)\le1 .
+\]
+Indeed the bound holds for any finite set of sums and one fixed representation of each. Fixing positive values in the other coordinates shows that each $u_j^*$ is summable. Yet $\sum_i m^{-|i|}u_j^*(i)=1$ for every $j$, contradicting the strict case of Proposition~\ref{prop:maximum}.
+
+\smallskip
+\noindent\emph{Vanishing moment.}
+Suppose $t\to0$. Compare the independent law with a minimizing coupling in \eqref{eq:least-information}. For either law $\pi$, the probability $q$ of at least two nonzero entries is $o(t)$ by the proof of \eqref{eq:tiny}, since $I=O(t)$. For independence we even have $q\le t^2$.
+
+We compare the two laws on tuples with exactly one nonzero entry. Give the pair $(J,Z)$ the probabilities
+\[
+          \Pr_\pi(J=j,Z=i)=\frac{\pi(i e_j)}t\qquad(i\ne0)
+\]
+and put the remaining probability at $(1,0)$, where $e_j$ denotes a coordinate unit vector. This is possible since $\Pr(X\ne0)\le t$. Under either law $\E|Z|\le1$ and
+\[
+ \sum_{j,\,i\ne0}|p_j(i)-\pi(i e_j)|\le m q=o(t).
+\]
+Thus the two laws of $(J,Z)$ differ by $o(1)$ in total variation. Their conditional entropies $\Ent_\pi(J\mid Z)$ differ by $o(1)$ as well.
+
+On the event of at most one nonzero entry, the sum determines its value, leaving only the choice of index if the sum is nonzero. The contribution of this event to the entropy conditional on the sum and the event indicator is exactly $t\Ent_\pi(J\mid Z)$. Conditioning cannot increase entropy, so $D\ge t\Ent_\pi(J\mid Z)$. Under independence the reverse bound holds up to
+\[
+        h(q)+mq\left(1+\log2+\log\left(1+\frac tq\right)\right)=o(t)
+\]
+by \eqref{eq:moment} and $q\le t^2$. Since independence gives $D>t\log m$, both conditional entropies tend to $\log m$. For the minimizing coupling it follows that
+\[
+            s=\frac It\le\log m-\frac Dt=o(1),
+\]
+a contradiction. This proves the strict bound on $\sigma_m$. Convexity of $F_m$ now gives strict decrease up to $\sigma_m$ by comparison with the chord ending at $(\sigma_m,\log m)$.
+\end{proof}
+
+\begin{example}\label{ex:threshold}
+For $m=2$ use two copies of the law $(\frac16,\frac23,\frac16)$ on $-1,0,1$. Here $t=\frac23$ and the independent sum has probabilities $r=\frac1{36}(1,8,18,8,1)$. Under independence,
+\[
+   D-t\log2=\frac12\log\frac98.
+\]
+Any feasible coupling in \eqref{eq:least-information} must therefore increase the sum entropy by at least this amount. For its sum law $r'$ we have
+\[
+ \Ent(r')-\Ent(r)
+ \le\sum_k(r_k-r'_k)\log r_k
+ \le d_{\rm TV}(r,r')\log18,
+\]
+using relative entropy in the first step and the range of $\log r_k$ in the second. Since $I\ge\KL(r'\Vert r)\ge2d_{\rm TV}(r,r')^2$, we obtain
+\[
+    \frac34\left(\frac{\log\frac98}{\log18}\right)^2\le\sigma_2<\log2 .
+\]
+\end{example}
+
+\subsection{An upper bound for the gap in the energy estimate}
+We give one joint law in \eqref{eq:G}. Its nonzero entries are single units or pairs of units with opposite signs. Put
+\[
+    a=\frac{m}{2m-1},\qquad b=\frac{m-1}{2(2m-1)},\qquad a+2b=1.
+\]
+For small $t>0$ use the coordinate unit vectors $e_j$ to define $X$ by
+\[
+ \begin{aligned}
+ \Pr(X=0)&=1-(a+b)t,\\
+ \Pr(X=e_j)=\Pr(X=-e_j)&=\frac{at}{2m},\\
+ \Pr(X=e_i-e_j)&=\frac{bt}{m(m-1)}\qquad(i\ne j).
+\end{aligned}
+\]
+The total first absolute moment is $(a+2b)t=t$. Each marginal assigns mass $\frac{t}{2m}$ to each of $\pm1$, while the sum assigns mass $\frac{at}2$ to each of $\pm1$. In both cases the remaining mass is at zero. Consequently
+\begin{align*}
+    \frac It & = b\log\frac1t+O_m(1),\\
+    \frac{D-I}{t}
+       & = a\log\frac m a+(1-a)\log\frac{m-1}{1-a}+O_m(t)
+         =\log(2m-1)+O_m(t).
+\end{align*}
+For the formula for $\frac{D-I}{t}$, subtract the sum entropy and the $m$ marginal entropies from twice the joint entropy, using
+\[
+    \Ent(X)=(a+b)t\log\frac1t
+        + t\left(a+b+a\log\frac{2m}a+b\log\frac{m(m-1)}b\right)+O_m(t^2).
+\]
+For any sufficiently large $\lambda$, continuity gives $\frac It=\lambda$ at some $t\ll_m e^{-\lambda/b}$. Taking the law with weight $\frac1t$ in \eqref{eq:G} gives
+\[
+    0\le \log(2m-1)+\lambda-G_m(\lambda)
+      \le\log(2m-1)-\frac{D-I}t\ll_m e^{-\lambda/b}.
+\]
+The same upper bound on bounded intervals follows by increasing the implied constant.
+
+\subsection{A lower bound for the gap in the energy estimate}
+
+The law used for the upper bound puts probability $bt$ on vectors $e_i-e_j$ of two opposite unit entries. Under the product of their marginals this event has probability $O_m(t^2)$. Grouping according to this event alone gives a lower bound of $bt\log\frac1t+O_m(t)$ for the total correlation. We show that nearly attaining \eqref{eq:cost} forces essentially this much cancellation.
+
+\begin{lemma}\label{lem:gap}
+Let $X$ be any finitely supported integer vector of length $m\ge2$ with $t>0$. Put $c=2m-1$ and $b=\frac{m-1}{2c}$. Then
+\begin{equation}\label{eq:single-gap}
+ \delta=\log c-\frac{D-I}{t}\gg_m\exp\left(-\frac{I}{bt}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:cost} we have $\delta>0$. It suffices to work with $\delta$ sufficiently small in terms of $m$. As $\delta\to0$ we necessarily have $t\to0$. Indeed $\sum_j\Ent(X_j)$ bounds $D-I$ from above, so \eqref{eq:moment} bounds $t$ from above. If a subsequence had $t\to t_0>0$, pass to a further subsequence converging in total variation, as in the proof of \eqref{eq:independent}. The limit has $D-I=t_0\log c$ by entropy continuity and moment at most $t_0$. This contradicts \eqref{eq:cost}, including its strict assertion for positive moment.
+
+\smallskip
+\noindent\emph{The mass at the unit entries.}
+Recall the weights $A,W$ on pairs of equal sum from \eqref{eq:two-weights}. We have
+\[
+  \sum A=1,\qquad \sum W\le1,\qquad
+  t\delta=\sum_{A>0} A\log\frac AW.
+\]
+For any real function $f$ on these pairs, applying concavity of the logarithm to $\frac{We^f}A$ under $A$ gives
+\begin{equation}\label{eq:tilt}
+ t\delta\ge\sum Af-\log\sum We^f.
+\end{equation}
+We will choose $f$ to measure the contribution to $t$ from entries of absolute value at least two.
+
+Write $z=(x,-y)$ and $q_k=\sum_j(p_j(k)+p_j(-k))$ for $k\ge1$. Then $t=\sum_{k\ge1}kq_k$. Take
+\[
+ f=\frac{\log c}{8}\sum_{u:\,|z_u|\ge2}|z_u|,
+ \qquad
+ \sum Af=\frac{\log c}4(t-q_1),
+\]
+where the second identity uses the two marginals of $A$. To bound $\sum We^f$, separate the terms according to the number of nonzero entries of $z$.
+
+The all-zero term is $\prod_j p_j(0)=1-\sum_{k\ge1}q_k+O_m(t^2)$. A single nonzero entry is impossible since $\sum_u z_u=0$. The total with at least three nonzero entries is $O_m(t^{3/2})$. Indeed, even if we drop the sum condition, each nonzero position contributes at most
+\[
+      \sum_{i\ne0}c^{-3|i|/8}\sqrt{p_j(i)}\ll_m\sqrt t
+\]
+by Cauchy's inequality, and each zero position contributes at most one.
+
+With two nonzero entries, one is $k>0$ and the other is $-k$. For fixed $k$, write
+\[
+      \alpha_j=\sqrt{p_j(k)},\qquad \beta_j=\sqrt{p_j(-k)},\qquad
+      u=\frac1m\sum_j(\alpha_j+\beta_j).
+\]
+The factors for $k$ in the positions $x_j,-y_j$ are $\alpha_j,\beta_j$, and those for $-k$ are $\beta_j,\alpha_j$. Dropping the factors from zero positions and excluding choices of the same position twice gives the sum of products
+\[
+   \left(\sum_j(\alpha_j+\beta_j)\right)^2-2\sum_j\alpha_j\beta_j
+      =c q_k-R_k ,
+\]
+where expansion of squares gives
+\begin{equation}\label{eq:balance-identity}
+ R_k=(m-1)\sum_j(\alpha_j-\beta_j)^2
+       +m\sum_j(\alpha_j+\beta_j-u)^2\ge0 .
+\end{equation}
+The remaining factor from $We^f$ is $c^{-1}$ for $k=1$ and $c^{-3k/4}$ for $k\ge2$. Since $c^{1-3k/4}<1$ for $k\ge2$,
+\[
+ \sum We^f\le 1-\sum_{k\ge1}q_k+\frac{c q_1-R_1}{c}
+          +\sum_{k\ge2}q_k+O_m(t^{3/2})
+        =1-\frac{R_1}c+O_m(t^{3/2}).
+\]
+Substituting in \eqref{eq:tilt} and using $\log x\le x-1$ yields
+\[
+     t-q_1+R_1\ll_m t(\delta+\sqrt t).
+\]
+At $k=1$ each pair satisfies
+\[
+ (2\alpha_j-u)^2+(2\beta_j-u)^2
+      =2(\alpha_j-\beta_j)^2+2(\alpha_j+\beta_j-u)^2
+      \le 2R_1 .
+\]
+Thus the $2m$ square roots all lie within $O_m(\sqrt{t(\delta+\sqrt t)})$ of their root mean square $\sqrt{\frac{q_1}{2m}}$. Squaring gives
+\begin{equation}\label{eq:balanced}
+ p_j(\pm1)=\frac{t}{2m}+O_m\big(t(\sqrt\delta+t^{1/4})\big)
+ \qquad(1\le j\le m),
+\end{equation}
+where the estimate holds for both signs.
+
+\smallskip
+\noindent\emph{A bound on the moment.}
+Since $-\log x\ge2(1-\sqrt x)$, we have
+\begin{equation}\label{eq:mass-deficit}
+ t\delta\ge 2-2\sum\sqrt{AW}
+      =1-\sum W+\sum(\sqrt A-\sqrt W)^2 .
+\end{equation}
+In the proof of Lemma~\ref{lem:energy}, the coefficient \eqref{eq:pairing-factor} of the term for $x=y=e_1+e_2$ is two. Every other coefficient is at least one, and the product of the norms for the functions defining $W$ is one. Thus
+\[
+ 1-\sum W\ge W(e_1+e_2,e_1+e_2)
+       =c^{-2}p_1(1)p_2(1)\prod_{j=3}^m p_j(0)\gg_m t^2.
+\]
+The last step uses \eqref{eq:balanced}. Hence $t\ll_m\delta$.
+
+\smallskip
+\noindent\emph{The probability of cancellation.}
+Take $x=e_i-e_j$ with $i\ne j$ and $y=0$. By \eqref{eq:balanced} and $t\ll_m\delta$,
+\[
+ W(x,0)=\frac1c\sqrt{p_i(1)p_j(-1)p_i(0)p_j(0)}
+             \prod_{\ell\ne i,j}p_\ell(0)
+         =\frac{t}{2mc}+O_m(t\delta^{1/4}).
+\]
+By \eqref{eq:mass-deficit} we have $\sqrt{A(x,0)}\ge\sqrt{W(x,0)}-\sqrt{t\delta}$. Also $A(x,0)=\frac{\pi_x\pi_0}{r_0}\le\pi_x$ since $r_0=\Pr(S=0)\ge\pi_0$. Summing over the $m(m-1)$ possible vectors gives
+\[
+ q=\Pr(X=e_i-e_j\text{ for some }i\ne j)
+       \ge \left(\frac{m-1}{2c}-O_m(\delta^{1/4})\right)t .
+\]
+Under independence with the same marginals this event has probability at most $t^2$. Grouping the event and its complement as in the proof of \eqref{eq:tiny} yields
+\[
+ \frac It\ge\frac qt\log\frac q{t^2}-\frac qt
+   \ge\big(b-O_m(\delta^{1/4})\big)\log\frac1t-O_m(1)
+   \ge b\log\frac1\delta-O_m(1).
+\]
+For the last inequality use $t\ll_m\delta$ and $\delta^{1/4}\log\frac1\delta=O(1)$, taking $\delta$ small enough that the coefficient of $\log\frac1t$ is positive. This gives \eqref{eq:single-gap}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:profiles}]
+By Proposition~\ref{prop:two-laws} we may use lists with $\sum_a w_at_a=1$ and $\sum_a w_aI_a=\lambda$, writing $t_a,I_a,D_a$ for the three quantities at law $\pi_a$. Discard any zero moments. With $c,b$ as in Lemma~\ref{lem:gap}, Jensen's inequality gives
+\begin{align*}
+ \log c+\lambda-\sum_a w_aD_a
+ &=\sum_a w_at_a\left(\log c-\frac{D_a-I_a}{t_a}\right)\\
+ &\gg_m \sum_a w_at_a\exp\left(-\frac{I_a}{bt_a}\right)
+ \ge \exp\left(-\frac1b\sum_a w_aI_a\right)=e^{-\lambda/b}.
+\end{align*}
+Taking the supremum of $\sum_a w_aD_a$ proves the lower bound in \eqref{eq:tail}. By concavity of $G_m$, the function $G_m(\lambda)-\lambda$ is concave. A concave function tending to a finite limit from strictly below is strictly increasing. This completes the proof.
+\end{proof}

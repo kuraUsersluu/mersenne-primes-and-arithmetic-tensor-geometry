@@ -1,0 +1,114 @@
+\section{Diagonal sizes at arbitrary powers}\label{sec:powers}
+
+Fix an integer $d\ge1$. If $A$ is a finite abelian group of order $a$, let $N_{a,d}(u)$ be the number of ordered $d$-tuples of nonzero elements of $A$ whose sum is $u$. This number depends only on $a$ and on whether $u$ is zero. We write $N_{a,d}(*)$ for its common value at a nonzero target, which is defined when $a\ge2$. The counts are
+\begin{equation}\label{eq:N}
+ N_{a,d}(0)=\frac{(a-1)^d+(-1)^d(a-1)}a,\qquad
+ N_{a,d}(*)=\frac{(a-1)^d-(-1)^d}a .
+\end{equation}
+
+\begin{theorem}\label{thm:orders}
+Let $d\ge1$ and let $G$ be a finite abelian group of order $m\ge3$. Put $e=|\widehat G[2]|=\#\{\chi\in\widehat G:2\chi=0\}$, and let $t$ be the largest size for which a fixed complex restriction of the single-group family $B(c)^{\otimes d}$ gives $\one_{c=0}D_t$. Then
+\[
+ t=\begin{cases}
+ N_{m,d}(0),&d\text{ odd},\\
+ N_{m,d}(*),&d\text{ even}.
+ \end{cases}
+\]
+The largest rational size is
+\[
+ \begin{cases}
+    \frac{t+N_{e,d}(0)}2,&d\text{ odd},\\
+    \frac{t+N_{e,d}(*)}2,&d\text{ even and }e\ge2,\\
+    \frac{t+1}2,&d\text{ even and }e=1.
+ \end{cases}
+\]
+For cyclic $G$, this rational size is always $\lceil \frac t2\rceil$.
+\end{theorem}
+
+\begin{proof}
+To prove \eqref{eq:N}, start with the empty tuple, so $N_{a,0}(u)=\one_{u=0}$. For each $d$-tuple there is a unique letter that would bring its sum to $u$. This letter is zero exactly when the tuple already sums to $u$. Thus
+\[
+       N_{a,d+1}(u)=(a-1)^d-N_{a,d}(u).
+\]
+Subtracting $\frac{(a-1)^{d+1}}a$ from the two sides gives
+\[
+ N_{a,d+1}(u)-\frac{(a-1)^{d+1}}a
+       =-\left(N_{a,d}(u)-\frac{(a-1)^d}a\right),
+\]
+which proves \eqref{eq:N}. For $A=\widehat G$ the numbers are the cardinalities of $S_{d,u}$. The coefficient of $\one_{c=0}D_t$ is $\frac1mD_t$ at every frequency, so Theorem~\ref{thm:freq} gives the minimum of $N_{m,d}(0)$ and $N_{m,d}(*)$. Their difference is $N_{m,d}(0)-N_{m,d}(*)=(-1)^d$, proving the complex formula.
+
+For the rational size, Theorem~\ref{thm:rational} says that the largest available diagonal at frequency $u$ has size $b_d(u)$. Each orbit of $S_{d,u}$ under $H_u$ contributes the ceiling of half its size, so
+\[
+ b_d(u)=\frac{|S_{d,u}|+\#\{\text{odd-sized }H_u\text{-orbits in }S_{d,u}\}}2.
+\]
+For $u\in\widehat G[2]$ the stabilizer $H_u$ equals $\Gamma$. Inversion acts as an involution on each orbit. An orbit of odd size must contain a tuple fixed by inversion, so all its letters belong to $\widehat G[2]$. Such a tuple is fixed by all of $\Gamma$. Thus the odd orbits here are exactly the singleton orbits of two-torsion tuples, and
+\[
+         2b_d(u)=N_{m,d}(u)+N_{e,d}(u)
+                  \qquad(u\in\widehat G[2]).
+\]
+For $u\notin\widehat G[2]$, choose the last $d-1$ letters freely in $\widehat G[2]\setminus\{0\}$. Their sum belongs to $\widehat G[2]$, so subtracting it from $u$ gives a nonzero first letter. Every such tuple is fixed by $H_u$. Consequently
+\begin{equation}\label{eq:nonzero-cap}
+         2b_d(u)\ge N_{m,d}(*)+(e-1)^{d-1}
+                   \qquad(u\notin\widehat G[2]).
+\end{equation}
+The empty list counts once, also for $e=1$. Every count $N_{e,d}(v)$ with $v\in\widehat G[2]$ is at most $(e-1)^{d-1}$, since the last $d-1$ letters determine the first.
+
+If $d$ is odd, the zero count is minimal in each group by \eqref{eq:N}. Thus $b_d(0)$ is minimal. If $d$ is even and $e\ge2$, take $v\ne0$ in $\widehat G[2]$. Both nonzero counts are minimal, so $b_d(v)$ is minimal. If $d$ is even and $e=1$, the order $m$ is odd. Then $2b_d(0)=N_{m,d}(0)=t+1$. At every nonzero $u$ we have $2b_d(u)\ge t$. Since $t$ is odd, integrality gives $2b_d(u)\ge t+1$ as required.
+
+For cyclic $G$, $e$ is either one or two. When $e=1$, $N_{1,d}(0)=0$ and the odd-$d$ value $N_{m,d}(0)$ is even. When $e=2$, the counts $N_{2,d}(0)$ for odd $d$ and $N_{2,d}(*)$ for even $d$ vanish. Substitution in the formula proves the ceiling statement.
+\end{proof}
+
+The same computation allows a constant diagonal to be retained together with the indicator. This distinction matters when the output includes a term independent of the target.
+
+\begin{corollary}\label{cor:constant}
+Let $m\ge2$, $d\ge1$, and let $t$ be the smaller of the two counts in \eqref{eq:N} with $a=m$. For $c_0\in G$ and nonnegative integers $s,k$, a fixed complex restriction of $B(c)^{\otimes d}$ gives
+\[
+                  \one_{c=c_0}D_s\oplus D_k
+\]
+if and only if $s\le t$ and $s+k\le t+\one_{\{d\text{ even}\}}$.
+\end{corollary}
+\begin{proof}
+At every nonprincipal frequency the coefficient has rank $s$, since translating the indicator multiplies its coefficient by a nonzero scalar. At the principal frequency the rank is $s+k$. By Theorem~\ref{thm:freq} the two conditions are $s\le N_{m,d}(*)$ and $s+k\le N_{m,d}(0)$. Their right sides differ by one, giving the result. For $m=2$ the single nonzero letter gives one word, of sum zero exactly in even degree, so the same test applies.
+\end{proof}
+
+We next consider \eqref{eq:group} for a fixed finite product $G=\prod_qG_q$ of nontrivial finite abelian groups. Let $h$ be the number of nonempty blocks $\mathcal C(p)$. A common block size $n$ means that $n_p=n$ for every such $p$.
+
+\begin{proposition}\label{prop:mix}
+Let $G=\prod_qG_q$ be a fixed nonempty product as above. For the output \eqref{eq:group}, let $n_\C(d)$ and $n_\Q(d)$ be the largest common block sizes obtainable from $d$ copies over $\C$ and $\Q$, respectively. If some group contains an element of order greater than two, there is a constant $1\le\rho<R$, depending only on the groups, such that as $d\to\infty$,
+\[
+       n_\C(d)=\frac{R^d}{h|G|}+O_G(\rho^d),\qquad
+       n_\Q(d)=\frac{R^d}{2h|G|}+O_G(\rho^d).
+\]
+If instead all groups have exponent two, the two sizes agree for all $d$. In this case the first asymptotic formula still holds if at least one $m_q\ge3$. If every $m_q=2$ and the list is nonempty, both sizes are zero for every $d$.
+\end{proposition}
+
+\begin{proof}
+For $x=(x_q)_q\in G$, summing the nontrivial characters in each coordinate gives
+\[
+                   \sum_{\chi\in\mathcal X}\chi(x)
+                    =R-\sum_{q:x_q\ne0}m_q .
+\]
+Assume first that some $m_q\ge3$. For $x\ne0$ the absolute value of this sum is less than $R$. Indeed it is less than $R$ on the positive side because at least one $m_q$ is subtracted, while $\sum_qm_q<2R$ bounds it below by $-R$.
+
+The Fourier inversion formula therefore gives, uniformly over $u\in\widehat G$,
+\[
+             |S_{d,u}|=\frac1{|G|}\sum_{x\in G}\overline{u(x)}
+                 \biggl(\sum_{\chi\in\mathcal X}\chi(x)\biggr)^d
+                   =\frac{R^d}{|G|}+O_G(\rho^d).
+\]
+
+Here $\rho$ is the maximum of $1$ and the absolute values of the character sums over $x\ne0$. By \eqref{eq:group}, the coefficient at zero has rank $hn$, each coefficient on one coordinate has rank $n$ and all other coefficients vanish. Thus Theorem~\ref{thm:freq} gives the exact formula
+\[
+ n_\C(d)=\min\left\{\left\lfloor\frac{|S_{d,0}|}h\right\rfloor,
+               \min_{|\supp u|=1}|S_{d,u}|\right\}.
+\]
+This gives the first estimate, with rounding absorbed in $O_G(\rho^d)$. For the rational size replace $|S_{d,u}|$ by $b_d(u)$ throughout the minimum, by Theorem~\ref{thm:rational}. If all groups have exponent two, then $\Gamma$ is trivial and $b_d(u)=|S_{d,u}|$ exactly.
+
+Otherwise there are $\sum_q(|\widehat G_q[2]|-1)<R$ characters in $\mathcal X$ fixed by inversion. Increase $\rho$ to this number if necessary. At frequency zero every odd orbit is a singleton tuple of these characters, whence
+\[
+  0\le 2b_d(0)-|S_{d,0}|\le\rho^d.
+\]
+At all other frequencies $2b_d(u)\ge |S_{d,u}|$. The term at zero gives the claimed upper bound for $n_\Q(d)$ and the bounds at all the required frequencies give the lower bound.
+
+Finally suppose each $G_q$ has order two. Every letter in $\mathcal X$ is then a coordinate vector over $\mathbb F_2$. The support size of a sum of $d$ letters has the same parity as $d$. The coefficients of \eqref{eq:group} require the zero frequency and every one-coordinate frequency. At least one of these types is absent for each parity of $d$, so no positive common block size is possible over either field.
+\end{proof}

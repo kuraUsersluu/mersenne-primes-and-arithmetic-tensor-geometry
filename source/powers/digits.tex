@@ -1,0 +1,88 @@
+\section{A common input for adaptive choices}\label{sec:adaptive-bits}
+We specialize to base two. The application below supplies the count modulo $36$ by a separate product congruence. We now allow the order of each new digit to depend on all the digits already read. The fixed cost in Theorem~\ref{thm:minimum} remains optimal in the following range, even for a decision with only two possible answers.
+
+\begin{theorem}\label{thm:adaptive-bits}
+Fix nonnegative integers $m,t,N,U$ and an integer $h\ge3$ such that
+\begin{equation}\label{eq:sizes}
+ \begin{aligned}
+        t&<9\cdot2^h,\qquad N\ge t+12\cdot2^{h-1},\\
+        t+9\cdot2^{h-1}&\le U<t+9\cdot2^h .
+ \end{aligned}
+\end{equation}
+Consider multisets of $N$ nonnegative integral powers of two with at most $U$ ones. Given $z\bmod36$, where $z$ is the number of ones, a deterministic procedure must decide $z=t$. At each step it may choose any order $i\in\{1,\ldots,m\}$ and read the next binary digit of $C_i$, starting at the least significant digit of each sum.
+
+For fixed $N$ and $t$ there is a single multiset with $t$ ones, independent of $m,h,U$ in the stated range, on which the final precisions $b_1,\ldots,b_m$ of every correct procedure pass the test of Theorem~\ref{thm:criterion} at target $h$. Conversely, every choice of precisions passing the test suffices on all inputs. Thus the decision is possible precisely for $h\le T_m$, and the least worst-case cost in bits is then \eqref{eq:minimum}.
+\end{theorem}
+
+\begin{proof}
+If the test succeeds, we know $z$ modulo $\lcm(36,2^h)=9\cdot2^h$. By the bounds on $t$ and $U$, $t-9\cdot2^h<0$ and $t+9\cdot2^h>U$, so only $t$ in $[0,U]$ has its residue.
+
+Suppose the test fails and let $J$ be the set of retained orders, so $\sum_{j\in J}j<h$. As in the proof of Theorem~\ref{thm:criterion}, the difference between two possible inputs will be
+\begin{equation}\label{eq:adaptive-change}
+   H_J(X)=2^{h-1}R_J(X)\prod_{j\in J}(1-2^{-j}X),
+       \qquad R_J\in\Z[X],\quad R_J(0)=9,\quad R_J(1)=0.
+\end{equation}
+Clearing the denominators uses only $\sum_{j\in J}j$ powers of two, so $H_J$ has integer coefficients. It preserves the size and increases the number of ones by $9\cdot2^{h-1}$, a multiple of $36$. For $i\in J$ we have $H_J(2^i)=0$. For $i\notin J$ the exponent of two dividing $H_J(2^i)$ is
+\[
+    h-1-\sum_{\substack{j\in J\\ j>i}}(j-i)\ge b_i
+\]
+by \eqref{eq:discard}, since $R_J(2^i)$ is odd.
+
+To add every such $H_J$ to the same polynomial $F$, its coefficient of $X^r$ must cover the largest negative part of $[X^r]H_J$ over all $J$. We first choose $R_J$ using only the orders through six. These have the largest effect on the coefficients in \eqref{eq:adaptive-change}. Put
+\[
+   w=\sum_{\substack{j\in J\\ j\le6}}2^{6-j}.
+\]
+The six binary digits of $w$ indicate the selected orders, with order one on the left. The coefficient of $X$ in the product in \eqref{eq:adaptive-change} through order six, before multiplication by $R_J$, is $-\frac{w}{64}$. The table varies the linear coefficient of $R_J$ to keep the negative part in degree one small and distributes the remaining mass among degrees two to four. The four entries in each vector start at degree one, after the constant term $9$. In each row these four coefficients sum to $-9$.
+\begin{center}
+\begin{tabular}{@{}cc@{\qquad}cc@{}}
+\toprule
+$w$ & Coefficients in degrees $1$ to $4$ & $w$ & Coefficients in degrees $1$ to $4$\\
+\midrule
+$0$--$6$   & $(-8,0,-1,0)$   & $43$--$48$ & $(-3,-3,-2,-1)$\\
+$7$--$20$  & $(-7,-1,-1,0)$  & $49$--$56$ & $(-2,-3,-3,-1)$\\
+$21$--$28$ & $(-6,-2,-1,0)$  & $57$--$62$ & $(-1,-3,-3,-2)$\\
+$29$--$31$ & $(-5,-3,-1,0)$  & $63$       & $(-1,-4,-3,-1)$\\
+$32$--$42$ & $(-4,-2,-2,-1)$ &            & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $B_6^-(X)$ and $B_6^+(X)$ record the largest negative and positive parts, respectively, in each degree of the polynomials
+\[
+    R_J(X)\prod_{\substack{j\in J\\ j\le6}}(1-2^{-j}X).
+\]
+Here we allow all subsets $J$ of $\{1,\ldots,6\}$, even when their sums reach $h$. For example, the coefficient of $X^r$ in $B_6^-$ is the maximum of zero and the negatives of the coefficients of $X^r$ in these polynomials. Checking all $64$ choices gives
+\begin{align*}
+   2^{21}B_6^-(1)&=24\,697\,373<2^{21}\left(12-\frac{14}{64}\right),\\
+   2^{21}B_6^+(1)&=26\,876\,900<13\cdot2^{21}.
+\end{align*}
+For a direct check start each row with the coefficients of $2^{21}R_J$. For each selected $j$ from one through six replace $a_r$ by $a_r-2^{-j}a_{r-1}$ in descending order of $r$, starting with $r=10$ and ending with $r=1$. All divisions are exact since $1+\cdots+6=21$. The coefficients of $2^{21}B_6^-$ in increasing order are
+\[
+ \begin{aligned}
+ (&0,\ 20\,840\,448,\ 499\,712,\ 2\,166\,784,\ 8\,704,\ 130\,218,\\
+  &1\,043\,520,\ 242,\ 7\,744,\ 0,\ 1).
+ \end{aligned}
+\]
+
+For $k>6$, adding order $k$ subtracts $2^{-k}$ times the preceding coefficient. We therefore define upper bounds in every degree by
+\[
+    B_k^-= B_{k-1}^-+2^{-k}XB_{k-1}^+,\qquad
+    B_k^+= B_{k-1}^++2^{-k}XB_{k-1}^-.
+\]
+Whether or not $k$ belongs to $J$, these polynomials dominate the respective parts after all orders through $k$ have been considered. By induction $B_k^-(1)$ and $B_k^+(1)$ stay below $14$. Indeed either sum increases by at most $14\cdot2^{-k}$ at step $k$ and
+\[
+    13+14\sum_{j>6}2^{-j}=13+\frac{14}{64}<14.
+\]
+Using the smaller starting value for the negative part we obtain
+\[
+   B_k^-(1)\le B_6^-(1)+14\sum_{j=7}^k 2^{-j}<12 .
+\]
+
+For fixed $N,t$, let $h_*$ be the largest integer with $t+12\cdot2^{h_*-1}\le N$. Put $k=\max(6,h_*-1)$. Every retained order in a failed test is at most $\sum_{j\in J}j<h\le h_*$, regardless of $m$. In each degree the negative part of \eqref{eq:adaptive-change} is bounded by the corresponding coefficient of
+\[
+                        2^{h-1}B_k^-\le 2^{h_*-1}B_k^- ,
+\]
+where the inequality is coefficientwise. Round the coefficients on the right down to integers. This still covers every negative part since $H_J$ has integer coefficients. The constant term is zero and the sum is less than $12\cdot2^{h_*-1}$. Add $t$ ones and enough twos to reach size $N$, obtaining the required input $F$.
+
+Run a correct procedure on $F$. If its final precisions fail the test, take the corresponding $J$. Then $F+H_J$ has nonnegative coefficients, size $N$ and $t+9\cdot2^{h-1}\le U$ ones. It gives the same initial residue and agrees in all the digits read on $F$. Induction over the successive digits shows that the procedure chooses the same orders and returns the same answer on the two inputs. This contradicts correctness.
+\end{proof}

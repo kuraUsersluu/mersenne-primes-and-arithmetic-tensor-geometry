@@ -1,0 +1,134 @@
+\section{Two lists and the number of rational quotients}\label{sec:diag-height}
+
+In the construction of Section~\ref{sec:diag-construction}, a component of $a_i+a_j-2a_h$ may take $4d-3$ values. Two different lists allow us to reduce this number to $3d-2$. The change from four to three determines the sharp leading constant in the following estimate.
+
+Write
+\[
+   H_*=\max_i\{r_i,s_i\},\qquad
+   \mathcal T=\left\{\frac{r_i s_j}{r_hs_h}:1\le i,j,h\le N\right\},
+   \qquad \Delta=\frac{\log|\mathcal T|}{\log N}-1
+\]
+for positive integer labels. The set $\mathcal T$ counts quotients in $\Q$, before reduction at any prime.
+
+\begin{theorem}\label{thm:height}
+Let $N=X^{\frac18-o(1)}$. If the lists satisfy \eqref{eq:criterion} at one or more primes and $\Delta\to0$, then
+\begin{equation}\label{eq:height-three}
+               \Delta\log\left(\frac{\log H_*}{L\log L}\right)
+                    \ge\log3-o(1).
+\end{equation}
+Conversely, assume the estimate of Hughes. Fix $0<\kappa<\frac12$ and a target vector $c$ as in Theorem~\ref{thm:diag-rough-full}. For every $\Delta_0\to0$ with $\Delta_0\sqrt L\to\infty$ there exist two lists of length $N=X^{\frac18-o(1)}$ satisfying \eqref{eq:criterion} on $(1-o(1))|\mathcal Q_0|$ primes of $\mathcal Q_0$ and \eqref{eq:diag-Gz} on $(1-o(1))|\mathcal Q_z|$ primes of $\mathcal Q_z$, with $d$ the least odd integer at least
+\[
+           \exp\left(\left(1+(\Delta_0\sqrt L)^{-\frac12}\right)
+                    \frac{\log 3}{\Delta_0}\right).
+\]
+These lists give \eqref{eq:main-D} and all the target changes of Theorem~\ref{thm:diag-rough-full}. They have $\Delta\le\Delta_0$ and
+\[
+         \Delta_0\log\left(\frac{\log H_*}{L\log L}\right)
+                         =\log3+o(1).
+\]
+\end{theorem}
+\begin{proof}[Proof of the lower bound]
+The entries in each of the three lists $r_i$, $s_i$ and $r_i s_i$ are distinct. A repetition within the first list would give $t_{ihh}=1$ for $i\ne h$, a repetition within the second would give $t_{hjh}=1$ for $j\ne h$, and one within the third would give $t_{iih}=1$ for $i\ne h$. Each contradicts \eqref{eq:criterion}. Fix $h$ and order the two lists separately by increasing size. The quotients with denominator $r_hs_h$ increase strictly down the first column and then along the last row. Thus $|\mathcal T|\ge2N-1$ and $\Delta>0$ for $N>1$. Now \paperref{heights}{cor:ratios} gives, with $n=\log N$,
+\[
+             \Delta\log\left(\frac{\log H_*}{n\log(2+n)}\right)
+                          \ge\log3-o(1).
+\]
+Since $n\sim bL$, replacing the denominator by $L\log L$ changes the left side by $O(\Delta)$.
+\end{proof}
+
+\subsection{Three lists of vectors}
+We use a matching in which the selected vertices span no extra triples.
+
+\begin{lemma}\label{lem:matching}
+For every odd $d=2m+1\ge3$ and every positive integer $H$, there are triples $a_i,b_i,c_i\in\{0,\ldots,2m\}^H$, $1\le i\le N$, satisfying
+\begin{equation}\label{eq:tri-matching}
+  a_i+b_j+c_h=3m\mathbf1\quad\Longleftrightarrow\quad i=j=h,
+ \qquad
+ \log N\ge H\log d-O\big(\sqrt{H\log d}+\log(dH)\big),
+\end{equation}
+where $\mathbf1$ has all entries one.
+\end{lemma}
+\begin{proof}
+\emph{One coordinate.}
+Let $\mathcal E$ consist of all triples $(a,b,c)$ of digits between $0$ and $2m$ with sum $3m$. There are $d$ such triples using each digit once in each position. Indeed, let $a$ run from $0$ to $2m$, take $b$ to be the least nonnegative residue of $a+m$ modulo $d$, and put $c=3m-a-b$. The values of $c$ are first the even digits in decreasing order and then the odd digits in decreasing order.
+
+We want a probability on all of $\mathcal E$ whose three marginals are nearly uniform. For $x\in\R^d$ put
+\[
+ f(x)=\log\sum_{(a,b,c)\in\mathcal E}\exp(x_a+x_b+x_c)
+                       -\frac3d\sum_{i=0}^{d-1}x_i .
+\]
+By the arithmetic-geometric mean inequality on these $d$ triples, $f(x)\ge\log d$. Also $f(0)\le2\log d$ since two digits determine the third. For $\epsilon=\frac{1}{(dH)^2(1+\log d)}$, minimize $f(x)+\epsilon\|x\|^2$. This function tends to infinity with the norm. Its minimizer satisfies $\epsilon\|x\|^2\le f(0)-\log d\le\log d$, so $\|x\|\le dH(1+\log d)$. Give each triple probability proportional to $\exp(x_a+x_b+x_c)$. Symmetry gives the same marginal $\mu$ at each position. Differentiating at the minimum yields
+\[
+             3\left(\mu_i-\frac1d\right)=-2\epsilon x_i,
+            \qquad \mu_i\le\frac{1+\frac1H}d .
+\]
+
+\emph{Products of coordinates.}
+Sample $H$ triples independently. Any given vector in one position has probability at most $(1+\frac1H)^H d^{-H}\le e d^{-H}$. In the first position group the vectors $a$ by the value of $\lfloor\sum_{\lambda=1}^H x_{a_\lambda}\rfloor$, and likewise in the other two positions. Since $|x_i|\le\|x\|$, the number of groups at each position is at most $K=O(dH^2(1+\log d))$. Fix three groups whose joint probability is at least $K^{-3}$. Regard all triples in these groups with sum $3m\mathbf1$ as edges on the three sets of vectors. The largest and smallest edge probabilities differ by a factor at most $e^3$. If there are $E$ edges and the largest degree is $D$, then
+\[
+                       \frac ED\ge e^{-4}d^H K^{-3}.
+\]
+Indeed, if $p_{\min}$ and $p_{\max}$ denote the extreme edge probabilities in the three groups, then $K^{-3}\le E p_{\max}$ and $D p_{\min}\le e d^{-H}$.
+
+\emph{Selecting isolated edges.}
+Take a prime $P$ with $\max(d,10D)<P\ll\max(d,10D)$, available by the prime number theorem after enlarging the absolute constant for bounded arguments. In $\Z/P\Z$ take a set $\mathcal B$ without nonconstant three-term arithmetic progressions and of size at least $P\exp(-O(\sqrt{\log P}))$. To construct it for large $P$, use $\ell=\lceil\sqrt{\log P}\rceil$ digits in base $2r$ with $r=\lfloor\frac12(\frac P3)^{\frac1\ell}\rfloor$. Allow digits $0,\ldots,r-1$ and take a largest layer of constant squared norm. The numbers are below $\frac P3$ and addition of two of them has no carries. Thus the argument for \eqref{eq:shell-size} excludes nonconstant progressions even modulo $P$. The size is at least
+\[
+                  \frac{r^\ell}{1+\ell(r-1)^2}
+                    \ge P\exp(-O(\sqrt{\log P})).
+\]
+For bounded $P$ take a singleton.
+
+Choose independent uniform $w\in(\Z/P\Z)^H$ and $u,v\in\Z/P\Z$. Keep the vertices for which the respective values
+\[
+              u+w\cdot a,\qquad v+w\cdot b,\qquad
+              \frac{u+v+w\cdot(3m\mathbf1-c)}2
+\]
+belong to $\mathcal B$. On an edge these three values form a progression with the third value in the middle. Thus an edge survives exactly when the three values coincide in $\mathcal B$. Conditional on $w$, this has probability $\frac{|\mathcal B|}{P^2}$, so conditioning on survival leaves $w$ uniform.
+
+Two distinct edges cannot share two vertices. If a second edge shares one vertex and also survives, the common value on each edge is fixed by the shared vertex. If $a$ is shared, the two $b$ values therefore give $w\cdot(b-b')=0$. If $b$ or $c$ is shared, the two $a$ values give $w\cdot(a-a')=0$. In every case the difference vector is nonzero modulo $P$ since $P>d-1$. The conditional probability of survival of the second edge is at most $\frac1P$.
+
+Keep only the surviving edges that meet no other surviving edge. Their expected number is at least
+\[
+          E\frac{|\mathcal B|}{P^2}\left(1-\frac{3D}P\right)
+              \gg \frac E{dD}\exp(-O(\sqrt{\log P})).
+\]
+Any extra edge on their vertices would have survived and met one of them. Thus an outcome attaining the expected lower bound satisfies the equivalence in \eqref{eq:tri-matching}. Since $D\le d^H$, we have $\log P\ll H\log d$. The estimate for $\frac ED$ yields $\log N\ge H\log d-O(\sqrt{H\log d}+\log(dH))$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:height}]
+Let $d=2m+1\to\infty$ with $\log d=o(\sqrt L)$. Apply Lemma~\ref{lem:matching} with
+\[
+ H=\left\lfloor\frac{bL-5\log(dL)}{\log(3d-2)}\right\rfloor .
+\]
+Choose independent uniform primes $u_\lambda\in[T,2T]$ with $T=(dL)^{12}$ and set
+\[
+ r_i=\prod_{\lambda=1}^H u_\lambda^{12a_{i,\lambda}},\qquad
+ s_i=\prod_{\lambda=1}^H u_\lambda^{12b_{i,\lambda}} .
+\]
+The difference for $t_{ijh}$ is now
+\[
+             a_i+b_j-a_h-b_h=a_i+b_j+c_h-3m\mathbf1.
+\]
+It is zero exactly on the diagonal. Each component lies in $[-3m,3m]$ and has $6m+1=3d-2$ possible values. The number of vectors is at most $(3d-2)^H\le M(dL)^{-5}$. Since $3m<2d$, Lemma~\ref{lem:avoid} applies with the same choices of target as before, giving both required records.
+
+Since $\log d=o(\sqrt L)$ we have $\frac H{\sqrt L}\to\infty$, and
+\[
+ \begin{aligned}
+  H\log d-O(\sqrt L)&\le\log N\le H\log d,\qquad \log N\sim bL,\\
+  \log|\mathcal T|&\le H\log(3d-2),\qquad
+  \log H_*\le12dH\log(2T).
+ \end{aligned}
+\]
+In particular
+\[
+ \frac{\log H_*}{L\log L}\ll
+          d\,\frac{\log d+\log L}{(\log d)\log L}\ll d .
+\]
+Take $\rho=(\Delta_0\sqrt L)^{-\frac12}$ and specialize $d$ as in the theorem. Then $\log d=(1+\rho)\frac{\log3}{\Delta_0}+o(1)$ tends to infinity and is $o(\sqrt L)$. Thus $H\asymp L\Delta_0$ and $\frac{H\rho}{\sqrt L}\to\infty$. Consequently
+\[
+ (1+\Delta_0)\log N-H\log(3d-2)
+   \ge H(\Delta_0\log d-\log3)-O(\sqrt L)
+   \ge H\rho\log3-O(\sqrt L)>0 .
+\]
+Thus $\Delta\le\Delta_0$. Multiplying the logarithm of the height estimate by $\Delta_0$ gives at most $\log3+o(1)$. The lower bound \eqref{eq:height-three} makes this logarithm positive for large $X$, so replacing $\Delta$ by $\Delta_0$ there gives the reverse bound.
+\end{proof}

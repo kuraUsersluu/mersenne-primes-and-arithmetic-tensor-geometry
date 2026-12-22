@@ -1,0 +1,36 @@
+\section{Limits of the observation and the height estimate}\label{sec:scope}
+
+\subsection{Counting zero entries}
+The sign of the test matters. If $c(q)=0$ for all $q$, every entry of an admissible grid is $-\sum_q\frac1{m_q}$. The grid and each of its positive tensor powers have rank one. With at least two nonempty blocks, \eqref{eq:actual} would have rank at least two at this target. Thus no power with fixed maps can give that output for unrestricted $c$. The diagonal in \eqref{eq:diagonal} instead vanishes at this target, and its nullity counts all the hits. The known nonzero coordinates in Theorem~\ref{thm:counts} exclude this particular target and supply the required constants.
+
+Even the stronger assumptions in Corollary~\ref{cor:dense} permit every other coordinate to be nonzero. Hence the full table can have a large rational subrank with $H(c)=0$. The restrictions proving large subrank may use $c$ to select the quotient fibres. The maps producing \eqref{eq:actual} are fixed for the allowed family. Estimating the latter output at $c_*$ requires information on the remaining candidates. The finite examples establish identities for the selected exponents and window only.
+
+\subsection{The cost of prescribing points}
+Theorem~\ref{thm:size} counts indices. Its matrix and tensor have respectively about $n^2$ and $n^3$ entries. Squaring a tensor reuses the same table. One can first evaluate the two components in \eqref{eq:pair} and then apply the quadratic form, without assembling the six-index array. If only one bounded coefficient is wanted, $u_q+v_q$ has absolute value one or two at a nonzero target. Summing the two components of the third weight gives absolute weight sum at most $2h\le2m_q$. The one-row construction in \eqref{eq:walsh}, with $\ell$ increased by one, therefore keeps the bound $n+O(n^{0.992})$ on all three sides.
+
+When all sums lie in $[1,m_q-1]$ and the orders tend uniformly to infinity, Corollary~\ref{cor:large-orders} requires at least $n+\sqrt n$ points on the longer side of a matrix. The difference between this bound and the upper bound $n+O(n^{0.992})$ concerns the simultaneous realization of the weight lists. In Proposition~\ref{prop:ternary} each extra point for a pair of variables produces a list of three nonzero weights. At large orders the supports on both sides must together yield at least $m_q-1$ sums.
+
+The construction with binary characters prescribes a whole class vector at each point. Equation~\eqref{eq:boxes} gives enough short labels to span the dual of \eqref{eq:additive} by evaluations. Its dimension $1+\sum_q(|I_q|-1)$ can be much larger than $n$. Combining the two size bounds would require selecting a smaller collection of short labels that realizes the specified weight rows without interpolating every additive function. Full rank alone gives no bound for the norm of the inverse evaluation matrix.
+
+\subsection{The cost of taking absolute values term by term}
+We quantify one restriction of the character estimate for the arithmetic family. In particular $\log m_q\asymp L$ uniformly. Consider the two intervals of Theorem~\ref{thm:strict} and their weights $h_T$ in Section~\ref{sec:height}. Write $\mu_q=\widehat h_T(0)$. Since $\ell=\frac{m_q}2+O(1)$ and $T>\frac{\ell+1}4$, we have $\mu_q\le\frac38+o(1)$. By inversion at a point of maximum weight,
+\[
+           \sum_{j\ne0}|\widehat h_T(j)|\ge1-\mu_q\ge\frac32\mu_q
+\]
+for large $L$. Thus the products using a nonprincipal character at every prime have total absolute coefficient at least $(\frac32)^n\prod_q\mu_q$. All have conductor $\Pi$.
+
+Consider the bound obtained by differencing each such term separately, retaining the equal-shift contribution in \paperref{shifts}{eq:step} and the trivial incomplete-period bound at the final modulus. Suppose $1<R<\Pi$. If the remaining modulus exceeds $R$, the normalized remainder bound exceeds one. Otherwise, since each removed block is at most $R$, the number of steps satisfies $k\ge\frac W{\log R}-1$. The last equal-shift contribution is at least $\frac1{H_k}$ and passes through $k$ square roots, and $H_k\le R$. Thus in this case the normalized upper estimate for each term is at least
+\[
+          R^{-1/2^k}\ge\exp\left(-2(\log R)2^{-W/\log R}\right).
+\]
+The exponential on the right is therefore a lower bound on the estimate in both cases. To offset the absolute coefficient sum requires $(\log R)2^{-W/\log R}\gg n\asymp \frac WL$. With $t=\frac{(\log2)W}{\log R}$ this is $t+\log t\le\log L+O(1)$. If $t\ge\frac12\log L$ we can substitute $\log t\ge\log\log L-\log2$, and smaller $t$ already satisfy the resulting bound
+\[
+                   t\le\log L-\log\log L+O(1).
+\]
+
+For the raw interval indicator, odd $1\le j\le \frac{m_q}4$ give
+\[
+ \left|\widehat{\one_{I_q}}(j)\right|
+     =\frac{|\sin(\pi j\ell/m_q)|}{m_q|\sin(\pi j/m_q)|}\gg\frac1j .
+\]
+Indeed $\ell$ differs from $\frac{m_q}2$ by at most $\frac12$. The total nonprincipal mass per coordinate is now $\gg\log m_q\gg L$, so the relative absolute coefficient sum at full conductor is at least $\exp(n\log L-O(n))$. The same calculation requires $t+\log t\le\log L-\log\log L+O(1)$ and hence $t\le\log L-2\log\log L+O(1)$. The nonnegative decomposition in Section~\ref{sec:height} avoids this extra loss by bounding the discarded prefixes by their small mass. These calculations bound the accuracy of the specified estimates only. A lower bound on the actual heights would need an obstruction to obtaining independent evaluation rows, even if different character terms cancel.

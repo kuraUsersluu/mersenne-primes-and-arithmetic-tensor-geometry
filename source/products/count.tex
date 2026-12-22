@@ -1,0 +1,110 @@
+\section{The count from binary digits and lengths}\label{sec:count}
+We first recover a sum of exponents, then the individual exponents. For $r>1$ write $\len(r)=1+\lfloor\log_2 r\rfloor$ for its binary length. For the empty product we adopt the convention $\len(1)=0$. For a finite set $D$ of indices at least three,
+\begin{equation}\label{eq:length}
+    \len(G(D))=\sum_{p\in\hits(D)}p .
+\end{equation}
+Indeed, for a nonempty set of prime values,
+\[
+    1>\frac{G(D)}{2^{\sum_{p\in\hits(D)}p}}
+       =\prod_{p\in\hits(D)}(1-2^{-p})
+       \geq 1-\sum_{p\in\hits(D)}2^{-p}>\frac12 .
+\]
+The same length formula holds for a product of any distinct $M_d$ with $d\geq3$, regardless of primality.
+
+\begin{proposition}\label{prop:digits}
+Let $A\geq3$ be an integer and $D\subseteq[A,2A)\cap\Z$. Let $\sigma$ be $1$ or $-1$ according as $G(D)$ is $1$ or $3$ modulo $4$. Taking the least nonnegative residue gives
+\begin{equation}\label{eq:digits}
+    (1-\sigma G(D))\bmod 2^{2A}=\sum_{p\in\hits(D)}2^p .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Each prime value is $-1$ modulo $4$, so $\sigma=(-1)^{|\hits(D)|}$. Expand
+\[
+    \sigma G(D)=\prod_{p\in\hits(D)}(1-2^p)
+          \equiv1-\sum_{p\in\hits(D)}2^p\pmod{2^{2A}} .
+\]
+Every product of two or more powers vanishes at this modulus. The sum of the distinct powers is at most $2^{2A}-2^A$, as required.
+\end{proof}
+
+\input{symbols}
+
+\subsection{A congruence for the number of factors}
+For every prime $p\geq5$,
+\begin{equation}\label{eq:factor}
+    2M_p^2-2^p=2(2^{p-1}-1)(2^{p+1}-1)\equiv0\pmod{945}.
+\end{equation}
+Both $p-1$ and $p+1$ are even, so each parenthesis contributes a factor of three. One of the two exponents is divisible by six, giving a multiple of $2^6-1=63$ and hence a second factor of three from that parenthesis, as well as a factor of seven. At least one exponent is divisible by four, giving a factor of five. Together these supply $3^3\cdot5\cdot7=945$.
+
+For counting, the divisor $135$ already suffices. The order of two modulo $135$ is $36$, since $2^{36}\equiv1$ and neither $2^{12}$ nor $2^{18}$ is congruent to one. Section~\ref{sec:moduli} determines the largest possible period even if one changes both the multiplier and the modulus in \eqref{eq:factor}.
+
+Take a finite set $D$ of integers at least four, so that $p\geq5$ for $p\in\hits(D)$. If $t=|\hits(D)|$, multiplying \eqref{eq:factor} over these $p$ gives
+\[
+  2^t G(D)^2\equiv 2^{\sum_{p\in\hits(D)}p}
+              =2^{\len(G(D))}\pmod{135}.
+\]
+In particular $G(D)$ is a unit modulo $135$. The order computation now gives, for each integer $t_0\geq1$,
+\begin{equation}\label{eq:countmod}
+   2^{t_0}G(D)^2\equiv2^{\len(G(D))}\pmod{135}
+       \quad\Longleftrightarrow\quad t\equiv t_0\pmod{36}.
+\end{equation}
+
+\subsection{A prescribed count}
+The congruence leaves a gap of $36$ between consecutive possible values of $t$. To exploit the gap, split $D$ so that dividing each exponent by the left endpoint of its subinterval gives a number close to one. By \eqref{eq:length} the sum of these ratios is a weighted sum of binary lengths.
+
+\begin{theorem}\label{thm:targets}
+Let $D$ be a finite set of integers at least four and $t_0\geq1$ an integer. Put $J=\lceil\frac{t_0}{36}\rceil$. Divide every dyadic interval $[2^i,2^{i+1})$ meeting $D$ into $J$ half-open intervals of equal length. For each resulting interval let $a_\nu$ be its left endpoint and $D_\nu$ its intersection with $D$. Then
+\begin{equation}\label{eq:targets}
+    |\hits(D)|=t_0
+    \quad\Longleftrightarrow\quad
+    \begin{cases}
+       2^{t_0}G(D)^2\equiv 2^{\len(G(D))}\pmod{135},\\[2pt]
+       \displaystyle t_0\leq\sum_\nu\frac{\len(G(D_\nu))}{a_\nu}
+                         <\left(1+\frac1J\right)t_0.
+    \end{cases}
+\end{equation}
+Lemma~\ref{lem:batch} gives every $G(D_\nu)$, and $G(D)=\prod_\nu G(D_\nu)$.
+\end{theorem}
+
+\begin{proof}
+Each $D_\nu$ lies in $[\lceil a_\nu\rceil,2\lceil a_\nu\rceil)$. For an index $p\in D_\nu$ we have
+\[
+    1\leq\frac p{a_\nu}<1+\frac{2^i}{Ja_\nu}\leq 1+\frac1J.
+\]
+For $t=|\hits(D)|>0$ sum over the indices giving prime values to obtain
+\[
+  t\leq \sum_\nu\sum_{p\in\hits(D_\nu)}\frac{p}{a_\nu}
+    =\sum_\nu\frac{\len(G(D_\nu))}{a_\nu}
+    <\left(1+\frac1J\right)t.
+\]
+This proves necessity. Conversely, the lower bound in \eqref{eq:targets} excludes $t=0$. The congruence in \eqref{eq:countmod} allows $t\ne t_0$ only if $t\geq t_0+36$ or $t\leq t_0-36$. Since $\frac{t_0}J\leq36$, in the first case the sum is at least $(1+\frac1J)t_0$. In the second case it is strictly less than
+\[
+    \left(1+\frac1J\right)(t_0-36)\leq t_0-\frac{36}J<t_0 .
+\]
+Thus neither case is possible.
+\end{proof}
+
+For $1\leq t_0<36$ the congruence alone forces $t\geq t_0$, so the lower length bound can be dropped. For $t_0=63$, the congruence permits $27,63,99,\ldots$, and Theorem~\ref{thm:targets} uses two pieces per dyadic interval.
+
+\begin{corollary}\label{cor:four}
+For $16\leq i\leq31$ take
+\[
+    G_i=\gcd\left(\prod_{2^i\leq d<2^{i+1}}M_d,\
+                    \prod_{2^i\leq d<2^{i+1}}s_{d-2}\right),
+    \qquad
+    G=\prod_{i=16}^{31} G_i .
+\]
+Then
+\[
+    Z_4=31\quad\Longleftrightarrow\quad
+    38G^2\equiv2^{\len(G)}\pmod{135}
+    \quad\text{and}\quad
+    \sum_{i=16}^{31}2^{31-i}\len(G_i)<133\,143\,986\,176.
+\]
+\end{corollary}
+
+\begin{proof}
+Here $J=1$ and $2^{31}\equiv38\pmod{135}$. Including the lower endpoint $2^{16}$ has no effect since it is a composite exponent. With $a_i=2^i$, multiplication of the upper bound in \eqref{eq:targets} by $2^{31}$ gives $31\cdot2^{32}=133\,143\,986\,176$.
+\end{proof}
+
+For any $j\geq1$, another formula for $Z_j$ follows from \eqref{eq:digits}. For $2^j\leq i<2^{j+1}$ take $A=2^i$ and $D=[A,2A)\cap\Z$. Sum the numbers of nonzero binary digits of the resulting residues.

@@ -1,0 +1,100 @@
+\section{Orders with few prime factors}\label{sec:consequences}
+
+In this section $u=2$ and $z=\log x$. Write $\omega(n)$ for the number of distinct prime factors of $n$. The first application of the distribution theorem saves one full factor of $\log\log\log x$ by counting a prime factor above $z$ before imposing any restriction below $z$.
+
+\begin{corollary}\label{cor:few}
+For each fixed integer $k\ge1$,
+\[
+ \#\{2<q\le x:\omega(\ord_q(2))\le k\}
+  \le\left(\frac{C_2}{(k-1)!}+o(1)\right)
+       \frac{x(\log\log\log x)^{k-1}}{\log x\log\log x}.
+\]
+In particular \eqref{eq:prime} holds even if prime powers are allowed in place of primes.
+\end{corollary}
+\begin{proof}
+An order at most $x$ composed only of primes up to $z$ and having at most $k$ distinct prime factors has $O_k((\log x)^{2k})$ possible values. There are at most $z$ choices per prime and $\frac{\log x}{\log2}$ per positive exponent. For a given order $n$, the primes $q$ in question divide $2^n-1$ and are one modulo $n$. Thus there are at most $\min(n,\frac xn)\le\sqrt x$ of them. In total these orders give a negligible contribution.
+
+Every remaining order has at most $k-1$ distinct prime factors up to $z$. This is a decreasing condition. Put $t_\ell=\frac{\Pr(B_\ell>0)}{\Pr(B_\ell=0)}$. Its model probability is
+\[
+     \Pr(\mathbf B_z=0)
+        \sum_{j=0}^{k-1}\ \sum_{\ell_1<\cdots<\ell_j\le z}
+                    t_{\ell_1}\cdots t_{\ell_j}.
+\]
+For odd $\ell$ we have $t_\ell=\frac{\ell}{\ell^2-\ell-1}=\frac1\ell+O(\ell^{-2})$. Hence $\sum_{\ell\le z}t_\ell=\log\log z+O(1)$ and $\sum_\ell t_\ell^2<\infty$. For fixed $j\ge2$ repeated indices contribute at most
+\[
+       \binom j2\left(\sum_{\ell\le z}t_\ell^2\right)
+             \left(\sum_{\ell\le z}t_\ell\right)^{j-2}
+\]
+in the $j$th power of the first sum. The inner sum is therefore asymptotic to $\frac{(\log\log z)^j}{j!}$, also for $j=0,1$. Apply Theorem~\ref{thm:distribution}, \eqref{eq:empty} and the prime number theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prime}]
+For $k=1$ in the proof of Corollary~\ref{cor:few}, the model probability is exactly \eqref{eq:empty}. The discarded $O(\sqrt x(\log x)^2)$ primes are negligible even at the scale of the error in \eqref{eq:prime}. Using the quantitative error in Theorem~\ref{thm:distribution} and \cite[Theorem~6.9]{Dusart} proves \eqref{eq:prime}. To prove \eqref{eq:divisors}, write $M_p=2^p-1$ and put
+\[
+                      S_p=\sum_{q\mid M_p}\frac1{q-1}.
+\]
+For odd $p$ each prime divisor is one modulo $2p$. The number of different prime divisors is at most $\frac{p\log2}{\log(2p+1)}$, so $S_p\ll\frac1{\log p}$. Following the product estimate in \cite[p.~366, (22)]{P}, we obtain
+\[
+  \sum_{\substack{d\mid M_p\\d>1}}\frac1d
+    \le \prod_{q\mid M_p}\left(1+\frac1{q-1}\right)-1
+    \le e^{S_p}-1
+    \le \left(1+O\left(\frac1{\log Y}\right)\right)S_p
+       \quad (p>Y).
+\]
+For $q>p^2$ the bound for the number of distinct prime divisors gives
+\[
+     \sum_{p>Y}\sum_{\substack{q\mid M_p\\q>p^2}}\frac1{q-1}
+       \ll \sum_{p>Y}\frac1{p\log p}\ll\frac1{\log Y}
+\]
+by partial summation and $\pi(t)\ll\frac t{\log t}$. For the remaining terms $Y<q\le Y^4$ and $q$ determines $p$. A second partial summation gives
+\begin{align*}
+     \sum_{Y<p<Y^2}\sum_{\substack{q\mid M_p\\q\le p^2}}\frac1{q-1}
+       &\le\frac{M(Y^4)}{Y^4-1}
+                  +\int_Y^{Y^4}\frac{M(t)}{(t-1)^2}\dd t\\
+       &\le o\left(\frac1{\log\log Y}\right)
+                +\frac{C_2+o(1)}{\log\log Y}
+                         \int_Y^{Y^4}\frac{\dd t}{t\log t}.
+\end{align*}
+The last integral is $\log4$, proving \eqref{eq:divisors}.
+\end{proof}
+
+For a weight restricted to $q=kp+1$ with $p^{1+\frac1{16}}<q\le p^{1+\frac18}$ one can use the shorter range $Y^{1+\frac1{16}}<q\le Y^{2(1+\frac18)}$ in the integral. In particular this proves \paperref{residues}{thm:window}. The argument in \paperref{residues}{thm:small-orders} also allows a union over several bases after passing to cyclic quotients.
+
+\subsection{A short sieve proof of the upper bound without the constant}\label{sec:short-sieve}
+
+For comparison we deduce $M(x)\ll\frac{x}{\log x\log\log x}$ directly from Sgobba's divisibility theorem. For odd squarefree $d$, \cite[Theorem~1]{Sgobba} with $F=K=\Q$ and $G=\langle2\rangle$ gives, uniformly in $d$,
+\[
+ \#\{2<q\le x:d\mid\ord_q(2)\}
+ =\frac{x}{\log x}\prod_{\ell\mid d}g(\ell)
+ +O\left(x\left(\frac{(\log\log x)^2}{\log x}\right)^{\frac43}\right).
+\]
+In fact \cite[(2)]{Sgobba} and Lemma~\ref{lem:degree} give the local factor
+\[
+     g(\ell)=\sum_{j\ge0}\frac{1-\frac1\ell}{\ell^j\varphi(\ell^{j+1})}
+              =\frac{\ell}{\ell^2-1}.
+\]
+
+Put $D=(\log x)^{\frac18}$ and write $\sum'$ for a sum over odd squarefree integers. To bound the number of prime orders exceeding $D$, use the square from the proof of \paperref{candidates}{lem:sieve}. We give the calculation here. With $I_\ell=\one_{\ell\mid\ord_q(2)}$ put
+\[
+ G_D=\sum_{d\le D}'\prod_{\ell\mid d}\frac{g(\ell)}{1-g(\ell)},\qquad
+ W(q)=\left(\frac1{G_D}\sum_{d\le D}'\prod_{\ell\mid d}
+ \frac{g(\ell)-I_\ell}{1-g(\ell)}\right)^2 .
+\]
+The square is one when the order is a prime larger than $D$. Also $G_D\gg\log D$ by partial summation since $\frac{g(\ell)}{1-g(\ell)}\ge\frac1\ell$ and the odd squarefree integers have positive lower density. Indeed the odd integers divisible by an odd square greater than one number at most $D\sum_{j\ge3}j^{-2}$ up to $D$, with $\sum_{j\ge3}j^{-2}<\frac12$.
+
+For independent indicators of means $g(\ell)$ the expectation of the square is $\frac1{G_D}$. Distinct summands before squaring are orthogonal by centering, and the second moment of a single factor is $\frac{g(\ell)}{1-g(\ell)}$. To transfer this calculation to the primes, write the expression before squaring as $\sum'_{d\le D}\lambda_d\prod_{\ell\mid d}I_\ell$. Its coefficients satisfy
+\[
+ |\lambda_d|=\frac1{G_D}
+ \sum_{t\mid d}\ \sum_{\substack{u\le D/d\\(u,d)=1}}'
+                  \prod_{\ell\mid tu}\frac{g(\ell)}{1-g(\ell)}\le1.
+\]
+Indeed, the terms containing $\prod_{\ell\mid d}I_\ell$ come from the indices $du$. Expanding $\prod_{\ell\mid d}(1+\frac{g(\ell)}{1-g(\ell)})$ gives the sum over $t$, and each $tu\le D$ occurs at most once since $t=\gcd(tu,d)$.
+
+On squaring, the term indexed by $d,e$ tests divisibility by $\lcm(d,e)$. The leading terms from Sgobba's formula therefore give the independent expectation times $\frac{x}{\log x}$. At most $D^2$ error terms occur. Orders up to $D$ account for $O(D^2)$ primes by the divisor count in the proof of Corollary~\ref{cor:few}. We conclude that
+\begin{align*}
+ M(x)&\le O(D^2)+\sum_{2<q\le x} W(q)\\
+     &\le O(D^2)+\frac{x}{G_D\log x}
+        +O\left(D^2x\left(\frac{(\log\log x)^2}{\log x}\right)^{\frac43}\right)
+        \ll\frac{x}{\log x\log\log x}.
+\end{align*}
+

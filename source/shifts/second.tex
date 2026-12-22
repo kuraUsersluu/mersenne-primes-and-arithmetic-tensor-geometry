@@ -1,0 +1,198 @@
+\section{Two shifts for intersections of local events}\label{sec:two}
+
+Return to the candidates $q=kp+1$ in \eqref{eq:candidates} and put $L=\log X$. We shall need estimates for an intersection of events on a subset $T$ of these primes. At each $q\in T$ allow one of the following two events,
+\[
+ \begin{array}{ll}
+ q\nmid v,\quad [v]_q=x_q & (x_q\in G_q\setminus\{0\}),\\
+ q\mid v\quad\text{or}\quad(q\nmid v,\ [v]_q=0).&
+ \end{array}
+\]
+The first prescribes a class. The second is the event to be excluded by the sieve in Section~\ref{sec:sieve}. As before, $f_q$ is the indicator and $d_q=\frac{2p+\epsilon_q}q$, where $\epsilon_q$ is zero in the first case and one in the second.
+
+\subsection{Four sufficient bounds for the length}
+The quantity $\log\frac q{2p}$ bounds the negative logarithm of either density. We compare it to $\log q$ at each prime and sum the two quantities separately,
+\[
+ \sigma_q=\frac{\log(q/(2p))}{\log q},\qquad
+ W_T=\sum_{q\in T}\log q,\qquad
+ \Sigma_T=\sum_{q\in T}\sigma_q\log q .
+\]
+For large $X$ we have $\frac1{18}\le\sigma_q\le\frac19$, since the limiting lower endpoint is $\frac1{17}$. The two-shift estimate will use \eqref{eq:twoarea} on primes with $\sigma_q\le\frac3{28}$. Among these we also keep track of the primes in $T_-=\{q\in T:\sigma_q\le\frac1{12}\}$ to control the density of the last modulus.
+
+We record four additive bounds on the logarithmic length. Their maximum will be the required length up to a margin. The first bound arises by allocating the modulus between the two shifts and the final complete sum. A prime with $\sigma_q>\frac3{28}$ must be removed before we use \eqref{eq:twoarea}. The second bound ensures room for all such primes in the first modulus. The last two bounds control the terms on the axes of the Fourier transform.
+\begin{equation}\label{eq:costs}
+\begin{aligned}
+ \Lambda_0(T)&=\frac{W_T+7\Sigma_T}4,\qquad
+ \Lambda_+(T)=2\sum_{\substack{q\in T\\\sigma_q>3/28}}\log q,\\
+ \Lambda_z(T)&=\frac{(\frac{16}7-4z)\Sigma_T+\Sigma_{T_-}-zW_{T_-}}{\frac47-2z},
+                  \qquad z\in\left\{\frac1{18},\frac19\right\}.
+\end{aligned}
+\end{equation}
+Write $\mathcal L(T)$ for the maximum of the four costs. Each summand is nonnegative. In the last two numerators the contribution per unit of $\log q$ is at least $(\frac{16}7-\frac49)\frac1{18}-\frac1{18}>0$. Thus removing primes from $T$ can only decrease $\mathcal L(T)$.
+
+\begin{theorem}\label{thm:two}
+Fix $C_0,\delta>0$. If $\mathcal L(T)\le C_0X$ and $\log R\ge\mathcal L(T)+\delta X$, then for some $c_0=c_0(C_0,\delta)>0$,
+\[
+ \frac1R\sum_{v\in I}\prod_{q\in T}f_q(v)
+    =\prod_{q\in T}d_q\big(1+O_{C_0,\delta}(e^{-c_0X})\big).
+\]
+The bound holds uniformly over the specified local events and all intervals.
+\end{theorem}
+
+\begin{proof}
+In subscripts we identify a set of primes with their squarefree product. Thus for $D\mid\prod_{q\in T}q$, $W_D=\log D$ and $\Sigma_D=\sum_{q\mid D}\log\frac q{2p}$. Put $\Pi=\prod_{q\in T}q$, $W=\log\Pi$. If $W\le\frac{\delta X}2$, each acceptable residue vector occurs $\frac R\Pi+O(1)$ times and this suffices. Otherwise $\frac{\delta X}2<W\le4C_0 X$. Use exponents to base $\Pi$ and put
+\[
+ \tau=\frac{\Sigma_T}W,\qquad r=\frac{\mathcal L(T)+\delta X/2}W .
+\]
+If $r\ge\frac13+\tau$, Theorem~\ref{thm:short-crt} applies using the remaining margin $\frac{\delta X}2$. Indeed $\log(\frac1{d_\Pi})\le\Sigma_T$ and the largest $\log q$ is $O(L)=o(W)$. Assume $r<\frac13+\tau$ and partition into intervals of lengths $R\asymp\Pi^r$.
+
+\subsection*{Choice of the two moduli}
+We write $\alpha$ for the exponent of the modulus removed by the first shift. The second shift leaves a factor of exponent $c$ for \eqref{eq:twoarea}. The shift counts have exponents $h_1,h_2$. The equal shifts in the two squares will require $h_1>\tau$ and $h_2>2\tau$. Completion of the last factor requires $\frac c2<r-2\tau$. We choose the exponents with margins $s,\theta>0$ sufficiently small in terms of $C_0,\delta$,
+\begin{align*}
+ \alpha&=r-\tau-2\theta,& h_1&=\tau+\theta,\\
+ c&=2r-4\tau-2s,& h_2&=4r-5\tau-1-2s-3\theta .
+\end{align*}
+The first of the four costs gives $r\ge\frac{1+7\tau}4+\frac{\delta}{8C_0}$. Since $\frac1{18}\le\tau\le\frac19$ and $r<\frac13+\tau$, we have
+\[
+      0<\frac13+\tau-r<\frac{1-9\tau}{12}\le\frac1{24}.
+\]
+In particular $r-\tau>\frac7{24}$ and $r-4\tau\ge\frac{\delta}{8C_0}$. Thus the exponents satisfy
+\begin{gather*}
+ \frac{29}{100}<\alpha,\qquad r<c<1-\alpha,\qquad h_2>2\tau+s,\\
+ \frac c2-h_2=3\left(\frac13+\tau-r\right)+s+3\theta>0,\qquad
+ \alpha+h_1=1-\alpha-c+h_2=r-\theta .
+\end{gather*}
+The last identity makes both shift ranges fit inside an interval of length $o(R)$.
+
+Order the primes by increasing $\sigma_q$. Form $A$ of size $\Pi^{\alpha+o(1)}$ from the upper end. It contains every prime with $\sigma_q>\frac3{28}$, since by $\Lambda_+$ their logarithms sum to less than $\frac{rW}2<\alpha W$. For $D\mid\frac\Pi A$ with $D>\Pi^c$ take $C$ of size $\Pi^{c+o(1)}$ from the lower end of $D$. Write
+\[
+                 \Pi=AD V_0,\qquad D=CE .
+\]
+Thus $V_0$ contains the factors left out of $D$ at the first expansion, and $E$ is the period used in the second shift.
+
+For the initial segment of logarithmic length $cW$ in the entire ordered list, the sum of $\sigma_q\log q$ divided by $W$ is at most
+\[
+ f(c)=\min\left(\frac c9,\ \max_{z\in\{1/18,1/9\}}
+       \left(zc+\frac{\Sigma_{T_-}-zW_{T_-}}W\right)\right)
+\]
+up to $o(1)$. Indeed moving from $T_-$ to this segment adds at most $\frac19$ per unit length added and removes at least $\frac1{18}$ per unit removed. The boundary prime contributes $O(L)=o(W)$. This segment is disjoint from $A$. Removing the primes of $V_0$ and replacing the lost length raises the sum by at most $(\frac19-\frac1{18})W_{V_0}+o(W)\le\Sigma_{V_0}+o(W)$. Consequently
+\begin{equation}\label{eq:fraction}
+ \log(1/d_C)\le W f(c)+\Sigma_{V_0}+o(W),\qquad
+ f(c)<\frac47\min(c-r,h_2).
+\end{equation}
+For the second inequality, first take $s=\theta=0$. Substituting $c=2r-4\tau$ gives
+\[
+   zc+\frac{\Sigma_{T_-}-zW_{T_-}}W<\frac47(c-r)
+   \quad\Longleftrightarrow\quad
+   rW>\Lambda_z(T)
+\]
+for the two choices of $z$. Also $\frac c9\le\frac5{81}<\frac4{63}\le\frac{8\tau}7<\frac{4h_2}7$. The fixed margins persist when $s,\theta$ are sufficiently small.
+
+\subsection*{The first application of Cauchy's inequality}
+Put $H_i=\lfloor\Pi^{h_i}\rfloor$ for $i=1,2$. Use the inner and outer intervals $I'$ of lengths $R'=R\pm AH_1$ as in \eqref{eq:split}. Upon division by $Rd_\Pi$ the summands are
+\[
+ \frac1{Rd_A d_D}\sum_{x\in I'}f_A(x)
+                \frac1{H_1}\sum_{j=1}^{H_1} g_D(x+2Aj),\qquad D\mid\frac\Pi A .
+\]
+For $D\le\Pi^{\frac{29}{100}}$ Fourier completion gives $\one_{D=1}\frac{R'}R$ with error at most $\Pi^{o(1)}\frac{\sqrt{AD}}{Rd_A d_D}$. Its exponent is bounded by
+\[
+ \frac{\alpha+29/100}2-r+\tau+o(1)
+ \le\frac12\left(\frac{29}{100}-\frac13+\frac1{24}\right)-\theta+o(1)
+ =-\frac1{1200}-\theta+o(1),
+\]
+since $\frac13+\tau-r<\frac1{24}$.
+
+For larger $D$, we need $\sum_{I'}f_A\ll Rd_A$ and $\sum_{I'}g_D(x+2Aj)^2\ll R d_D$. The first follows from the preceding case $D=1$. For the second, $d_q<\frac12$ for large $X$, so
+\[
+  g_D^2=\prod_{q\mid D}\big((1-2d_q)f_q+d_q^2\big)
+\]
+has nonnegative coefficients in the $f_q$. For each $D_1\mid D$ in the expansion, complete periods suffice if $\log D_1\le\frac{rW}2$. Otherwise $\max_{q\mid D_1}\log q=o(\log D_1)$ and
+\[
+ r-\frac{1-\alpha}3-\tau=\frac{4(r-\tau)-1-2\theta}3>0
+\]
+with fixed margin. Theorem~\ref{thm:short-crt} therefore applies to $f_{D_1}$. The sum of the main terms is $R'\prod_{q\mid D}d_q(1-d_q)$.
+
+Applying Cauchy's inequality as in Section~\ref{sec:short} now bounds the square of the normalized summand by
+\begin{equation}\label{eq:first}
+ \Pi^{o(1)}\left(\frac1{H_1 d_A d_D}
+  +\frac1{H_1}\sum_{j=1}^{H_1}
+   \frac{|\sum_{x\in I_j}g_{D,t}(x)|}{R d_A d_D^2}\right),
+ \qquad t=2Aj ,
+\end{equation}
+where $g_{D,t}(x)=g_D(x)g_D(x+t)$ and each $I_j$ can maximize the absolute sum over intervals of length $R'$. The first term is at most $\Pi^{-\theta+o(1)}$. When $\Pi^{\frac{29}{100}}<D\le\Pi^c$, completion gives
+\[
+  \left|\sum_{x\in I_j}g_{D,t}(x)\right|
+       \le \Pi^{o(1)}\left(R\frac{\sqrt{\gcd(j,D)}}{\sqrt D}+\sqrt D\right).
+\]
+Indeed \eqref{eq:local} gives the first term at frequency zero. At exact denominator $S>1$ the primes of $S$ contribute $O(q^{-\frac{1}{2}})$ in normalized Fourier coefficients and the other primes contribute at most one. The mean of $\sqrt{\gcd(j,D)}$ is $\Pi^{o(1)}$ as before. The two exponents after normalization in \eqref{eq:first} are bounded by $\tau-\frac7{18}\frac{29}{100}\le-\frac1{600}$ and $\frac c2-r+2\tau=-s$, up to $o(1)$.
+
+\subsection*{The second application of Cauchy's inequality}
+For $D>\Pi^c$ use $D=CE$ and keep $t=2Aj$. Put $V(x)=g_{C,t}(x)\one_{x\in I_j}$. Periodicity of $g_{E,t}$ gives
+\[
+ \sum_{x\in I_j} g_{D,t}(x)=\sum_{2\nmid x} g_{E,t}(x)
+                      \frac1{H_2}\sum_{u\le H_2}V(x+2Eu).
+\]
+Only $O(R)$ positions occur because $EH_2\ll R$. On that interval Fourier completion gives
+\begin{equation}\label{eq:fe}
+ \sum_x g_{E,t}(x)^2\le\Pi^{o(1)}
+              (Rd_E^2\gcd(j,E)^{1/9}+\sqrt E).
+\end{equation}
+At $q\nmid j$ the mean is $O(d_q^2)$ by \eqref{eq:twopoint}. At $q\mid j$ use $\E g_q^4\le\E g_q^2\le d_q$. For nonzero frequencies expand \eqref{eq:square} at the two shifts and use \eqref{eq:local}. Since $E\le\Pi^{r-h_2+o(1)}\le\Pi^c$, we have $\frac{\sqrt E}{R d_E^2}\le\Pi^{-s+o(1)}$.
+
+The second factor in Cauchy's inequality in $x$, after normalization, is
+\[
+      Q_j=\frac1R\sum_{2\nmid x}
+                   \left|\frac1{H_2}\sum_{u\le H_2}V(x+2Eu)\right|^2.
+\]
+By \eqref{eq:fe}, the triangle inequality and then Cauchy's inequality in $j$, the square of the second term of \eqref{eq:first} is at most
+\begin{equation}\label{eq:second}
+ \Pi^{2\tau+o(1)}e^{-2\Sigma_{V_0}}
+       \frac1{H_1}\sum_{j\le H_1}\gcd(j,E)^{1/9}\frac{Q_j}{d_C^2} .
+\end{equation}
+Indeed, after division by $R d_A d_D^2$, the product of the two norm bounds is at most
+\[
+ \Pi^{o(1)}\gcd(j,E)^{1/18}
+ \frac{\sqrt{Q_j}}{d_A d_Dd_C}.
+\]
+Also $(d_A d_D)^{-2}\le\Pi^{2\tau}e^{-2\Sigma_{V_0}}$.
+
+Expanding $Q_j$, each signed difference of two shifts has weight at most $\frac1{H_2}$ and the new intervals have length $O(R)$. For zero difference apply \eqref{eq:fe} with $C$ in place of $E$. The two terms give exponents in \eqref{eq:second} at most $2\tau-h_2$ and $2\tau-h_2-s$, up to $o(1)$, since
+\[
+             \frac1{H_1}\sum_{j\le H_1}\gcd(j,D)
+                       \le\sum_{\ell\mid D}1=2^{\omega(D)} .
+\]
+
+\subsection*{Nonzero differences}
+For a positive difference $u$, the local Fourier sums are now $b_{q,t}(m,2Eu)$ up to unit changes of the frequency. When $q\mid\gcd(j,C)$ the first shift $t$ vanishes modulo $q$. Cauchy's inequality and $\E g_q^4\le d_q$ give
+\[
+          \frac{|b_{q,t}(m,2Eu)|}{d_q^2}
+                    \le\frac{\sqrt q}{d_q}\le q^{11/18}.
+\]
+At each remaining prime $t$ is nonzero and $\sigma_q\le\frac3{28}$. Split $C$ in two parts so that each has half of both $\log C$ and $\log(\frac1{d_C})$ up to $o(W)$. Independent fair allocation does this with positive probability since both variances are $O(LW)=o(W^2)$. From each part remove the primes dividing $j$.
+
+For nonzero frequencies use $J_1=\frac CR>1$, first taking $1\le|m|\le J_1$ and then doubling. As in Lemma~\ref{lem:pair}, apply Cauchy's inequality between the two parts. On each part $S$ use \eqref{eq:twoarea} with first shift $t$. Its parameter $P$ equals one since $S\le\sqrt C\Pi^{o(1)}$ and
+\[
+             \frac{J_1H_2}{\sqrt C}=\Pi^{h_2-2\tau-s+o(1)} .
+\]
+Moreover $d_S^{-2}\le\Pi^{o(1)}d_C^{-1}$. The interval weight times the frequency endpoint is $O(C)$, so the nonzero frequencies contribute to $\frac{Q_j}{d_C^2}$ at most
+\[
+ \Pi^{o(1)}\gcd(j,C)^{11/18}\frac{\sqrt C}R
+       \left(1+d_C^{-1}\min(J_1,H_2)^{-4/7}\right).
+\]
+In \eqref{eq:second} the product of the two greatest common divisor factors is at most $\gcd(j,D)$. Using \eqref{eq:fraction} to bound $d_C^{-1}$ absorbs one factor $\exp(-\Sigma_{V_0})$. The two exponents are at most $-s$ and $-s+f(c)-\frac47\min(c-r,h_2)$, up to $o(1)$.
+
+At zero frequency, on each part $S$ group the positive differences by $\ell=\gcd(u,S)$. At primes dividing $\ell$ the origin bounds contribute at most $O(1)^{\omega(\ell)}\ell$, canceled up to $\Pi^{o(1)}$ by the proportion $\frac1\ell$. Use \eqref{eq:shortaxis} for $\frac u\ell$ on $\frac S\ell$, or full periods and \eqref{eq:axes} if the interval is longer. This yields
+\[
+ \frac1{H_2}\sum_{u\le H_2}\prod_{q\mid S}K_{q,t}(0,2Eu)
+      \le\Pi^{o(1)}d_S^{-2}\max(1,S/H_2)^{2/9},
+\]
+where we enlarged $\frac3{14}$ to $\frac29$. Combining the parts by Cauchy's inequality gives a contribution to $\frac{Q_j}{d_C^2}$ of at most
+\[
+ \Pi^{o(1)}\gcd(j,C)^{11/18} C^{-1/2} d_C^{-1}
+                       \left(\frac{\sqrt C}{H_2}\right)^{2/9},
+\]
+using $h_2<\frac c2$. In \eqref{eq:second} this gives exponent
+\[
+       2\tau-\frac c2+f(c)+\frac29\left(\frac c2-h_2\right)+o(1).
+\]
+At $s=\theta=0$ this is at most $f(c)-\frac79(c-r)+o(1)$, since $\frac c2-h_2\le c-r$ follows from $4r\ge1+7\tau$. It is negative with a fixed margin by \eqref{eq:fraction}. Choose $s,\theta$ sufficiently small to preserve this bound. Taking square roots twice and summing over divisors still saves a fixed power of $\Pi$. The inner and outer relative changes are $O(\Pi^{-\theta+o(1)})$. Since $W>\frac{\delta X}2$, the relative error is $O(e^{-c_0X})$ for some $c_0>0$.
+\end{proof}

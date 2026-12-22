@@ -1,0 +1,79 @@
+\section{Preserving characters of small order}\label{sec:diag-rough}
+
+On $\mathcal Q_0$ a character of order $12$ detects the change of target. Indeed, $12\mid m_q$ and the map $[x]_q\mapsto x^{\frac{q-1}{12}}$ is well defined. After identifying the twelfth roots of unity with their complex counterparts, its value at $c_*(q)$ is $2^{-\frac{q-1}{24}}\ne1$. To preserve every character of small order we use a different set of primes.
+
+Fix $0<\kappa<\frac12$, put $z=\exp(L^\kappa)$, and let
+\[
+ \mathcal Q_z=\left\{q\in\mathcal C_X:
+    \frac M3<k\le\frac{1.001M}3,\quad q\equiv7\bmod8,\quad
+    \ell\mid m_q\ \Longrightarrow\ \ell>z\text{ for every prime }\ell\right\}.
+\]
+Here $2\Vert k$, so $m_q$ is odd. Since the order of a character divides $m_q$, the only character of order at most $z$ on $G_q$ is principal.
+
+\begin{proposition}\label{prop:diag-rough-input}
+Assume the estimate of Hughes. Then
+\begin{align}
+ |\mathcal Q_z|&\asymp\frac{XM}{L^{2+\kappa}},\notag\\
+ |\mathcal Q_z\cap\mathcal C(p)|
+ &\sim\frac{0.001M}{12(1+b)L}
+                  \prod_{2<\ell\le z}\left(1-\frac1{\ell-1}\right)
+        \quad\text{for all but }o(\frac XL)\text{ primes }p .\label{eq:diag-rough-input}
+\end{align}
+The product is over primes.
+\end{proposition}
+\begin{proof}
+Write $V(z)$ for the displayed product. By \paperref{candidates}{thm:rough} with $K=\frac M3$, interval $(K,1.001K]$ and $\eta=\kappa$, for $0<\delta<\frac12-\kappa$ we have
+\[
+   \sum_{X<p\le2X}
+   \left|\sum_{q\in\mathcal Q_z\cap\mathcal C(p)}\log q
+             -\frac{0.001M}{12}V(z)\right|
+      \ll_\delta\frac{XM V(z)}{L^{1+\delta}} .
+\]
+The relative error exceeds $L^{-\frac\delta2}$ for $o(\frac XL)$ primes. Also $V(z)\asymp\frac1{\log z}=L^{-\kappa}$ by \paperref{candidates}{eq:twin}. Division by $\log q=(1+b)L+O(1)$ gives the second assertion. Summing with the absolute error bound and using the prime number theorem gives the first.
+\end{proof}
+
+\begin{theorem}\label{thm:diag-rough-full}
+Assume the estimate of Hughes and fix $c\in\prod_{q\in\mathcal C_X}G_q$ before choosing the labels. For every $\omega(L)\to\infty$ one can choose the labels in Theorem~\ref{thm:diag-Q-realization} and a set $\mathcal G_z\subseteq\mathcal Q_z$ of size $(1-o(1))|\mathcal Q_z|$ with the following property. For every $q\in\mathcal G_z$ the set of classes attained off the diagonal,
+\[
+         \mathcal U_q=\{[t_{ijh}]_q:i,j,h\text{ not all equal}\},
+\]
+satisfies
+\begin{equation}\label{eq:diag-Gz}
+      \mathcal U_q\cap\{0,c(q)\}=\varnothing,\qquad
+      N-1\le |\mathcal U_q|\le M(dL)^{-5}=o(m_q)
+\end{equation}
+with $d$ as in Section~\ref{sec:diag-construction}. At each such $q$ choose any $c'(q)\in G_q\setminus \mathcal U_q$ independently. Keep $c'=c$ elsewhere. A single positive odd integer $v$ satisfying \eqref{eq:diag-short} realizes $c'(q)=c(q)-[v]_q$ for all $q\in\mathcal C_X$. At each $q$ we have
+\[
+ \begin{aligned}
+ \one_{[t_{ijh}]_q=c'(q)}&=\one_{[t_{ijh}]_q=c(q)}
+                                    &&(i,j,h\text{ not all equal}),\\
+ \chi(c'(q))&=\chi(c(q))             &&(\ord\chi\le z).
+ \end{aligned}
+\]
+The number of zero coordinates of $c'$ in $\mathcal G_z\cap\mathcal C(p)$ can take every integer from $0$ to $|\mathcal G_z\cap\mathcal C(p)|$. These choices can be made simultaneously for all $p$. For all but $o(\frac XL)$ primes $p$ the upper endpoint is asymptotic to the main term in \eqref{eq:diag-rough-input}.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:avoid} on $\mathcal Q_z$ twice, with right sides $0$ and $c(q)$, and use the vectors in \eqref{eq:box-diff}. Proposition~\ref{prop:diag-rough-input} gives the required size. Both conclusions hold with probability $1-o(1)$, as does the conclusion on $\mathcal Q_0$ used to prove Theorem~\ref{thm:diag-Q-realization}. Fix one choice for all three. On $\mathcal G_z$ the bound in \eqref{eq:diag-Gz} follows by counting vectors. For a fixed $h$, the differences $[r_i]_q-[r_h]_q$ with $i\ne h$ are attained by taking $j=h$. These $N-1$ classes are distinct, since a repetition would give a zero off the diagonal.
+
+Prescribe $[v]_q=c(q)-c'(q)$ in \eqref{eq:diag-short}. On $\mathcal G_z$ both sets of off-diagonal indicators vanish and the characters in the statement are principal. Outside $\mathcal G_z$ the target is unchanged.
+
+In particular, for any $S\subseteq\mathcal G_z$ take $c'(q)=0$ on $S$ and a nonzero class outside $\mathcal U_q$ on $\mathcal G_z\setminus S$. Such a class exists since $|\mathcal U_q|<m_q-1$. The number in the statement is $|S\cap\mathcal C(p)|$. The sets $\mathcal C(p)$ are disjoint, so all choices are independent. Finally the total loss is $o(\frac{XM}{L^{2+\kappa}})$. For every fixed positive fraction, the loss exceeds that fraction of the main term in \eqref{eq:diag-rough-input} for only $o(\frac XL)$ primes. Letting the fraction tend to zero sufficiently slowly proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:rough-mod}
+Under the hypotheses of Theorem~\ref{thm:diag-rough-full} we may further restrict to $\mathcal G_z'\subseteq\mathcal G_z$ with $|\mathcal G_z\setminus\mathcal G_z'|\ll M$ while retaining all conclusions. Choose $c'$ as there with zero set $S$ on $\mathcal G_z'$. Then
+\[
+ \ATG(T_{\mathcal G_z'}(c'))=0 \quad (S=\varnothing),\qquad
+ \frac32\log_2N\le \ATG(T_{\mathcal G_z'}(c'))
+             \le\frac32\log_2(N+1)\quad(S\ne\varnothing).
+\]
+Among all targets having the stated off-diagonal and character records, the minimum worst-case absolute error of a real estimate of the number of zero coordinates in $\mathcal G_z'\cap\mathcal C(p)$ is $\frac12|\mathcal G_z'\cap\mathcal C(p)|$. This also holds for randomized estimates under expected absolute error.
+\end{corollary}
+\begin{proof}
+Take $\mathcal A=\mathcal G_z$ and $\theta=\frac12$ in Lemma~\ref{lem:balance}, using $|\mathcal G_z|\asymp\frac{XM}{L^{2+\kappa}}\ge XM^{\frac12}$. The loss is again negligible in the sum over $p$. On the remaining primes every off-diagonal indicator vanishes and the diagonal indicator is $\one_{q\in S}$. Thus
+\[
+       \frac{JX}L T_{\mathcal G_z'}(c')
+                   =|S|D_N-F_{\mathcal G_z'}\mathbf u^{\otimes3}.
+\]
+The proof of Theorem~\ref{thm:balanced} applies. Here the empty set specifies a target with no zero among the retained coordinates. The original $c$ may have zeros there. For the estimation claim, the two endpoints give the same data. The sum of the absolute errors at the endpoints is at least their distance, also after taking expectations. The midpoint attains half that distance.
+\end{proof}

@@ -1,0 +1,31 @@
+\section{Interpolation at finite points and at infinity}\label{sec:points}
+
+\begin{proposition}\label{prop:interpolation}
+Let $R=K[\theta]$ have dimension $d$ over $K$ and let $2n<d$. Given $n$ distinct elements $t_1,\ldots,t_n$ of $K$, there is a diagonal of size $n+1$ on $R$ with equal input lists. If every $\theta-t_i$ is a unit then all input columns are units.
+\end{proposition}
+
+\begin{proof}
+Index the columns by $\infty,1,\ldots,n$. Put
+\begin{equation}\label{eq:nodal}
+       P_\infty(T)=\prod_{j=1}^n(T-t_j),
+       \qquad P_i(T)=\prod_{j\ne i}(T-t_j)\quad(1\le i\le n).
+\end{equation}
+Use $x_i=y_i=P_i(\theta)$ in both lists. Each element of $R$ has a unique representative $f(\theta)$ with $\deg f<d$, since the powers of $\theta$ through $\theta^{d-1}$ form a basis. Define
+\begin{equation}\label{eq:read}
+ D_\infty(f(\theta))=[T^{2n}]f(T),\qquad
+ D_i(f(\theta))=\frac{f(t_i)}{P_i(t_i)^2}\quad(1\le i\le n).
+\end{equation}
+All products $P_iP_j$ have degree at most $2n<d$, so these functionals read the products before any reduction. At $t_k$ only $P_k$ has a nonzero value. Only $P_\infty^2$ has a nonzero coefficient of degree $2n$, which is one. Thus $D(P_i(\theta)P_j(\theta))=\one_{i=j}e_i$ for every pair. The products in \eqref{eq:nodal} also give the unit assertion. When $n=0$ only $P_\infty=1$ occurs.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:upper}]
+For each factor, extend its input columns by zero and apply its output functionals after projection. A mixed product of inputs from different fields is zero. This proves the lower bound by addition. In a simple finite field extension, $K(\theta)=K[\theta]$. For $n=\lceil\frac{d_j}2\rceil-1$ we have $2n<d_j$, so Proposition~\ref{prop:interpolation} attains the bound on $L_j$ under the stated hypotheses.
+\end{proof}
+
+\begin{corollary}\label{cor:separable}
+Over an infinite field every finite product of finite separable extensions has subrank $c(M)$.
+\end{corollary}
+
+\begin{proof}
+Each extension has a primitive element by the primitive element theorem, and $K$ supplies arbitrarily many distinct nodes.
+\end{proof}

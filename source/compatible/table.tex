@@ -1,0 +1,84 @@
+\section{One table for almost all candidates}\label{sec:table}
+
+We need two properties of the off-diagonal entries. They must avoid both $0$ and the initial target, and the number of different entries must be small in comparison with most $m_q$. The equal-norm construction of \paperref{diagonal}{sec:diag-construction} reduces the number of entries. Here we add congruences to the exponent vectors so that a fixed moment estimate applies to every nonzero difference.
+
+\begin{proposition}\label{prop:table}
+For any classes $c(q)\in G_q$ chosen in advance, there are distinct positive odd integers $r_i$ prime to $\Pi$ with
+\[
+             N\ge M e^{-O(\sqrt L)},\qquad
+             \log\max_i r_i\le e^{O(\sqrt L)} .
+\]
+Their table satisfies $|U_q|\le M e^{-8\sqrt L}$ at every $q$. The set $\mathcal E$ where either of the following properties fails has size $O(XM e^{-6\sqrt L})$,
+\begin{equation}\label{eq:good}
+               U_q\cap\{0,c(q)\}=\varnothing,\qquad
+               \frac{|U_q|+2}{m_q}\le\frac13 .
+\end{equation}
+At every $q\notin\mathcal E$ we have $|U_q|\ge N-1$.
+\end{proposition}
+
+\begin{proof}
+Put $Q=(2X)^{1+b}$, $T=Q^{1/7}$ and take
+\[
+     d=\lfloor e^{\sqrt L}\rfloor,\qquad
+     H=\left\lfloor\frac{bL-8\sqrt L}{\log(4d)}\right\rfloor .
+\]
+For large $X$ we have $28\le H<4d$. Choose a prime $4d<P_0<8d$ by Bertrand's postulate. Group the vectors $a\in\{0,\ldots,d-1\}^H$ first by their squared norm and then by the $27$ residues
+\[
+              \sum_{\lambda=1}^H\lambda^j a_\lambda\bmod P_0,
+                                 \qquad 0\le j\le26 .
+\]
+A largest group $a_1,\ldots,a_N$ satisfies
+\[
+         N\ge\frac{d^H}{(H(d-1)^2+1)P_0^{27}}
+           \ge M e^{-O(\sqrt L)} .
+\]
+Indeed $H\log d=bL-O(\sqrt L)$. For an off-diagonal triple the vector
+$\delta=a_i+a_j-2a_h$ is nonzero. Equality $a_i+a_j=2a_h$ would give
+$\|a_i-a_j\|^2=2\|a_i\|^2+2\|a_j\|^2-4\|a_h\|^2=0$.
+If $\delta$ had $u\le27$ nonzero entries, the first $u$ homogeneous congruences on its support would have a Vandermonde matrix with distinct parameters modulo $P_0$. Every entry would then vanish modulo $P_0$, contrary to $0<\max|\delta_\lambda|\le2(d-1)<P_0$. The set $\mathcal D$ of off-diagonal differences satisfies
+\[
+                  |\mathcal D|\le(4d)^H\le M e^{-8\sqrt L}.
+\]
+
+Choose $u_1,\ldots,u_H$ independently and uniformly among the primes in $[T,2T]$. As $2T<X$, the integers
+\[
+      r_i=\prod_{\lambda=1}^H u_\lambda^{12a_{i,\lambda}},
+       \qquad t_{ijh}=\prod_{\lambda=1}^H u_\lambda^{12\delta_\lambda}
+\]
+give units at all candidates, with $\log r_i\le12Hd\log(2T)$. This also gives $|U_q|\le|\mathcal D|$.
+
+For a single random prime $u$ let $\widehat\mu_q(\chi)=\E\chi([u]_q)$. For $1\le |e|\le24d$ we claim
+\begin{equation}\label{eq:fourteen}
+ \sum_q\frac1{m_q}\sum_{\substack{\chi\in\widehat G_q\\\chi^e\ne1}}
+                    |\widehat\mu_q(\chi^e)|^{28}\ll dL^{14}.
+\end{equation}
+Write $b_n$ for the probability that $14$ samples have product $n$. If $P$ is the number of primes available, unique factorization gives
+$\sum b_n^2\le\max b_n\le14!/P^{14}$. Each nontrivial $\chi^e$ lifts to a primitive character modulo $q$ and has at most $|e|$ preimages. Dropping the factor $1/m_q$ and applying the multiplicative large sieve \paperref{candidates}{lem:large} to $\sum b_n\chi^e([n]_q)$ gives the upper bound
+\[
+       O\left(|e|\big(Q^2+(2T)^{14}\big)\frac{14!}{P^{14}}\right)
+              \ll dL^{14},
+\]
+since $T^{14}=Q^2$ and $P\gg T/\log T$ by the prime number theorem.
+
+For a fixed $\delta$ the probability that its label represents $y_q\in G_q$ is
+\[
+ \frac1{m_q}\sum_{\chi\in\widehat G_q}\overline{\chi(y_q)}
+        \prod_{\lambda:\delta_\lambda\ne0}
+                         \widehat\mu_q(\chi^{12\delta_\lambda}).
+\]
+There are at most $\sum_{j\le24d}j=O(d^2)$ characters of order at most $24d$. Their contribution summed over $q$ is $O(Xd^2)$, since
+\[
+              \sum_q\frac1{m_q}\le\sum_p\sum_{1\le k\le 2M}\frac2k\ll X .
+\]
+For the other characters all powers in the product are nonprincipal. Use H\"older's inequality with the measure assigning mass $1/m_q$ to $(q,\chi)$, keeping $28$ factors and bounding the others by one. By \eqref{eq:fourteen} their total contribution in absolute value is $O(dL^{14})$.
+
+Sum over $y_q=0,c(q)$ and all differences. The expected number of primes failing the first condition in \eqref{eq:good} is
+\[
+             O\big(|\mathcal D|(Xd^2+dL^{14})\big)\ll XM e^{-6\sqrt L}.
+\]
+The number failing the second is at most $3(|\mathcal D|+2)\sum_q 1/m_q$. The probability of a repeated $u_\lambda$ is $O(H^2/P)=o(1)$. Conditioning on distinct primes preserves the expected bound up to a constant and ensures distinct $r_i$. We can therefore fix a table with the asserted properties.
+
+For $q\notin\mathcal E$ fix $h$ and take $t_{ihh}=r_i/r_h$ for $i\ne h$. Equality of the classes for two indices $i\ne j$ would give $[t_{ijj}]_q=0$. Thus the $N-1$ classes are distinct.
+\end{proof}
+
+From now on take $c(q)=c_*(q)$ and keep this one table and its set $\mathcal E$. In particular the set $\mathcal E$ is determined by the labels, the group sizes and the individual off-diagonal indicators.

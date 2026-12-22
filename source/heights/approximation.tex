@@ -1,0 +1,133 @@
+\section{Extremal laws and finite approximations}\label{sec:numeric}
+
+For a positive integer $K$, let $C_{m,K}$ be the supremum of $\frac Dt$ over independent integer variables supported on $[-K,K]\cap\Z$, where $t>0$. Thus $C_{m,K}\le C_m$ and $C_{m,K}\to C_m$. We determine the first term of the logarithm of the truncation error. The argument uses both directions of the equation for an extremal law.
+
+\begin{theorem}\label{thm:tail}
+For any independent law attaining $C_m$ among integer variables of finite first moment, every marginal $p_j$ satisfies
+\begin{equation}\label{eq:logmass}
+ -\log p_j(i)=\frac{C_m}{\log m}|i|\log |i|+O_m(|i|)
+                 \qquad(|i|\to\infty).
+\end{equation}
+Moreover, as $K\to\infty$,
+\begin{equation}\label{eq:trunc}
+ -\log(C_m-C_{m,K})=\frac{C_m}{\log m}K\log K+O_m(K).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $C=C_m$ and $S=\sum_j X_j$ as before. For all sufficiently large $K$ the finite supremum is attained. Indeed $C_{m,K}\uparrow C>\log m$, and \eqref{eq:tiny} excludes $t$ tending to zero along maximizing sequences. The compactness argument of Lemma~\ref{lem:optimizers} gives constants $0<c_m<T_m$ with $c_m\le t\le T_m$ for the maximizing laws, finite or infinite. On any fixed finite interval, the masses of all marginals are bounded below by a positive constant depending on that interval and $m$, once $K$ is large. Otherwise a convergent subsequence as in that argument would give an optimizer for $C_m$ missing a point. Since the other marginal supports contain $0,1$, the replacement argument of Lemma~\ref{lem:optimizers} forces both neighbors of each point in a finite maximizing support to belong to that support whenever they lie in $[-K,K]$. For example, if $i$ lies in the support of $X_j$, then $i+1$ together with zero in another coordinate gives the same sum as $i$ together with one. The overlapping sums allow the perturbation in that proof. Thus the finite supports are the full intervals.
+
+\smallskip
+\noindent\emph{The variational equation.}
+Write $C'$ for $C$ or $C_{m,K}$ as appropriate, put $Z_j=S-X_j$ and write $r_u=\Pr(S=u)$. Moving mass between two points in the support of $p_j$ and differentiating $D-C't$ gives
+\begin{equation}\label{eq:euler}
+ \log p_j(i)=-C'|i|+\E\log r_{i+Z_j}+b_j,\qquad
+ b_j=\Ent(S)-\Ent(X_j)+C'\E|X_j|.
+\end{equation}
+In fact the right side without $b_j$ differs from $\log p_j(i)$ by a constant independent of $i$. Averaging against $p_j$ determines the constant. For the infinite supports differentiation is justified by $r_{i+z}\ge p_j(i)\Pr(Z_j=z)$, with $p_j(i)$ replaced by half its value for small variations. Their absolute values are then bounded by a constant plus $-\log\Pr(Z_j=z)$, which is integrable under the law of $Z_j$. The constants $b_j$ are nonnegative, since the variables are independent, and bounded in terms of $m$ by \eqref{eq:moment}.
+
+\smallskip
+\noindent\emph{An upper bound for the masses.}
+For an infinite maximizing law define $M(u)=\max_j\E e^{u|X_j|}$. Whenever $u\ge0$ and $M(u)<\infty$, independence gives
+\[
+ r_v\le e^{-u|v|}M(u)^m,\qquad
+ p_j(i)\le \exp(b_j+uT_m)M(u)^m e^{-(u+C)|i|}.
+\]
+For the second inequality use $\E|i+Z_j|\ge |i|-T_m$ in \eqref{eq:euler}. Starting with $u_0=0$, set $u_{k+1}=u_k+C-\frac C{2(k+1)^2}$. Summing the last bound against $e^{u_{k+1}|i|}$ gives
+\[
+ \log M(u_{k+1})\le m\log M(u_k)+O_m(1+k).
+\]
+Here the remaining geometric sum is $O_m((k+1)^2)$. Since $m\ge2$, iteration gives $\log M(u_k)=O_m(m^k)$, while $u_k=kC+O_m(1)$. Taking $k=\lfloor\frac{\log |i|}{\log m}\rfloor$ in $p_j(i)\le M(u_k)e^{-u_k|i|}$ proves the lower bound on $-\log p_j(i)$.
+
+\smallskip
+\noindent\emph{A lower bound for the masses.}
+For either kind of maximizer put $f(n)=\max\{-\log p_j(i):1\le j\le m,\ |i|\le n\}$, where $n\le K$ in the finite case. Put $k=\lceil\frac{n+\sqrt n}m\rceil$. For $|i|\le n$ and $|z|\le\sqrt n$, write $i+z$ as a sum of $m$ integers of absolute value at most $k$, using the two integers on either side of $\frac{i+z}m$. Thus $-\log r_{i+z}\le m f(k)$. On $|Z_j|>\sqrt n$ use $r_{i+z}\ge p_j(i)\Pr(Z_j=z)$. The resulting contribution to $\E[-\log r_{i+Z_j}]$ is at most
+\[
+ \Pr(|Z_j|>\sqrt n)(-\log p_j(i))+\Ent(Z_j).
+\]
+The probability is at most $\frac{T_m}{\sqrt n}$. Since $C'\le C$ and $b_j\ge0$, moving the first term to the left in \eqref{eq:euler} gives
+\[
+  \Pr(|Z_j|\le\sqrt n)\big(-\log p_j(i)-m f(k)\big)
+                      \le Cn+\Ent(Z_j).
+\]
+For large $n$ we have $k<n$. Dividing by the probability and taking the maximum gives
+\[
+ f(n)\le m f(k)+\frac{Cn+O_m(1)}{1-\frac{T_m}{\sqrt n}}
+             =m f(k)+Cn+O_m(\sqrt n).
+\]
+
+Set $a=\frac C{\log m}$ and $g(n)=\max(0,\frac{f(n)}n-a\log n)$. Since $\frac{mk}n=1+O_m(n^{-1/2})$ and $\log k=\log n-\log m+O_m(n^{-1/2})$, the last inequality implies
+\[
+ g(n)\le(1+O_m(n^{-1/2}))g(k)+O_m\left(\frac{\log n}{\sqrt n}\right).
+\]
+For large $n$ each successive argument is at most $\frac34$ of its predecessor. Reading the steps in reverse order shows that the sums of $n^{-1/2}$ and $\frac{\log n}{\sqrt n}$ over the arguments are bounded independently of the starting value. The bounded range of arguments has a uniform bound by the first paragraph. Iteration gives $f(n)\le an\log n+O_m(n)$, proving \eqref{eq:logmass} and the same upper bound on $f$ for the finite laws.
+
+\smallskip
+\noindent\emph{The two directions of the truncation estimate.}
+For an infinite optimizer replace $X_j$ by zero when $|X_j|>K$. The entropy of the removed tail variable $X_j\one_{\{|X_j|>K\}}$ is at most
+$\exp(-aK\log K+O_m(K))$ by \eqref{eq:logmass}. Indeed $-p\log p$ is increasing for $p\le e^{-1}$, and the terms from the upper bound for $p$ decrease at least geometrically beyond a fixed index. The mass moved to zero costs at most the total tail probability in the entropy of the removed variable. The two tuples determine one another given their removed variables, as do their two sums. Thus the numerator $D$ changes by at most twice the sum of these entropies. The truncated denominator lies in $(0,t]$ for large $K$. Writing $D_K$ for the truncated conditional entropy and using $t\ge c_m$, we obtain
+\[
+ 0\le C-C_{m,K}\le \frac{D-D_K}t
+        \le\exp(-aK\log K+O_m(K)).
+\]
+
+Conversely start with a finite maximizer and put $n=K+1$. Replace $X_1$ by $n$ independently with probability $0<\alpha<\frac12$. Let $J$ indicate the replacement, write $Z=S-X_1$, and use primes for the quantities after replacement. The supports for the two choices of the first variable are disjoint, so the chain rule gives
+\[
+ D'-D=\Ent(J\mid S')+
+          \alpha\big(\Ent(S)-\Ent(X_1)-\Ent(Z)\big).
+\]
+On $J=1$, $S'=n+Z$. For $|Z|\le\sqrt n$ the old mass of this value is at least $\exp(-mf(k))$, with $k=\lceil\frac{n+\sqrt n}m\rceil\le K$. Keeping just these outcomes in the conditional entropy gives
+\begin{align*}
+ \Ent(J\mid S')&\ge
+ \alpha\sum_{|z|\le\sqrt n}\Pr(Z=z)
+     \log\frac{(1-\alpha)r_{n+z}}{\alpha\Pr(Z=z)}\\
+ &\ge\alpha\big((1-\frac{T_m}{\sqrt n})\log\frac1\alpha-mf(k)-\log 2\big).
+\end{align*}
+Here $mf(k)\le an\log n+O_m(n)$. Since $t'-t\le\alpha n$, choosing $\alpha=\exp(-an\log n-A_m n)$ for a sufficiently large fixed $A_m$ gives $D'-C_{m,K}t'\ge\alpha n$. We have $t'\le T_m+1$ for large $n$. Hence $C-C_{m,K}\ge C_{m,K+1}-C_{m,K}\ge\frac{\alpha n}{T_m+1}$. This proves \eqref{eq:trunc}.
+\end{proof}
+
+\subsection{Explicit bounds for two variables}
+
+\begin{proposition}\label{prop:finite}
+One has $4C_2>3.41114841212828447$. For $K\ge10$,
+\[
+ 0\le C_2-C_{2,K}\le10^6(K+1)e^{-0.85K}.
+\]
+\end{proposition}
+\begin{proof}
+Take independent copies $U,V$ of a symmetric law with probabilities $p_i=p_{-i}=10^{-17}a_i$ at $0\le i\le10$, where
+\begin{align*}
+ (a_0,\ldots,a_3)&=(73747897680643112,12270858380254152,\\
+                 &\hspace{28mm}821384390567748,32872148556416),\\
+ (a_4,\ldots,a_{10})&=(916585634377,19325644220,324472757,4495485,52749,535,5).
+\end{align*}
+Then $t=4\sum_{i=1}^{10}ip_i=0.56064034226197192$. Compute $r_k=\sum_{i=-10}^{10}p_i p_{k-i}$ with $p_i=0$ outside the interval. Rational arithmetic gives
+\[
+ 3.41114841212828447<
+ \frac4t\big(2\Ent(U)-\Ent(U+V)\big)<3.41114841212828448 .
+\]
+The bounds can be checked by writing each positive probability as $2^j x$, $1\le x<2$. For both $x$ and $2$ put $y=\frac{x-1}{x+1}$ and use
+\[
+ 0\le\log x-2\sum_{l=0}^{29}\frac{y^{2l+1}}{2l+1}
+          \le\frac{2y^{61}}{61(1-y^2)}.
+\]
+Multiply the interval for $\log 2$ by $j$ with endpoints reversed if $j<0$. Add the interval for $\log x$ and multiply by the negative probability to enclose each entropy term. The geometric remainder follows by integrating the series for $\frac2{1-y^2}$. In the two entropy sums one may round each lower endpoint down and each upper endpoint up to a multiple of $10^{-26}$ before summing.
+
+For any maximizing pair we have $0.01<t<10$. Indeed $C_2t\le\Ent(U)\le1+\log2+\log(1+t)$ gives the upper bound. If $t\le0.01$, then $q=\Pr(UV\ne0)\le\frac{t^2}4$. As in \eqref{eq:tiny}, on this event the sum and $U$ determine the pair. Therefore
+\begin{align*}
+ \frac Dt&\le\log2+\frac1t\big(h(q)+q(1+\log2+\log(1+\frac tq))\big)\\
+ &\le\log2+\frac t4\big(2+\log2+\log\frac4{t^2}+\log(1+\frac4t)\big)<0.75 .
+\end{align*}
+Here we use $h(q)\le q(1+\log\frac1q)$, and the terms in parentheses in the first line increase with $q$ in this range. In the second line the product of $t$ and its parentheses increases up to $0.01$, as differentiation shows. This contradicts $C_2>0.85$.
+
+In \eqref{eq:euler} use $\Ent(U)\ge C_2t$. Thus $b_1\le\Ent(U+V)\le1+\log2+\log11<\log60$, and $p_i\le60e^{-0.85|i|}$. The same holds for $V$. For $K\ge10$, the entropy of the tail $U\one_{\{|U|>K\}}$ is at most
+\[
+ 120\sum_{i>K}(1+0.85i)e^{-0.85i}\le1000(K+1)e^{-0.85K}.
+\]
+Indeed $e^{-0.85}<\frac12$, so writing $i=K+j$ gives an upper bound
+\[
+ 120e^{-0.85K}\sum_{j\ge1}2^{-j}(1+0.85K+0.85j)
+     =120e^{-0.85K}(2.7+0.85K).
+\]
+The term one in each summand accounts for the atom at zero by $-(1-u)\log(1-u)\le u$. Apply the truncation comparison above to both variables and use $t>0.01$ to obtain the stated bound.
+\end{proof}

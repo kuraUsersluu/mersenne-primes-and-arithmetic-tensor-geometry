@@ -1,0 +1,141 @@
+\section{The exact bound at three points}\label{sec:split}
+
+Fix one index and suppress its subscript. Write $t_e\geq0$ for the price of record $e$. In the integer construction $t_e=\lambda L_pb_{pe}$. For this section take $a=1-\delta$, $R=\frac{a}{\delta}$ and
+\[
+ f(x)=H-\max_\pi(S(\pi)-x\E_\pi t).
+\]
+Allow an arbitrary positive gap $G$ in place of the unit difference in \eqref{eq:all}.
+
+\subsection{A common maximizing law}
+For probability vectors $\mu,\nu$ write
+\[
+ \KL(\mu\Vert\nu)=\sum_j\mu_j\log\frac{\mu_j}{\nu_j},
+\]
+with the usual value $+\infty$ if $\mu$ is not absolutely continuous with respect to $\nu$. For a law $\pi$ giving every occurring prefix positive probability, put
+\[
+ Q_\pi(e)=\sum_i w_i\log\frac1{\pi_i(v_i(e))}.
+\]
+The identity
+\begin{equation}\label{eq:expansion}
+ S(\nu)=\E_\nu Q_\pi-\sum_i w_i\KL(\nu_i\Vert\pi_i)
+\end{equation}
+will also be used for laws $\nu$ charging records of zero $\pi$-mass.
+
+\begin{lemma}\label{lem:linearity}
+For $0<\delta\leq\frac13$, the sum of the losses is constant over all admissible partitions with at least two shares if and only if $f(x)=\alpha x$ on $[0,a]$ for some $\alpha$. In this case a single law $\pi$ attains the maximum for every $x\in[0,a]$. Every prefix has positive probability under $\pi$, and
+\begin{equation}\label{eq:direction}
+ H-Q_\pi(e)\geq\max(0,a(\alpha-t_e)),\qquad
+ Q_\pi(e)=H,\quad t_e=\alpha\quad\text{if }\pi_e>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $f$ is concave and $f(0)=0$. The partitions $(\delta,a)$ and $(\delta,\frac{a}{2},\frac{a}{2})$ give $f(a)=2f(\frac{a}{2})$. Equality at the midpoint forces equality with the chord throughout $[0,a]$. Conversely, every share of a split is at most $a$, so the sum is $\alpha$.
+
+An optimizer $\pi$ at an interior point supplies an affine upper bound $H-S(\pi)+x\E_\pi t$ for $f$. It touches the line at that point, hence agrees with it on $[0,a]$. If a prefix had zero probability, mixing in mass $h$ on a record with that prefix would increase $S$ by at least $w_i h\log(\frac{1}{h})-O(h)$, contradicting optimality at zero. Differentiating towards a point mass at $e$ now gives $Q_\pi(e)-xt_e\leq H-x\alpha$ at $x=0,a$. Both inequalities are equalities on the support since their averages are equalities.
+\end{proof}
+
+In particular $\alpha=\lambda L_pk_p$ for some integer $k_p$ in \eqref{eq:loss}, and $k_p>0$ for positive gap. Set $\eta=\frac{1}{R}$. The gap $G=\alpha-f(1)$ can be estimated for any number of positions. If $\nu$ maximizes the objective at $x=1$, then \eqref{eq:direction} gives
+\begin{equation}\label{eq:gap}
+ \begin{aligned}
+ G&=\E_\nu\big(\alpha-t_e-(H-Q_\pi(e))\big)
+                     -\sum_iw_i\KL(\nu_i\Vert\pi_i)\\
+ &\leq\eta\,\E_\nu(H-Q_\pi)-\sum_iw_i\KL(\nu_i\Vert\pi_i).
+ \end{aligned}
+\end{equation}
+The inequality uses $\frac{1}{a}=1+\eta$. In the construction below we shall choose discounts $\alpha-t_e$ close to $(1+\eta)(H-Q_\pi(e))$.
+
+\subsection{Two stars}
+With positions $0,\frac12,1$, regard the records as edges joining the endpoint labels. Use the $2m$ edges $(i,0),(0,i)$ for $1\leq i\leq m$ and one more edge $(0,0)$, called the bridge. Give the ordinary edges price $t$ and the bridge price zero. By symmetry and concavity we may put mass $y$ on each star and divide it equally among its leaves. Writing $h_2(y)=-y\log y-(1-y)\log(1-y)$ and $r=\frac12\log m$, we obtain
+\begin{equation}\label{eq:stars}
+ \begin{aligned}
+ H-f(x)&=\max_{0\leq y\leq\frac{1}{2}}\{h_2(y)+2y(r-xt)\}\\
+ &=\log2+r-xt+\log\cosh((xt-r)_+).
+ \end{aligned}
+\end{equation}
+Indeed the unconstrained maximizer is $\frac{1}{1+\exp(2(xt-r))}$. If $r\geq R\arcosh(\ee^G)$, take $t=r+\arcosh(\ee^G)$. Then $at\leq r$, the loss is linear on $[0,a]$ and $t-f(1)=G$.
+
+Figure~\ref{fig:stars} shows the transition. Until $xt=r$ the bridge receives zero mass. Thereafter the maximizing mass on the two stars is strictly below one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \begin{scope}
+  \foreach \i in {0,1,2}{
+    \draw (0,2.75-.57*\i)--(1.75,2.63-.42*\i)--(3.5,2.2);
+    \draw (0,.55)--(1.75,.12+.42*\i)--(3.5,.02+.57*\i);
+    \fill (0,2.75-.57*\i) circle (1.6pt);
+    \fill (1.75,2.63-.42*\i) circle (1.6pt);
+    \fill (1.75,.12+.42*\i) circle (1.6pt);
+    \fill (3.5,.02+.57*\i) circle (1.6pt);
+  }
+  \draw[blue!70!black,very thick] (0,.55)--(1.75,1.375)--(3.5,2.2);
+  \fill (0,.55) circle (1.8pt) node[left] {$0$};
+  \fill (3.5,2.2) circle (1.8pt) node[right] {$0$};
+  \fill[blue!70!black] (1.75,1.375) circle (1.8pt);
+  \node at (1.75,-.48) {Seven records};
+ \end{scope}
+ \begin{scope}[shift={(5.6,0)}]
+  \draw[->] (0,0)--(5.5,0) node[right] {$xt$};
+  \draw[->] (0,0)--(0,3.1) node[above] {$f(x)$};
+  \pgfmathsetmacro{\radius}{6*ln(2)}
+  \pgfmathsetmacro{\price}{\radius+1.657454454}
+  \pgfmathsetmacro{\knot}{4.8*\radius/\price}
+  \draw[dashed] (0,0)--(4.8,2.688);
+  \draw[very thick] (0,0)--(\knot,{.56*\knot});
+  \draw[blue!70!black,very thick,domain=\knot:4.8,samples=61] plot
+      (\x,{.56*\x-2.688/\price*ln((exp(\price*\x/4.8-\radius)+exp(\radius-\price*\x/4.8))/2)});
+  \draw[dashed] (\knot,0)--(\knot,{.56*\knot});
+  \draw[<->] (4.8,2.688)--(4.8,{2.688-2.688/\price});
+  \node[right] at (4.8,2.46) {$G$};
+  \node[below] at (\knot,0) {$r$};
+  \node[below] at (4.8,0) {$t$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The middle point distinguishes all edges, including the blue bridge. The right panel shows the loss against the price of an ordinary edge, with the linear continuation dashed. The left panel has $m=3$, and the graph uses $m=4096$ and $G=1$.}
+\label{fig:stars}
+\end{figure}
+
+For example $M_{11}=23\cdot89$. With $\delta=\frac{\log23}{\log2047}$ its two shares are $\delta,a$. Take $m=\lceil\exp(LR)\rceil=116$, $G=1$, $\lambda=\frac{t}{\log2047}$ and ordinary coefficients $2047$. The two losses are $\lambda\log23$ and $\lambda\log89$. Concentrating the same logarithm in a single share would give $\lambda\log2047-1$. Here $\delta>\frac13$, but $at\leq r$ follows directly from $r\geq R\arcosh(\ee)$.
+
+\begin{proposition}\label{prop:three}
+Suppose $0<\delta\leq\frac13$ and the only positions are $0,s,1$. If every admissible split has the same total loss and the gap is $G>0$, then
+\[
+ G\leq\log\cosh\left(\frac1{2R}\log\frac{N-1}{2}\right).
+\]
+Equality holds for every odd $N=2m+1\geq5$ with the two stars and $t=\frac{r}{a}$.
+\end{proposition}
+\begin{proof}
+Use the law $\pi$ of Lemma~\ref{lem:linearity}. If $s$ is an endpoint, the only marginal of positive weight is uniform, $Q_\pi=H$ on every record, and \eqref{eq:gap} gives $G\leq0$. Assume $0<s<1$.
+
+Keep the edges of positive $\pi$-mass. Every vertex is present. In a connected component $j$, two edges sharing an endpoint have equal marginal probabilities at their other endpoints by $Q_\pi=H$. Thus the marginals on the $l_j$ left and $r_j$ right vertices are constant on each side. If the component has mass $\rho_j$, then
+\[
+ H=s\log l_j+(1-s)\log r_j-\log\rho_j,\qquad
+ y_j=s(1-s)\log(\frac{l_j}{r_j}).
+\]
+The left contribution to $Q_\pi$ there is $sH+y_j$ and the right contribution is $(1-s)H-y_j$. Hence on any original edge joining a left vertex of $j$ to a right vertex of $k$,
+\[
+ H-Q_\pi(e)=y_k-y_j.
+\]
+At least one omitted edge has $t_e<\alpha$, since otherwise $G\leq0$. Its difference $y_k-y_j$ is positive. For components $+,-$ with largest and smallest $y$, the retained edges number at least $l_++r_-$. Thus
+\begin{equation}\label{eq:diameter}
+ 0<D:=y_+-y_-
+ =s(1-s)\log\frac{l_+r_-}{r_+l_-}
+ \leq 2s(1-s)\log\frac{N-1}{2}.
+\end{equation}
+
+In \eqref{eq:gap} maximize over the two endpoint laws separately. For any vector $Z$ and reference law $\rho$ we have
+\begin{equation}\label{eq:gibbs}
+ \log\E_\rho\ee^Z-\big(\E_\mu Z-\KL(\mu\Vert\rho)\big)
+ =\KL\left(\mu\,\middle\Vert\,\frac{\ee^Z\rho}{\E_\rho\ee^Z}\right)\geq0 .
+\end{equation}
+The component index has law $\rho$ on both sides under $\pi$. Hence
+\[
+ G\leq s\log\E_\rho\exp\left(\frac{y_+-y}{Rs}\right)
+ +(1-s)\log\E_\rho\exp\left(-\frac{y_+-y}{R(1-s)}\right).
+\]
+Bounding both exponentials by their endpoint chords replaces $\frac{y_+-y}{D}$ by a Bernoulli variable with the same mean $p$. Write $h(z)=\log\cosh z$, $u=\frac12\log\frac p{1-p}$ and $b=\frac{D}{2Rs(1-s)}$. The bound becomes
+\[
+ s h(u+(1-s)b)+(1-s)h(u-sb)-h(u).
+\]
+By two integrations this is the integral of $h''(z)=\sech^2 z$ against the triangular function with vertices $(u-sb,0),(u,s(1-s)b),(u+(1-s)b,0)$. Each superlevel interval increases its integral against $h''$ when centred at zero, since $h''$ is even and decreasing on the positive half-line. Integrating over the levels gives the centred triangle with the same base and height. This triangle is $4s(1-s)$ times the one for $s=\frac12,u=0$. Consequently $G\leq4s(1-s)h(\frac{b}{2})$, and \eqref{eq:diameter} proves the bound. Formula~\eqref{eq:stars} proves equality and the three-point assertion of Theorem~\ref{thm:main}.
+\end{proof}

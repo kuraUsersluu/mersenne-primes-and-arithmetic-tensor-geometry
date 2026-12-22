@@ -1,0 +1,34 @@
+\input{../common.tex}
+\title[Approximating sums of block indicators]{Polynomial approximation of sums of block indicators from aggregate queries}
+\subjclass[2020]{Primary 41A10, 41A29. Secondary 11L40, 68Q17}
+\keywords{Uniform approximation, moment matching, discrete orthogonal polynomials, power residues}
+\input{companions.tex}
+\begin{document}
+\begin{abstract}
+An aggregate query counts the matches of a target vector with a prescribed vector of nonzero classes. We study uniform approximation of a function of the zero indicators on distinguished coordinates. With a suitable auxiliary coordinate for each of them, degree $d$ in the responses gives exactly the best Boolean error at degree $\lfloor d/2\rfloor$. If a nonzero class is excluded at each distinguished coordinate, the corresponding degree is $d$. We obtain an exact formula for sums of block indicators and a sharp asymptotic degree for rounding, in terms of the decreasing rearrangement of the block sizes. Conditional on an estimate for primes in progressions with varying moduli, both models occur for divisibility tests of a single odd integer in a short interval.
+\end{abstract}
+\maketitle
+\input{model}
+\input{transfer}
+\input{blocks}
+\input{gram}
+\input{ordered}
+\input{application}
+\input{limits}
+\begin{thebibliography}{99}
+\bibitem{BCWZ}
+H.~Buhrman, R.~Cleve, R.~de Wolf and C.~Zalka,
+\emph{Bounds for small-error and zero-error quantum algorithms},
+\href{https://arxiv.org/abs/cs/9904019v2}{arXiv:cs/9904019v2} (1999).
+\bibitem{BT}
+M.~Bun and J.~Thaler,
+\emph{Dual lower bounds for approximate degree and Markov--Bernstein inequalities},
+\href{https://arxiv.org/abs/1302.6191v3}{arXiv:1302.6191v3} (2014).
+\bibitem{Wolf}
+R.~de Wolf,
+\emph{A note on quantum algorithms and the minimal degree of $\epsilon$-error polynomials for symmetric functions},
+\href{https://arxiv.org/abs/0802.1816v2}{arXiv:0802.1816v2} (2008).
+
+\companionrefs
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+\input{../common.tex}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\KL}{\operatorname{KL}}
+\input{companions.tex}
+\begin{document}
+
+\title[Products of rationals of bounded height]{Products of rational numbers of bounded height and the effect of deleting entries}
+\subjclass[2020]{Primary 11B30, 11N25. Secondary 94A17, 05D40}
+\keywords{Product sets, multiplicative energy, rational height, entropy, couplings}
+
+\begin{abstract}
+Let $R_1,\ldots,R_m$ be nonempty sets of positive rationals of height at most $H$, with $m\ge2$ fixed. Put $B=\frac{2m\log H}{\log\log H}$. The largest possible value of $\log\frac{\prod_j|R_j|}{|R_1\cdots R_m|}$ is $(\log m+o(1))B$. For $\log\frac{E_m(R)}{|R|^m}$, where $E_m$ is the multiplicative energy of order $m$, the corresponding coefficient of $B$ is $\log(2m-1)$. The same sets attain both leading terms. If we keep a fixed proportion strictly between zero and one of the tuples and count only their distinct products in the denominator, the coefficient lies strictly between the two. We express it through the conditional entropy of independent integer variables given their sum. For a deleted proportion $e^{-\sigma B}$ with fixed $\sigma>0$, the full-table coefficient persists precisely for $\sigma\ge\sigma_m$, where $0<\sigma_m<\log m$. For a retained proportion $e^{-\lambda B}$ we determine the sharp exponential rate at which the energy bound approaches the optimal coefficient as $\lambda$ increases. Finally we give sharp growth estimates for sets of equal size when the height bound is large relative to that size.
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{products}
+\input{energy}
+\input{entropy}
+\input{density}
+\input{trade}
+\input{profiles}
+\input{approximation}
+\input{growth}
+\input{graph}
+\input{scope}
+
+\begin{thebibliography}{99}
+\bibitem{Cilleruelo}
+J.~Cilleruelo, \emph{A note on product sets of rationals}, \href{https://arxiv.org/abs/1405.1187v2}{arXiv:1405.1187v2} (2015).
+\bibitem{Shteinikov}
+Yu.~N.~Shteinikov, \emph{On the size of the set of the product of sets of rational numbers}, Chebyshevskii Sb. \textbf{21} (2020), no.~1, 357--363, \href{https://doi.org/10.22405/2226-8383-2020-21-1-357-363}{doi:10.22405/2226-8383-2020-21-1-357-363}.
+
+\companionrefs
+\end{thebibliography}
+\end{document}

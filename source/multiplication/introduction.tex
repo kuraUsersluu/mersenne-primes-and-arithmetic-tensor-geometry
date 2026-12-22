@@ -1,0 +1,58 @@
+\section{Multiplication and diagonal restrictions}\label{sec:introduction}
+
+Let $A$ be a finite-dimensional commutative algebra with identity over a field $K$. Two linear maps $X,Y\colon K^r\to A$ encode the inputs to $r$ scalar multiplications. One multiplication in $A$ suffices if a linear map $D\colon A\to K^r$ recovers all the products,
+\begin{equation}\label{eq:reduction}
+             D\bigl((Xa)(Yb)\bigr)=(a_i b_i)_{i=1}^r
+                 \qquad(a,b\in K^r).
+\end{equation}
+The largest such $r$ is the ordinary tensor subrank of multiplication, denoted by $Q_K(A)$. The maps $X$ and $Y$ may differ. Writing $x_i=Xe_i$ and $y_j=Ye_j$, we call \eqref{eq:reduction} a diagonal of size $r$. Its defining identities are
+\begin{equation}\label{eq:columns}
+                     D(x_i y_j)=\one_{i=j} e_i .
+\end{equation}
+Both lists are independent and $D$ is onto. Indeed, multiplying a relation among the $x_i$ by $y_j$ and applying $D$ gives the $j$th coefficient times $e_j$. The same argument works for the $y_j$.
+
+We study a finite product of fields. For a finite set $M$ write
+\[
+ A=\prod_{j\in M}L_j,\quad d_j=[L_j:K]<\infty,\qquad
+ A_S=\prod_{j\in S}L_j,\quad
+ c(S)=\sum_{j\in S}\left\lceil\frac{d_j}2\right\rceil
+       \quad(S\subseteq M).
+\]
+The empty product has dimension and subrank zero. Separate diagonals can be combined by extending inputs by zero and projecting the output to the appropriate factors. A diagonal on $A$ can also have inputs that use several fields at once.
+
+\begin{theorem}\label{thm:upper}
+For every such product,
+\[
+                  \sum_{j\in M}Q_K(L_j)\le Q_K(A)\le c(M).
+\]
+Equality holds on both sides if all the extensions are simple and $K$ has at least $\lceil\frac{d_j}2\rceil-1$ distinct elements for each $j$.
+\end{theorem}
+
+We say that $A_S$ attains its bound when $Q_K(A_S)=c(S)$. The next theorem separates the odd-degree fields without a hypothesis on the remaining degrees.
+
+\begin{theorem}\label{thm:parts}
+Let $E=\{j\in M:d_j\text{ is even}\}$. The product $A$ attains its bound if and only if both of the following conditions hold.
+\begin{enumerate}[\rm (i)]
+\item The product $A_E$ attains its bound.
+\item For every $j$ with $d_j=2n+1$, the extension $L_j/K$ is simple and $K$ contains $n$ distinct elements.
+\end{enumerate}
+For a single field of degree $2n+1$, condition \textup{(ii)} is equivalent to $Q_K(L_j)=n+1$.
+\end{theorem}
+
+For example, over $\F_2$ both degrees five and seven give subrank three. Degree seven falls one short of the bound. By Theorem~\ref{thm:parts} this one field prevents equality in every product containing it. Section~\ref{sec:examples} gives exact values for a family of such products.
+
+\subsection{Two steps in the proof}
+
+First consider just one field of degree $2n+1$. At equality we may divide the two input lists by their first entries. The remaining $n$ columns in either list now span $\ker D$. This forces the inverses of the columns in the first list to lie in a two-dimensional space when $n>0$. Their directions give the points of a projective interpolation formula. Section~\ref{sec:units} derives the formula for an arbitrary commutative algebra when the inputs are units.
+
+For products, a column may vanish on some fields. We track the dimension of the span of each list after projection to $A_S$. At equality in Theorem~\ref{thm:upper} this dimension is at least $c(S)$. Theorem~\ref{thm:split} shows that equality for just one list suffices to construct diagonals of the required sizes on both $A_S$ and its complement. Repeated splitting leaves products on which all columns are units. A dimension count then permits at most one odd-degree field in each remaining product.
+
+\subsection{Prior results and an application}
+
+Subrank can increase strictly beyond the sum under direct sums of general tensors \cite[Theorem~5.1]{DMZ}. For $\C^s$ over $\R$, Biaggi, Draisma and Eggleston \cite[Theorem~5.3 and Corollary~5.4]{BDE} obtained subrank $s$. Their induction removes the components on which one column is nonzero. Here a rank-one restriction of a pairing on those components gives the bound for fields of different degrees and controls equality.
+
+For a single finite field extension with the same encoding in both inputs, Cramer, Xing and Yuan \cite[Definition~6 and Lemma~5]{CXY} proved $d\ge 2r-1$ by counting independent products in the kernel of the output map. In the equality case we compare two bases of this kernel, keeping the input maps independent.
+
+The lower bound for a simple extension uses evaluation of polynomials and recovery of their products. This is an instance of the multiplication reductions in \cite[Section~2.7 and Proposition~2.9]{Ran}. Over finite fields the construction with a point at infinity appears in \cite[Lemma~4]{CCXY}. For a single finite field extension of degree $2n+1$, Pullagurla \cite[Proposition~6(b) and Corollary~7]{Pullagurla} proved the point bound for equal input maps. The proof places the inverses on a projective line. The accompanying note \cite[bilinear variant, Section~1, Proposition~1 and Theorem~2]{Pullagurla} gives the dimension bound with independent inputs and the point bound when $2n+1$ is a prime power and $n\ge2$. The argument here derives the two input lists up to scaling in a commutative algebra, over any ground field.
+
+In characteristic zero the trace pairing identifies multiplication with the form $(x,y,z)\mapsto\Tr_{A/K}(xyz)$. The component degrees in \paperref{tensors}{thm:rational} are the sizes of Galois orbits of character tuples. Theorem~\ref{thm:upper} therefore gives a diagonal size directly from these orbits.

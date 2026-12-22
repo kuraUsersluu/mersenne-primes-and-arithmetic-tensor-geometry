@@ -1,0 +1,74 @@
+\section{The values of a functional on the mixed products}\label{sec:graphs}
+
+For a functional $\beta$ on $U$, join $r$ to $s$ when $\beta(x_rx_s)=1$. The graph determines $\beta$, since the mixed products span $U$. We use simple graphs, so all the edges below have distinct endpoints.
+
+\begin{lemma}\label{lem:graph}
+Under \eqref{eq:sizes}, for every $i$ there is a functional $\beta_i$ on $U$ whose graph has $i$ isolated and on the other $n-1$ vertices is either complete or a star meeting every vertex.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:strict} choose a nonzero functional $f$ on $XU$ vanishing on $x_i\ker D_i$. We have $f(x_iU)=0$. Moreover for $a\in X_i$ and $v\in X$,
+\[
+               f(vx_i a)=0,\qquad\text{since }D_i(va)=v_i a_i=0.
+\]
+Thus each functional $u\mapsto f(vu)$ on $U$ factors through the plane $W=U/A_i$. In particular the maps
+\[
+                    q_r(u+A_i)=f(x_ru)\qquad(r\ne i)
+\]
+are well-defined elements of $W^*$. For the array of Lemma~\ref{lem:rows} with $j=i$, we have $q_r(p_{st})=f(x_rx_sx_t)=q_s(p_{rt})$ for distinct $r,s,t$. Lemma~\ref{lem:plane} gives a common nonzero kernel vector. Consequently these functionals span at most one dimension. They cannot all vanish, since $f$ is nonzero on $XU$ and $f(x_iU)=0$.
+
+Over $K$ there is just one nonzero functional in this line. Pull it back to $U$ and call it $\beta_i$. There are scalars $a_r\in K$ with
+\[
+           f(x_r u)=a_r\beta_i(u)\qquad(u\in U),\qquad a_i=0.
+\]
+Choose $l$ with $a_l=1$. The functional $\beta_i$ kills $A_i$, so by \eqref{eq:two} it is nonzero on each $A_r$ with $r\ne i$.
+
+Fix $r\ne i,l$. There is an $s\ne r$ with $\beta_i(x_r x_s)=1$. If $s\ne l$, then
+\[
+           1=f(x_l x_r x_s)=a_s\beta_i(x_l x_r).
+\]
+In either case $\beta_i(x_l x_r)=1$. For distinct $r,s$ outside $\{i,l\}$ we now obtain
+\[
+    \beta_i(x_r x_s)=f(x_l x_r x_s)
+            =a_r\beta_i(x_l x_s)=a_r,\qquad
+    \beta_i(x_r x_s)=a_s .
+\]
+Thus all edges away from $i,l$ have the same value. This gives the two graphs in the statement.
+\end{proof}
+
+\begin{lemma}\label{lem:independence}
+Every proper subfamily of the functionals in Lemma~\ref{lem:graph} is linearly independent.
+\end{lemma}
+
+\begin{proof}
+In the star case put $c(i)$ equal to its center and draw an arrow $i\to c(i)$. In the complete case put $c(i)=i$ and draw no arrow. No vertex receives two arrows. Indeed, if $i,j$ pointed to $l$, the graph of $\beta_i+\beta_j$ would have just the two edges $il,jl$. This functional vanishes on two rows outside $\{i,j,l\}$, so \eqref{eq:two} would make it zero.
+
+Consider a relation $\sum_i b_i\beta_i=0$ and put
+\[
+                 C=\sum_{c(i)=i} b_i,\qquad
+                 Q(r)=\sum_{c(i)=r} b_i .
+\]
+The graph of the complete type is obtained from all edges by removing the edges at $i$. The graph of the star type is obtained from the full star at $c(i)$ by removing the edge $i\,c(i)$. Evaluating the relation on $x_r x_s$ therefore gives
+\begin{equation}\label{eq:edge}
+           0=C+Q(r)+Q(s)+\one_{c(r)=s}b_r+\one_{c(s)=r}b_s
+                    \qquad(r\ne s).
+\end{equation}
+Each vertex has at most one incoming and one outgoing arrow. For two vertices $r,s$ the set consisting of them and their neighbors has size at most six. Choose $t$ outside this set. Comparing \eqref{eq:edge} at $rt$ and $st$ shows $Q(r)=Q(s)$. The same equation at $rt$ gives $C=0$. Hence
+\[
+                 \one_{c(r)=s}b_r=\one_{c(s)=r}b_s .
+\]
+This holds also for $s=r$. Summing over $s$ yields $b_r=Q(r)$, independent of $r$. A relation omitting even one index must therefore be zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:square}]
+It remains to exclude \eqref{eq:sizes}. Choose an arrow $a\to b$ if there is one, and any two distinct indices $a,b$ otherwise. Consider the space
+\[
+            Y=(x_a+x_b)\langle x_r+x_s:r,s\notin\{a,b\}\rangle_K
+                   \subseteq U .
+\]
+The second factor has dimension $n-3$, since it consists of the vectors of even coordinate sum on $n-2$ positions. Multiplication by $x_a+x_b$ is injective, so $\dim Y=n-3$.
+
+Each generator with $r\ne s$ is a sum of four edge products, with every index occurring twice. The sum of its values in a complete graph or a full star is zero. The removal of all edges at a vertex also contributes zero. In a star with one edge deleted, a nonzero value can occur only if the deleted edge joins $\{a,b\}$ to its complement. At most two arrows do this, since $a\to b$ uses the outgoing arrow at $a$ and the incoming arrow at $b$. If there are no arrows every functional vanishes on $Y$.
+
+We have found $n-2$ independent functionals annihilating $Y$, by Lemma~\ref{lem:independence}. Yet the annihilator of $Y$ in $U^*$ has dimension $(n+1)-(n-3)=4<n-2$. This proves \eqref{eq:square}.
+\end{proof}

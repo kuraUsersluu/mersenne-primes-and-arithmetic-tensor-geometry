@@ -1,0 +1,146 @@
+\section{Many shifts for larger cosets}\label{sec:many}
+
+Here we prescribe ordinary multiplicative cosets, so that $\epsilon_q=0$, and impose no individual density bound. Put $W=\log\Pi$ and suppose that $\log q\asymp L\to\infty$ uniformly for $q\mid\Pi$. In this section $L$ can be any such scale. We take several successive differences, one for each block of primes removed from the modulus. A common shift length gives the relative estimate in part~\textup{(i)}. Varying that length from one step to the next gives part~\textup{(ii)}, an absolute estimate valid even for very small densities.
+
+\begin{theorem}\label{thm:many}
+Let $\Pi$ be odd and squarefree with $\log q\asymp L\to\infty$ uniformly for $q\mid\Pi$, and put $W=\log\Pi$. Take $\epsilon_q=0$ at every prime and fix $0<\kappa\le1$. Both estimates are uniform over the cosets and intervals $I$ of $R$ consecutive odd integers.
+\begin{enumerate}[(i)]
+\item If $\frac{W}{L\log L}\to\infty$, $\log(\frac1{d_\Pi})=O(\frac W{L^\kappa})$ and $C>\frac{\log 2}\kappa$, there is $0<\kappa'<\kappa$ such that
+\[
+ \frac1R\sum_{v\in I}f_\Pi(v)
+  =d_\Pi\big(1+O(\exp(-W/L^{\kappa'}))\big)
+       \qquad(\log R\ge CW/\log L).
+\]
+\item If $W\ge L^{1+\kappa}$ and $B_0>0$ is fixed, there is a constant $C_0$ depending only on $\kappa,B_0$ and the comparability constants for $\log q$ such that
+\begin{equation}\label{eq:many}
+ \left|\frac1R\sum_{v\in I}f_\Pi(v)-d_\Pi\right|\le e^{-B_0 W/L^\kappa}
+ \qquad\left(\log R\ge
+     \frac{(\log2)W}{\kappa\log L-\log\log L-C_0}\right).
+\end{equation}
+Under the same conditions, for every Dirichlet character $\psi$ modulo $\Pi$, with $\psi_0$ the principal character,
+\begin{equation}\label{eq:many-character}
+ \left|\frac1R\sum_{v\in I}\psi(v)-\one_{\psi=\psi_0}\frac{\varphi(\Pi)}{\Pi}\right|
+       \le \exp\left(-B_0\frac W{L^\kappa}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At each prime use
+\[
+ f_q(v)=\frac1{m_q}\sum_{\chi_q}\overline{\chi_q(z_q)}\chi_q(v),
+\]
+where the characters are trivial on the defining subgroup of the coset. Each has value zero at zero, including the principal character. The sum of the absolute coefficients is one locally and hence in the product. The all-principal term contributes
+\[
+ \frac{1}{\prod_q m_q}
+ \left(\frac{\varphi(\Pi)}{\Pi}+O\left(\frac{2^{\omega(\Pi)}}R\right)\right)
+          = d_\Pi+O\left(\frac{2^{\omega(\Pi)}}R\right)
+\]
+by inclusion and exclusion. In particular, the error in the mean of the principal character itself is at most $\frac{2^{\omega(\Pi)}}R$. To treat all the other terms, take any nonprincipal character $\psi=\prod_q\chi_q$ modulo $\Pi$. Let $D>1$ be the product of the primes at which $\chi_q$ is nonprincipal. The product $\chi$ of just these local characters is primitive modulo $D$, since no factor can be dropped by the Chinese remainder theorem. The remaining factors contribute $\one_{\gcd(v,\frac\Pi D)=1}$. Thus
+\[
+ \frac1R\sum_{v\in I}\psi(v)
+ =\frac1R\sum_{e\mid\Pi/D}\mu(e)\chi(e)
+            \sum_{\substack{u\ {\rm odd}\\eu\in I}}\chi(u).
+\]
+For $0<\eta<1$ to be chosen below, the proportion of multiples of each $e>R^\eta$ is at most $\frac1e+\frac1R\ll R^{-\eta}$. For $e\le R^\eta$ the inner interval consists of $N=\frac Re+O(1)$ consecutive odd integers. A bound for the absolute inner sum divided by $N$ bounds its contribution after division by $R$. There are at most $2^{\omega(\Pi)}=\exp(O(\frac WL))$ divisors to consider.
+
+\subsection*{The differencing inequality}
+Factor $D=D_0 B_1\cdots B_k$. At step $i$ shift by $2h_iB_i$, $1\le h_i\le H_i$, $B_iH_i\le N$. After $i$ differences the remaining factors, at primes of $D_0 B_{i+1}\cdots B_k$, are
+\[
+ F_{q,i}(x)=\prod_{J\subseteq\{1,\ldots,i\}}\mathcal C^{|J|}
+        \chi_q\left(x+2\sum_{j\in J}h_j B_j\right),
+\]
+where $\mathcal C$ denotes complex conjugation. At step zero $F_{q,0}=\chi_q$. The interval is intersected with its translate at each step. Fix the earlier shifts, let $U$ be the product of $F_{q,i-1}$ over $q\mid B_i$, and let $V$ contain the other factors and the indicator of the current interval. By periodicity
+\[
+ \sum_{2\nmid x} U(x)V(x)
+   =\sum_{2\nmid x}U(x)\frac1{H_i}\sum_{h\le H_i}V(x+2hB_i).
+\]
+The right side has at most $2N$ positions. Cauchy--Schwarz and expansion of the square show that the squared absolute sum divided by $N^2$ is at most
+\begin{equation}\label{eq:step}
+ \frac2{H_i}+\frac4{H_i}\sum_{h=1}^{H_i}
+ \frac1N\left|\sum_{2\nmid x}V(x)\overline{V(x+2hB_i)}\right|.
+\end{equation}
+Indeed equal shifts contribute at most $\frac2{H_i}$, and each positive difference occurs at most $H_i$ times before the two orders are combined. The product in the inner sum is the next product of the $F_{q,i}$ because every set of indices containing $i$ picks up one extra conjugation. The denominator $N$ remains the original length even if the successive intersections have become shorter.
+
+\subsection*{A common length for the shifts}
+For the first assertion choose $0<\eta<\frac{1}{4}$ so that $a=\frac{\log2}{C(1-\eta)^2}<\kappa$. If $D\le N^{1-\eta}$ use complete periods, at cost $N^{-\eta}$. Otherwise take $D_0=N^{\frac\eta3+o(1)}$, $B_i\le N^{1-\eta}$ and $H_i=H=\lfloor N^{\frac\eta2}\rfloor$. By multiplying primes successively, all blocks except possibly the last have size $N^{1-\eta-o(1)}$, since $L=o(\log N)$. Consequently
+\[
+ k\le1+\frac W{(1-\eta-o(1))\log N},\qquad 2^k\le L^{a+o(1)}.
+\]
+Let $A_i$ be the average over the first $i$ shifts of the absolute remaining sum divided by $N$. By Jensen and \eqref{eq:step},
+$A_{i-1}^2\le\frac2H+4A_i$ and $A_0\le6\max(H^{-1},A_k)^{\frac1{2^k}}$.
+
+At $q\mid D_0$ average first over complete residues of the shifts. Put
+\[
+ T_i=\E_{h_1,\ldots,h_i}|\E_x F_{q,i}(x)|^2,\qquad
+ \widehat F(m)=\E_x F(x)e_q(mx).
+\]
+The initial $T_0$ is zero by primitivity. By Parseval in the last shift, which is multiplied by a unit,
+\[
+ T_i=\E_{h_1,\ldots,h_{i-1}}\sum_{m\bmod q}
+                       |\widehat F_{q,i-1}(m)|^4 .
+\]
+The term $m=0$ is at most $T_{i-1}$ after averaging. Two different subset sums of the previous shifts coincide with probability $\frac1q$ since their difference has a unit coefficient. The probability of a collision is at most $\frac{4^{i-1}}q$. Off this event the polynomial obtained by writing conjugates as powers of exponent $\ord(\chi_q)-1$ has $2^{i-1}$ simple or conjugated factors at distinct roots. By \eqref{eq:mixed}, the nonzero coefficients are $O(\frac{2^{i-1}}{\sqrt q})$. Since their squared moduli sum to at most one even on a collision, $T_i\le T_{i-1}+O(\frac{4^{i-1}}q)$. Hence $\E|\E_x F_{q,k}(x)|\ll\frac{2^k}{\sqrt q}$.
+
+For fixed shifts, decompose the last intersection into full periods modulo $D_0$ and a remainder. The complete mean is the product of the local means, and the remainder after division by $N$ is at most $\frac{D_0}N$. Each shift average now acts on a nonnegative product of absolute local means, periodic modulo $D_0$. A length $H$ average is bounded by $1+\frac{D_0}H$ times the complete average since no class occurs more than $\frac H{D_0}+1$ times. Completing all $k$ shift averages and using the Chinese remainder theorem gives
+\[
+ A_k\le D_0/N+(1+D_0/H)^k
+            \frac{(C_1 2^k)^{\omega(D_0)}}{\sqrt{D_0}}
+ \le N^{-\eta/6+o(1)},
+\]
+for an absolute $C_1$. Indeed $k=O(\log L)$ and $\omega(D_0)\ll\frac{\log D_0}L$. Thus $A_0\ll\exp(-\frac W{L^{a+o(1)}})$. Take $a<\kappa'<\kappa$. Inclusion and exclusion, the discarded $e$ and division by $d_\Pi$ all fit in this margin.
+
+\subsection*{Varying lengths and first collisions}
+For part~\textup{(ii)} it suffices to prove \eqref{eq:many-character}, since the absolute coefficients sum to one. Partition the interval into pieces whose lengths are between the least integer allowed by \eqref{eq:many} and twice that integer. Write $R$ for one such length. Take $\eta=\frac1{\log L}$, so $\log N\ge(1-\frac1{\log L})\log R-O(1)$. If $D\le\sqrt N$, complete periods give a normalized bound $\frac DN\le N^{-1/2}$. Otherwise choose a divisor $D_0$ of $D$ by multiplying successive prime factors, and take
+\[
+ \begin{aligned}
+   N^{1/3}\le D_0&\le N^{1/3}e^{O(L)},&
+   k&=\left\lceil\frac{\log D}{\log N}\right\rceil,\\
+   u_i&=\frac{2^{i-k}}8\quad(0\le i\le k),&
+   H_i&=\lfloor N^{u_i}\rfloor\quad(1\le i\le k).
+ \end{aligned}
+\]
+The number of steps satisfies
+\[
+ k\le\frac{W}{\log R}+O\left(1+\frac{W}{(\log R)\log L}\right)
+   \le\frac W{\log R}+O(1),\qquad
+ 2^k\ll e^{-C_0}\frac{L^\kappa}{\log L}.
+\]
+The implied constants are independent of fixed $C_0>0$ for $L$ sufficiently large. In particular
+\[
+  \min_i\log H_i\gg\frac{\log N}{2^k}\gg e^{C_0}\frac{W}{L^\kappa}\ge e^{C_0}L .
+\]
+The exponents double at each step because \eqref{eq:step} takes one square root on returning to the preceding step. Also $\sum_{i=1}^ku_i<\frac{1}{4}$. Fill the successive blocks $B_i\le \frac N{H_i}$ with prime factors of $\frac D{D_0}$, permitting final blocks equal to one. If any prime remained, then $kL=O(L\log L)=o(\log N)$ would give
+\[
+ \sum_i\log B_i\ge(k-1/4)\log N-O(kL)
+        >(k-1/3)\log N\ge\log(D/D_0),
+\]
+a contradiction.
+
+Fix the shifts through step $i-1$. At $q\mid D_0$ a first collision between two arguments of $F_{q,i}$ involves the new shift on exactly one side. Since $2B_i$ is a unit modulo $q$, each pair gives at most one residue of $h_i$, hence at most $4^i$ residues in all. Discard $h_i$ if the product of the primes having their first collision at this step exceeds $\sqrt{H_i}$. For large enough $C_0$ we have $\min_i\log H_i\ge2\max_{q\mid\Pi}\log q$. Thus a discarded shift has a subproduct $S$ of these primes with $\sqrt{H_i}<S\le H_i$. By the Chinese remainder theorem, for each $S$ there are at most $(4^i)^{\omega(S)}$ possible classes and each occurs at most $\frac{2H_i}S$ times. Summing over $S\mid D_0$, the fraction discarded is at most
+\[
+ 2\cdot 2^{\omega(D_0)}(4^k)^{\omega(D_0)}H_i^{-1/2}
+      \le H_i^{-1/3}
+\]
+for large $L$. Indeed, $\omega(D_0)\ll\frac{\log N}L$, and the logarithm of the factor before $H_i^{-1/2}$ divided by $\min_i\log H_i$ is
+\[
+ O\left(\frac{(1+k)2^k}L\right)=O(e^{-C_0}L^{\kappa-1}).
+\]
+Choose $C_0$ large enough to make this ratio less than $\frac16$, including at $\kappa=1$.
+
+If every step stays below its threshold the product of all primes with collisions is at most $\prod_i\sqrt{H_i}\le N^{\frac{1}{8}}$. The remaining primes have product at least $N^{\frac{5}{24}}$. At each of these use \eqref{eq:pure} for the $2^k$ distinct roots. The final normalized sum is bounded by $N^{-\frac{2}{3}+o(1)}+N^{-\frac{5}{48}+o(1)}\le N^{-\frac{1}{12}}$, including the last incomplete period. Let $M_i$ be the maximum absolute normalized sum over prefixes still satisfying the thresholds. With the trivial bound one at the first failure, \eqref{eq:step} gives
+\[
+ M_{i-1}^2\le 2/H_i+4H_i^{-1/3}+4M_i\le12N^{-u_i/3}+4M_i .
+\]
+Backward induction using $u_i=2u_{i-1}$ gives $M_i\le8N^{-\frac{u_i}3}$. In particular
+\[
+ M_0\le8\exp\left(-\frac{\log N}{24\cdot 2^k}\right)
+      \le8\exp(-c e^{C_0}W/L^\kappa)
+\]
+for a fixed $c>0$ independent of $C_0$. The discarded divisors and the principal character contribute errors bounded by
+\[
+ O\left(2^{\omega(\Pi)}R^{-1/\log L}\right),
+ \qquad \frac{\log R}{\log L}\gg \frac{W}{(\log L)^2}.
+\]
+Take $C_0$ large enough that $ce^{C_0}>B_0+1+(\log2)\frac{\omega(\Pi)L}W$ uniformly in $\Pi$. The bound on $M_0$ then absorbs the $2^{\omega(\Pi)}$ terms of inclusion and exclusion, since $\frac WL\le\frac W{L^\kappa}$. This proves \eqref{eq:many-character} and hence \eqref{eq:many}.
+\end{proof}

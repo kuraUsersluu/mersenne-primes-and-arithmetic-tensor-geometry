@@ -1,0 +1,17 @@
+\section{Attainment in the individual fields}\label{sec:criterion}
+
+\begin{proof}[Proof of Theorems~\ref{thm:field} and \ref{thm:product}]
+For a single field of degree $2n$ the sufficiency statements follow from Proposition~\ref{prop:finite-lower}, projective interpolation over an infinite field, and Proposition~\ref{prop:small}. For necessity at $n\ge5$ apply the reduction of Section~\ref{sec:normalization} with a single factor. Proposition~\ref{prop:alternatives} applies to its three normalized lists. Lemma~\ref{lem:line} and Proposition~\ref{prop:projected} give simplicity over an infinite field and $n\le N_q$ over $\F_q$. This completes the single-field proof.
+
+For a product attaining its bound, \paperref{multiplication}{thm:parts} gives attainment on each odd factor and on the product of the even factors. Fix an even factor $L$ of degree $2n$. If $n\le3$, every extension of degree $2n$ attains its bound by Proposition~\ref{prop:small}. For $n\ge4$ suppose that $L$ alone fails to attain its bound. A smallest attaining subproduct containing $L$ then has at least two factors, so $r\ge n+1\ge5$. Applying Proposition~\ref{prop:alternatives}, Lemma~\ref{lem:line} and Proposition~\ref{prop:projected} to this subproduct again gives simplicity over an infinite field and $n\le N_q$ over a finite field. Theorem~\ref{thm:field} now gives attainment on $L$, a contradiction.
+
+Conversely, combining the individual diagonals by extending the inputs by zero gives the sum of their sizes. The upper bound in \paperref{multiplication}{thm:upper} proves equality.
+\end{proof}
+
+\begin{corollary}\label{cor:first-loss}
+For $d>2N_q$ the subrank of $\F_{q^d}$ over $\F_q$ is at least $N_q$, with equal input lists. At $d=2N_q+1$ and $d=2N_q+2$ the subrank is exactly $N_q$. A product with one factor of either degree and all remaining factors satisfying the degree conditions of Corollary~\ref{cor:finite} has subrank one below its bound.
+\end{corollary}
+
+\begin{proof}
+Use a curve with $N_q$ rational points. It has a point of degree $d$ since $d>2N_q\ge10$ and \cite[Proposition~5]{CCXY} gives a point of each degree at least $4g+3$ on a curve of genus $g$ over a finite field. With $n=N_q$, choose $G$ in Proposition~\ref{prop:finite-lower} avoiding the first exceptional class. Now $\deg(2G-Q)<0$ for the sum $Q$ of the $d$ conjugates. The same interpolation therefore gives $N_q$ entries. At $d=2N_q+1$, a diagonal of size $N_q+1$ would require $N_q$ distinct elements of $\F_q$ by \paperref{multiplication}{cor:odd}. At $d=2N_q+2$, Theorem~\ref{thm:field} excludes $N_q+1$. Combine the individual lower bounds and apply Theorem~\ref{thm:product} for the last statement.
+\end{proof}

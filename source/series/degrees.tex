@@ -1,0 +1,57 @@
+\section{The two degree bounds}\label{sec:degrees}
+
+We continue the proof of Theorem~\ref{thm:main}. By Lemma~\ref{lem:ratios} the projections from $X$ are birational. We may order the systems so that
+\begin{equation}\label{eq:order}
+ \begin{gathered}
+   H^0(X,\mathcal M\otimes\mathcal L^{-1})=0
+        \quad\text{or}\quad \mathcal M\simeq\mathcal L\ \text{and }s\ge t,\\
+   d_V\ge d_W\quad\text{if }\dim X=1 .
+ \end{gathered}
+\end{equation}
+On a curve take the larger degree first, breaking a tie by the larger dimension. A nonzero section of a degree-zero bundle trivializes it. In any dimension, if both $\mathcal M\otimes\mathcal L^{-1}$ and its inverse have nonzero sections, their product is a nonzero constant. The bundles are then trivial. This proves the asserted choice of order.
+
+\subsection{The hyperplane of the first system}
+
+Apply Lemma~\ref{lem:restriction} to $V$. After choosing bases of the two fibers at the generic point of $P$, let $S,T\subset E$ be the spaces of values of $V_B,W_B$. Neither is zero since the systems generate their bundles. We have
+\begin{equation}\label{eq:first-ranks}
+       \dim_B S=s-1,\qquad
+       \dim_B T=
+           \begin{cases}
+              t-1&\text{if }V,W\text{ are proportional},\\
+              t&\text{otherwise}.
+           \end{cases}
+\end{equation}
+Indeed \eqref{eq:kernel} gives the first equality and injectivity on $W_B$ when the first space in \eqref{eq:order} vanishes. In the other case identify the bundles over $K$. A nonzero kernel on $W_B$ requires $h\in W_B$. Its independent coefficients imply $V\subseteq W$, by projecting to the quotient by $W$ and comparing coefficients. Since $s\ge t$, this means $V=W$ under the identification. Conversely in that case the kernel is $Bh$.
+
+On products use the tensor product of the chosen fiber bases. The image is $ST$ and the kernel contains the $t$-dimensional space $hW_B$. Thus
+\begin{equation}\label{eq:first}
+             \dim_B ST\le\dim_K VW-t=s-1+\gamma .
+\end{equation}
+If $ST\ne E$, Lemmas~\ref{lem:incidence} and~\ref{lem:CD} give
+\[
+            \dim_B ST\ge s-2+\dim_B T .
+\]
+But \eqref{eq:threshold} and \eqref{eq:first-ranks} give $\dim_B T\ge\gamma+2$. The last lower bound is at least $s+\gamma$, contradicting \eqref{eq:first}. Consequently
+\[
+                        ST=E,\qquad [E:B]\le s-1+\gamma .
+\]
+Lemma~\ref{lem:incidence} forces $X_V$, and hence $X$, to be a curve. The divisor of $h$ on $X_B$ is one closed point with residue field $E$. Its degree is $d_V=[E:B]$. This proves the first bound of \eqref{eq:degree}.
+
+\subsection{The hyperplane of the second system}
+
+We now use the generic member of $W$, writing $B',E',S',T'$ for the corresponding parameter field, residue field and two value spaces, still in the order $V,W$. Here $[E':B']=d_W$ and $\dim T'=t-1$. The kernel on $V$ may now have dimension greater than one. By \eqref{eq:kernel} we have
+\begin{align}
+      \dim S'&\ge s-h^0(X,\mathcal L\otimes\mathcal M^{-1})\notag\\
+             &\ge s-(d_V-d_W+1)\ge d_W-\gamma .\label{eq:second}
+\end{align}
+For the second inequality a line bundle of degree $a\ge0$ has at most $a+1$ sections in a basis. Indeed a nonzero section embeds the structure sheaf with quotient of length $a$. The last inequality uses the first degree bound.
+
+Since $\gamma\le t-2$, it follows that
+\[
+                  \dim S'+\dim T'-1\ge d_W-\gamma+t-2\ge d_W .
+\]
+By Lemma~\ref{lem:CD} the products fill $E'$. The kernel on products contains the second generic section times the whole first system. Hence
+\[
+                d_W=\dim S'T'\le\dim VW-s=t-1+\gamma .
+\]
+This proves \eqref{eq:degree}. The degrees of the hyperplane bundles on the individual image curves are also $d_V,d_W$, since the projections are birational. We used the degree of an effective Cartier divisor as its length, additivity of degree and invariance under field extension \cite[Tags 0AYX, 0AYY and 0B59]{Stacks}.

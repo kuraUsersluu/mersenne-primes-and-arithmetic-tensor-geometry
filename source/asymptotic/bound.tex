@@ -1,0 +1,110 @@
+\section{Finite bounds from blocks of coordinates}\label{sec:blocks}
+
+A code of codimension at most $c$ has at most $2^c$ cosets. Any
+set of more than $2^c$ words contains two distinct words in the
+same coset. Their difference is a nonzero codeword. We first choose
+the set so as to keep the additive constant small.
+
+\begin{lemma}\label{lem:block}
+If $C\subseteq K^m$ has codimension at most $c$ and $m\ge3c+3$,
+some nonzero word of $C$ has weight $s$ with $2s\le c+3$.
+\end{lemma}
+
+\begin{proof}
+Write $c=8q+j$, $0\le j<8$. Use $q$ disjoint blocks of $24$
+coordinates and one block of $3j+3$ coordinates. Their total length
+is $3c+3$. In each large block put ones in exactly two positions.
+In the last block leave $k$ bits free and put exactly $\ell$ ones
+in the other positions, using the following choices. Set every
+unused bit to zero.
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\ \hline
+ k&1&2&0&0&1&1&2&0\\
+ \ell&0&0&1&1&1&1&1&2\\
+ 2^k\binom{3j+3-k}{\ell}&2&4&9&12&28&34&76&276
+\end{array}
+\]
+Each entry in the last row exceeds $2^j$, and $\binom{24}{2}=276>2^8$.
+The number of words exceeds $2^{8q+j}$. A difference in the same
+coset has weight at most $4q+k+2\ell$. The table gives
+$2k+4\ell\le j+3$, as required.
+\end{proof}
+
+\begin{proof}[Proof of the first bound in Theorem~\ref{thm:rate}]
+It suffices to prove $n\le3c+3$, since $c=d-2n+1$. If two ratios
+differ and $n>3c+3$, then $m=n-1\ge3c+3$. Apply
+Lemma~\ref{lem:block} to the code in Proposition~\ref{prop:code}.
+Equation~\eqref{eq:central} gives $n\le2s+2c\le3c+3$, a contradiction.
+
+If the ratios are constant, rescaling one input gives a common list
+with a corresponding rescaling of the decoder. Its squares are
+independent modulo the mixed products by \eqref{eq:decoder}.
+For $n\ge2$, \paperref{square}{thm:square} gives
+$d\ge\lceil\frac{7n}{3}\rceil-2$. For $n=1$ use $d\ge1$.
+\end{proof}
+
+\subsection{Removing the condition on the ratios}
+The stronger estimates below apply to all diagonals by the following
+operation.
+
+\begin{lemma}\label{lem:shorten}
+A diagonal of size $n\ge3$ yields a diagonal of size $n-1$ in the
+same field with two different input ratios. Its excess degree is $c+2$.
+\end{lemma}
+
+\begin{proof}
+Delete an index $h$ from all three lists in \eqref{eq:triple}.
+Choose two surviving indices $i,j$. If $\frac{x_i}{y_i}=\frac{x_j}{y_j}$, replace
+$x_i$ by $x_i+x_h$. This changes the first ratio since $x_h\ne0$.
+It preserves every surviving identity because
+$f(x_h y_k z_\ell)=0$ for $k,\ell\ne h$. Finally
+$d=2(n-1)-1+(c+2)$.
+\end{proof}
+
+\subsection{Two explicit linear bounds}
+A longer block can improve the coefficient of $d$ at the cost of a
+larger constant. This gives rational bounds using only integer counts.
+
+\begin{proposition}\label{prop:blocks}
+For every diagonal,
+\[
+                33n\le14d+561,\qquad 85n\le36d+10531 .
+\]
+\end{proposition}
+
+\begin{proof}
+First suppose the input ratios vary and put $m=n-1$.
+Let $\binom a\ell\ge2^b$ with $b>0$, and write $c=bq+j$, $0\le j<b$.
+If $m\ge aq+j+1$, put exactly $\ell$ ones in each of $q$ disjoint
+blocks of length $a$ and allow $j+1$ further bits to vary freely.
+Set all remaining bits to zero. This gives at least $2^{c+1}$ words,
+so the code of Proposition~\ref{prop:code} has a nonzero word of
+weight $s\le2\ell q+j+1$.
+
+The two comparisons $\binom{238}{17}\ge2^{85}$ and
+$\binom{1800}{125}\ge2^{650}$ follow by multiplying
+$\prod_{i=0}^{\ell-1}(a-i)$ and comparing with $2^b\ell!$.
+The following table records sufficient lengths and the resulting
+weights.
+\[
+\begin{array}{c|c|c}
+ (a,b,\ell)&\text{length condition}&\text{weight bound}\\ \hline
+ (238,85,17)&5m\ge14c+5&5s\le2c+3j+5\le2c+257\\
+ (1800,650,125)&13m\ge36c+13&13s\le5c+8j+13\le5c+5205
+\end{array}
+\]
+Indeed $\frac ab$ equals $\frac{14}{5}$ and $\frac{36}{13}$ in the
+two rows, so $m\ge\frac ab c+1$ implies $m\ge aq+j+1$.
+Substitution into \eqref{eq:central} yields
+\[
+                  5n\le14c+514,\qquad 13n\le36c+10410 .
+\]
+If a length condition fails, its conclusion follows already from
+$n=m+1$, since then $5n<14c+10$ or $13n<36c+26$, respectively.
+
+For an arbitrary diagonal of size $n\ge3$ use Lemma~\ref{lem:shorten}.
+Thus $5(n-1)\le14(c+2)+514$ and $13(n-1)\le36(c+2)+10410$.
+Replacing $c$ by $d-2n+1$ proves both inequalities. They are immediate
+for $n\le2$.
+\end{proof}

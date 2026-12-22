@@ -1,0 +1,50 @@
+\section{Consecutive orders and a formula with nonnegative coefficients}\label{sec:consecutive}
+Fix an integer $m\geq1$. For the first $m$ orders, Corollary~\ref{cor:exact} gives $q^{T_m}$ as the largest modulus when all orders are known exactly. Theorem~\ref{thm:criterion} reaches this modulus precisely when
+\begin{equation}\label{eq:precision}
+    b_k\geq T_m-T_{m-k}\qquad(1\leq k\leq m).
+\end{equation}
+Indeed all orders must be retained, and the contribution from earlier inspections when reaching $k$ is $\sum_{j=k+1}^m(j-k)=T_{m-k}$.
+
+The product $X\prod_{j=1}^{m-1}(X-q^j)$ provides a direct formula. Its value is zero at the first $m-1$ positive powers of $q$ and divisible by $q^{T_m}$ at every larger power. Its coefficients can also be written using the finite $q$-binomial theorem \cite[Eq.~(17.2.35)]{DLMF}. We give a variant with nonnegative coefficients. When $u$ counts a set of choices, every factor then counts choices from that set enlarged by a fixed number of extra elements.
+\begin{theorem}\label{thm:powers}
+For $m\geq1$ put
+\begin{equation}\label{eq:shifts}
+    P_m(X)=\prod_{j=1}^m\left(X+q^j\big(q^{T_{m-j}}-1\big)\right)
+          =\sum_{k=1}^m a_k X^k .
+\end{equation}
+Then $P_m(1)\equiv1\pmod q$ and
+\begin{equation}\label{eq:powercount}
+    \sum_{k=1}^m a_k C_k=\sum_u P_m(u)
+          \equiv P_m(1)z\pmod{q^{T_m}} .
+\end{equation}
+For each $k$, knowing $C_k$ to the precision in \eqref{eq:precision} suffices to evaluate its term modulo $q^{T_m}$. If $C_0<q^{T_m}$, the congruence determines $z$ exactly.
+\end{theorem}
+
+\begin{proof}
+All shifts in \eqref{eq:shifts} are divisible by $q$, and the last is zero. At $X=q^r$ with $r>m$, the $j$th factor is divisible by $q^j$, giving $q^{T_m}$ in the product. For $1\leq r\leq m$, the $j$th factor is divisible by $q^{\min(j,r)}$. At $j=r$ the factor is exactly $q^{r+T_{m-r}}$. The total exponent of $q$ is therefore at least
+\[
+    \sum_{j=1}^m\min(j,r)+T_{m-r}
+      =T_m-\sum_{j=r+1}^m(j-r)+T_{m-r}=T_m.
+\]
+Only the ones contribute to \eqref{eq:powercount}. Every summand in $a_k$ uses $m-k$ distinct shifts, so $q^{T_{m-k}}\mid a_k$. The shifts with indices $1,\ldots,m-k$ give the unique summand of this precise divisibility. Hence $q^{T_{m-k}}\mid a_k$ and $q^{T_{m-k}+1}\nmid a_k$. The indicated precisions suffice. Since $P_m(1)\equiv1\pmod q$ it is invertible modulo $q^{T_m}$.
+\end{proof}
+
+
+For instance, $P_2(X)=X(X+q(q-1))$ gives $C_2+q(q-1)C_1\equiv(1+q(q-1))z\pmod{q^3}$. The shift $q(q-1)$ provides exactly $q(q-1)$ additional choices for the second factor.
+
+\begin{proposition}\label{prop:omit}
+Fix $1\leq k\leq m$ and write $b_k=T_m-T_{m-k}$. There are equal-size multisets with the same $C_i$ for $1\leq i\leq m$, $i\ne k$, for which the difference of the two $C_k$ is divisible by $q^{b_k-1}$ and not by $q^{b_k}$. The multiplicities of one differ by $q^{T_m-1}$.
+\end{proposition}
+
+\begin{proof}
+Use the two multisets obtained by splitting the coefficients of
+\begin{equation}\label{eq:omit}
+   H(X)=q^{k-1}\prod_{\substack{0\leq j\leq m\\ j\ne k}}(q^j-X).
+\end{equation}
+Now $H(0)=q^{T_m-1}$ and $H(q^i)=0$ for $0\leq i\leq m$, $i\ne k$. The exponent of $q$ dividing $H(q^k)$ is exactly
+\[
+   k-1+\sum_{\substack{0\leq j\leq m\\j\ne k}}\min(j,k)
+       =T_m-T_{m-k}-1=b_k-1 ,
+\]
+since every factor after removing $q^{\min(j,k)}$ is a unit modulo $q$.
+\end{proof}

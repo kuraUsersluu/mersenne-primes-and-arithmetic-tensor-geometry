@@ -1,0 +1,36 @@
+\section{Linear maps on a binary plane}\label{sec:plane}
+
+The next lemma will be used twice. The maps will first come from a bilinear form, then from linear functionals on $XU$. In the first application the target space may have dimension greater than one.
+
+\begin{lemma}\label{lem:plane}
+Let $W$ be a two-dimensional binary vector space and $E$ any binary vector space. Let $p_{rs}=p_{sr}\in W$ be given for distinct indices in a set of size at least four. Suppose that the linear maps $q_r\colon W\to E$ span a space of dimension at most two and satisfy
+\begin{equation}\label{eq:triple}
+                   q_r(p_{st})=q_s(p_{rt})
+                     \qquad(r,s,t\text{ distinct}).
+\end{equation}
+Assume also the following two conditions.
+\begin{enumerate}[\rm (i)]
+\item If $q_r=0$, the entries of row $r$ span $W$.
+\item If $r\ne s$ and $q_r=q_s$, then $p_{rt}\ne p_{st}$ for some $t\ne r,s$.
+\end{enumerate}
+Then the maps $q_r$ have a nonzero common kernel vector.
+\end{lemma}
+
+\begin{proof}
+Suppose the common kernel is zero. We first rule out a zero map. If $q_r=0$ and $p_{rt}\ne0$, then \eqref{eq:triple} gives
+\[
+                q_s(p_{rt})=0\quad(s\ne t),\qquad
+                q_t(p_{rt})\ne0 .
+\]
+Hence every basis chosen from the list of maps must contain the map at position $t$. By (i) two distinct positions, say $a,b$, are required. Their maps form a basis. All remaining maps are zero, since any third nonzero map could replace one of the two basis elements.
+
+Every zero row label now forces nonzero entries precisely at $a,b$. Indeed a nonzero entry requires an indispensable position as above, and the row spans $W$. Its entries at $a,b$ lie in $\ker q_b,\ker q_a$, respectively. Each of these kernels contains at most one nonzero vector. There are at least two zero labels, so the corresponding rows agree on all common columns. This contradicts (ii).
+
+There are at most three nonzero maps in the span of the $q_r$. Choose distinct $r,s$ with $q_r=q_s$, and choose $t$ by (ii) so that $v=p_{rt}+p_{st}\ne0$. Applying \eqref{eq:triple} to $r,s,t$ gives $q_r(v)=q_s(v)=0$. For $l\ne r,s,t$ it gives
+\[
+              q_l(v)=(q_r+q_s)(p_{lt})=0 .
+\]
+Thus every map except $q_t$ belongs to the proper subspace of the span that kills $v$. All these maps are nonzero, so they equal the same map $q$. Moreover $q_t\ne q$.
+
+For any two indices outside $t$ the same argument shows that all maps except the one at a column where their rows differ must agree. This column can only be $t$, since there are at least three copies of $q$. The entries in column $t$ are therefore pairwise distinct. Their pairwise differences belong to $\ker q$, so they lie in a single coset of size at most two. This contradicts the presence of at least three rows outside $t$.
+\end{proof}

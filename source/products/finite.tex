@@ -1,0 +1,43 @@
+\section{Counts for exponents up to 216091}\label{sec:finite}
+We report the counts and the exponents separately, so that both can be checked using the same recurrence.
+
+\begin{theorem}\label{thm:finite}
+For $j=0,1,2,3$ the counts $Z_j$ are $1,3,7,15$, respectively. Thus $Z_j=2^{j+1}-1$ in these four cases.
+\end{theorem}
+
+\begin{proposition}\label{prop:initial}
+The complete list of integers $3\leq d\leq216\,091$ for which $M_d$ is prime is
+\[
+\begin{aligned}
+ &3,5,7,13,17,19,31,61,89,107,127,\\
+ &521,607,1279,2203,2281,3217,4253,4423,9689,9941,11213,\\
+ &19937,21701,23209,44497,86243,110503,132049,216091.
+\end{aligned}
+\]
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite} and Proposition~\ref{prop:initial}]
+By Section~\ref{sec:intro} it suffices to test prime exponents. Enumerate the odd integers $3\leq p\leq216\,091$, discarding $p$ if an odd integer from $3$ through $\lfloor\sqrt p\rfloor$ divides it. For each remaining $p$ start with $s=4$ and replace $s$ by the least nonnegative residue of $s^2-2$ modulo $M_p$ exactly $p-2$ times. By Lemma~\ref{lem:batch} for a singleton, the last residue is zero if and only if $M_p$ is prime.
+
+The table of proper divisors supplied with this article, drawn from \cite{GIMPS}, shortens the calculation. For each row $(p,q)$ check that $p$ is on the list of prime exponents, $1<q<M_p$ and $2^p\equiv1\pmod q$. The $16\,822$ rows have distinct first coordinates. The checks certify compositeness for all these exponents without a primality test on $q$. Apply the recurrence to the remaining $2\,469$ exponents. The integer counts are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Range of $p$ & Primes $p$ & Proper divisors & Recurrences & Final zeros\\
+\midrule
+$[3,4)$             & 1     & 0     & 1   & 1\\
+$[4,16)$            & 4     & 0     & 4   & 3\\
+$[16,256)$          & 48    & 0     & 48  & 7\\
+$[256,65\,536)$     & 6\,488 & 5\,898 & 590 & 15\\
+$[65\,536,132\,050)$  & 5\,789 & 5\,018 & 771 & 3\\
+$[132\,050,163\,794)$ & 2\,666 & 2\,268 & 398 & 0\\
+$[163\,794,216\,092)$ & 4\,295 & 3\,638 & 657 & 1\\
+\midrule
+Total & 19\,291 & 16\,822 & 2\,469 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+The zeros occur at the thirty exponents displayed in Proposition~\ref{prop:initial}. The first four rows cover exactly the odd prime exponents of the first four Zhou intervals, since the internal endpoints are composite.
+\end{proof}
+
+A convenient reduction in each squaring uses $2^p\equiv1\pmod{M_p}$. For a nonnegative $s^2-2=2^p a+b$ with $0\leq b<2^p$, replace $s^2-2$ by $a+b$ and subtract $M_p$ once if necessary. Indeed $0\leq s<M_p$ gives $a+b<2M_p$. For $s=0,1$ simply add $M_p$ to $s^2-2$.

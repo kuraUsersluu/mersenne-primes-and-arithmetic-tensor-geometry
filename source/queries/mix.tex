@@ -1,0 +1,98 @@
+\section{Combining block sums}\label{sec:mix}
+
+\subsection{Separate moduli for each pair and for the whole collection}
+We prove the upper bound in Theorem~\ref{thm:queries}. Use the blocks with $W_{\mathcal B}\le\frac12$, and keep $d=\lfloor\log_2\frac{P_X}{L^2}\rfloor$ and the frequencies $\mathcal R$ of Lemma~\ref{lem:walsh}. We shall recover the residues of $2j$ block sums from $j+1$ integers. We recover the residues modulo one prime factor of each modulus in pairs. A single additional integer gives the residues modulo all the remaining factors.
+
+Fix $j\ge1$ and put $\delta=\frac1j$. Assign $2j$ blocks to each frequency. Take distinct primes $\ell_1,\ell_2$ in $[4M^{2-\delta},8M^{2-\delta}]$ and distinct primes $s_1,\ldots,s_{2j}$ in $[9M^\delta,10M^\delta]$. For each fixed $j$ the prime number theorem supplies all the primes for large $X$, and the intervals are disjoint. Since $M_*\le M$, the moduli
+\[
+ P_i=\begin{cases}\ell_1s_i,&i\text{ odd},\\
+                    \ell_2s_i,&i\text{ even}
+       \end{cases}
+ \qquad\text{satisfy}\qquad 16M_*^2\le P_i\le80 M^2 .
+\]
+For block $i$ form $B_i$ by \eqref{eq:integer} with $P=P_i$. Each coordinate has total positive weight at most $P_i$. The padding in Lemma~\ref{lem:walsh} lets us use these $P_i$ even when they are not powers of two.
+
+At each frequency use the following $j+1$ integers, one from each of $j+1$ tables,
+\begin{equation}\label{eq:read}
+ \begin{aligned}
+ Z_a&=\ell_2 B_{2a-1}+\ell_1 B_{2a} &&(1\le a\le j),\\
+ Z_0&=\sum_{i=1}^{2j}B_i\prod_{\substack{1\le t\le 2j\\t\ne i}}s_t .
+ \end{aligned}
+\end{equation}
+Reduction of $Z_a$ modulo $\ell_1$ leaves $\ell_2B_{2a-1}$ and reduction modulo $\ell_2$ leaves $\ell_1B_{2a}$. Reduction of $Z_0$ modulo $s_i$ leaves only $B_i\prod_{t\ne i}s_t$. In each case the coefficient is invertible. The two residues for block $i$ give $B_i\bmod P_i$ by the Chinese remainder theorem. This determines the distance in \eqref{eq:circle}.
+
+For an illustration of the integer arithmetic take $j=2$, $(\ell_1,\ell_2)=(17,19)$ and $(s_i)=(3,5,7,11)$. If $(B_i)=(-54,198,246,-407)$, then
+\[
+ \begin{aligned}
+ (Z_1,Z_2)&=(19(-54)+17(198),\,19(246)+17(-407))=(2340,-2245),\\
+ Z_0&=385(-54)+231(198)+165(246)+105(-407)=22803 .
+ \end{aligned}
+\]
+For instance, $Z_1\equiv2B_1\equiv11\pmod{17}$ gives $B_1\equiv14\pmod{17}$. Together with $Z_0\equiv B_1\equiv0\pmod3$ this gives $48\bmod51$. The four residues are $48,8,8,11$ with respective moduli $51,95,119,209$.
+
+We now realize \eqref{eq:read} by queries. Each $q$ occurs in only one block. At this coordinate the total positive weight in a pair sum is at most $P_i\max(\ell_1,\ell_2)\ll_j M^{4-\delta}$. In $Z_0$ the bound is
+\[
+                 P_i\prod_{t\ne i}s_t\ll_j M^{2+(2j-1)\delta}
+                        =M^{4-\delta}=X^{\frac12-\frac1{8j}} .
+\]
+Thus for fixed $j$ we can choose the number of bits in Lemma~\ref{lem:walsh} with $\nu\le(\frac12-\frac1{8j}+o(1))d$. For each table and each $S$, use the union of the blocks assigned to $S$ as $I_S$, with zero weights on blocks omitted from that combination. The lemma supplies all combinations on one table simultaneously. If $g$ denotes the total number of blocks, the query count is
+\[
+ (j+1)2^d\left\lceil\frac{g}{2j|\mathcal R|}\right\rceil
+   =\left(\frac12+\frac1{2j}+o_j(1)\right)P_X.
+\]
+Fill missing blocks with known zeros. Increase $j$ in stages, taking $X$ sufficiently large for each fixed $j$. This proves \eqref{eq:split}.
+
+\subsection{Recovery of the full integers}
+There is a related construction when one wants all of $B_i$ including the integer part of $\frac{B_i}{P_i}$. We will also use it for exact counts of zeros under an exclusion.
+
+\begin{lemma}\label{lem:box}
+Let $h,s$ be fixed positive integers and $C,\lambda,\rho>0$ fixed, with $\rho h>\lambda s$. For all sufficiently large $M$, there are $h$ linear combinations with nonnegative integer coefficients $O_h(M^\rho)$ which distinguish all $(h+s)$-tuples of integers with $|B_i|\le CM^\lambda$.
+\end{lemma}
+\begin{proof}
+Choose $h$ distinct primes $\ell_i\asymp_h M^\rho$. For each $i$ take
+\[
+                  \ell_i B_i+\sum_{j=1}^s a_{ij}B_{h+j}
+\]
+with $a_{ij}$ independent and uniform in $\{0,\ldots,\ell_i-1\}$. Reduction modulo $\ell_i$ removes $B_i$. For a nonzero difference $\Delta$ of the last $s$ entries, let $I$ consist of the indices $i$ for which $\ell_i$ divides every entry of $\Delta$. Write $P_I=\prod_{i\in I}\ell_i$ and $P_{\rm all}=\prod_{i=1}^h\ell_i$. The probability that every residue agrees is $\frac{P_I}{P_{\rm all}}$. Indeed for $i\notin I$ one of the random coefficients multiplies a nonzero residue, giving probability $\frac1{\ell_i}$.
+
+No difference is possible when $P_I>2CM^\lambda$. Otherwise each entry is divisible by $P_I$ and has absolute value at most $2CM^\lambda$, giving at most $(\frac{6CM^\lambda}{P_I})^s$ differences. The probability of any collision among the last $s$ entries is at most
+\[
+  \sum_I\left(\frac{6CM^\lambda}{P_I}\right)^s\frac{P_I}{P_{\rm all}}
+       \le\frac{2^h(6CM^\lambda)^s}{P_{\rm all}}=o(1).
+\]
+Fix coefficients without collisions. The residues then determine the last $s$ entries on the entire box. Subtraction and division by $\ell_i$ give each of the first $h$ entries.
+\end{proof}
+
+Suppose each $B_i$ is a sum over a separate block with weights satisfying the zero and cancellation conditions of Lemma~\ref{lem:walsh}. If the total positive weight per coordinate is $O(M^\mu)$, each combination requires only $O(M^{\mu+\rho})$ such weight at that coordinate. The condition $\mu+\rho<4$ makes this $O(X^{\frac12-\epsilon})$ for some fixed $\epsilon>0$. Assign $h+s$ blocks to each frequency and use $h$ tables. With $g\asymp P_X$ blocks, the query count becomes
+\[
+ h2^d\left\lceil\frac{g}{(h+s)|\mathcal R|}\right\rceil
+                  =\left(\frac h{h+s}+o(1)\right)g .
+\]
+For \eqref{eq:integer} with $P\asymp M^2$, we have $|B_i|\le PM_*\ll M^3$. Thus we can take $\lambda=3$ and $\mu=2$. Set $h=3j+1$, $s=2j$ and choose $\frac{3s}h<\rho<2$. Letting $j$ increase in stages gives $(\frac35+o(1))P_X$ queries for the full integers.
+
+For an explicit choice of coefficients take $R=\lceil M^{\frac74}\rceil$ and read $RB_1+B_2$ and $RB_2+B_3$ for each triple of blocks. Subtracting $R$ times the first integer from the second gives $B_3-R^2B_1$. Since $2|B_3|<R^2$ for large $X$, the centered residue modulo $R^2$ gives $B_3$. Division then recovers $B_2$ and $B_1$. The total positive weight per coordinate is $O(RM^2)=O(X^{\frac{15}{32}})$, so this construction uses $(\frac23+o(1))P_X$ queries.
+
+\subsection{An excluded nonzero class}
+\begin{theorem}\label{thm:forbidden}
+For each $p$ retain a subset $\mathcal B_p\subseteq\mathcal C(p)$. At every retained coordinate suppose we are given a nonzero class $u_q$ known to differ from $c(q)$. A fixed list of $(\frac14+o(1))P_X$ queries recovers the counts of zeros on all the $\mathcal B_p$. Under the size and independence assumptions at the end of Section~\ref{sec:length}, this many queries are necessary to first order even to count the exponents with at least one retained zero.
+\end{theorem}
+\begin{proof}
+At a retained coordinate give zero weight to $0$ and give $u\ne0$ the weight
+\[
+                       w_q(u)=1-r_q\one_{\{u=u_q\}} .
+\]
+The weights sum to zero and their positive part sums to $r_q-1$. Since $c(q)\ne u_q$, the sum at $p$ is exactly
+\[
+ B_p=\sum_{q\in\mathcal B_p} w_q(c(q))
+       =\sum_{q\in\mathcal B_p}\one_{\{c(q)\ne0\}} .
+\]
+The required count is $|\mathcal B_p|-B_p$. Omitted coordinates use a fixed nonzero class in each table and contribute nothing to its nonconstant Walsh coefficients.
+
+Use just one block per exponent, allowing empty blocks. Both $|B_p|$ and the total positive weight per coordinate are at most $M$. Take $\lambda=\mu=1$, $h=j+1$, $s=3j$ and $\frac sh<\rho<3$ in the preceding construction. The proportion $\frac{h}{h+s}=\frac{j+1}{4j+1}$ tends to $\frac14$ as $j$ increases in stages. Section~\ref{sec:length} gives the lower bound.
+\end{proof}
+
+The same weights express a nonzero indicator by linear combinations of differences of matches, as in \paperref{grids}{prop:exclusions}. For the following arithmetic example assume the shifted-prime estimate \paperref{candidates}{eq:hughes} and apply \paperref{diagonal}{thm:diag-rough-full}. Take $c=c_*$. For the labels $t_{ijh}=\frac{r_i s_j}{r_hs_h}$ chosen there, let
+\[
+          \mathcal U_q=\{[t_{ijh}]_q:i,j,h\text{ are not all equal}\}.
+\]
+On the set $\mathcal G_z$ supplied by the theorem, $\mathcal U_q$ contains neither $0$ nor $c_*(q)$. All these off-diagonal match indicators therefore vanish. They still vanish if we replace $c_*(q)$ by any class outside $\mathcal U_q$. Here $z=\exp(L^\kappa)$ for $0<\kappa<\frac12$, and the retained candidates $\mathcal B_p=\mathcal G_z\cap\mathcal C(p)$ have size of order $\frac M{L^{1+\kappa}}$ for all but $o(P_X)$ exponents. The number of distinct excluded nonzero classes at $q$ is at least one and is $o(m_q)$. The characters of order at most $z$ are all principal there. Thus one can choose zero or $(1-o(1))r_q$ nonzero classes independently with the other positions fixed. In the notation $c_v(q)=c_*(q)-[v]_q$, any such choice prescribes a single class for $v$ at every $q$. The argument for \eqref{eq:height} places a common $v$ in the first $\lceil\Pi^{\frac49+\epsilon}\rceil$ odd integers for any fixed $\epsilon>0$. The lower and upper bounds apply to exponents with a zero among these retained coordinates.

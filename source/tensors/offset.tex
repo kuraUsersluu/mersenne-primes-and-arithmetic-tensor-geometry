@@ -1,0 +1,176 @@
+\section{A common rank of one for singleton blocks}\label{sec:offset}
+
+Suppose there are $r\ge3$ nonempty blocks, all singletons. Relabel their coordinates $1,\ldots,r$ and their targets $c_1,\ldots,c_r$. By Proposition~\ref{prop:baseline}, a matrix that counts hits by its rank needs a positive constant in addition to the count. Here we determine the order of magnitude of the largest group order needed to make that constant one.
+
+\begin{theorem}\label{thm:offset}
+Let the $r\ge3$ blocks be singletons with cyclic groups $G_i$ of orders $m_i\ge2$. If a fixed complex restriction of one copy gives
+\begin{equation}\label{eq:one}
+             \rank M(c)=1+\sum_{i=1}^r\one_{c_i=0}
+                   \quad\text{for every }c,
+\end{equation}
+exactly one coordinate $i$ has $M_i$ in \eqref{eq:matrix-criterion} nonconstant on $G_i\setminus\{0\}$. Its order $m$ satisfies
+\begin{equation}\label{eq:wedge}
+ \binom{r-1}{2}+1\le\left\lfloor\frac{m-1}{2}\right\rfloor,
+ \qquad m-1\ge r+1.
+\end{equation}
+Conversely, \eqref{eq:one} is attainable over $\C$ if some order $m$ satisfies
+\begin{equation}\label{eq:sidon}
+        m\ge \left\lfloor\frac{(6r-4)(\ell^2-1)}{\ell}\right\rfloor+3
+\end{equation}
+for a prime power $\ell\ge r+1$. For $r=3$ it suffices to have $m\ge24$.
+\end{theorem}
+
+\begin{proof}
+\emph{A restriction on quotients.}
+First we show that quotienting the column and row spaces by subspaces of total dimension at most two cannot annihilate every $M(c)$ with all $c_i\ne0$. Otherwise, writing $\widetilde M_i$ for the images in the quotients, the same centering argument as in Proposition~\ref{prop:corner} gives
+\[
+ \widetilde M_i(x)=\left(\one_{x=0}-\frac1{m_i}\right)C_i,\qquad
+ \sum_i\frac{C_i}{m_i}=0.
+\]
+At nonzero frequencies the Fourier coefficients are $\frac{C_i}{m_i}$, so $\rank C_i\le1$ by \eqref{eq:matrix-criterion}. Write $C_i=u_iv_i^{\mathsf T}$, allowing a zero factor, and assemble the columns in matrices $U,V$. With all coordinates hit, the projected matrix $\sum_i C_i=UV^{\mathsf T}$ has rank at least $r+1-2=r-1$. Thus $\rank U,\rank V\ge r-1$. But
+\[
+ 0=\rank\bigl(U\diag(\frac1{m_i})V^{\mathsf T}\bigr)
+     \ge\rank U+\rank V-r\ge r-2>0.
+\]
+This proves the claim.
+
+\smallskip
+\noindent\emph{Variation on nonzero coordinates.}
+Write $\bigwedge^2 Y$ for the matrix of all two-row, two-column minors of $Y$. Its polarization is the symmetric bilinear map
+\[
+ B_2(Y,Z)=\frac12\left(\bigwedge^2(Y+Z)-\bigwedge^2Y-\bigwedge^2Z\right).
+\]
+Let $U_i$ be the span of all differences $M_i(x)-M_i(y)$ with $x,y\ne0$. If all targets are nonzero, $\bigwedge^2 M(c)=0$. For changes $D,E$ at distinct coordinates the four choices give
+\[
+ \bigwedge^2(M+D+E)-\bigwedge^2(M+D)-\bigwedge^2(M+E)+\bigwedge^2M
+     =2B_2(D,E)=0 .
+\]
+Hence $B_2(U_i,U_j)=0$ for $i\ne j$.
+
+Each actual difference at one coordinate has rank at most two, being the difference of two rank-one outputs. We claim that every nonzero $U_i$ contains an actual difference of rank two. Otherwise, with a fixed $y\ne0$, put $D_x=M_i(x)-M_i(y)$ for nonzero $x$. The matrices $D_x,D_{x'}$ and $D_x-D_{x'}$ all have rank at most one. Thus $B_2(D_x,D_{x'})=0$, and every element of $U_i$ has rank at most one. Take $D_x=uv^{\mathsf T}\ne0$. For $Z\in U_i$, the ranks of $Z$ and $Z-D_x$ are at most one. Hence either its column space lies on the line of $u$ or its row space lies on the line of $v^{\mathsf T}$. Quotienting by these two lines kills $U_i$. For any nonzero values of the other coordinates, the outputs at $x,y$ are both rank one with difference $uv^{\mathsf T}$. They too share the column direction $u$ or the row direction $v^{\mathsf T}$ and vanish in these quotients. Since all changes in $U_i$ vanish, the quotients annihilate all outputs with no hits, contrary to the first step.
+
+If $\rank D=2$ and $B_2(D,E)=0$, both column and row spaces of $E$ lie in the respective spaces of $D$. In bases where $D$ has just the leading block $I_2$, consider an entry $E_{ab}$ with $a>2$ or $b>2$. Choose $k\in\{1,2\}$ different from both $a,b$. The mixed minor on rows $k,a$ and columns $k,b$ is $E_{ab}$, proving the assertion.
+
+If $U_i,U_j$ were both nonzero, take actual rank-two differences $D,E$ in them. They have the same column space by the mixed minor argument. Applying that argument with $D$ to $U_k$ for $k\ne i$ and with $E$ to $U_i$, all variations have columns in this same plane. The two rank-one outputs giving $D$ also have columns in the plane since their difference has rank two. Quotienting by the plane would kill every output with no hits. If all $U_i$ vanished we could instead kill the sole output with no hits by quotienting by its column line. Both conclusions contradict the first step. Exactly one coordinate varies away from zero.
+
+\smallskip
+\noindent\emph{The exterior-square bound.}
+Write $x$ for the varying coordinate, of order $m$, and $y_1,\ldots,y_{r-1}$ for the others, of orders $n_i$. The latter summands in \eqref{eq:matrix-criterion} are $(\one_{y_i=0}-\frac1{n_i})C_i$ with $\rank C_i\le1$. Thus
+\[
+   M(x,y)=R(x)+\sum_{i<r}\one_{y_i=0}C_i,\qquad
+   C=\frac1m\sum_x R(x)=-\sum_{i<r}\frac{C_i}{n_i}.
+\]
+By \eqref{eq:one}, $R(0)$ has rank two and every other $R(x)$ rank one. At all hits the sum of the ranks is attained, so each $C_i$ has rank one and the row spaces of $R(0),C_1,\dots,C_{r-1}$ are in direct sum, as are the column spaces. Rescaling the $C_i$ by $-\frac1{n_i}$ preserves these properties. Thus $C$ has rank $r-1$, and $mC-R(0)=\sum_{x\ne0}R(x)$ has rank $r+1$, proving the second bound in \eqref{eq:wedge}.
+
+At each nonzero frequency $\widehat R(t)$ has rank at most one by \eqref{eq:matrix-criterion}. Using bilinearity, with no conjugation on the second matrix, Fourier orthogonality gives
+\[
+ \sum_x B_2(R(x),R(-x))=m\sum_t\bigwedge^2\widehat R(t)
+                =m\bigwedge^2 C .
+\]
+The term at $x=\frac m2$ vanishes if $m$ is even. Pairing $x$ with $-x$ gives
+\[
+ m\bigwedge^2 C-\bigwedge^2R(0)
+       =2\sum_{1\le x\le\lfloor\frac{m-1}2\rfloor}B_2(R(x),R(-x)).
+\]
+Each summand on the right has rank at most one, since
+$2B_2(uv^{\mathsf T},ab^{\mathsf T})=(u\wedge a)(v\wedge b)^{\mathsf T}$.
+On the left $C$ and $R(0)$ occupy disjoint diagonal blocks in suitable bases. The second exterior power of a rank-$s$ matrix has rank $\binom{s}{2}$ by reduction to an identity block. The left side therefore has rank $\binom{r-1}{2}+1$. This proves \eqref{eq:wedge}.
+
+\smallskip
+\noindent\emph{A construction from differences of residues.}
+To prove sufficiency, we will construct an $(r+1)$ by $(r+1)$ matrix $R(x)$ with mean $C=\diag(I_{r-1},0,0)$ and nonzero Fourier coefficients of rank at most one. Both $R(x)$ and its bottom right two-by-two submatrix will have rank $1+\one_{x=0}$. Then take
+\begin{align*}
+ M(x,y)&=R(x)-C+\sum_{i<r}(1-n_i\one_{y_i=0})e_ie_i^{\mathsf T}\\
+       &=R(x)-\sum_{i<r}n_i\one_{y_i=0}e_ie_i^{\mathsf T}.
+\end{align*}
+The first expression meets \eqref{eq:matrix-criterion}. The second gives \eqref{eq:one}, since projection to the last two coordinates is injective on both the row and column spaces of $R(x)$.
+
+Take two ordered lists $A=(a_1,\ldots,a_r)$ and $B_0=(b_1,\ldots,b_r)$ of residues modulo $m$ with $a_i=b_i$ for $i<r$. Assume that among their differences $a_i-b_j$ only these $r-1$ diagonal pairs give zero, and every nonzero difference occurs once. Denote the set of differences by $E_0$. Write $z=\exp(\frac{2\pi\mathrm i x}m)$ and set
+\begin{equation}\label{eq:outer}
+ R(x)=
+ \begin{pmatrix}z^{a_1}\\ \vdots\\ z^{a_r}\\ g(z)\end{pmatrix}
+ \begin{pmatrix}z^{-b_1}&\cdots&z^{-b_r}&f(z)\end{pmatrix}
+ +m\one_{x=0}e_{r+1}e_{r+1}^{\mathsf T}.
+\end{equation}
+The bottom two-by-two minor has determinant $m\one_{x=0}z^{a_r-b_r}=m\one_{x=0}$, with nonzero upper left entry. This proves both rank assertions on the values. We check coefficients in powers of $z$, which merely reverses the Fourier indices in Section~\ref{sec:frequency}.
+
+It suffices that the upper left $r$ by $r$ block, the last column above the corner and the last row to its left have disjoint frequency sets, and that the coefficient of $fg$ be $-1$ on $E_0$. Indeed $m\one_{x=0}=\sum_{t\bmod m} z^t$ then removes the corner on $E_0$. The zero coefficient is $C$, and any nonzero index in $E_0$ contributes a single matrix unit. At all other frequencies the coefficient is confined to the last row or the last column, including the corner.
+
+One choice is
+\[
+ f(z)=z^K,\qquad g(z)=-\sum_{t\in E_0}z^{t-K},
+\]
+provided that
+\begin{equation}\label{eq:separate}
+               E_0,\qquad A+K,\qquad E_0-K-B_0
+\end{equation}
+are pairwise disjoint. Here sums and differences use the underlying sets of the lists. For instance at $m=3n$ one can take $r+1$ residues with distinct ordered nonzero differences modulo $n$, multiply by three, use $r-1$ of them in both lists and one further point in each, and take $K=1$. The sets in \eqref{eq:separate} have residues $0,1,2$ modulo three.
+
+\smallskip
+\noindent\emph{A uniform bound for the order.}
+We use the two-summand construction of Bose and Chowla \cite[Theorem~1, p.~142]{BC}. For a generator $\theta$ of $\F_{\ell^2}^\times$ the $\ell$ residues $a$ modulo $\ell^2-1$ with $\theta^a-\theta\in\F_\ell$ have distinct ordered nonzero differences. In fact, equality of two differences gives
+\[
+        (\theta+x)(\theta+v)=(\theta+u)(\theta+y)
+                 \quad(x,y,u,v\in\F_\ell).
+\]
+Since $\theta\notin\F_\ell$, we have $x+v=u+y$ and $xv=uy$. The unordered pairs coincide, so $x\ne y$ implies $x=u$ and $v=y$.
+
+Take $r+1$ consecutive points on the circle of length $\ell^2-1$ and translate the integer representatives to
+\[
+                     0,\quad u,\quad\ldots,\quad D-v,\quad D .
+\]
+Here $u,v$ are the first and last gaps. Put the interior points in both lists in the same order, take $a_r=0$, $b_r=D$, and set $K=D-u+1$. To shorten the required interval compared with \eqref{eq:separate}, take
+\[
+ f(z)=\sum_{a\in A}z^{a+K},\qquad
+ g(z)=-\sum_{b\in B_0}z^{-b-K}+(r-2)z^{-K}.
+\]
+Then
+\[
+     f(z)g(z)=-\sum_{a\in A,\,b\in B_0}z^{a-b}
+                     +(r-2)\sum_{a\in A}z^a .
+\]
+The first sum has coefficient $-(r-1)$ at zero and $-1$ on each nonzero difference. Each nonzero exponent $a=a-0$ of the second sum lies outside $E_0$ because $0\notin B_0$ and the ordered differences are distinct. Hence the second sum changes only the coefficient at zero among those on $E_0$, making it $-1$ as required.
+
+The three frequency sets apart from the corner lie respectively in the disjoint intervals
+\[
+ [-D,D-v-u],\qquad [K,K+2D-2v],\qquad [-2D-K,-u-K].
+\]
+The interval from the least to the greatest of these endpoints contains $6D-2u-2v+3$ integers and includes $[-D,D]$. Thus if $m$ is at least this length, reduction modulo $m$ preserves all the required separations and the calculation of $fg$. Averaging over the $\ell$ starting points, both gaps have mean $\frac{\ell^2-1}\ell$ and $D$ has mean $r\frac{\ell^2-1}\ell$. At least one integer length is at most the floor of its mean. This proves \eqref{eq:sidon}.
+
+\smallskip
+\noindent\emph{Three coordinates.}
+For $r=3$ and any $m\ge24$, take
+\[
+     A=(0,2,5),\quad B_0=(0,2,1),\qquad
+     f(z)=z^6+z^8,\quad
+     g(z)=-z^{-8}-z^{-7}-z^{-4}-z^{-3}.
+\]
+The differences in $E_0$ are the integers from $-2$ to $5$, with only zero repeated. The last column and last row off the corner are supported in $[6,13]$ and $[-10,-3]$, respectively. These three intervals occupy $24$ consecutive integers. Moreover
+\[
+       f(z)g(z)=-\sum_{t=-2}^5z^t .
+\]
+Thus the three sets stay disjoint modulo $m$, and the coefficient at the corner vanishes throughout $E_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+For $r=3$, a matrix of the form \eqref{eq:outer} with mean $\diag(1,1,0,0)$ and all nonconstant Fourier coefficients of rank at most one exists precisely when $m\ge24$. Here $f$ and $g$ may be arbitrary functions on the $m$th roots of unity.
+\end{proposition}
+\begin{proof}
+We prove necessity. Write $f(z)=\sum_{j\bmod m}f_jz^j$ and similarly for $g$. The prescribed mean gives $a_i=b_i$ for $i=1,2$, with no other coincidences between the two lists. In particular each list has distinct entries. At a nonzero frequency the entries of the upper left block equal to one lie in distinct rows and columns. Rank at most one therefore forces all seven nonzero differences to be distinct. Thus $|E_0|=8$.
+
+The mean also forces $f_{-b_i}=g_{a_i}=0$ for $i=1,2$. Subtract $f_{-b_3}$ times column three from the last column and $g_{a_3}$ times row three from the last row. This preserves the mean, the coefficient ranks and the form \eqref{eq:outer}, with $f_{-b_i}=g_{a_i}=0$ now for all three $i$.
+
+At the frequency $a_i-b_j\ne0$ the upper left block has its only nonzero entry at $(i,j)$. Rank at most one forces the last column above the corner to vanish except possibly at $i$, and the last row to its left except possibly at $j$. Those two entries are $f_{-b_j}$ and $g_{a_i}$, both zero. The corner must also vanish. At frequency zero all these entries vanish by the prescribed mean. Outside $E_0$ the upper left block vanishes, so the last column and last row cannot both have a nonzero entry off the corner.
+
+Write $F,G$ for the supports of the new $f,g$ in frequency space. We have proved that $E_0,A+F,G-B_0$ are pairwise disjoint and that $fg$ has coefficient $-1$ on $E_0$. In particular $E_0\subseteq F+G$. These necessary conditions admit a short finite check in $\Z/m\Z$. For $m<8$ there is no room for $E_0$. For each $8\le m\le23$ perform the following steps.
+\begin{enumerate}[(i)]
+\item Translate both lists by $h=-a_1$ and replace $F,G$ by $F-h,G+h$. Then multiply all four sets by a common unit so that the second common entry becomes a positive proper divisor $v$ of $m$. Indeed, after division by its greatest common divisor with $m$ the entry is invertible modulo the reduced modulus. An inverse lifts to a unit modulo $m$ by the Chinese remainder theorem. Both changes preserve the set conditions.
+\item For every such $v$ and every ordered pair of distinct $x,y$ outside $\{0,v\}$, take $A=(0,v,x)$ and $B_0=(0,v,y)$. Keep the pair if $|E_0|=8$.
+\item For each nonempty subset $F$ of the complement of $E_0-A$ take
+\[
+        G_{\max}=(\Z/m\Z)\setminus\big((E_0\cup(A+F))+B_0\big).
+\]
+Every admissible $G$ lies in $G_{\max}$. Count a success if $E_0\subseteq F+G_{\max}$.
+\end{enumerate}
+The successive counts are $3\,504$ retained pairs of lists, $431\,924$ choices of a retained pair and $F$, and zero successes. This proves necessity. The preceding construction proves sufficiency.
+\end{proof}

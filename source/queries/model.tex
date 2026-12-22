@@ -1,0 +1,103 @@
+\section{The arithmetic model and the counting problem}\label{sec:problem}
+
+Suppose that $p$ and $q$ are primes and $q\mid 2^p-1$, with $p$ odd. Then $2$ has order $p$ modulo $q$, so $2p\mid q-1$ and $2$ is a square modulo $q$. These necessary conditions lead us to the following sets of candidates for primes $X<p\le2X$,
+\[
+ \mathcal C(p)=\{q=kp+1\text{ prime}:k\in\N,\ p^{\frac{17}{16}}<q\le p^{\frac98},
+                      \ q\equiv\pm1\pmod8\}.
+\]
+For large $X$ these sets are disjoint since $q-1<X^2$. Write
+\[
+ \mathcal C_X=\bigcup_p\mathcal C(p),\qquad P_X=\pi(2X)-\pi(X),
+ \qquad L=\log X,\qquad b=\frac18,\qquad M=X^b .
+\]
+Unrestricted sums over $p$ or $q$ run over these exponents or candidates. Throughout we use the candidate estimates of \paperref{candidates}{thm:weights}, which follow from the shifted-prime estimate \paperref{candidates}{eq:hughes}. The two estimates we need most often are
+\begin{equation}\label{eq:candidates}
+\begin{aligned}
+ \sum_p\left|\#\mathcal C(p)-\frac{p^b}{2(1+b)\log p}\right|&=o\left(\frac{P_X M}L\right),\\
+ \sum_p\left|\sum_{q=kp+1\in\mathcal C(p)}\frac2k-\log\frac{18}{17}\right|&=o(P_X).
+\end{aligned}
+\end{equation}
+When only the elementary sieve upper bound is needed, we indicate this separately.
+
+\subsection{Targets, queries and labels}
+Write the cyclic quotient
+\[
+ G_q=\F_q^\times/\{u:u^{2p}=1\},\qquad m_q=|G_q|=\frac k2
+\]
+additively. For a unit $t$ modulo $q$ let $[t]_q$ be its image, so $[st]_q=[s]_q+[t]_q$. The zero class consists of the $2p$ roots of unity of order dividing $2p$. For a square root $\alpha_q$ of $2$ modulo $q$, set $c_*(q)=[\alpha_q^{-1}]_q$. The root exists by $q\equiv\pm1\pmod8$, and its sign is immaterial since $[-1]_q=0$. Thus
+\[
+ [t]_q=c_*(q)
+ \quad\Longleftrightarrow\quad [\alpha_q t]_q=0
+ \quad\Longleftrightarrow\quad (2t^2)^p\equiv1\pmod q .
+\]
+In particular $c_*(q)=0$ precisely when $q\mid 2^p-1$.
+
+We allow an arbitrary target vector $c\in\prod_qG_q$. A query $x$ specifies one class $x_q\in G_q\setminus\{0\}$ at each coordinate. Write
+\[
+ r_q=m_q-1,\qquad M_*=\max_q r_q
+\]
+for the number of choices at $q$ and its maximum. We have $r_q\gg X^{\frac1{16}}$ and $M_*\le M$ for large $X$. A label for $x$ is a rational $t$ with $[t]_q=x_q$ for all $q$. Its numerator and denominator are positive odd integers, both prime to $\Pi=\prod_q q$. The integer response and its centered form are
+\[
+ Y_c(x)=\sum_q\one_{\{x_q=c(q)\}},\qquad
+ U_c(t)=Y_c(x)-F,\qquad F=\sum_q\frac1{m_q}.
+\]
+The centering is known. A query avoids zero at every coordinate, so a zero in the target never contributes a match.
+
+The Chinese remainder theorem gives an odd integer label $1\le t<2\Pi$ for every $x$. In fact we can take
+\begin{equation}\label{eq:height}
+       \log t\le\left(\frac49+o(1)\right)\log\Pi .
+\end{equation}
+The first estimate in \eqref{eq:candidates} gives $|\mathcal C_X|\asymp P_XM/L$, so $\max_q\log q=o(\log\Pi)$. Each prescribed coset has density $\frac{2p}q\ge q^{-\frac19}$ among all residues since $q\le p^{\frac98}$. Apply \paperref{shifts}{thm:short-crt} to the first $\lceil\Pi^{\frac49+\epsilon}\rceil$ positive odd integers for any fixed $\epsilon>0$, then decrease $\epsilon$ in stages.
+
+\subsection{Fixed lists}
+For each $p$ put
+\[
+ A_p(c)=\#\{q\in\mathcal C(p):c(q)=0\},\qquad
+ H(c)=\#\{p:A_p(c)>0\}.
+\]
+For example, group the first two of three positions together and leave the last by itself. The targets $(0,0,1)$ and $(1,0,0)$ both have two zeros. They give the same response to $(1,1,1)$, but the first has $H=1$ and the second has $H=2$. Thus it matters which zeros occur at a common exponent.
+
+We call a list fixed if every query is chosen before any responses are received. Let $K_H$ and $K_{\rm set}$ denote the minimum lengths of fixed lists determining $H(c)$ and the set it counts, respectively, for every $c$.
+
+\begin{theorem}\label{thm:queries}
+Assume \eqref{eq:candidates}. Then
+\begin{equation}\label{eq:split}
+ \left(\frac14-o(1)\right)P_X\le K_H\le K_{\rm set}
+     \le\left(\frac12+o(1)\right)P_X .
+\end{equation}
+For the upper bound one rational linear map followed by integer remainders and comparisons suffices. Each query has an integer label satisfying \eqref{eq:height}.
+\end{theorem}
+
+The lower bound uses simultaneous changes of two targets that leave each response difference unchanged. For the upper bound, Section~\ref{sec:hitlist} divides each candidate set into blocks and assigns an integer to each block. Its residue already decides whether the block contains a zero. Section~\ref{sec:mix} combines the integers so that the residues can be recovered from a combination for each pair and one more for the entire collection. Section~\ref{sec:restricted} gives an optimality result for these combinations. Section~\ref{sec:arrays} treats a separate restriction on the shape of the queries.
+
+\subsection{A lower bound from simultaneous changes}\label{sec:length}
+Order the $d_p=|\mathcal C(p)|$ positions of each nonempty candidate set. At $p$ consider targets with zeros in the first $j_p$ positions and arbitrary nonzero classes elsewhere, where $0\le j_p<d_p$. Fix a common nonzero class for the last position at each $p$. A list determining $H$ separates targets with different vectors of lengths $(j_p)_p$.
+
+To prove this, suppose two such targets give the same responses. If the length vectors differ we can interchange the targets and choose $p$ with $j_p<j'_p$. At this $p$ replace every common zero by the same nonzero class in both targets. The first target now has no zero at $p$, while the second has $j'_p-j_p>0$. At every other exponent with candidates, change the last coordinate to zero in both targets. Its old values agreed. Each replacement preserves the difference of the two responses to every fixed query, whereas the values of $H$ now differ by one.
+
+Choose the lengths $j=(j_p)_p$ independently and uniformly. Keep the last position at each $p$ fixed as above. At all other positions outside the zero prefixes sample the nonzero classes independently and uniformly. The vector of responses determines $j$ even with the other classes left random. By \eqref{eq:candidates}, $d_p\asymp\frac ML$ for all but $o(P_X)$ exponents. Also $d_p\le M_*$ since the $r_q$ at any one $p$ are distinct positive integers. Write $\Ent$ for entropy in natural logarithms to distinguish it from the count $H$. Then
+\[
+ \Ent(j)=\sum_{p:d_p>0}\log d_p=(b+o(1))P_X L .
+\]
+
+For a fixed query $x$, conditional on $j$, the response $Y_c(x)$ is a constant plus a sum of independent indicators with success probabilities $\frac1{r_q}$. Introduce the weight of all candidates at $p$,
+\[
+             W_p=\sum_{q\in\mathcal C(p)}\frac1{r_q}.
+\]
+The conditional variance is at most $\sum_p W_p$. Excluding the last position, the conditional mean at $p$ is a function of $j_p$ alone and lies in $[0,W_p]$. Since the $j_p$ are independent, the law of total variance gives
+\[
+ \begin{aligned}
+ \Var(Y_c(x))
+   &=\E\Var(Y_c(x)\mid j)+\Var(\E(Y_c(x)\mid j))\\
+   &\le\sum_p(W_p+W_p^2)\ll P_X L^2 .
+ \end{aligned}
+\]
+Here $W_p\le1+\log M_*$ by distinctness of the $r_q$.
+
+For an integer-valued random variable $Y$ of finite support the bound $\Ent(Y)\le\frac12\log(2\pi e(\Var Y+\frac1{12}))$ follows by adding an independent uniform variable on $[-\frac12,\frac12]$ and comparing with a Gaussian of the same variance, as in \paperref{recovery}{eq:entropy}. Each response thus has entropy at most $(\frac12+o(1))L$. Write $\mathbf Y$ for the vector of all $K$ responses. Then the recovery of $j$ and subadditivity imply
+\begin{equation}\label{eq:conditional-length}
+ \Ent(j)+\Ent(\mathbf Y\mid j)=\Ent(\mathbf Y)\le K\left(\frac12+o(1)\right)L .
+\end{equation}
+Dropping the conditional entropy proves $K\ge(2b-o(1))P_X$, the lower bound in Theorem~\ref{thm:queries}.
+
+The same lower bound holds if only positions in specified subsets $\mathcal B_p\subseteq\mathcal C(p)$ count toward the presence of a zero. Suppose $|\mathcal B_p|=X^{b-o(1)}$ for all but $o(P_X)$ exponents. Suppose also that with the omitted positions fixed, each retained position can independently take zero or at least $c_0r_q$ nonzero classes, for a fixed $c_0>0$. Use $d_p=|\mathcal B_p|$ in the argument and sample each unfixed nonzero class uniformly from the allowed classes. The same variance bound holds with $W_p$ replaced by $\frac{W_p}{c_0}$, and the omitted positions contribute constants.

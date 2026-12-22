@@ -1,0 +1,156 @@
+\section{Orders in the quotients over a full interval}\label{sec:window}
+
+In this section use the unnormalized weight
+\[
+ W_Y(\mathcal A)=
+ \sum_{Y<p<Y^2}\ \sum_{\substack{q\in\mathcal C(p)\\q\in\mathcal A}}\frac2{q-1}
+\]
+for any set of primes $\mathcal A$. We also write $W_Y$ with a condition in place of $\mathcal A$. Each $q$ occurs at most once, and $Y<q<Y^3$. An upper bound for a sum over primes $q$ alone will therefore suffice.
+
+Write $G_q$ additively. Let $[u]_q$ be the class of a rational number whose reduced numerator and denominator are prime to $q$, and let $o_q(u)$ be its order. Since $j[u]_q=0$ exactly when $u^{2pj}\equiv1\pmod q$, we have
+\begin{equation}\label{eq:order}
+ o_q(u)=\ord_q(u^{2p})
+       =\frac{\ord_q(u)}{\gcd(\ord_q(u),2p)},
+\end{equation}
+where $\ord_q$ denotes order in $\F_q^\times$. Thus every odd prime $\ell\ne p$ occurs to the same exponent in $\ord_q(u)$ and $o_q(u)$. In particular
+\begin{equation}\label{eq:missing}
+ \ell\mid q-1,\quad \ell\nmid o_q(u),\quad \ell\notin\{2,p\}
+      \quad\Longrightarrow\quad u^{(q-1)/\ell}\equiv1\pmod q .
+\end{equation}
+Indeed $\ord_q(u)$ divides $q-1$ and is prime to $\ell$.
+
+\subsection{Splitting with an additional congruence}
+For a positive rational $u=\frac AB$ in lowest terms let $H(u)=\max(A,B)$. As in Section~\ref{sec:field}, suppose $u\ne1$ and the greatest common divisor of its nonzero valuations is one in absolute value. We need uniformity in both $u$ and a positive integer modulus $R$. Put $L_0=\log Y$.
+
+\begin{lemma}\label{lem:window-split}
+Let $\ell$ be an odd prime, $\gcd(R,\ell)=1$ and $\gcd(r,R)=1$. Suppose
+\[
+                    \ell\log(2\ell R H(u))=o(L_0).
+\]
+The primes $Y<q\le Y^3$ that split completely in
+$E=\Q(\zeta_\ell,u^{\frac1\ell})$ and satisfy $q\equiv r\pmod R$ have
+\begin{equation}\label{eq:split-recip}
+                  \sum_q\frac2{q-1}\ll\frac1{\ell(\ell-1)\varphi(R)} .
+\end{equation}
+The bound is uniform whenever the hypothesis is uniform. For the congruence alone the bound is $O(\frac1{\varphi(R)})$ if $\log R=o(L_0)$.
+\end{lemma}
+
+\begin{proof}
+Take $K=\Q(\zeta_\ell)$. Lemma~\ref{lem:kummer-degree} gives $[E:\Q]=\ell(\ell-1)$. The principal twists in Section~\ref{sec:field} with $n=\ell$, $D=R$ consist of the one trivial pair, since the only character of conductor dividing both $\ell$ and $R$ is trivial. By Lemma~\ref{lem:principal},
+\[
+ E\cap\Q(\zeta_R)=\Q,\qquad
+ \Gal(E(\zeta_R)/\Q)=\Gal(E/\Q)\times(\Z/R\Z)^\times .
+\]
+The required Frobenius is the central element $(1,r)$. It lies in the abelian subgroup fixing $K$. The subgroup characters are products of powers of $\psi$ in \eqref{eq:residue-symbol} and norm pullbacks of characters modulo $R$.
+
+For a finite abelian extension $E'/K$ put
+\[
+       \mathcal Q(E'/K)=d_K m^m\max_\chi N\mathfrak f_\chi ,
+\]
+where $d_K$ is the absolute discriminant, $m=[K:\Q]$ and the maximum runs over its characters. Here $m=\ell-1$. The derivative of $\Phi_\ell(Z)=\frac{Z^\ell-1}{Z-1}$ at $\zeta_\ell$ equals $\frac{\ell\zeta_\ell^{-1}}{\zeta_\ell-1}$. Its absolute norm is $\ell^{\ell-2}$ since $\Phi_\ell(1)=\ell$. The field discriminant divides this polynomial discriminant. Since $R_\ell(u)\mid AB$, Lemma~\ref{lem:conductor} gives
+\[
+ \max_\chi N\mathfrak f_\chi
+    \le \ell^{2m}(\ell AB)^mR^m,\qquad
+ \log\mathcal Q(E(\zeta_R)/K)\ll\ell\log(2\ell RH(u))=o(L_0).
+\]
+By \cite[Theorem~1.4 and (1.11)]{ThornerZaman}, for a singleton conjugacy class meeting the abelian subgroup fixing $K$, the count up to $t$ is
+\[
+ \ll\frac{\operatorname{Li}(t)}{[E(\zeta_R):\Q]}
+ \qquad\bigl(t\ge\mathcal Q(E(\zeta_R)/K)^{c_2}\bigr)
+\]
+with absolute constants. Indeed the relative error in that theorem is bounded, and the possible real zero contributes at most $\operatorname{Li}(t)$ inside the main term. Here $\operatorname{Li}(t)=\int_2^t\frac{\dd v}{\log v}$. The threshold is below $Y$ for all sufficiently large $Y$. Partial summation gives \eqref{eq:split-recip} since
+\[
+       \frac{\operatorname{Li}(Y^3)}{Y^3}
+       +\int_Y^{Y^3}\frac{\operatorname{Li}(t)}{t^2}\dd t\ll1.
+\]
+For the congruence alone take $\Q(\zeta_R)$ over $\Q$ with conductor at most $R$. For $R=1,2$ the congruence is automatic at every odd prime, so the ordinary prime number theorem suffices.
+\end{proof}
+
+\subsection{Partition by the largest prime factor in a given range}
+Let $\mathcal U$ be a nonempty finite set of rationals satisfying the conditions on $u$ above. Fix $0\le\tau<1$ and $C>0$. The set may depend on $Y$, subject to
+\begin{equation}\label{eq:heights}
+             \max_{u\in\mathcal U}\log H(u)\le C L_0^\tau.
+\end{equation}
+In particular all these numbers are units at every candidate $q$ for large $Y$. If $o_q(u)\le N$, then each odd prime $\ell>N$ dividing $k$ forces a splitting condition by \eqref{eq:missing}. For the largest such prime below a cutoff, every larger prime up to the cutoff gives a further restriction on $q-1$. Counting these restrictions together gives the factor $\frac{1}{\log L_0}$ in the following bound.
+
+\begin{theorem}\label{thm:small-orders}
+For $N\ge1$ we have
+\begin{equation}\label{eq:small-orders}
+  W_Y\bigl(o_q(u)\le N\ \text{for some }u\in\mathcal U\bigr)
+             \ll_{\tau,C}\frac{\log(2N|\mathcal U|)}{\log L_0}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix $0<\beta<\min(\frac12,1-\tau)$ depending only on $\tau$, and put
+\[
+                z=L_0^\beta,\qquad h=\max(2,N,|\mathcal U|).
+\]
+If $h\ge z$, the bound follows from $\sum_{Y<q\le Y^3}\frac2{q-1}\ll1$. For $h<z$ first count primes $q$ for which $q-1$ has no prime factor in $(h,z]$. With $R=\prod_{h<t\le z}t$, the product over primes, these primes lie in the reduced classes modulo $R$ that avoid $1$ at every $t\mid R$. By the congruence bound of Lemma~\ref{lem:window-split}, their weight is
+\[
+ \ll \frac{\prod_{h<t\le z}(t-2)}{\varphi(R)}
+     =\prod_{h<t\le z}\left(1-\frac1{t-1}\right)
+     \ll\frac{\log h}{\log z}.
+\]
+Indeed $\log R\le z\log z=o(L_0)$ and the last product is bounded by the corresponding Mertens product \cite[Theorem~6.12]{Dusart}.
+
+Otherwise let $\ell$ be the largest prime in $(h,z]$ dividing $q-1$. If $o_q(u)\le N$ then $\ell\nmid o_q(u)$. By \eqref{eq:missing} the prime $q$ splits completely in $\Q(\zeta_\ell,u^{\frac1\ell})$. Now $R=\prod_{\ell<t\le z}t$ is prime to $\ell$, and $q$ again avoids $1$ at every prime dividing $R$. Uniformly in $\ell,u$,
+\[
+       \ell\log(2\ell R H(u))
+            \ll z^2\log z+CzL_0^\tau=o(L_0).
+\]
+Summing \eqref{eq:split-recip} over the allowed classes, then over $\ell$ and $u$, bounds the remaining weight by
+\[
+    \ll\frac{|\mathcal U|}{\log z}
+           \sum_{\ell>h}\frac{\log\ell}{\ell(\ell-1)}
+    \ll \frac{|\mathcal U|\log h}{h\log z}
+    \ll \frac{\log h}{\log z}
+\]
+by summing over all integers greater than $h$ and using $|\mathcal U|\le h$. This proves \eqref{eq:small-orders}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+If $q\mid2^p-1$, then $2^{2p}\equiv1\pmod q$, so $o_q(2)=1$ by \eqref{eq:order}. Take $\mathcal U=\{2\}$, $\tau=0$, $C=1$ and $N=1$ in Theorem~\ref{thm:small-orders}.
+\end{proof}
+
+\subsection{A lower bound from the product of the prime factors}
+Assume \paperref{candidates}{eq:hughes} throughout this subsection. The weight of all candidates is then asymptotic to $J\log 2$ by \paperref{candidates}{cor:weighted-window} with $\nu=1$. Denote the probability obtained by dividing $W_Y$ by its total mass by $\Pr_Y$. Let $G$ be the continuous Dickman distribution function of \paperref{candidates}{prop:dickman}. In particular $G(v)=e^{-\gamma}v$ for $0\le v\le1$, with $\gamma$ Euler's constant.
+
+\begin{theorem}\label{thm:order-distribution}
+Assume \textup{\paperref{candidates}{eq:hughes}}, \eqref{eq:heights} and $|\mathcal U|=L_0^{o(1)}$. For every fixed $B\ge0$,
+\[
+ \liminf_{Y\to\infty}\Pr_Y\bigl(o_q(u)>L_0^B\ \text{for every }u\in\mathcal U\bigr)
+                  \ge 1-G\left(\frac B{1-\tau}\right).
+\]
+\end{theorem}
+\begin{proof}
+Fix $0<\beta<1-\tau$ and now put $z=L_0^\beta$. Take $h=L_0^{o(1)}$ tending to infinity with $|\mathcal U|=o(h)$. For a prime $h<\ell\le z$ with $\ell\mid k$ and $\ell\nmid o_q(u)$ we again have complete splitting. This time take $R=1$ in Lemma~\ref{lem:window-split}, so that only $\ell\log(2\ell H(u))=o(L_0)$ is needed. The total weight of all such exceptions is
+\[
+      \ll|\mathcal U|\sum_{\ell>h}\frac1{\ell(\ell-1)}=o(1).
+\]
+Outside these exceptions the product
+\begin{equation}\label{eq:common-product}
+            \prod_{\substack{h<\ell\le z\\\ell\mid k}}\ell
+\end{equation}
+divides every $o_q(u)$ simultaneously.
+
+By \paperref{candidates}{prop:dickman}, the logarithm of the product with $2<\ell\le z$, divided by $\log z$, has limiting distribution function $G$ under $\Pr_Y$. Removing the primes up to $h$ leaves this limit unchanged. Indeed in the independent model of \paperref{candidates}{cor:weighted-window} the expected logarithm removed is
+\[
+       \sum_{2<\ell\le h}\frac{\log\ell}{\ell-1}
+              \ll\log h=o(\log z)
+\]
+by \cite[Theorem~6.11]{Dusart}. Markov's inequality and the total variation estimate of that corollary show that the logarithm removed is $o(\log z)$ in probability under $\Pr_Y$. Thus \eqref{eq:common-product} exceeds $L_0^B=z^{\frac B\beta}$ with probability tending to $1-G(\frac B\beta)$. Let $\beta$ increase to $1-\tau$ and use continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:powers}
+Assume \textup{\paperref{candidates}{eq:hughes}}. Fix $B\ge0$ and $C>0$. For all integers $i,j$ in $[-CL_0^B,CL_0^B]$ require simultaneously
+\begin{equation}\label{eq:powers}
+       [2^i]_q\ne[2^j]_q\quad(i\ne j),\qquad
+              (2^{2i+1})^p\not\equiv1\pmod q .
+\end{equation}
+Negative exponents use inverses modulo $q$. The lower limit of the probability of \eqref{eq:powers} is at least $1-G(B)>0$. At $B=1$ this is $1-e^{-\gamma}=0.4385405164\ldots$.
+\end{corollary}
+\begin{proof}
+If $o_q(2)>2CL_0^B+1$, equality of two classes forces $o_q(2)\mid i-j$, hence $i=j$. If $(2^{2i+1})^p\equiv1\pmod q$, squaring and applying \eqref{eq:order} gives $o_q(2)\mid2i+1$, impossible since $0<|2i+1|\le2CL_0^B+1$. Apply Theorem~\ref{thm:order-distribution} with $\mathcal U=\{2\}$, $\tau=0$ and exponent $B+\epsilon$. For large $Y$ one has $L_0^{B+\epsilon}>2CL_0^B+1$. Let $\epsilon$ decrease to zero and use \paperref{candidates}{cor:tail}.
+\end{proof}
+
+By \paperref{candidates}{eq:class} the second condition in \eqref{eq:powers} says that none of the distinct classes equals $c_*(q)$, the class of the inverse of a square root of $2$ modulo $q$.

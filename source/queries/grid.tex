@@ -1,0 +1,90 @@
+\section{Rectangular arrays with separate linear maps}\label{sec:arrays}
+
+In one batch suppose that the responses must fill a whole array
+\[
+                     U_c\left(\frac{r_i s_j}{r_hs_h}\right)
+\]
+with $i,j,h$ varying over three disjoint index sets. The labels $r_i,s_j,r_h,s_h$ are positive odd integers prime to $\Pi$. The combined class $[r_i]_q+[s_j]_q-[r_h]_q-[s_h]_q$ must be nonzero at every $q$. A single factor can have class zero. We count all entries of each array and then sum over the batches, using no products between different batches. The fixed-index version of such an array in \paperref{grids}{thm:strict} gives a diagonal indexed by individual candidates. Here the outputs are indexed by blocks of candidates.
+
+\begin{theorem}\label{thm:rectangular}
+Using $(1+o(1))P_X$ entries in all, one can recover $\{p:A_p(c)>0\}$ for every $c$ by separate rational linear maps on the axes followed by distances to the nearest integer and comparisons. Each batch can have either of the following sets of side lengths,
+\[
+ \begin{array}{ccc}
+ X^{\frac18+o(1)}&X^{\frac78+o(1)}&1\\
+ X^{\frac18+o(1)}&X^{\frac18+o(1)}&X^{\frac34+o(1)}.
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+\textit{The coefficient of one target class.}
+Identify $G_q$ with $\Z/(r_q+1)\Z$. Use $[r_i]_q$, $[s_j]_q$ and $-[r_h]_q$ as the three axis symbols, taking $s_h=1$. Prescribe the opposite of the third symbol for $[r_h]_q$. Each list of classes at all $q$ for one label can be realized by Chinese remaindering or by \paperref{shifts}{thm:short-crt} as in \eqref{eq:height}. The prescribed sets of symbols will ensure that every sum of three allowed symbols is nonzero. At coordinates outside the batch take constant symbols with nonzero sum.
+
+Use a distinct tuple of frequencies for each block in a batch. Number the axes by $a=1,2,3$. On a varying axis of length $2^{d_a}$ the row for frequency $S_a$ is
+\[
+                   \big(2^{\nu_a+1-d_a}\chi_{S_a}(y_a)\big)_{y_a\in\F_2^{d_a}} .
+\]
+Use Lemma~\ref{lem:walsh} separately on each axis, collecting all blocks that share the same frequency on that axis. At a coordinate of the chosen block this row gives the prescribed integer weights on the axis symbols. On a different block at least one frequency differs. The sum on that axis vanishes even when the other indices are fixed. The centering term also vanishes. Hence for target class $u$ the coefficient from a coordinate of the chosen block is the convolution
+\[
+                        \sum_{x+y+z=u} w_1(x)w_2(y)w_3(z),
+\]
+where $w_1,w_2,w_3$ are the three weight functions at this coordinate. For a fixed third axis take the sole symbol $0$ with weight one. In the next two constructions write $r=r_q$ at one coordinate and take $P=64M_*^2$. Write $D_{\mathcal B}$ for the output at the assigned tuple divided by $P$.
+
+\smallskip
+\noindent\textit{Two varying axes.}
+On the first axis give $0,1$ weights $1,-1$. On the second use only the symbols $1,\ldots,r-1$, so that the possible sums lie in $1,\ldots,r$. Start with real weights
+\[
+ v_u=P\left(\frac{2u}r-1\right)\quad(1\le u\le r-1),\qquad v_0=v_r=0.
+\]
+Since $v_{r-u}=-v_u$, we can round to integers $\widetilde v_u$ with errors at most $\frac12$ and $\widetilde v_{r-u}=-\widetilde v_u$. Their sum is zero. The convolution with $1,-1$ gives, for $1\le u\le r$,
+\[
+ \left|\frac{\widetilde v_u-\widetilde v_{u-1}}P-
+         \left(\frac2r-\one_{\{u=1\}}-\one_{\{u=r\}}\right)\right|
+                 \le\frac1P .
+\]
+The endpoint corrections are integers. At the zero class the coefficient is zero.
+
+Use the partition with $W_{\mathcal B}\le\frac14$, so that twice the weight of all zeros in a block is at most $\frac12$. As in \eqref{eq:circle},
+\[
+ \left|\dist{D_{\mathcal B}-2W_{\mathcal B}}
+       -2\sum_{\substack{q\in\mathcal B\\c(q)=0}}\frac1{r_q}\right|
+          \le\frac{M_*}P .
+\]
+Thus $\frac1{M_*}$ separates the two cases. With $d=\lfloor\log_2\frac{P_X}{L^2}\rfloor$, take $d_1=\lfloor\frac d8\rfloor$, $d_2=d-d_1$. The first axis needs $\nu_1=0$ bits. On the second the positive weights sum to at most $r(P+1)=O(X^{\frac38})$, so $\nu_2\le(\frac38+o(1))d$ bits suffice while $\frac{d_2}2=(\frac7{16}+o(1))d$.
+
+\smallskip
+\noindent\textit{Three varying axes.}
+On each of the first two axes give $0,1$ weights $1,-1$. On the third use $1,\ldots,r-2$, so that the possible sums are again $1,\ldots,r$. The convolution now takes a second difference. To obtain a constant modulo one, start with
+\[
+ v_u=\frac6r\binom{u+1}{2}=\frac{3u(u+1)}r\qquad(1\le u\le r-2)
+\]
+and put $v_u=0$ outside that range. The polynomial has values $0,0$ at $-1,0$ and $3(r-1),3(r+1)$ at $r-1,r$. Thus replacing these values by zero preserves the congruences
+\[
+                  v_u-2v_{u-1}+v_{u-2}\equiv\frac6r\pmod1
+                     \qquad(1\le u\le r).
+\]
+Also $\sum_{u=1}^{r-2}v_u=\frac6r\binom r3=(r-1)(r-2)$ is an integer.
+
+Take the fractional parts of $v_u$. Their sum is an integer, so we may subtract one from that many positive entries. The resulting terms lie in $(-1,1)$ and sum to zero. Multiply by $P$, round down, then add one at as many nonintegral positions as the sum of the discarded fractional parts. The resulting integer weights $\widetilde v_u$ sum to zero, satisfy $|\widetilde v_u|\le P$, and obey
+\[
+             \dist{\frac{\widetilde v_u}P-v_u}<\frac1P .
+\]
+All terms outside the prescribed range are zero. Taking second differences and using the triangle inequality gives
+\[
+ \dist{\frac{\widetilde v_u-2\widetilde v_{u-1}+\widetilde v_{u-2}}P-\frac6r}<\frac4P
+                      \qquad(1\le u\le r).
+\]
+At zero the convolution vanishes. Use $W_{\mathcal B}\le\frac1{12}$ so six times the weight of the zeros is at most $\frac12$. The distance now satisfies
+\[
+ \left|\dist{D_{\mathcal B}-6W_{\mathcal B}}
+       -6\sum_{\substack{q\in\mathcal B\\c(q)=0}}\frac1{r_q}\right|
+ \le\frac{4M_*}P=\frac1{16M_*}.
+\]
+Apply the threshold $\frac3{M_*}$.
+
+Set $d_1=d_2=\lfloor\frac d8-\frac{d^{\frac34}}{16}\rfloor$, $d_3=d-d_1-d_2$ and $\nu_1=\nu_2=0$. Since $rP=O(X^{\frac38})$, on the third axis we can take
+\[
+ \nu_3\le\frac{3d}8+O(\log d),\qquad
+            \frac{d_3}2=\frac{3d}8+\frac{d^{\frac34}}{16}+O(1).
+\]
+The difference dominates $d^{\frac23}\log d$, as required in Lemma~\ref{lem:walsh}. In both constructions the product of the numbers of usable frequencies is $(1-o(1))2^d$, and each batch uses $2^d$ entries. Both caps exceed $J=\log\frac{18}{17}$, so both partitions have $(1+o(1))P_X$ blocks. The last incomplete batch costs at most $2^d=o(P_X)$ additional entries. The choices of the axis dimensions give the stated lengths.
+\end{proof}

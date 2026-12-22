@@ -1,0 +1,23 @@
+\input{../common.tex}
+\newcommand{\dist}[1]{\left\|#1\right\|_{\R/\Z}}
+\newcommand{\Ent}{\mathsf H}
+\input{companions.tex}
+\begin{document}
+\title[Detection of zero classes from sums of matches]{Detecting zero classes from match counts for candidate Mersenne divisors}
+\subjclass[2020]{Primary 05D40, 94A17. Secondary 11A07, 11T24, 15A69}
+\keywords{Walsh characters, additive queries, power residues, Chinese remainder theorem}
+\begin{abstract}
+At each prime $X<p\le2X$ consider primes $q=kp+1\equiv\pm1\pmod8$ with $p^{\frac{17}{16}}<q\le p^{\frac98}$. A target selects one class modulo the $2p$-th roots of unity at each $q$. A query tests one nonzero class per coordinate and returns the number of matches. Write $P_X=\pi(2X)-\pi(X)$. Under the candidate estimates, $(\frac12+o(1))P_X$ fixed queries locate every exponent with a zero class. Even counting them requires $(\frac14-o(1))P_X$ queries. The upper constant is sharp for the combinations in Section~\ref{sec:restricted}. The lower constant is sharp when targets range over all combinations excluding one known nonzero class per coordinate. For evenly divided weights we characterize detection under integer errors from either a signed block sum or its residue. At almost every exponent the least numbers of places in these two tests are asymptotically equal.
+\end{abstract}
+\maketitle
+\input{model}
+\input{hitlist}
+\input{mix}
+\input{lower}
+\input{grid}
+\input{scope}
+\begin{thebibliography}{99}
+
+\companionrefs
+\end{thebibliography}
+\end{document}

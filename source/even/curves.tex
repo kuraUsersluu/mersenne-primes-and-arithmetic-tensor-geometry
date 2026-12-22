@@ -1,0 +1,64 @@
+\section{A common input map from an elliptic curve}\label{sec:curves}
+
+\subsection{The maximum point count}
+
+We give the precise point-count facts used below. For an elliptic curve over $\F_q$, put $t=q+1-\#C(\F_q)$. By Hasse's bound $|t|\le2\sqrt q$. The classification of Waterhouse \cite[Theorem~4.1]{Waterhouse}, in the point-count form of Schoof \cite[Definition~(4.1) and Theorem~(4.2)]{Schoof}, has the following consequences for $q=p^a$.
+\begin{enumerate}[\rm (i)]
+\item Every integer $t$ in this interval prime to $p$ occurs.
+\item When $a$ is even, $-2\sqrt q$ occurs.
+\item When $a$ is odd the only possible traces divisible by $p$ are zero and, for $p=2,3$, the additional values $\pm p^{\frac{a+1}{2}}$. These additional values occur.
+\end{enumerate}
+In the notation of \eqref{eq:N}, the least possible trace is $-m$ if $a$ is even or $p\nmid m$. For $a=1$, divisibility $p\mid m$ occurs only for $p=2,3$, when $m=p$. For $a=2k+1\ge3$ and $p\mid m$, the value $-m$ is excluded. Indeed for $p=2,3$,
+\[
+                 2\sqrt q-p^{k+1}=p^k(2\sqrt p-p)>1
+\]
+already at $k=1$. Now $1-m$ is prime to $p$ and occurs. This proves \eqref{eq:N}. In particular
+\begin{equation}\label{eq:minpoints}
+          N_q\ge q+3,\qquad N_q\ge7\quad\text{if $q$ is odd}.
+\end{equation}
+
+\begin{proposition}\label{prop:finite-lower}
+For $n\le N_q$ and $L=\F_{q^{2n}}$ there are $K$-linear maps $F\colon K^n\to L$ and $D\colon L\to K^n$, with $K=\F_q$, satisfying
+\[
+                D(F(a)F(b))=(a_i b_i)_{i=1}^n .
+\]
+\end{proposition}
+
+\begin{proof}
+If $n\le q+1$, use $n-1$ finite nodes and the point at infinity in \paperref{multiplication}{prop:interpolation}. The degree of a product is at most $2n-2$.
+
+Let $q+2\le n\le N_q$ and choose an elliptic curve $C/K$ with $N_q$ rational points and origin $O$. We need a point of degree $2n$. We include a count to cover the small fields as well. Hasse's bound over $\F_{q^j}$ gives
+\[
+             \left(q^{\frac j2}-1\right)^2\le\#C(\F_{q^j})
+                         \le\left(q^{\frac j2}+1\right)^2 .
+\]
+Every point of $C(L)$ of degree less than $2n$ has degree dividing $2n$ and at most $n$. Inside an algebraic closure the number of such points is at most
+\[
+       \sum_{j=1}^n \#C(\F_{q^j})
+          \le n\left(q^{\frac n2}+1\right)^2
+          < (q^n-1)^2\le\#C(L).
+\]
+For the strict inequality, $n\ge4$ gives $2^{\frac n2}\ge n$ by induction, so $(q^{\frac n2}-1)^2\ge(n-1)^2>n$. Choose a point of degree $2n$ and write $Q$ for the sum of its $2n$ conjugates. Evaluation at the chosen point takes values in $L$.
+
+Choose $n$ distinct rational points $P_1,\ldots,P_n$ and write $B=\sum_iP_i$. For $P\in C(K)$ set
+\[
+                         G_P=(n-1)O+P .
+\]
+We recall the genus-one form of Riemann--Roch used here. For a divisor $G$ over $K$, $\mathcal L(G)$ consists of zero and the rational functions $f$ over $K$ with $(f)+G\ge0$. Its dimension is $\deg G$ if $\deg G>0$, since a canonical divisor has degree zero. In degree zero it has a nonzero element exactly when $G$ is principal, by taking degrees in $(f)+G\ge0$.
+
+We choose $P$ with
+\begin{equation}\label{eq:divisors}
+       \mathcal L(G_P-B)=0,\qquad \mathcal L(2G_P-Q)=0 .
+\end{equation}
+Here both divisors have degree zero. The map $P\mapsto[P-O]$ identifies $C(K)$ with its degree-zero divisor class group. The first condition excludes at most one $P$. The second excludes a fiber of multiplication by two on this group. Such a fiber has cardinality at most four, and at most two in characteristic two, by \cite[Proposition~(3.4) and the proof of Proposition~(5.4)]{Schoof}. Thus \eqref{eq:minpoints} leaves an admissible $P$. Fix $G=G_P$.
+
+For each $P_i$ choose a local parameter $s_i$ over $K$. If $P_i$ has coefficient $e_i$ in $G$, evaluate $f\in\mathcal L(G)$ by the constant term of $s_i^{e_i} f$ at $P_i$. Write this value as $f_G(P_i)$. This definition allows $P_i$ in the support of $G$. These $n$ evaluations give an isomorphism $\mathcal L(G)\to K^n$ by the first condition of \eqref{eq:divisors} and the dimension count. The second condition gives injective evaluation of $\mathcal L(2G)$ in $L$ at the point of degree $2n$. Indeed a function over $K$ vanishing there vanishes at all its conjugates.
+
+For $a\in K^n$ take the interpolant $f$ and let $F(a)$ be its value at that point. For a second interpolant $g$, the product $fg$ belongs to $\mathcal L(2G)$, so its value $F(a)F(b)$ determines $fg$ linearly. Read the $n$ evaluations for $2G$ to obtain the output map. At each point the constant terms satisfy
+\[
+              (fg)_{2G}(P_i)=f_G(P_i)g_G(P_i)=a_i b_i ,
+\]
+since $s_i^{2e_i}fg=(s_i^{e_i}f)(s_i^{e_i}g)$ is a product of regular functions. This proves the claim.
+\end{proof}
+
+The degree equality $\deg(2G)=\deg Q$ explains the second exclusion in \eqref{eq:divisors}. A strict degree inequality would already give injectivity at the point of degree $2n$, as in \cite[Lemma~6]{CCXY}.

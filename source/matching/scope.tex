@@ -1,0 +1,61 @@
+\section{Consequences and limits for a prime count}\label{sec:scope}
+
+Return to pairwise coprime integers $M_p>1$ with $L_p=\log M_p$ and coefficients $c_e=\prod_p M_p^{b_{pe}}$. Let $\cM$ be the set of laws maximizing $S$. In general put
+\[
+ k_p=\min_{\pi\in\cM}\E_\pi b_{pe},\qquad B=\sum_p L_pk_p .
+\]
+For the tests in \eqref{eq:achieve} these $k_p$ are exactly the positive integers used there. Indeed, substitution of a minimizing law gives $f_p(x)\leq\lambda x L_pk_p$, and the common optimizer in Lemma~\ref{lem:linearity} attains the linear slope. For arbitrary exponents and any scale write
+\[
+ a_{p,i}(\lambda)=\lambda x_{p,i} L_pk_p-f_{p,\lambda}(x_{p,i})\geq0 ,
+\]
+where \eqref{eq:loss} now displays the scale by a subscript and $x_{p,i}$ denotes a share.
+
+\begin{corollary}\label{cor:retained}
+Over $\Q$ first take the actual shares, one per prime divisor. Fix the set $I$ of those places retained on the left side of \eqref{eq:newton}. Optimize at the other prime divisors and at infinity by the allowed specializations. The infimum of the difference of the two sides, right minus left, divided by $\lambda$, is
+\begin{equation}\label{eq:kept}
+ \begin{aligned}
+ &\mathcal R+\frac1\lambda\sum_{(p,i)\in I}a_{p,i}(\lambda),\\
+ \mathcal R&=\max_{\pi\in\cM}
+ \left(\tfrac12\Ent(\pi)+\sum_pL_p(\E_\pi b_{pe}-k_p)\right)
+ \geq\tfrac12\max_{\pi\in\cM}\Ent(\pi).
+ \end{aligned}
+\end{equation}
+Allowing tensor powers and dividing by the power gives the same infimum.
+\end{corollary}
+\begin{proof}
+At a finite prime $\ell\mid M_p$, \eqref{eq:first-order} gives $D_\ell=x_{p,\ell}L_pk_p$. At all other primes the corresponding first-order loss is zero. Thus $\sum_\ell D_\ell=B$. For constants the infinite term in Theorem~\ref{thm:optimal} is $B+\mathcal R$. A retained place contributes $-D_\ell+\frac{a_{p,\ell}(\lambda)}{\lambda}$ in place of $-D_\ell$ to the normalized difference. The local infima can all be approached independently on one copy, and scale linearly under powers. Every summand $\E_\pi b_{pe}-k_p$ is nonnegative on $\cM$.
+\end{proof}
+
+There is a useful distinction between the arithmetic specialization and the numerical inequality it yields.
+
+\begin{corollary}\label{cor:all}
+Assign to each $p$ any finite list of positive real shares summing to one. Compute the losses and first-order terms by the formulas above. The resulting numerical comparisons \eqref{eq:kept} all have nonnegative margin, simultaneously for every coefficient choice, positive scale and retained set $I$. In particular, when $\max_p\delta_p\leq\frac12$, every subset of indices can be designated as the set of single shares while satisfying all these comparisons.
+\end{corollary}
+\begin{proof}
+The first-order terms for each $p$ still sum to $L_pk_p$. Every retained difference $a_{p,i}(\lambda)$ is nonnegative by substitution of a law attaining $k_p$. The term $\mathcal R$ does not depend on the division into shares. Given a subset, assign one share to each index in it and two equal halves elsewhere. The same assignment works for the whole family of comparisons.
+\end{proof}
+
+For the tensor of \eqref{eq:achieve}, at its chosen scale $\lambda_0$ the difference $a_{p,i}(\lambda_0)$ is one on a single share and zero on every share of an admissible split. Retaining all primes of the Mersenne numbers, even the optimized comparison gives only
+\begin{equation}\label{eq:count-bound}
+ \lambda_0 B-Z_j\leq\lambda_0 B+\lambda_0\mathcal R,\qquad
+ Z_j\geq-\lambda_0\mathcal R .
+\end{equation}
+Moving a single share to the optimized side reduces the margin by one in the unnormalized inequality and removes exactly that contribution to the count. The direct complex value in \eqref{eq:complex} has the same limitation. In the notation of \eqref{eq:arch-F} its normalized excess over $H$ is $F_v(\frac{1}{\lambda_0})$, at least $F_{v,\infty}=B+\mathcal R$.
+
+The entropy term itself has a forced size. Suppose $G\geq1$ at an index attaining $R$, and $\log N=LR+O(1)$. With $X,Y,\pi$ as in Corollary~\ref{cor:polar}, each prefix probability is at least the underlying record probability, so
+\[
+ \eta\log(\frac{1}{\pi_e})\geq \max\big(\frac{X}{s},\frac{Y}{1-s}\big)
+ \qquad(\pi_e>0).
+\]
+The right side is bounded by $\eta\log N$ and tends to $L$ in probability. Thus $\Ent(\pi)=(L+o(1))R$ and $\mathcal R\geq(\frac{L}{2}-o(1))R$. In the construction every bridge has $J_a^+>0$. By \eqref{eq:expansion} any law maximizing $S$ is therefore supported on the ordinary edges, where the exponent of each $M_p$ is constant. It follows that $\mathcal R=\frac12\max_{\pi\in\cM}\Ent(\pi)\leq\frac12\log N$, giving the same leading term.
+
+Two assumptions delimit the support estimate. First, the centre identifies each record. Without this condition a tensor using all four pairs of two endpoint labels, constant centre and unit coefficients is the product of two vectors and has geometric value zero. The maximum in \eqref{eq:entropy} would be $\log2$. Second, uniformity over real partitions is what supplies the common optimizer and hence \eqref{eq:gap}. Actual prime powers supply a smaller set of partitions. Additional information on those partitions could change the minimum. The construction also chooses $\lambda$ after the strict endpoint inequalities in Lemma~\ref{lem:tuning}. The integer exponents may grow arbitrarily large as $\lambda$ decreases. Theorem~\ref{thm:main} controls support alone.
+
+When $n=|\cP|$ is comparable to $\ee^{LR}$, the bounds in Theorem~\ref{thm:main} determine the order of the minimum. The leading constant in \eqref{eq:main} cannot hold uniformly for unrestricted $n$. For example, if $n=\lceil 4\ee^{LR}\rceil$, \eqref{eq:dimension} gives $N_{\min}\geq2\ee^{LR}$ outside the exceptional set. The measure statement gives no conclusion for any prescribed vector of logarithms of integers. For the abstract tests with equal real inputs $L_p$, repeating the test for the smallest $\delta_p$ works for arbitrarily many indices.
+
+For Zhou's prediction, integrality of $Z_j$ makes the missing estimate particularly explicit. By \eqref{eq:identity} it would suffice, and is equivalent, to prove
+\[
+ \left|\sum_\ell(H-P_{\ell,\lambda_0}(T))
+       -\big(\lambda_0\log z-(2^{j+1}-1)\big)\right|<\tfrac12 .
+\]
+The assignment in Corollary~\ref{cor:all} changes numerical shares only. For instance $M_{11}=23\cdot89$ has fixed valuations at $23$ and $89$ in $\Q$. Replacing its two shares by one would violate these facts even though every numerical bound in that corollary survives. A useful further constraint must exploit arithmetic relations that fail for at least some of the assignments. One example of independent information is a congruence for a product of the actual prime values together with bounds on its binary length, as in \paperref{products}{cor:four} for $j=4$. The specializations optimized here keep the original monomial coefficients fixed. Their entire effect on the comparison is already accounted for by \eqref{eq:kept}.

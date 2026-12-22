@@ -1,0 +1,33 @@
+\input{../common.tex}
+\newcommand{\ATG}{P_{\mathrm{ATG}}}
+\input{companions.tex}
+\begin{document}
+\title[Diagonal perturbations of residue tables]{Diagonal perturbations of residue tables}
+\subjclass[2020]{Primary 11T24, 11B30, 15A69. Secondary 11A41, 94A17}
+\keywords{Mersenne number, residue class, Behrend construction, tensor restriction, arithmetic tensor geometry}
+\begin{abstract}
+For $X<p\le2X$ prime we consider candidate prime divisors $q=kp+1$ of $2^p-1$. Assuming a shifted prime estimate of Hughes, we construct a table of rational labels of side $N=X^{\frac18-o(1)}$. For each subset $S$ of a fixed set of $\gg\frac{X^{\frac98}}{(\log X)^2}$ candidates we find a single odd integer $v$ such that replacing every label $t_{ijh}$ by $v t_{ijh}$ increases the diagonal indicators by one exactly on $S$. Every off-diagonal indicator stays unchanged at every candidate. For the same table, a separate choice of multiplier prescribes the diagonal indicators on a second set while preserving every off-diagonal indicator and the value of each character of $G_q$ whose order is at most $\exp((\log X)^\kappa)$ for fixed $0<\kappa<\frac12$. After deleting a fixed set of $O(X^{1/8})$ candidates from the first set, we obtain an integral comparison with the diagonal tensor modulo two for every nonempty $S$ that remains. The scaling depends on the exponent of two in $|S|$. We prove a sharp height bound in terms of the number of distinct rational labels and give two finite examples by exact arithmetic.
+\end{abstract}
+\maketitle
+\input{model}
+\input{construction}
+\input{atg}
+\input{balance}
+\input{rough}
+\input{height}
+\input{examples}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint, December 2026,
+\href{https://raw.githubusercontent.com/openai/math/da599f2cecbc41da346df8a6f7af76ef37f27771/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Theorems 1.1, 5.8 and 8.1}.
+\bibitem{Dusart}
+P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, \href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1} (2010).
+\bibitem{Hughes}
+S.~D.~Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1} (2026).
+\bibitem{Xylouris}
+T.~Xylouris, \emph{\"Uber die Linniksche Konstante}, \href{https://arxiv.org/abs/0906.2749v1}{arXiv:0906.2749v1} (2009).
+
+\companionrefs
+\end{thebibliography}
+\end{document}

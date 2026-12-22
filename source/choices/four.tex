@@ -1,0 +1,179 @@
+\section{The four largest orders}\label{sec:four}
+
+Suppose two inputs agree at orders $4,5,6,7$ and in the residue modulo $36$. Denote them by $F,G$ with $F(0)>G(0)$, and put $M=N-F(0)$. Thus $M$ counts the entries other than one on the side with more ones.
+
+\begin{lemma}\label{lem:four-gap}
+We have
+\begin{equation}\label{eq:two-gaps}
+       \Delta\mid F(0)-G(0),\qquad N-G(0)\ge38\,094\,968 .
+\end{equation}
+If $F(0)-G(0)<3\Delta$ and $M\le346\,232$, then
+\begin{align*}
+   F(X)&=G(0)+\Delta+346\,000X^3+232X^5,\\
+   G(X)&=G(0)+37\,978\,112X+100\,864X^2+15\,991X^4+X^6 .
+\end{align*}
+In particular equality in the size bound determines both inputs up to common copies of one.
+\end{lemma}
+
+We prove a little more, since the other cases in Theorem~\ref{thm:four} require information just above this threshold. Put
+\begin{align*}
+ T(X)&=(32-X)(64-X)(128-X)\\
+     &=262\,144-14\,336X+224X^2-X^3,\\
+ K(X)&=(16-X)T(X)\\
+     &=4\,194\,304-491\,520X+17\,920X^2-240X^3+X^4 .
+\end{align*}
+Write $H=F-G=KR$. The coefficients of $H$ and $R$ are denoted by $h_j$ and $r_j$, with missing coefficients set to zero.
+
+\begin{lemma}\label{lem:shape}
+In either of the following two cases, for some $d\ge3$,
+\begin{equation}\label{eq:concentrated}
+  F=F(0)+h_dX^d+232X^{d+2}+W,\quad h_d\ge346\,000,
+\end{equation}
+where $W$ has nonnegative coefficients and $W(0)=0$.
+\begin{enumerate}[(i)]
+\item If $F(0)-G(0)=\Delta$ and $M\le360\,753$, the possibilities are given by the table. Coefficients are listed in increasing degree.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$d$ & Coefficients of $R$ & $h_d$ & Upper bound for $W(1)$\\
+\midrule
+$3$ & $(9,-8,-1)$        & $346\,000$ & $14\,521$\\
+$4$ & $(9,0,-8,-1)$      & $348\,169$ & $12\,352$\\
+$5$ & $(9,1,-1,-8,-1)$   & $348\,401$ & $12\,120$\\
+$6$ & $(9,1,0,-1,-8,-1)$ & $348\,400$ & $12\,121$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item If $F(0)-G(0)<3\Delta$ and $M\le348\,625$, then $d\le10$. For $d=10$ necessarily $h_d=348\,393$ and $W=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a polynomial $P$, write $\|P\|_1$ for the sum of the absolute values of its coefficients. The reverse triangle inequality gives
+\[
+          \|(a-X)P\|_1\ge(a-1)\|P\|_1\qquad(a\ge1).
+\]
+Applying this once for each root, and cancelling the common copies of one in $F,G$, gives
+\begin{equation}\label{eq:norm}
+   3\,720\,465\|R\|_1=K(1)\|R\|_1\le\|H\|_1
+                         \le2\big(F(0)-G(0)+M\big).
+\end{equation}
+In case (i) $\|R\|_1<22$, and in case (ii) $\|R\|_1<42$ by the divisibility in \eqref{eq:two-gaps}. As $R(1)=0$, the positive and negative parts of $R$ have equal sums. Each is at most ten in (i) and twenty in (ii).
+
+For every finite set $A$ of positive indices,
+\begin{equation}\label{eq:budget}
+               \sum_{j\in A}h_j\le M .
+\end{equation}
+We will use this bound first on a single coefficient, then on two or three at a time. From $H=KR$,
+\begin{equation}\label{eq:four-coeff}
+ h_j=4\,194\,304r_j-491\,520r_{j-1}+17\,920r_{j-2}
+                 -240r_{j-3}+r_{j-4}.
+\end{equation}
+Here $r_0=9$ in (i) and $r_0\in\{9,18\}$ in (ii). The absolute sum of the last four terms is at most
+$20(491\,520+17\,920+240+1)=10\,193\,620$, and at most half this in (i). Thus $r_j\le2$ for $j>0$, and $r_j\le1$ in (i). For $j\ge2$ use $r_{j-1}\le2$ to get
+\[
+      h_j\ge4\,194\,304r_j-2\cdot491\,520-20\cdot18\,161 ,
+      \qquad r_j\le0.
+\]
+
+Let $\ell=\deg R$. We have $\ell\ge1$ and $r_\ell\le-1$, also for $\ell=1$ since $R(1)=0$. Just beyond this degree,
+\[
+        h_{\ell+1}=-491\,520r_\ell+17\,920r_{\ell-1}
+                      -240r_{\ell-2}+r_{\ell-3}.
+\]
+Using $|r_j|\le20$ and $h_{\ell+1}\le360\,753$ first gives $r_\ell=-1$ and then $r_{\ell-1}\le-8$. Indeed $491\,520-7\cdot17\,920-241\cdot20=361\,260$. In particular $\ell\ne1$.
+
+If $r_{\ell-1}\le-9$, the last two coefficients already account for at least ten units of the negative part of $R$. Hence $r_{\ell-2}\ge-10$. Adding two instances of \eqref{eq:four-coeff} gives
+\begin{align*}
+ h_\ell+h_{\ell+1}
+   &=-3\,702\,784-473\,600r_{\ell-1}+17\,680r_{\ell-2}
+                            -239r_{\ell-3}+r_{\ell-4}\\
+   &\ge-3\,702\,784+9\cdot473\,600-10\cdot17\,680-20\cdot240\\
+   &=378\,016>M,
+\end{align*}
+contrary to \eqref{eq:budget}. Thus $r_{\ell-1}=-8$. With $d=\ell+1$ we obtain
+\begin{equation}\label{eq:last}
+        h_d=348\,160-240r_{\ell-2}+r_{\ell-3},\qquad h_{d+2}=232 .
+\end{equation}
+If $\ell=2$, then $R(1)=0$ forces $r_0=9$ and $h_d=346\,000$. Otherwise $r_{\ell-2}\le2$, so $h_d\ge347\,660$. Both coefficients in \eqref{eq:last} must occur in $F$ with at least these multiplicities. This proves \eqref{eq:concentrated}.
+
+It remains to bound $d$. Every positive degree other than $d$ has $h_j\le M-346\,000\le14\,753$. If $2\le j<\ell$ and $r_j<0$, then $r_{j+1}<0$, since otherwise
+\[
+                 h_{j+1}\ge491\,520-20(17\,920+240+1)>14\,753.
+\]
+For $\ell\ge4$ we also have $r_3<0$. If $r_2<0$ this follows at once. If $r_2=0$, the bound on $h_2=-491\,520r_1+17\,920r_0$ forces $r_1\ge1$. Were $r_3=0$, this would give $h_3\ge17\,920-240r_0$, which exceeds $14\,753$ in (i) and $2\,625$ in (ii). The latter is the bound $M-346\,000$ in (ii).
+
+In case (i), if $\ell\ge6$ then $r_3,r_4\le-1$ together with $r_{\ell-1},r_\ell$ account for at least eleven negative units. Thus $\ell\le5$. For $3\le\ell\le5$ the coefficients from $r_1$ through $r_{\ell-2}$ sum to zero. At $\ell=3$ this gives $r_1=0$. At $\ell=4,5$ we have $r_1\le1$, and $r_2=0$ would force $r_1=1$. The only possibilities are $(r_1,r_2)=(1,-1)$ at $\ell=4$ and $(r_1,r_2,r_3)=(1,0,-1)$ at $\ell=5$. Formula~\eqref{eq:last} now gives the table.
+
+In case (ii), suppose $\ell\ge9$. All $r_j$ from $r_3$ through $r_\ell$ are negative. Since
+\[
+             h_d+h_{d+2}=348\,392-240r_{\ell-2}+r_{\ell-3}
+                        \le348\,625 ,
+\]
+we have $r_{\ell-2}=-1$ and $r_{\ell-3}\le-7$. The last four terms account for at least $7+1+8+1=17$ negative units. At most three remain for $r_3,\ldots,r_{\ell-4}$, so $\ell=9$ and $r_6=-7$. This gives $h_{10}=348\,393$. The two indicated terms exhaust all $348\,625$ entries other than one.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:four-gap}]
+The divisibility was proved in Section~\ref{sec:model}. Under the hypotheses of the second assertion, \eqref{eq:last} forces $\ell=2$, since $h_d\ge347\,660$ otherwise. Consequently the coefficients of $H=(9-8X-X^2)K$ are
+\begin{equation}\label{eq:optimal}
+ (\Delta,-37\,978\,112,-100\,864,346\,000,-15\,991,232,-1).
+\end{equation}
+The positive coefficients in degrees three and five exhaust $M$. They give the asserted $F$, and subtracting $H$ gives $G$. Conversely these inputs with any common number of ones attain equality. Finally, if $N-G(0)\le38\,094\,968$, then necessarily $F(0)-G(0)=\Delta$ and $M\le346\,232$. The formulas just proved force $N-G(0)=38\,094\,968$.
+\end{proof}
+
+\begin{proof}[Recovery and the first row of Theorem~\ref{thm:four}, sufficiency]
+For $N<38\,094\,968$, Lemma~\ref{lem:four-gap} precludes two different values of $z$ with the same observations at the four largest orders. If one multiplicity is $t<\Delta$, it must be the smaller one in any such pair. Thus $N\ge t+38\,094\,968$ is necessary for a pair with different decisions.
+\end{proof}
+
+\subsection{Orders chosen from earlier answers}
+The extremal pair just found agrees at the four largest orders. To treat an arbitrary procedure, we will keep its initial answers fixed and change the multiset supplying the answers when it first chooses a smaller order.
+
+\begin{proof}[Recovery and the first row of Theorem~\ref{thm:four}, necessity]
+Fix $N\ge t+38\,094\,968$. We construct two inputs giving the same replies. In this proof $F$ denotes the input with the smaller multiplicity $t$. We take four distinct requests as in Section~\ref{sec:model}.
+
+Write $J=\{4,5,6,7\}$. Start with the negative part of \eqref{eq:optimal}, adding $t$ ones and then twos to fill the multiset. Its polynomial is
+\[
+ F(X)=t+(N-t-116\,856)X+100\,864X^2+15\,991X^4+X^6.
+\]
+For a final set $I$ of four orders, a difference preserving all four replies is
+\begin{equation}\label{eq:change}
+       H_I(X)=(9-8X-X^2)\prod_{i\in I}(2^i-X).
+\end{equation}
+For $I=J$, the polynomial $F+H_I$ has nonnegative coefficients. For $I=\{1,2,4,5\}$, however, the coefficient of $X^3$ in $H_I$ is $-3494$ and the corresponding coefficient of $F$ is zero. We prepare for this possibility as soon as the procedure leaves $J$.
+
+Give answers from $F$ until the first request outside $J$. If it comes among the first three requests, choose two orders in $J$ containing all those already asked, adjoining the largest unused members of $J$ as needed. Let $U<V$ be the corresponding powers of two. Before answering this request, replace $F$ by
+\[
+             F_*(X)=F(X)+7(X^3-X)(U-X)(V-X).
+\]
+Use $F_*$ for this and all later answers. If no replacement is made, put $F_*=F$. The change vanishes at zero, one and all previously queried powers. Its coefficients in degrees one through five are
+\[
+              7(-UV,\ U+V,\ UV-1,\ -U-V,\ 1).
+\]
+In particular $F_*$ still has nonnegative coefficients, since $UV\le8192$ and $U+V\le192$.
+
+After all four requests let $I$ be their set. Since $H_I(1)=0$ and $H_I(0)=9\cdot2^{\sum_{i\in I}i}$ is a positive multiple of $36$, the polynomials $F_*$ and $F_*+H_I$ have the required size and constant terms. We check nonnegativity of the second polynomial.
+
+The case $I=J$ follows from \eqref{eq:optimal}. Otherwise let $a<b<c<d$ be the four powers of two belonging to $I$, and let $e_j$ be their elementary symmetric functions. Then $a\le8$. Write $h_j$ for the coefficients of $H_I$. We have
+\begin{align*}
+ h_1&=-8e_4-9e_3,& h_2&=9e_2+8e_3-e_4,& h_3&=e_3-8e_2-9e_1,\\
+ h_4&=9+8e_1-e_2,& h_5&=e_1-8,& h_6&=-1.
+\end{align*}
+The second coefficient is nonnegative because $e_4\le8e_3$. Both $h_1$ and $h_4$ decrease in each variable. For $h_4$ the slope is eight minus the sum of the other three variables. Thus their values at $(8,32,64,128)$ give
+\[
+ h_1\ge-20\,168\,704,\qquad h_4\ge-14\,263.
+\]
+The corresponding coefficients of $F_*$ are at least $37\,978\,112-7\cdot8192$ and $15\,991-7\cdot192=14\,647$. The last two coefficients cause no difficulty since $h_5>0$ and the leading coefficient of $F_*$ is one.
+
+It remains to check degree three. The slope of $h_3$ in any variable, with the other three denoted by $x,y,z$, is
+\[
+                xy+xz+yz-8(x+y+z)-9 .
+\]
+This is positive for $x\ge2,y\ge16,z\ge32$, since it increases on this region and its minimum is $199$. With at least three orders in $J$ we obtain $h_3\ge8446$ by using $(2,16,32,64)$. With at most two orders in $J$ the replacement has occurred and $U\ge c$, $V\ge d$ by the choice of the largest available orders. We may bound $h_3$ below by its value at $(2,4,c,d)$. Indeed, if $c=8$ then $a=2,b=4$ already, and otherwise $c\ge16,d\ge32$ so the slope argument applies to $a,b$. Therefore
+\begin{align*}
+       h_3&\ge-2cd-49(c+d)-118,\\
+       h_3+7(UV-1)&\ge5UV-49(U+V)-125\ge83,
+\end{align*}
+the last minimum being attained at $(U,V)=(16,32)$. This proves nonnegativity.
+
+Both inputs now give the same initial residue and the same response at each of the four chosen orders. By induction the procedure makes the same choices on them. It must return the same decision, although exactly one multiplicity equals $t$. Taking $t=0$ also proves necessity for complete recovery.
+\end{proof}

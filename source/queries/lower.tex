@@ -1,0 +1,153 @@
+\section{Optimality for one choice of weights per block}\label{sec:restricted}
+
+Return to the blocks of Section~\ref{sec:hitlist} with $\tau=\frac12$. Number them $1,\ldots,g$. Fix a positive integer $P_i$ per block. Use the weights of \eqref{eq:integer}. Thus at $q\in\mathcal B_i$ the $P_i$ places are divided as evenly as possible, with
+\[
+ a_{q,u}\in\left\{\left\lfloor\frac{P_i}{r_q}\right\rfloor,
+                      \left\lceil\frac{P_i}{r_q}\right\rceil\right\}\quad(u\ne0),
+ \qquad \sum_{u\ne0}a_{q,u}=P_i,\qquad a_{q,0}=0 .
+\]
+The same block sum
+\[
+ B_i(c)=\sum_{q\in\mathcal B_i}\big(a_{q,c(q)}-P_i\one_{\{c(q)=u_q\}}\big)
+\]
+is used in every combination. Write $B(c)=(B_i(c))_{i=1}^g$.
+
+\input{signed}
+
+\subsection{The number of places at a single exponent}
+The two observations in Proposition~\ref{prop:block} and Theorem~\ref{thm:signed} require asymptotically the same number of places on actual candidate sets. The estimate is uniform even when the error allowance grows.
+
+\begin{proposition}\label{prop:places}
+Assume \eqref{eq:candidates}. For all but $o(P_X)$ exponents, $\mathcal C(p)$ is a single nonempty block. Put $r=\max_{q\in\mathcal C(p)}r_q$. For every integer $E\ge0$, consider either the signed integer \eqref{eq:integer} or its residue modulo $P$, with an integer error of absolute value at most $E$ before any reduction. The least $P$ that determines the presence of a zero for every target and every such error is
+\begin{equation}\label{eq:least}
+               \big(1+O_\epsilon(M^{-1+\epsilon})\big)\,r(d_p+2E)
+                 \qquad(\epsilon>0).
+\end{equation}
+The estimate is uniform in $E$, the reference classes and the equal divisions. Assuming also \paperref{candidates}{eq:hughes}, both minima are
+\[
+              (1+o(1))\left(\frac{p^{2b}}{4(1+b)\log p}+E p^b\right)
+\]
+outside a set of $o(P_X)$ exponents, again uniformly.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:candidates} and the partition in Section~\ref{sec:hitlist}, we may restrict to exponents with a single block and
+\[
+          d_p=(1+o(1))\frac{p^b}{2(1+b)\log p}\asymp\frac ML .
+\]
+Take $P=r(d_p+2E)$. At least one $r_q$ divides $P$, so $R\le d_p-1$. Proposition~\ref{prop:block} gives the upper bound for both observations.
+
+At a position of size $r$, changing a nonreference nonzero class to zero costs at most $\lceil\frac Pr\rceil$. A loss of at most $2E$ gives two indistinguishable observations. Thus $P>2Er$. For $E>M^2$ this suffices for \eqref{eq:least} since $d_p\le M$.
+
+For $0\le E\le M^2$ it remains to consider $P\le r(d_p+2E)\ll M^3$. When $P=1$ a nonreference nonzero class has multiplicity zero for large $X$. For $P>1$ discard positions where $r_q$ divides $P$ or $P\pm1$. As the $r_q$ are distinct, only $M^{o(1)}$ positions are discarded. Indeed the number of divisors of any positive integer $n$ is $O_\epsilon(n^\epsilon)$ for each $\epsilon>0$, by $e+1\le 2^e\le\ell^{\epsilon e}$ at large primes $\ell$ and boundedness of $(e+1)\ell^{-\epsilon e}$ at each remaining prime.
+
+At every retained position the remainder of $P$ modulo $r_q$ lies between $2$ and $r_q-2$. Thus both $\lfloor\frac P{r_q}\rfloor$ and $\lfloor\frac P{r_q}\rfloor+1$ occur outside the reference class. Reserve a position of size $r$ for the change to zero, whether retained or discarded. The other retained positions can offset any integral loss up to their number by switching from the smaller to the larger weight. If the residual loss is at most $2E$, the allowed errors can conceal the change. Hence
+\[
+                  \left\lceil\frac Pr\right\rceil>d_p-M^{o(1)}+2E .
+\]
+Dividing the error term by $d_p+2E\gg\frac ML$ proves \eqref{eq:least}.
+
+For the explicit formula it remains to show $r=(1+o(1))\frac{p^b}2$. Take the interval of multipliers
+\[
+                  ( (1-L^{-1})p^b,\,p^b-p^{-1}] .
+\]
+It lies in the window for large $X$. Apply \paperref{candidates}{thm:rectangle} with $D=8$, both classes $\pm1$, $z=2$, all valuations, $A=5$ and $\eta=\delta=\frac18$, on the bounded number of dyadic intervals meeting this range as $p$ varies. The predicted sum of $\log q$ at $p$ is half the interval length, hence $\gg M/L$. After allowing the relative error $L^{-\delta}$, the sum of the excess errors over $p$ is $O(XM L^{-5})$. Each empty interval costs $\gg M/L$ of that error. Thus at most $O(X L^{-4})=o(P_X)$ intervals are empty. The upper endpoint and $r_q=\frac k2-1$ now give the assertion.
+\end{proof}
+
+\subsection{An interval of differences in each block}
+From here through Corollary~\ref{cor:operator} we use exact observations and assume $P_i\le CM^2$ for all blocks, with $C$ independent of $X$.
+
+\begin{theorem}\label{thm:uniform}
+Suppose the decoder receives only $DB(c)$ and known constants, with $D\in\Z^{K\times g}$. Assume the column bound
+\begin{equation}\label{eq:columns}
+               \sum_{j=1}^K D_{ji}^2\le M^{4+o(1)}
+                     \qquad(1\le i\le g)
+\end{equation}
+uniformly in $i$. Here $K$ counts the entries of $DB(c)$. If these integers determine $H(c)$ for every $c$, then $K\ge(\frac12-o(1))P_X$. The construction \eqref{eq:read} attains this bound to first order.
+\end{theorem}
+
+\begin{proof}
+We first show that a large range of differences of $B_i$ is possible at almost every exponent. The construction must create a zero at one exponent and keep at least one zero at every other selected exponent.
+
+\smallskip
+\noindent\textit{Two available weights.}
+Put $n_0=\lfloor\frac M{100 L}\rfloor$. Use the single blocks in the proof of Proposition~\ref{prop:places}, for which $d_p\ge4n_0$. On each such block $B_i$ must determine the presence of a zero. Otherwise, keeping all other blocks fixed would give the same $DB(c)$ with different values of $H(c)$. Thus for $r=\max_{q\in\mathcal B_i}r_q$ we have
+\[
+                  P_i\ge (1-o(1))r d_p\gg\frac{M^2}{L^2},
+\]
+since $r\ge d_p$ by distinctness. Discard the $M^{o(1)}$ exceptional positions described in that proof, and the at most $n_0-1$ positions with $r_q<n_0$. At least $2n_0$ positions remain. Each has the two nonreference weights $\beta_q=\lfloor\frac{P_i}{r_q}\rfloor$ and $\beta_q+1$, with $\beta_q>n_0$. Reserve $n_0$ of these positions for adjustments by one unit each.
+
+\smallskip
+\noindent\textit{An interval of attainable differences.}
+Apart from the reserved positions at least $n_0$ positions remain. For a given $\beta=\beta_q$, the possible $r_q$ lie in
+\[
+                 \frac{P_i}{\beta+1}<r_q\le\frac{P_i}\beta .
+\]
+This interval has length $\frac{P_i}{\beta(\beta+1)}=O(L)$ since $\frac{P_i}\beta\le(1+\frac1\beta)r_q=O(M)$ and $\beta>n_0$. Thus there are $\gg\frac M{L^2}$ distinct values of $\beta_q$. All lie between $n_0$ and $\frac{CM^2}{n_0}=O(ML)$. Partition this range into $O(L^2)$ intervals of length at most $n_0$. In one interval choose positions with distinct weights
+\[
+                 \beta_1<\cdots<\beta_N,\qquad N\gg\frac M{L^4}.
+\]
+
+Fix a first target with no zeros in this block, using $\beta_1,\ldots,\beta_N$ at the selected positions and the larger weight at every reserved position. Form a second target by setting $s$ of the selected positions to zero, $1\le s\le\frac N2$, and using either weight at each reserved position. Elsewhere the targets agree. Every integer in the following interval occurs as the first block sum minus the second,
+\[
+ [a_s,b_s+n_0],\qquad
+ a_s=\sum_{j=1}^s \beta_j,\qquad b_s=\sum_{j=N-s+1}^N \beta_j .
+\]
+Indeed start with the first $s$ indices and move the rightmost index one step at a time to $N$, then the next one to $N-1$, and so on. Each increase is at most $n_0$, and the reserved positions add any integer in $[0,n_0]$. Allowing both targets to vary on the reserved positions gives the larger interval $[a_s-n_0,b_s+n_0]$. We keep the first target fixed for the next step.
+
+Since $\beta_{N-s+j}-\beta_j\ge N-s$, we have $b_s-a_s\ge s(N-s)$. For $\lceil L^6\rceil\le s\le\lfloor\frac N2\rfloor$ this is $\gg ML^2$, larger than $a_{s+1}-a_s=O(ML)$. Hence the intervals overlap. Their first left endpoint is $O(ML^7)$ and their last right endpoint is $\gg N n_0\gg\frac{M^2}{L^5}$. Uniformly over all the chosen blocks, their union contains
+\[
+ [A_0,T]\cap\Z,\qquad A_0=\lceil ML^8\rceil,\qquad
+ T=\left\lfloor\frac{M^2}{L^8}\right\rfloor .
+\]
+A difference in this range is realized with one target having a zero and the other having none. Reversing the targets gives the negative range. Moreover, for two choices of the second target the common first sum cancels on subtraction. With both targets having zeros we can therefore realize every integer in $[-(T-A_0),T-A_0]$.
+
+\smallskip
+\noindent\textit{Injectivity forced by the count.}
+Let $D'$ be the submatrix on these $g'=(1-o(1))P_X$ blocks. We claim $D'$ is injective on $\{0,\ldots,\lfloor\frac T2\rfloor\}^{g'}$. Otherwise some nonzero integer difference $v$ satisfies $D'v=0$. For $m=\max_i|v_i|$ and $h=\lceil\frac{A_0}m\rceil$,
+\[
+ A_0\le hm<A_0+m\le A_0+\frac T2<T-A_0 .
+\]
+The last inequality holds since $A_0=o(T)$. In one block attaining $m$ realize $hv_i$ by a change in the presence of a zero. At each of the other selected blocks realize the respective difference $hv_i$ with both targets having zeros. Keep all remaining coordinates identical. The outputs agree since $hD'v=0$, although $H$ differs by one. This proves injectivity.
+
+\smallskip
+\noindent\textit{Entropy of the combinations.}
+Take $V_i$ independent uniform integers in $\{0,\ldots,\lfloor\frac T2\rfloor\}$. Injectivity, $T=M^{2-o(1)}$ and \eqref{eq:columns} give
+\[
+ \begin{aligned}
+ \Ent(D'V)&=g'\log\left(1+\left\lfloor\frac T2\right\rfloor\right)
+                                      =(2-o(1))g'\log M,\\
+ \sum_j\Var((D'V)_j)&=\sum_i\Var(V_i)\sum_j(D'_{ji})^2
+                                      \le g'M^{8+o(1)} .
+ \end{aligned}
+\]
+The integer entropy bound of Section~\ref{sec:length}, subadditivity and concavity imply
+\[
+ (2-o(1))g'\log M\le
+ \frac K2\log\left(2\pi e\left(\frac1{12}+\frac{g'M^{8+o(1)}}K\right)\right).
+\]
+If $K\le(\frac12-\epsilon)g'$ for fixed $0<\epsilon<\frac12$, pad with zero rows up to $\lfloor(\frac12-\epsilon)g'\rfloor$. For this number of rows the right side is at most $(2-4\epsilon+o(1))g'\log M$, a contradiction.
+
+In \eqref{eq:read} each block occurs in just two combinations with coefficients $O_j(M^{2-\frac1j})$. The moduli are bounded by $80M^2$, independently of $j$. Choosing successive thresholds sufficiently large as $j$ increases preserves \eqref{eq:columns}. There are at most as many combinations as queries, giving the matching upper bound.
+\end{proof}
+
+The number $K$ above counts integers supplied to the decoder. The next statement uses the number $K_0$ of original responses instead.
+
+\begin{corollary}\label{cor:operator}
+Suppose a fixed list of $K_0$ centered responses, written as a vector $U(c)$, is reduced by a fixed real matrix $T_0$ to
+\[
+              T_0U(c)=DB(c)+b_0\qquad\text{for all }c ,
+              \qquad \|T_0\|_{2\to2}\le M^{o(1)}
+\]
+in the ordinary unnormalized Euclidean norms. Assume $b_0$ is known, $D$ is an integer matrix with at most $K_0$ rows and the block sums are as above. If these outputs alone determine $H$, then $K_0\ge(\frac12-o(1))P_X$.
+\end{corollary}
+\begin{proof}
+We may assume $K_0\le P_X$. The proof that $P_i\gg\frac{M^2}{L^2}$ on the selected blocks used only that equal block sums imply equal outputs. At one position with $r_q\ge n_0$ change the target from zero to $u_q$. Each original response changes by at most one. The change of $B_i$ is $a_{q,u_q}-P_i$, with absolute value at least $\frac{P_i}2$ since $a_{q,u_q}\le\frac{P_i}{r_q}+1$. For column $D_i$ this gives
+\[
+ \left(\frac{P_i}2\right)^2\|D_i\|_2^2
+ \le \|T_0\|_{2\to2}^2 K_0\le M^{8+o(1)},\qquad
+ \|D_i\|_2^2\le M^{4+o(1)}.
+\]
+Thus \eqref{eq:columns} holds on all columns needed in the proof of Theorem~\ref{thm:uniform}.
+
+For the combinations in \eqref{eq:read}, distinct rows of the map \eqref{eq:walsh} on one table are orthogonal and different tables have disjoint positions. Each row has norm $2^{\nu+1-\frac d2}\le M^{o(1)}$, so the construction also satisfies this operator bound.
+\end{proof}

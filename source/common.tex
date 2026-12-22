@@ -1,0 +1,47 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsfonts,enumerate,amsxtra,amsthm}
+\usepackage{latexsym,bm,euscript}
+\usepackage{color,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+    filecolor=blue,pdfauthor={},pdfdisplaydoctitle=true]{hyperref}
+\makeatletter \@mparswitchfalse \makeatother
+\addtolength{\textwidth}{1.4in}
+\addtolength{\hoffset}{-0.7in}
+\addtolength{\voffset}{-0.50in}
+\addtolength{\textheight}{1.0in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{sublemma}[theorem]{Sublemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remarks}[theorem]{Remarks}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\numberwithin{theorem}{section}
+\let\epsilon\varepsilon
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{2em}
+\date{}
+
+\newcommand{\paperref}[2]{\cite[\csname companion:#1:#2\endcsname]{companion:#1}}
+\newcommand{\papercite}[1]{\cite{companion:#1}}
+\newcommand{\companionrefs}{}

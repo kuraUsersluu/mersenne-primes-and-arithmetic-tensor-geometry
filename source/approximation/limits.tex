@@ -1,0 +1,60 @@
+\section{Large blocks and the range of the conclusions}\label{sec:limits}
+
+\subsection{Two different estimates for the exceptional blocks}
+In the setting of Corollary~\ref{cor:round} put
+\[
+                    N_X(t)=\#\{p:D_p\ge tD_X\}\qquad(t>1).
+\]
+The following criterion specifies the additional arithmetic information that would recover the typical formula on the full set.
+
+\begin{proposition}\label{prop:criterion}
+Under the assumptions of Corollary~\ref{cor:round} we have
+\begin{equation}\label{eq:typical}
+ r_*\sim\sqrt{2D_X\log P_X}
+    \quad\Longleftrightarrow\quad
+    N_X(t)\le P_X^{1/t+o(1)}
+                             \quad\text{for each fixed }t>1 .
+\end{equation}
+For each fixed $u>0$ the identity
+\begin{equation}\label{eq:allrates}
+ E_r(H_{\mathcal B})=P_X^{1-u^2+o(1)}
+       \qquad\big(r\sim u\sqrt{2D_X\log P_X}\big)
+\end{equation}
+holds if and only if
+\begin{equation}\label{eq:at-u}
+            N_X(t)\le P_X^{1-u^2+u^2/t+o(1)}
+                            \qquad\text{for each fixed }t>1.
+\end{equation}
+A negative exponent on the right requires $N_X(t)=0$ eventually. In particular \eqref{eq:allrates} holds for every fixed $u>0$ if and only if $D_{(1)}/D_X\to1$.
+\end{proposition}
+
+\begin{proof}
+A proportion tending to one of the blocks has relative size tending uniformly to one. These blocks alone give the requisite lower bounds for the maximum in \eqref{eq:all} and for the error in \eqref{eq:allrates}. If the stated rounding asymptotic holds, the maximum in \eqref{eq:all} is $(1+o(1))D_X\log P_X$. At $j=N_X(t)\ge1$ it is at least $tD_X\log j$. This gives necessity in \eqref{eq:typical}.
+
+For sufficiency take $0<\epsilon<1$. The ratios $D_p/D_X$ lie in a fixed bounded interval. Cover the part above $1+\epsilon$ by finitely many intervals $[t,t+\epsilon]$ starting at fixed $t>1$. A sorted size in such an interval has index $j\le N_X(t)$, so
+\[
+ \frac{D_{(j)}\log j}{D_X\log P_X}
+       \le(t+\epsilon)\left(\frac1t+o(1)\right)\le1+\epsilon+o(1).
+\]
+For sizes below $1+\epsilon$ times $D_X$ the bound follows from $j\le P_X$. Letting $\epsilon\downarrow0$ proves the claim.
+
+For \eqref{eq:allrates}, monotonicity and \eqref{eq:rate} give
+\[
+       E_r(H_{\mathcal B})\ge N_X(t)e_r(\lceil tD_X\rceil)
+                        =N_X(t)P_X^{-u^2/t+o(1)}.
+\]
+This proves the necessity of \eqref{eq:at-u}. Conversely use the same finite cover. In an interval $[t,t+\epsilon]$ containing a size ratio, \eqref{eq:at-u} gives
+\[
+ \frac{\log j-r^2/(2D_{(j)})}{\log P_X}
+      \le 1-u^2+\frac{u^2}t-\frac{u^2}{t+\epsilon}+o(1)
+      \le 1-u^2+u^2\epsilon+o(1).
+\]
+The smaller ratios give at most $1-u^2/(1+\epsilon)+o(1)$. Apply \eqref{eq:profile} and let $\epsilon\downarrow0$ to conclude. Finally for each $t>1$ one can choose $u$ so large that $1-u^2+u^2/t<0$. Thus simultaneous validity for all fixed $u$ forces $D_{(1)}/D_X\to1$. That condition in turn makes every fixed $N_X(t)$ eventually zero.
+\end{proof}
+
+In particular, a single block of twice the typical size can leave the rounding degree unchanged and alter the error for every fixed $u>\sqrt2$. At these degrees its error alone has exponent $-u^2/2>1-u^2$. The averaged prime count controls relative deviations in mean. To deduce \eqref{eq:typical} one could instead seek upper bounds for the number of exponents supporting an unusually dense set of candidates in the specified multiplier range.
+
+\subsection{Scope of the model}
+The pair law \eqref{eq:pairlaw} requires enough outside choices to offset the mean of each local match. With just one coordinate and no partner the sum of the uncentered responses over its nonzero classes is $b_q$ itself. The factor of two can then disappear. A different restriction on the number of queries also changes the problem. Our upper bound may use a separate family of differences at each coordinate. For arbitrary targets on the full candidate set, the number of responses needed to count the nonempty exponent groups with unrestricted processing is studied in \paperref{queries}{thm:queries}.
+
+The arithmetic lower bounds compare several compatible integers. Our degree reduction uses exact conditional averages because the coefficients in the estimating polynomial have no prescribed bound. A small error in each conditional probability could be magnified by those coefficients. The passage to positive weights in \paperref{compatible}{thm:lists} removes this dependence. At a specified integer, in particular $v=1$, averaging over many possible targets gives no lower bound for the number of hits. Even an exact evaluation of $H_{\mathcal B}(1)$ would count only exponents with a prime factor in $\mathcal B(p)$. A count of Mersenne primes also requires accounting for the remaining possible prime factors.

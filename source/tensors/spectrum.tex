@@ -1,0 +1,92 @@
+\section{Planar spectral functionals and a dependence estimate}\label{sec:spectrum}
+
+Place the three factors at the vertices of a unit equilateral triangle. We use the compatible systems of ordinary complex spectral functionals on the whole plane in \cite[Theorem~1.1]{ATG}, normalized so that an index taking two values and shared by two vertices has value equal to their distance. On the triangle each such functional is $\frac32\log_2\phi$. The function $\phi$ is multiplicative on tensor products, additive on direct sums, and nonincreasing under restrictions. It is $1$ on a nonzero simple tensor and $0$ on the zero tensor. In particular
+\begin{equation}\label{eq:spectral}
+   \phi(D_t)=t,\qquad \phi(v\otimes M)=\rank(M)^{\frac23}\quad(v\ne0).
+\end{equation}
+Indeed, a matrix of rank $r>0$ reduces by changes of basis and deletion of zero rows and columns to an index of size $r$ shared by two vertices. The nonzero vector at the third vertex can be reduced to a trivial one-dimensional factor. Adjoining this factor preserves the logarithmic functional, so $\frac32\log_2\phi(v\otimes M)=\log_2 r$. The second identity holds in any order of the factors. Ordinary sums satisfy $\phi(A+B)\le\phi(A)+\phi(B)$, since the sum is a restriction of the direct sum. We write
+\[
+       \ATG(T)=\sup_\phi \frac32\log_2\phi(T),\qquad \log_2 0=-\infty .
+\]
+In particular $\ATG(B(c))=\frac32\log_2 R$ for all $c$. We use additivity and multiplicativity on each $\phi$ before taking the supremum.
+
+We will use the following comparison when the tensor is close to $D_N$ in Frobenius norm, possibly after a congruence correction. The norm is the square root of the sum of squared absolute entries. The congruence and norm errors enter in different ways.
+
+\begin{lemma}\label{lem:dyadic}
+Let $D_N=\sum_{j=1}^N e_j^{\otimes3}$ and put
+\[
+             \chi_N=\left(\sqrt3-\frac32\right)\log_2N.
+\]
+Suppose $N\ge1$ and $D_N=Z+G+L$, where $Z$ is a rational tensor with entries in $2^{-b}\mathbb Z$, $G$ has entries in $2^q\mathbb Z$, and $b\ge0$, $q\ge1$ are integers. Set
+\[
+ \alpha=\log_2\left(1+\frac{3\|L\|_F}{\sqrt N}\right),\qquad
+ \beta=\frac b{b+q},\qquad \theta=1-\alpha-\beta .
+\]
+If $\theta>0$, then
+\begin{equation}\label{eq:entropy-stability}
+ \theta\left(\frac32\log_2N-\ATG(Z)\right)
+                 \le(\alpha+\beta)\chi_N+\frac32h(\theta,\alpha,\beta),
+\end{equation}
+where $h(\theta,\alpha,\beta)=-\theta\log_2\theta-\alpha\log_2\alpha-\beta\log_2\beta$ and $0\log_2 0=0$.
+
+More generally, for any complex tensor $W$ of the same format, if
+\[
+           \alpha_*=\log_2\left(1+\frac{3\|D_N-W\|_F}{\sqrt N}\right)<1,
+\]
+then
+\begin{equation}\label{eq:complex-stability}
+ (1-\alpha_*)\left(\frac32\log_2N-\ATG(W)\right)
+        \le\alpha_*\chi_N+\frac32h(1-\alpha_*,\alpha_*,0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \cite[Theorem~5.8]{ATG} a modular spectral plane exists, as required by \cite[Theorem~8.1]{ATG}. We apply the latter over $\C$ with radix two. For $D_N$ use one label of alphabet size $N$ shared by the three vertices of the unit equilateral triangle. The half-perimeter is $\frac32$ and the value of $D_N$ is $w=\frac32\log_2N$. The theorem bounds $\theta(w-\ATG(Z))$ by
+\[
+ \alpha\max\{0,\ATG(L)-w\}+\beta\max\{0,\ATG(G)-w\}
+             +\frac32 h(\theta,\alpha,\beta).
+\]
+For vertices $v_1,v_2,v_3$ its common geometric bound for the two maxima is
+\[
+ \min_{o\in\mathbb R^2}\log_2N
+     \sum_{j=1}^3\|v_j-o\|-\frac32\log_2N
+       =\left(\sqrt3-\frac32\right)\log_2N=\chi_N,
+\]
+since averaging the three rotations of $o$ about the center cannot increase the convex sum of distances, and the distance from the center to each vertex is $\frac1{\sqrt3}$. With $\|D_N\|_F=\sqrt N$, \cite[Theorem~8.1]{ATG} now gives \eqref{eq:entropy-stability}.
+
+For the second assertion apply the no-congruence clause of the same theorem directly with $Z=W$ and $L=D_N-W$. The theorem allows arbitrary complex $Z,L$ in this case, so no continuity assumption for the supremum is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:gap}
+Suppose $C=\sum_{i=1}^t x_i\otimes y_i\otimes z_i$ over $\C$, $t\ge1$. If at least one of the three lists of vectors is linearly dependent, then every $\phi$ as above satisfies
+\[
+                     \phi(C)\le t-\frac1{3t^2}.
+\]
+If the first list has a minimally dependent subset of size $s\ge2$, the sharper estimate
+\[
+           \phi(C)\le t-s+\frac{s}{(1+(s-1)^{-3})^{\frac13}}
+\]
+holds. The same estimate holds for either other list.
+\end{lemma}
+
+\begin{proof}
+A zero vector removes a term and gives $\phi(C)\le t-1$. To prove the sharper estimate whenever the stated subset exists, take its $s$ terms first, say on the first factor. Let $r=s-1$ and write $C'$ for their sum. Any one of the $s$ vectors is a linear combination of the other $r$.
+
+In the expansion of $(C')^{\otimes n}$ the terms are indexed by words $i\in\{1,\ldots,s\}^n$. Fix a word $w$ and an integer $0\le h\le n$. There are $\binom nh r^{n-h}$ words agreeing with $w$ in exactly $h$ positions. Consider a sum over any subset of these words. At each agreeing position $j$ expand the first vector $x_{w_j}$ in the other $r$ vectors. The new first factors are indexed by at most $r^n$ words, each differing from $w$ everywhere. Given such a new word and the $h$ positions of agreement, the original word is determined. Consequently, after grouping terms with the same new word, the matrix on the second and third factors is a sum of at most $\binom nh$ outer products. By \eqref{eq:spectral} the value of $\phi$ on this sum is at most $r^n\binom nh^{\frac23}$.
+
+Choose independently and uniformly
+\[
+                \left\lceil\frac{(n\log s+1)s^n}{\binom nh r^{n-h}}\right\rceil
+\]
+words $w$, where $\log$ denotes the natural logarithm. A given word fails to agree in exactly $h$ positions with any chosen word with probability at most $\exp(-n\log s-1)$. The expected number left uncovered is less than one. Fix a covering and assign each word to its first covering set. The preceding estimate on subsets gives
+\[
+       \phi(C')^n\le(n\log s+2)s^n r^h\binom nh^{-\frac13}.
+\]
+Choose $h$ maximizing $\binom nh r^{-3h}$. The maximum is at least $\frac{(1+r^{-3})^n}{n+1}$ by the binomial theorem. Taking $n$th roots and letting $n\to\infty$ proves the sharper estimate after adding the remaining $t-s$ terms.
+
+Finally, for $v=(1+r^{-3})^{-\frac13}$,
+\[
+ s(1-v)=\frac{s(1-v^3)}{1+v+v^2}
+           \ge\frac{s}{3(r^3+1)}\ge\frac1{3s^2}\ge\frac1{3t^2}.
+\]
+\end{proof}

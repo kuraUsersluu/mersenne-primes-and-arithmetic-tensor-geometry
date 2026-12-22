@@ -1,0 +1,30 @@
+\section{Removing the odd-degree fields}\label{sec:parts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parts}]
+Under conditions \textup{(i)} and \textup{(ii)}, combine a diagonal on $A_E$ with one on each odd-degree field from Corollary~\ref{cor:odd}. Their sizes add to $c(M)$.
+
+Conversely, suppose $Q_K(A)=c(M)$. We argue by induction on $|M|$. When every degree is even the assertion is immediate, including for the empty product. Otherwise, if $M$ partitions into two nonempty subsets each attaining its own bound, apply induction on both. This gives \textup{(ii)} on each part, and combining the resulting diagonals on their even-degree fields gives \textup{(i)}.
+
+It remains to consider a product containing an odd-degree field and admitting no such partition. Fix any diagonal of size $r=c(M)$ and represent it by \eqref{eq:triple}. By Proposition~\ref{prop:support} and Theorem~\ref{thm:split},
+\begin{equation}\label{eq:strict-proper}
+                p_X(S),p_Y(S),p_Z(S)>c(S)
+                     \qquad(\varnothing\ne S\subsetneq M).
+\end{equation}
+If a column $x_i$ had proper support $S$, we would get
+\[
+         2c(S)+2\le p_Y(S)+p_Z(S)\le \dim_K A_S+1\le 2c(S)+1.
+\]
+Thus each column is a unit, and the same holds in the other lists. Proposition~\ref{prop:support} on a full support now shows that there is exactly one odd degree. Therefore
+\[
+                           \dim_K A=2c(M)-1=2r-1.
+\]
+Apply Corollary~\ref{cor:quotient} to projection onto $L_j$ with $m=\lceil\frac{d_j}2\rceil-1$. Each field attains its own bound. Combining the even fields gives \textup{(i)}, and Corollary~\ref{cor:odd} gives \textup{(ii)}.
+\end{proof}
+
+\begin{corollary}\label{cor:remove}
+If $A$ attains its bound, deleting any collection of odd-degree factors leaves a product attaining its bound. Conversely, adjoining any number of odd-degree factors satisfying Theorem~\ref{thm:parts}\textup{(ii)} preserves attainment in both directions.
+\end{corollary}
+
+\begin{proof}
+Both operations leave $A_E$ unchanged. Apply the two conditions of Theorem~\ref{thm:parts} to the remaining factors.
+\end{proof}

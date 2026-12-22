@@ -1,0 +1,193 @@
+\section{The density of the retained entries}\label{sec:density}
+
+The two ends of the density range give different choices of joint distributions. If very few entries are deleted, we can correlate the factors to make the product as spread out as possible. If very few entries are retained, a tuple uniform on the retained set can already have strong dependence. At one prime write $S=\sum_j X_j$, $t=\sum_j\E|X_j|$, $I=\sum_j\Ent(X_j)-\Ent(X)$ and $D=\Ent(X\mid S)$ as in Section~\ref{sec:entropy}. All distributions in the next two formulas have finite support.
+
+When $1-\eta=\exp(-\sigma B+o(B))$ with $\sigma>0$, the relevant function is
+\begin{equation}\label{eq:F}
+    F_m(\sigma)=
+    \sup_{p_1,\ldots,p_m}\
+    \min_{\substack{X_j\sim p_j\\ I(X)\leq\sigma t}}
+         \frac{\sum_j\Ent(p_j)-\Ent(S)}{t},
+    \qquad \sigma\ge0 .
+\end{equation}
+The supremum is over marginal distributions on $\Z$ with $t=\sum_{j,i}|i|p_j(i)>0$. The minimum is over couplings of those marginals. Independence is feasible and the minimum is attained by compactness. At fixed marginals, minimizing the numerator amounts to maximizing $\Ent(S)$.
+
+When $\eta=\exp(-\lambda B+o(B))$ with $\lambda>0$, we use finite lists of joint distributions $\pi_a$ on $\Z^m$ with weights $w_a\ge0$. Put
+\begin{equation}\label{eq:G}
+    G_m(\lambda)=\sup\left\{\sum_a w_a D(\pi_a):
+        \sum_a w_a t(\pi_a)\leq1,\
+        \sum_a w_a I(\pi_a)\leq\lambda\right\},
+     \qquad\lambda\ge0.
+\end{equation}
+The weights represent the numbers of primes using these distributions, divided by $B$. They need not sum to one. At $\lambda=0$ each positive weight must fall on an independent distribution. Conversely any independent $\pi$ with $t(\pi)>0$ can be used alone with weight $\frac1{t(\pi)}$. Thus
+\[
+ F_m(0)=G_m(0)=C_m.
+\]
+
+\begin{theorem}\label{thm:transition}
+Fix $m\ge2$ and let $H\to\infty$. Write $\eta=\eta(H)$ with $0<\eta\leq1$, and take $\log\frac1{1-\eta}=+\infty$ at $\eta=1$.
+\begin{enumerate}[(i)]
+    \item If $\frac1B\log\frac1{1-\eta}\to\sigma\in(0,\infty]$, then
+    \[
+        \frac{D_m(H,\eta)}{B}\longrightarrow F_m(\sigma),
+        \qquad F_m(+\infty)=\log m .
+    \]
+    \item If $\frac1B\log\frac1\eta\to\lambda\in(0,\infty)$, then
+    \[
+        \frac{D_m(H,\eta)}{B}\longrightarrow\lambda+G_m(\lambda).
+    \]
+    \item If both logarithms are $o(B)$, then $\frac{D_m(H,\eta)}B\to C_m$.
+\end{enumerate}
+In all three cases the same limits hold when the maximum defining $D_m$ is restricted to sets of equal cardinality.
+\end{theorem}
+
+\subsection{Continuity at the transition}
+
+Increasing $\sigma$ or $\lambda$ relaxes a constraint. Hence $F_m$ is nonincreasing and $G_m$ nondecreasing. For fixed marginals, the inner minimum in \eqref{eq:F} is convex as a function of $\sigma$. Indeed, for a mixture of two couplings the quantities $I$ and $\sum_j\Ent(p_j)-\Ent(S)$ are each at most the corresponding weighted mean, by concavity of entropy. The moment $t$ is unchanged. Thus $F_m$ is convex. It is bounded above by $C_m\leq\log(2m-1)$ by \eqref{eq:cost}. Compactness for each fixed finite family of marginals gives convergence of the inner minimum as $\sigma\downarrow0$ to its value at independence. Taking marginals approaching the supremum at zero gives right continuity of $F_m$ there.
+
+The function $G_m$ is concave by joining two lists with scaled weights. It is bounded above by $\lambda+\log(2m-1)$ by \eqref{eq:cost}. Both functions are therefore continuous on the positive axis. For later use we give a lower bound valid for every $\sigma$. Choose Bernoulli marginals of mean $\frac um$ with $u\downarrow0$. Under any coupling $S$ is nonnegative of mean $u$, so the geometric comparison in \eqref{eq:moment} gives
+\[
+ \sum_j\Ent(p_j)-\Ent(S)
+   \ge m h\left(\frac um\right)-(1+u)\log(1+u)+u\log u
+   =u\log m+O_m(u^2).
+\]
+Since $t=u$, we have $C_m\ge F_m(\sigma)\ge\log m$.
+
+To prove right continuity of $G_m$ at zero we claim that for each $\epsilon>0$ there is a constant $K_\epsilon$, depending also on $m$, such that every joint distribution satisfies
+\begin{equation}\label{eq:independent}
+    D\leq(C_m+\epsilon)t+K_\epsilon I.
+\end{equation}
+Otherwise take a sequence violating this with $K_\epsilon\to\infty$. By \eqref{eq:cost}, $\frac It\to0$. The bound $D\leq\sum_j\Ent(X_j)$ and \eqref{eq:moment} rule out $t\to\infty$, and \eqref{eq:tiny} rules out $t\to0$. On a subsequence $t$ tends to a positive finite limit and $I\to0$. Bounded first moments give tightness and hence a further subsequence converging in total variation, by extracting convergent masses at each point. All relevant entropies converge by \eqref{eq:moment}, so the limit is independent. Its first moment is at most the limit of $t$ by truncation. Call the limits of $t$ and the joint distributions $t_0$ and $\pi$ respectively. Truncating the independent variables to zero outside $[-K,K]$ and using entropy continuity gives
+\[
+ (C_m+\epsilon)t_0\le D(\pi)\le C_m t(\pi)\le C_m t_0.
+\]
+The first inequality comes from the violations of \eqref{eq:independent}. This contradiction proves the claim. Summing \eqref{eq:independent} with the weights in \eqref{eq:G} yields $G_m(\lambda)\le C_m+\epsilon+K_\epsilon\lambda$, as required.
+
+\begin{proposition}\label{prop:two-laws}
+For every $\lambda\ge0$, the supremum in \eqref{eq:G} is unchanged if both constraints are required to hold with equality and we allow at most two joint laws.
+\end{proposition}
+\begin{proof}
+Discard laws of zero weight and those of zero moment, for which $I=D=0$. To a law $\pi_a$ with weight $w_a$ assign the point and the weight
+\[
+      (x_a,y_a)=\left(\frac{I(\pi_a)}{t(\pi_a)},\frac{D(\pi_a)}{t(\pi_a)}\right),
+         \qquad v_a=w_a t(\pi_a).
+\]
+Thus $\sum_a v_a\le1$, $\sum_a v_a x_a\le\lambda$, and the quantity to maximize is $\sum_a v_a y_a$.
+
+Every point $(s,0)$ with $s\ge0$ is available. Indeed, if all coordinates equal the same Bernoulli variable of mean $u\in(0,1]$, then $D=0$, $t=mu$, and $\frac It=\frac{(m-1)h(u)}{mu}$ ranges continuously from infinity to zero. Multiply all weights by $1-\epsilon$ with $0<\epsilon<1$. Give the remaining weight $r=1-(1-\epsilon)\sum_a v_a>0$ to
+\[
+        \left(\frac{\lambda-(1-\epsilon)\sum_a v_ax_a}{r},0\right).
+\]
+The weights now sum to one and the mean first coordinate is exactly $\lambda$. We have lost only a factor $1-\epsilon$ in the second coordinate.
+
+Translate the points so that their weighted mean is the origin. We can keep the mean first coordinate zero and make the mean second coordinate nonnegative using at most two points. If every first coordinate is zero, take a point of nonnegative second coordinate. Otherwise, among the points $(x,y)$ with $x<0$, take one minimizing $\frac yx$. The line through it and the origin lies on or above all points with negative first coordinate. Since the weighted mean lies on the line, some point with nonnegative first coordinate must lie on or above it. The segment joining these two points meets the vertical axis at nonnegative height. Its intersection gives the required mixture.
+
+Undo the translation, recover $w_a=\frac{v_a}{t(\pi_a)}$ and let $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{An upper bound from the retained tuples}
+
+Choose $(U_1,\ldots,U_m)$ uniformly on $G$. List the primes occurring in the $R_j$ in increasing order. At prime $\ell$ write
+\[
+ V_\ell=(v_\ell(U_1),\ldots,v_\ell(U_m)),\qquad S_\ell=\sum_j v_\ell(U_j).
+\]
+The prefix $V_{<\ell}$ consists of all earlier valuation vectors. At each possible prefix compute $D_\ell,I_\ell,t_\ell$ from the conditional distribution of $V_\ell$. Thus $\E D_\ell=\Ent(V_\ell\mid V_{<\ell},S_\ell)$ averages over the prefixes. Since the valuations determine the tuple, the chain rule gives
+\begin{align*}
+    \Ent(U_1,\ldots,U_m\mid U_1\cdots U_m)
+       & \leq\sum_\ell \E D_\ell,\\
+    \sum_\ell\E I_\ell
+       & \leq\sum_j\Ent(U_j)-\log|G|
+          \leq\log\frac1\eta .
+\end{align*}
+For the first inequality, replace conditioning on all the sums by conditioning on the current sum when computing each term of the chain rule. For the second, the conditional entropy of a single valuation can only increase if we retain the prefix of that factor alone. In detail,
+\[
+ \sum_\ell \E I_\ell
+   =\sum_{\ell,j}\Ent(v_\ell(U_j)\mid V_{<\ell})-\log|G|
+   \le\sum_j\Ent(U_j)-\log|G|.
+\]
+
+For $P=\frac{\log H}{(\log\log H)^3}$ there are at most $K_H$ valuation lists at $\ell\le P$ for each individual factor, as in Section~\ref{sec:products}. The contribution of those primes to the first sum is at most $m\log K_H=o(B)$. By \eqref{eq:largeprimes},
+\[
+    \sum_{\ell>P}\E t_\ell\leq B'=\frac{2m\log H}{\log P}\sim B .
+\]
+The conditional distributions at $\ell>P$, each with weight equal to its prefix probability divided by $B'$, are admissible in \eqref{eq:G} at $\lambda'=\frac1{B'}\log\frac1\eta$. Since $\log|\mathcal P(G)|\ge\Ent(U_1\cdots U_m)$ and $\Ent(U_1,\ldots,U_m)=\log|G|$,
+\[
+    \log\frac{\prod_j |R_j|}{|\mathcal P(G)|}
+    \leq \log\frac1\eta+B'G_m(\lambda')+o(B).
+\]
+Continuity of $G_m$ proves the upper bounds in Theorem~\ref{thm:transition}(ii) and (iii).
+
+\subsection{An upper bound for very few deletions}
+
+Suppose $\frac1B\log\frac1{1-\eta}\to\sigma>0$, with $\sigma=+\infty$ allowed. Fix $0<\rho<\sigma$ and $\epsilon>0$. We will construct a law on the full table with uniform marginals and with
+\begin{align}
+    \sum_j\log|R_j|-\Ent(U_1\cdots U_m)
+       & \leq (F_m(\rho)+\epsilon)B'+o(B),\label{eq:upperfull}\\
+    \Pr\big((U_1,\ldots,U_m)\notin G\big)&=O_{\rho,\sigma,\epsilon,m}\left(\frac1B\right).
+       \label{eq:failure}
+\end{align}
+The entropy estimate will count distinct products once we control the probability assigned to deleted tuples. To do so we compare the probability of each valuation sequence with its probability under independent sampling. When $\sigma=+\infty$, fix any finite $\rho'>\rho$ in the proof of \eqref{eq:failure} below.
+
+Given $V_{<\ell}$, consider the elements of $R_j$ having the earlier valuations prescribed for $U_j$. Let $p_j(i)$ be the fraction of these elements with $v_\ell=i$. At each step take a coupling of the $p_j$ as the conditional distribution of $V_\ell$. Since $p_j$ depends only on the earlier valuations of $U_j$, successive conditioning leaves $U_j$ uniform on $R_j$. For $\ell\le P$ use independence. At each $\ell>P$ write $t=\sum_{j,i}|i|p_j(i)$ for the value of $t_\ell$ at the given prefix and $S$ for the sum of the current valuations.
+
+For small positive $t$, independence gives $\frac Dt\le\log m+\epsilon\le F_m(\rho)+\epsilon$ by \eqref{eq:tiny} and the Bernoulli comparison above. At $t=0$ the tuple is zero. For $t$ sufficiently large, \eqref{eq:moment} gives $\sum_j\Ent(p_j)\leq\epsilon t$. Thus for $t\notin[\delta,T]$, with fixed $0<\delta<T$ chosen accordingly, independence gives
+\begin{equation}\label{eq:prefix}
+    \sum_j\Ent(p_j)-\Ent(S)\leq (F_m(\rho)+\epsilon)t.
+\end{equation}
+
+For $\delta\leq t\leq T$, replace each valuation outside $[-K,K]$ by zero and denote the resulting marginal laws by $\widehat p_j$. Couple them using the minimum in \eqref{eq:F} at $\rho$. If the truncated laws are all point masses at zero, take their unique coupling. Given the truncated tuple, draw each full valuation independently from its original conditional law given its truncated value. This gives the required marginals. Its likelihood ratio relative to the product of the $p_j$ equals the likelihood ratio of the truncated tuple relative to $\prod_j\widehat p_j$, since the conditional probabilities cancel. In particular,
+\begin{equation}\label{eq:truncate}
+    I\leq\rho\widehat t,\qquad
+    \widehat t=\sum_{j,\,|i|\leq K}|i|p_j(i).
+\end{equation}
+Indeed the conditional expectation of the log likelihood ratio is exactly the total correlation in either distribution. The truncated and full tuples differ with probability at most $\frac TK$. By uniform entropy continuity at bounded first moment, the marginal entropies and the entropy of the sum change by a total of at most $\epsilon\delta$ for a sufficiently large fixed $K$. Writing $\widehat S$ for the sum after truncation gives
+\[
+ \sum_j\Ent(p_j)-\Ent(S)
+ \le \sum_j\Ent(\widehat p_j)-\Ent(\widehat S)+\epsilon\delta
+ \le F_m(\rho)\widehat t+\epsilon\delta\le(F_m(\rho)+\epsilon)t.
+\]
+This proves \eqref{eq:prefix} for the full valuations.
+
+The chain rule gives the entropy of each $U_j$ as the sum of the means of the marginal entropies at its prefixes. Conditioning the sum at each prime on all earlier individual valuations gives a lower bound for the product entropy. Consequently
+\begin{align*}
+ \sum_j\log|R_j|-\Ent(U_1\cdots U_m)
+ &\le m\log K_H+(F_m(\rho)+\epsilon)\sum_{\ell>P}\E t_\ell\\
+ &\le m\log K_H+(F_m(\rho)+\epsilon)B',
+\end{align*}
+by \eqref{eq:largeprimes}. This is \eqref{eq:upperfull}.
+
+We next control the likelihood ratio of the constructed law to the uniform law on the full table. At a step with $\ell>P$ and $\delta\le t\le T$, let $\widehat\pi$ denote the chosen coupling of the $\widehat p_j$ and $\widehat V_\ell$ the truncated tuple. Put
+\[
+ \xi_\ell=\log\frac{\widehat\pi(\widehat V_\ell)}
+                        {\prod_j\widehat p_j(\widehat V_{\ell,j})},
+ \qquad Y_\ell=\sum_j|\widehat V_{\ell,j}|.
+\]
+Here $\widehat V_{\ell,j}$ denotes the $j$th entry. Use zero for both variables at the independent steps outside this range. By \eqref{eq:truncate},
+\[
+    \E(\xi_\ell\mid V_{<\ell})\leq \rho\,\E(Y_\ell\mid V_{<\ell}),
+    \qquad \sum_\ell Y_\ell\leq B'
+\]
+on every path. The expected number of steps with $\ell>P$ and $\delta\le t\le T$ is at most $\frac{B'}\delta$ by the bound on $\sum_{\ell>P}\E t_\ell$. At each such step $Y_\ell\leq mK$, and $\xi_\ell$ has bounded conditional second moment depending only on $K,m$. Indeed it is a difference of the log mass of the truncated tuple and the sum of log masses of its entries. On a fixed finite alphabet the expectation of the square of the log mass is bounded, since $u\log^2u$ is bounded on $[0,1]$.
+
+Center each $\xi_\ell-\rho Y_\ell$ by its conditional mean. The resulting differences are orthogonal, since each has mean zero conditional on all preceding valuations. Thus
+\[
+ \begin{aligned}
+ \sum_\ell\xi_\ell-\rho B'
+ &\le\sum_\ell(\xi_\ell-\rho Y_\ell)\\
+ &\le\sum_\ell\big(\xi_\ell-\rho Y_\ell-
+                \E(\xi_\ell-\rho Y_\ell\mid V_{<\ell})\big).
+ \end{aligned}
+\]
+The variance of the last sum is $O_{\rho,\epsilon,m}(B)$ by the preceding count. For any fixed $\rho<\rho'<\sigma$, if $\sum_\ell\xi_\ell>\rho' B$, this sum exceeds $\rho'B-\rho B'\gg B$. Chebyshev's inequality bounds the probability by $O(\frac1B)$. Conditional likelihood ratios multiply along the path, so the log likelihood ratio on the full table is $\sum_\ell\xi_\ell$. On the complementary event the probability assigned to any tuple is at most $e^{\rho'B}$ times its uniform probability. Hence
+\[
+ \Pr\big((U_1,\ldots,U_m)\notin G\big)
+    \le O\left(\frac1B\right)+e^{\rho'B}(1-\eta)=O\left(\frac1B\right).
+\]
+This proves \eqref{eq:failure}.
+
+Finally, specifying whether the tuple belongs to $G$ costs at most $\log 2$. On $G$ the product takes at most $|\mathcal P(G)|$ values, and elsewhere at most $H^{2m}$. By \eqref{eq:failure} we get
+\[
+    \Ent(U_1\cdots U_m)\leq \log|\mathcal P(G)|+\log 2+O_{\rho,\sigma,\epsilon,m}\left(\frac{\log H}B\right)
+      =\log|\mathcal P(G)|+o(B),
+\]
+since $\frac{\log H}B=o(B)$. For finite $\sigma$, take $\epsilon\downarrow0$ and $\rho\uparrow\sigma$ in \eqref{eq:upperfull} and use continuity of $F_m$. For $\rho\geq\log m$, Lemma~\ref{lem:coupling} gives a coupling with $\sum_j\Ent(p_j)-\Ent(S)\leq t\log m$. Then $I\leq t\log m$ by \eqref{eq:DI}, so $F_m(\rho)=\log m$. This proves the upper bound also for $\sigma=+\infty$.

@@ -1,0 +1,30 @@
+\input{../common.tex}
+\DeclareMathOperator{\Gal}{Gal}
+\input{companions.tex}
+\begin{document}
+\title[Power residues in prime pairs]{Power residues in prime pairs and weighted bounds for Mersenne divisors}
+\subjclass[2020]{Primary 11N36, 11R18, 11R42. Secondary 11M41, 11N13}
+\keywords{Power residues, cyclotomic fields, Hecke characters, Selberg sieve, shifted primes}
+\begin{abstract}
+For primes $Y<p<Y^2$ and $q=kp+1$ with $p^{\frac{17}{16}}<q\le p^{\frac98}$, the sum of $\frac2{q-1}$ over $q\mid2^p-1$ is $O(\frac1{\log\log Y})$. We prove this by counting primes that split completely in a radical extension and avoid specified residue classes at larger primes. For $X<p\le2X$ we bound the number of prime pairs with complete splitting by averaging Selberg weights over $k$. For $8\mid n$ we prove that the splitting field of $Z^n-2$ is abelian over a field of degree $\varphi(\frac n2)$ and that this degree is minimal. Assuming the stated estimate for the number of candidates, nine power tests exclude from divisibility a lower limiting fraction greater than $0.26616$ of the weight $\frac2k$ on $q\equiv\pm1\bmod8$ in the same range of $q$ relative to $p$. We also determine the minimum of a quadratic cost under a conductor constraint on each pair of frequencies.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{field}
+\input{window}
+\input{selberg}
+\input{analytic}
+\input{small}
+\input{application}
+\input{fixed}
+\input{mixed}
+\input{scope}
+\begin{thebibliography}{99}
+\bibitem{Dusart} P.~Dusart, \emph{Estimates of some functions over primes without R.H.}, \href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1} (2010).
+\bibitem{Milne} J.~S.~Milne, \emph{Class Field Theory}, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{version 4.03} (2020).
+\bibitem{Sutherland} A.~V.~Sutherland, \emph{The main theorems of global class field theory}, MIT 18.785, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes22.pdf}{Lecture 22} (2021).
+\bibitem{ThornerZaman} J.~Thorner and A.~Zaman, \emph{A unified and improved Chebotarev density theorem}, \href{https://arxiv.org/abs/1803.02823v3}{arXiv:1803.02823v3} (2018).
+
+\companionrefs
+\end{thebibliography}
+\end{document}

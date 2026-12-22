@@ -1,0 +1,35 @@
+\section{The remaining cost and the fixed arithmetic vector}\label{sec:queries-scope}
+
+\subsection{The gap for general fixed lists}
+The bounds in \eqref{eq:split} differ by $\frac{P_X}4$ to first order. Equation~\eqref{eq:conditional-length} retains the entropy of the responses after the lengths of all zero prefixes are known. A uniform estimate $\Ent(\mathbf Y\mid j)\ge(\epsilon+o(1))P_X L$ for successful lists would raise the lower bound by $2\epsilon P_X$ to first order. The simultaneous changes in Section~\ref{sec:length} cannot force the separation of targets with the same $j$. Such targets have equal zero counts at each exponent, and every common replacement changes those counts equally on the two sides. An estimate for the residual entropy would require further constraints on the responses.
+
+Proposition~\ref{prop:block} assumes that the decoder sees only the residue of the sum for one block, with the same number of places at every coordinate. Its sharp common modulus is determined by blocks with many repeated sizes. Such a block need not arise from candidates at one exponent, since $q=2(r_q+1)p+1$ fixes the prime once $p$ and $r_q$ are given. Whenever the signed sum permits detection under the prescribed errors, it also determines the number of reference matches by Corollary~\ref{cor:signed-read}. In Proposition~\ref{prop:places} the distinct sizes leave two weights available outside the reference class at almost every position for $2\le P\ll M^3$. Thus the reference count can stay fixed while the other weights conceal a new zero. This explains the agreement of the two leading terms even under integer errors on the recovered sum. Proposition~\ref{thm:hitlist} allows real errors on the original responses.
+
+Theorem~\ref{thm:uniform} forces injectivity on an integer box of side $M^{2-o(1)}$ because every block uses the same weights in all combinations. If one uses several sets of weights in a block, a change of a single class changes several sums together. An interval of possible differences for each sum separately need not yield a product of intervals. A stronger lower bound would require simultaneous changes in these sums or a separation argument directly on the response matrix. For fixed $\epsilon>0$, a successful list of at most $(\frac12-\epsilon)P_X$ queries cannot satisfy the hypotheses of Corollary~\ref{cor:operator} for all large $X$. Theorem~\ref{thm:forbidden} illustrates the effect of extra information. With an excluded nonzero class, total positive weight of order $M$ per coordinate suffices for exact block counts. With unrestricted targets the equal division in Section~\ref{sec:restricted} forces $P_i\gg\frac{M^2}{L^2}$ on almost every block.
+
+Section~\ref{sec:arrays} uses separate linear maps only up to the computation of $D_{\mathcal B}$. Taking distances modulo one and comparing them with thresholds are nonlinear operations. The exact counts from a tensor square in \paperref{grids}{thm:counts} have different input and output requirements. A bound on tensor rank alone does not implement these comparisons.
+
+The simultaneous changes in Section~\ref{sec:length} rely on keeping the queries fixed. In an adaptive procedure the changes can lead to a different branch. For comparison, the exact recovery problem in \paperref{recovery}{thm:catalog} allows such branches and needs order $|\mathcal C_X|\asymp\frac{P_X X^{\frac18}}L$ responses. Here the nonzero classes of the target can be discarded once the presence of a zero at each exponent is known.
+
+\subsection{A test for the fixed base}
+For $c_*$ the responses in Proposition~\ref{thm:hitlist} are
+\[
+ U_{c_*}(t_y)=\sum_p\sum_{q\in\mathcal C(p)}
+     \left(\one_{\{(2t_y^2)^p\equiv1\bmod q\}}-\frac1{m_q}\right),
+                    \qquad t_y^{2p}\not\equiv1\pmod q
+                       \quad(q\in\mathcal C(p)).
+\]
+Let $S_{\mathcal B}$ be the frequency assigned to $\mathcal B$, and take the labels in each sum from the batch containing that block. The exact count is
+\[
+ H(c_*)=\#\left\{p:\max_{\mathcal B\subseteq\mathcal C(p)}
+   \dist{2^{1-d}\sum_y\chi_{S_{\mathcal B}}(y)U_{c_*}(t_y)-W_{\mathcal B}}
+   >\frac1{2M_*}\right\}.
+\]
+The maximum is over the chosen blocks only, with value zero for the empty family. All but $o(P_X)$ of the blocks are at exponents with exactly one block. Thus a lower bound of order $P_X$ for the number of distances above threshold would already give that order of magnitude for $H(c_*)$. A different sufficient condition follows from
+\[
+                   H(c_*)\sum_p A_p(c_*)^2
+                               \ge\left(\sum_p A_p(c_*)\right)^2.
+\]
+A first moment $\gg P_X$ together with a second moment $O(P_X)$ would prevent the divisors from concentrating at too few exponents.
+
+The Walsh calculation controls errors in given responses. Estimating those responses arithmetically remains necessary, since each sums over all candidates. Evaluating the responses one candidate at a time gives no saving over the direct divisibility test. The query counts also omit the time needed to choose coefficients and decode the sums. Even a complete window count leaves the composite Mersenne numbers whose prime divisors all lie outside this window.

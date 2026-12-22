@@ -1,0 +1,58 @@
+\section{The scope of the exclusion bounds}\label{sec:scope}
+
+\subsection{The two ranges of exponents}
+Theorem~\ref{thm:window} controls a sum over $Y<p<Y^2$. A single interval $X<p\le2X$ contributes only order $\frac1{\log X}$ to the total candidate weight $\frac2{q-1}$ under the estimate in \paperref{candidates}{thm:weights}. For $X$ in the larger interval this is smaller than the error allowed by \eqref{eq:window-absolute}. Theorem~\ref{thm:exclusion} controls every dyadic interval by retaining $p$ in the sieve.
+
+One consequence of \eqref{eq:window-absolute} holds on most such intervals. For $X=2^jY$ with $j\ge0$ and $2X<Y^2$, each interval on which the fraction of the weight $\frac2k$ on divisors exceeds a fixed $\epsilon>0$ contributes
+\[
+   \sum_{X<p\le2X}\ \sum_{\substack{q\in\mathcal C(p)\\q\mid2^p-1}}\frac2{q-1}
+           \ge\frac{\epsilon}{2X}\sum_{q\in\mathcal C_X}\frac2k
+           \gg\frac{\epsilon}{\log Y}
+\]
+by that same candidate estimate. There are therefore $O_\epsilon(\frac{\log Y}{\log\log Y})$ such intervals among the $\asymp\log Y$ choices.
+
+The constant in Corollary~\ref{cor:powers} measures the contribution of the small prime factors to the order. For instance, fix $0<\beta<1$ and set $z=L_0^\beta$. Under the assumptions of that corollary,
+\[
+ \lim_{Y\to\infty}\Pr_Y\left(
+               \prod_{\substack{2<\ell\le z\\\ell\mid o_q(2)}}\ell
+                        \le z^v\right)=G(v)\qquad(v\ge0).
+\]
+Indeed $o_q(2)\mid \frac k2$, and outside an exceptional set of probability $o(1)$ this product contains \eqref{eq:common-product}. The omitted logarithm is $o(\log z)$ in probability. Thus an improvement using larger factors requires information about the order beyond the primes in this product. For $u=2$ the conductor bound in Lemma~\ref{lem:window-split} with $R=1$ uses $\ell\log\ell=o(\log Y)$. A uniform splitting estimate up to $\ell=(\log Y)^{\beta'}$ with $\beta'>1$ and a summable bound as in \eqref{eq:split-recip} would replace $1-G(B)$ by $1-G(\frac B{\beta'})$ in the corollary.
+
+\subsection{The available exponents}
+Theorem~\ref{thm:pairs} gives a concrete limit for the specified costs. For $2h=\gcd(e-1,M)$ the minimum cost, including the choice to use the bound one, is
+\[
+          \frac2{\max(\{2\}\cup\{T_{2d}(s):d\mid h\})}.
+\]
+Each value $T_{2d}(s)$ already occurs for a single power test. For odd $d>1$ one can use $n=d$ because $T_d=T_{2d}$ and $q$ is odd.
+
+We record the finite reduction to the nine tests. For a line to improve the bound one anywhere, it must exceed two at $s=\frac1{16}$. This requires $d(17\theta_{2d}-1)>32$. As in \eqref{eq:orders}, $\theta_{2d}>\frac1{17}$ gives $d\le2048$. Evaluating the totient by $\varphi(j)=j\prod_{\ell\mid j}(1-\ell^{-1})$ gives the following lists.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Base degree & Orders $d$ with $T_{2d}(\frac{1}{16})>2$\\
+\midrule
+$m_{2d}$ & $5,6,7,8,9,10,12,15,16,18,20,21,24,28,30,32,36,40,48,60,84$\\
+$\varphi(2d)$ & $5,6,7,9,10,12,15,18,21,30$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row it suffices to keep $5,7,8,9,12,15,20,21,28$. In the second it suffices to keep $5,6,7,9,15,21$. To check this, for each listed $d$ test the retained $j$ with $2j\mid 2d$ or, for even $d$, $2j\mid\lcm(8,2d)$. In the latter case $2d\mid q-1$ already forces $q\equiv1\bmod8$ under the candidate condition. In each case at least one such $j$ satisfies
+\[
+             T_{2j}(a)\ge T_{2d}(a),\qquad T_{2j}(b)\ge T_{2d}(b).
+\]
+These comparisons cover the entire interval by linearity. The least common multiple of eight and the retained $2j$ is $5040$ in the first row and $2520$ in the second. Further subdivision of a reduced class among the units of a multiple of its modulus makes equally many lifts of every class, leaving its total limiting measure unchanged. Thus even arbitrary fixed moduli cannot improve \eqref{eq:fixed-B} under the stated pairwise constraints.
+
+For the second row repeat \eqref{eq:fixed-B} with the modulus $2520$, the corresponding $288$ classes and the second set of retained orders. The same rational logarithm bounds give an exclusion constant strictly between $0.10942963101034$ and $0.10942963101035$. The smaller base fields improve the lower bound by about $15.67$ percentage points.
+
+\subsection{Changes to the estimates}
+In \eqref{eq:type-one} the term $R^{\frac m2}$ comes from the square root of the Hecke conductor. The product of two long sums contributes $\frac R{\sqrt x}$ in the last estimate of Section~\ref{sec:analytic}. These terms separately impose $\theta<\frac2m$ and $\theta<\frac12$ for fixed fields. For example reducing $m$ below four would leave the second restriction unchanged. If an estimate instead permits every $\theta<\theta'_n$, the new line in \eqref{eq:line} is
+\[
+            \frac n{\gcd(2,n)}\big((1+s)\theta'_n-s\big).
+\]
+Only the classes and subintervals where it exceeds the previous maximum can improve the integral. The finite reduction would then have to be checked again. Proposition~\ref{prop:one-character} limits improvements from one-dimensional extensions of the specified cyclic characters. It leaves open estimates using other representations.
+
+The optimization in Theorem~\ref{thm:pairs} charges every pair the full product of its two sieve lengths. A bound for a signed sum of cross terms beyond the individual conductor ranges would change \eqref{eq:pairs}. In particular, the theorem does not assert an estimate for the prime sum attached to every mixture. Its conclusion about mixtures relies on those precise inequalities and that quadratic cost.
+
+Finally the numerator in Theorem~\ref{thm:exclusion} counts all nondivisors with weights $\frac2k$. The primes failing a test supply a subset of them. Even the exclusion of nearly all this weight would allow one divisor for many different $p$, since at the upper end a single candidate weighs only $O(X^{-b})$. To lower-bound the number of exponents with a divisor one needs information in the other direction. The identity in \paperref{candidates}{eq:fixed} isolates the sum of nontrivial characters required for such a lower bound.
