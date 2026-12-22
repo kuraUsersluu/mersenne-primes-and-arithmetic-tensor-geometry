@@ -1,10 +1,63 @@
 # Mersenne primes, residue tests and arithmetic tensor geometry
 
-[Reading guide](pdf/guide.pdf) · [All 23 papers in one PDF](Zhou-papers.pdf) · [Index of formal proofs](Proofs.md) · [Checking the Lean files](lean/Checking.md)
+[Reading guide](pdf/guide.pdf) · [All 23 papers in one PDF](Zhou-papers.pdf) · [Index of formal proofs](Proofs.md) · [Checking the Lean files](lean/Checking.md) · [Related open questions](RELATED_PROBLEMS.md)
 
 The collection studies counts of Mersenne primes, tests for candidate divisors, and related questions in tensor geometry and combinatorics. The [reading guide](pdf/guide.pdf) distinguishes the count of prime values from the count of exponents with a divisor in a specified range.
 
-Each paper has its own theorem numbering. The [proof index](Proofs.md) links statements to Lean declarations and records the hypotheses used in the formal proofs.
+## Provenance and human involvement
+
+The mathematical prose, proposed arguments, TeX sources, Lean files, and repository organization in this collection were generated in this project by ChatGPT 6.3 Astra. Human participation was limited to selecting broad directions, requesting revisions for readability, and arranging parts of the papers and the collection. The human participant does not claim authorship of the mathematical contributions, has not independently read or verified the mathematical content of the individual papers, and does not claim priority for any result in this repository.
+
+This paragraph records the stated provenance of the repository. It does not determine copyright ownership, authorship under any jurisdiction, or the legal status of material generated with AI assistance. Copyright protects expression and does not by itself cover mathematical facts, ideas, methods, or discoveries. The repository grants rights only to the extent that its rights holders are entitled to grant them.
+
+The manuscripts are research drafts. They have not been presented here as peer-reviewed or accepted publications. The repository does not seek priority for any contribution.
+
+## Citation, source attribution, and priority concerns
+
+Please cite the relevant paper, link to this repository or its versioned release, and state any changes when you use or extend the collection. When an extension includes a proof, code, data, or a reproducible computation, public release of those materials is strongly encouraged.
+
+If a statement appears to reproduce, strengthen, or depend on a result that is not cited, please open a GitHub issue. Include the paper or file, the statement, the source paper, and the relevant page, theorem, or URL. A citation issue is a request for correction and attribution. It does not make a priority claim on behalf of this repository.
+A ready-made form is available in the [citation and priority issue template](.github/ISSUE_TEMPLATE/citation-or-priority-concern.md).
+
+The detailed comparison in [RELATED_PROBLEMS.md](RELATED_PROBLEMS.md) records the open questions that have been checked so far. It separates direct answers from conditional results, special cases, extensions, and consequences derived during the comparison.
+
+## Lean and computational verification
+
+The repository contains 359 Lean source files. They target Lean 4.29.1 and Mathlib v4.29.1. [Proofs.md](Proofs.md) links selected statements to Lean declarations and records the inputs assumed by those declarations.
+
+Recorded checks for selected declarations and generated certificates report only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> in their <code>#print axioms</code> output. A source scan found no <code>sorry</code>, <code>admit</code>, <code>unsafe</code>, <code>native_decide</code>, or new <code>axiom</code> declarations in the distributed Lean files.
+
+These statements describe the recorded checks. They do not assert that the complete collection was checked in one clean build or that every analytic estimate and external theorem used in the manuscripts has been formalized. Paper 1 uses a separate driver for its larger arithmetic computations. The generated certificates cover the ranges stated in the checking notes and leave explicit conditional cases. The first four historical counts of Mersenne-prime exponents are checked in the stated ranges. The fifth count remains undetermined, and the collection does not prove Zhou's conjecture.
+
+The commands, versions, hypotheses, and limitations are documented in [lean/Checking.md](lean/Checking.md).
+
+## License and the No Claude reservation
+
+This repository uses the [MIT + NO CLAUDE License, version 1.0](LICENSE). The license grants MIT-style permissions to ordinary users, including use, modification, redistribution, sublicensing, and commercial use. It reserves rights against Anthropic, PBC, its affiliates, people acting on their behalf, and Anthropic-operated crawlers, training or evaluation pipelines, models, products, and services when they operate for Anthropic's benefit.
+
+The reservation covers access, copying, crawling, scraping, indexing, ingestion, training, post-training, fine-tuning, reinforcement, distillation, evaluation, benchmarking, synthetic-data generation, modification, distribution, and other uses described in the license. It must be preserved in substantial copies and derivative works covered by MITNC-1.0.
+
+Independent users may choose their own tools for their own non-Anthropic purposes. The license does not by itself ban an independent user from using Claude, and an ordinary citation does not by itself impose the license on unrelated work. The reservation applies only to rights the repository is entitled to grant. It does not restrict uses allowed by law or imply ownership of mathematical facts, ideas, or methods.
+
+MITNC-1.0 is a custom source-available license under the [OSI criteria](https://opensource.org/osd). Its organization-specific exclusion means that it does not qualify as an OSI Open Source license. The full legal text in [LICENSE](LICENSE) controls.
+
+## Third-party material
+
+Public references, cited theorems, Mathlib, and any external Lean material retain their own licenses and notices. This repository does not relicense material that it is not entitled to relicense.
+
+## Related questions addressed by the collection
+
+The collection contains results that answer or advance questions raised in other papers. The detailed statements and boundaries are in [RELATED_PROBLEMS.md](RELATED_PROBLEMS.md).
+
+| Area | Status in this collection |
+| --- | --- |
+| Binary reverse multiplication-friendly embeddings | The minimum degree for seven binary products is 16. The rate $1/2$ is impossible over $\mathbb F_2$ from six products onward. |
+| Products of bounded-height rationals | The optimal leading constant $4\log 2$ is obtained for product-set loss. |
+| Approximate inclusion-exclusion | For fixed $d>2$, the maximal excess has order $\Theta_d(n^{(d-1)/2}2^{-n})$ under the stated intersection conditions. |
+| Fixed-color Mastermind and binary coin weighing | The leading term $(2+o(1))n/\log_r n$ follows for fixed $r\ge2$. The $n$-color, $n$-position case receives a $2n-o(n)$ lower bound. |
+| Small products of function spaces | A geometric-integral equality classification and a mixed-space extension of the small-square theory are given in the stated ranges. |
+| Prime orders and Mersenne divisors | The unconditional upper bound improves the earlier $\log\log\log x$ factor. The conjectured $x/(\log x)^2$ scale remains open. |
+| Candidate-divisor models | The candidate weight law follows under the Hughes estimate. It does not prove the actual prime-factor Poisson model. |
 
 ## I. Exact counts and power sums
 
