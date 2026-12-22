@@ -23,3 +23,5 @@ Explain the overlap, dependency, or priority concern
 ## Suggested correction
 
 Give a citation, wording change, or other correction
+
+Please use public bibliographic sources and stable URLs. Do not include private correspondence, personal data, access tokens, or other credentials.

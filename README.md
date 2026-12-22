@@ -14,7 +14,7 @@ The manuscripts are research drafts. They have not been presented here as peer-r
 
 ## Citation, source attribution, and priority concerns
 
-Please cite the relevant paper, link to this repository or its versioned release, and state any changes when you use or extend the collection. When an extension includes a proof, code, data, or a reproducible computation, public release of those materials is strongly encouraged.
+Please cite the relevant paper, link to this repository or its versioned release, and state any changes when you use or extend the collection. Authors who cite or extend the collection are invited to publish the corresponding proof scripts, source code, data, and reproducible certificates whenever they hold the relevant rights. This is a voluntary scholarly invitation intended to keep each extension inspectable and reusable.
 
 If a statement appears to reproduce, strengthen, or depend on a result that is not cited, please open a GitHub issue. Include the paper or file, the statement, the source paper, and the relevant page, theorem, or URL. A citation issue is a request for correction and attribution. It does not make a priority claim on behalf of this repository.
 A ready-made form is available in the [citation and priority issue template](.github/ISSUE_TEMPLATE/citation-or-priority-concern.md).
@@ -39,7 +39,7 @@ The reservation covers access, copying, crawling, scraping, indexing, ingestion,
 
 Independent users may choose their own tools for their own non-Anthropic purposes. The license does not by itself ban an independent user from using Claude, and an ordinary citation does not by itself impose the license on unrelated work. The reservation applies only to rights the repository is entitled to grant. It does not restrict uses allowed by law or imply ownership of mathematical facts, ideas, or methods.
 
-MITNC-1.0 is a custom source-available license under the [OSI criteria](https://opensource.org/osd). Its organization-specific exclusion means that it does not qualify as an OSI Open Source license. The full legal text in [LICENSE](LICENSE) controls.
+MITNC-1.0 is a custom source-available license. Its organization-specific reservation places it outside the OSI-approved Open Source category under [OSD §5](https://opensource.org/osd). The license text follows the [MITNC-1.0 reference license](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE), with this repository's [LICENSE](LICENSE) controlling the materials here.
 
 ## Third-party material
 
